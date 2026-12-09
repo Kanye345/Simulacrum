@@ -66,6 +66,8 @@
     if (a.extraHeadshot) facts.push(`Extra headshot damage ${a.extraHeadshot > 0 ? '+' : ''}${fmtNum(a.extraHeadshot)}`);
     if (!melee && w.reloadStyle === 'Regenerate' && (w.reloadDelay || w.reloadRate)) facts.push(`Recharge: ${fmtNum(w.reloadDelay || 0)} s delay, ${fmtNum(w.reloadRate || 0)} rounds/s`);
     else if (!melee && w.reloadStyle === 'ByRound') facts.push('Reloads by round');
+    if (!melee && w.calcIgnoresFireRate && a.chargeTime) facts.push('The wiki leaves the fire rate out of this weapon\u2019s calculation: one shot per charge time');
+    if (!melee && w.calcIgnoresReload) facts.push('The wiki leaves reloading out of this weapon\u2019s calculation');
     const kind = [w.class, w.disposition ? `disposition ${fmtNum(w.disposition)}` : ''].filter(Boolean).join(', ');
     if (kind) facts.push(kind);
     return facts.length ? `<p class="note">${esc(facts.join('. '))}</p>` : '';

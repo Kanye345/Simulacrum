@@ -629,18 +629,20 @@ function selections() {
   const list = [];
   S.slots.forEach((s) => {
     if (!s.mod) return;
-    if (s.mod === '__riven') { list.push({ riven: s }); return; }
+    if (s.mod === '__riven') { list.push({ riven: s, mod: true }); return; }
     const m = IDX.mod.get(s.mod);
-    if (m) list.push({ entry: m, st: s.st });
+    if (m) list.push({ entry: m, st: s.st, mod: true });
   });
   for (const en of activeEntries()) if (entryState(en) === 'yes') list.push({ entry: en, st: getSt(en) });
   return list;
 }
 function expandAll(sels, ctx) {
   const effects = [];
+  /* fromMod marks the effects of the weapon's own mods (slots, rivens, augments): only those can form Bind, Marrow and Rend (Update 45, provisional; see engine.js). */
   for (const x of sels) {
-    if (x.riven) { for (const f of rivenEffects(x.riven.riven, curInfo().isMelee)) effects.push(f); continue; }
-    for (const f of expandEntry(x.entry, x.st, ctx)) effects.push(f);
+    if (x.riven) { for (const f of rivenEffects(x.riven.riven, curInfo().isMelee)) effects.push(Object.assign({}, f, { fromMod: true })); continue; }
+    const fromMod = x.mod === true;
+    for (const f of expandEntry(x.entry, x.st, ctx)) effects.push(fromMod ? Object.assign({}, f, { fromMod: true }) : f);
   }
   return effects;
 }
@@ -660,7 +662,7 @@ function buildModel() {
   const effects = expandAll(sels, ctx).concat(customEffects(S.custom));
   const e = S.enemy;
   return {
-    weapon: { name: w.name, slot: w.slot, isMelee: info.isMelee, isBow: info.isBow, magazine: w.magazine || 0, reload: w.reload || 0, ammoCost: w.ammoCost || 0, windUp: w.windUp || 0, trigger: w.trigger || '', class: w.class || '', family: w.family || '', tags: w.tags || [], accuracy: w.accuracy || 0, reloadStyle: w.reloadStyle || '', reloadDelay: w.reloadDelay || 0, reloadDelayEmpty: w.reloadDelayEmpty || 0, reloadRate: w.reloadRate || 0 },
+    weapon: { name: w.name, slot: w.slot, isMelee: info.isMelee, isBow: info.isBow, magazine: w.magazine || 0, reload: w.reload || 0, ammoCost: w.ammoCost || 0, windUp: w.windUp || 0, trigger: w.trigger || '', class: w.class || '', family: w.family || '', tags: w.tags || [], accuracy: w.accuracy || 0, reloadStyle: w.reloadStyle || '', reloadDelay: w.reloadDelay || 0, reloadDelayEmpty: w.reloadDelayEmpty || 0, reloadRate: w.reloadRate || 0, calcIgnoresFireRate: !!w.calcIgnoresFireRate, calcIgnoresReload: !!w.calcIgnoresReload },
     attack: atk,
     stance: stanceModelFor(w, curStance(), DATA.stances),
     progenitor: w.isLich ? { element: S.prog.el, pct: Number(S.prog.pct) || 0 } : null,

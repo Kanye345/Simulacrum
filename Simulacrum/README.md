@@ -103,6 +103,7 @@ __selfTest()
 - `tools/merge_research.pl` runs after `convert.pl`. It merges the research JSON into `site/data/` (mods, buffs, Incarnon). For abilities it reads `research/abilities-v3-1..10`, `-helminth`, `-vehicles` once `abilities-v3-1.json` exists (else the v2 files), writes `formerIds` from `replaces`, and stops with the entry id when an augment key, an `aug`/`augOff` reference or an old id is wrong.
 - Ability augments are toggles inside their ability's box in the Buffs view (`entry.augments`, effects tagged `aug`/`augOff`, `rules.js`); the Helminth Invigorations are entries of source `invigoration`; `IDX.former` maps old entry ids to their new ones for the favourites.
 - `tools/convert_stances.pl` reads the wiki's Lua module `Module:Stances/data` the same way (text only, never run) and writes `site/data/stances.json`. Usage: `perl tools/convert_stances.pl research/wiki_raw/Module_Stances_data.lua site/data`.
+- Update 45 ("Tau"): the weapon and stance data follow the wiki revisions of 2026-12-08/09 (the weapon calc flags `calcIgnoresFireRate` and `calcIgnoresReload` in `weapons.json`, new finisher hits in `stances.json`). The engine has the provisional Bind, Marrow and Rend damage types and the Fornax Drowners and Sump Dazannah columns, built on the pre-release wiki pages; sources, what is provisional and what is not modelled yet are in `research/u45-tau-notes.md`.
 - `tools/art/` writes the picture files `site/data/art-*.json` from the game's export and the wiki.
 - The other files in `research/` are implementation and audit briefs.
 

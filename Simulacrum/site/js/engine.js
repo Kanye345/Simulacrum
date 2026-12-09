@@ -11,32 +11,41 @@ const COMBINED = {
   Blast: ['Cold', 'Heat'], Radiation: ['Electricity', 'Heat'], Gas: ['Heat', 'Toxin'],
   Magnetic: ['Cold', 'Electricity'], Viral: ['Cold', 'Toxin'], Corrosive: ['Electricity', 'Toxin']
 };
-const TYPE_ORDER = ['Impact', 'Puncture', 'Slash', 'Cold', 'Electricity', 'Heat', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral', 'Void', 'Tau', 'True'];
-const COLUMNS = ['Tenno', 'Grineer', 'Kuva Grineer', 'Corpus', 'Corpus Amalgam', 'Infested', 'Infested Deimos', 'Orokin', 'Sentient', 'Narmer', 'The Murmur', 'Zariman', 'Scaldra', 'Techrot', 'Anarchs'];
+/* Bind, Marrow and Rend (Update 45, wiki Damage/Bind_Damage, Damage/Marrow_Damage, Damage/Rend_Damage, Module:DamageTypes/data; all marked "Upcoming"): the "secondary physical damage types" Impact + Tau, Puncture + Tau
+   and Slash + Tau. PROVISIONAL: these rules come from the pre-release wiki pages; the announced rework of the Impact, Puncture and Slash mods is not documented yet. */
+const SECONDARY_PHYS = { Impact: 'Bind', Puncture: 'Marrow', Slash: 'Rend' };
+const TYPE_ORDER = ['Impact', 'Puncture', 'Slash', 'Cold', 'Electricity', 'Heat', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral', 'Void', 'Tau', 'Bind', 'Marrow', 'Rend', 'True'];
+const COLUMNS = ['Tenno', 'Grineer', 'Kuva Grineer', 'Corpus', 'Corpus Amalgam', 'Infested', 'Infested Deimos', 'Orokin', 'Sentient', 'Narmer', 'The Murmur', 'Zariman', 'Scaldra', 'Techrot', 'Anarchs', 'Fornax Drowners', 'Sump Dazannah'];
 // +1 vulnerable (x1.5), -1 resistant (x0.5). Parsed from the wiki's Damage Overview Table.
 const TYPE_MOD_TABLE = {
-  Impact: { 'Grineer': 1, 'Kuva Grineer': 1, 'Scaldra': 1, 'Anarchs': 1 },
+  Impact: { 'Grineer': 1, 'Kuva Grineer': 1, 'Scaldra': 1, 'Anarchs': 1, 'Sump Dazannah': 1 },
   Puncture: { 'Corpus': 1, 'Orokin': 1 },
   Slash: { 'Infested': 1, 'Narmer': 1 },
-  Cold: { 'Sentient': 1, 'Techrot': -1 },
-  Electricity: { 'Corpus Amalgam': 1, 'The Murmur': 1, 'Anarchs': 1 },
+  Cold: { 'Sentient': 1, 'Techrot': -1, 'Fornax Drowners': 1 },
+  Electricity: { 'Corpus Amalgam': 1, 'The Murmur': 1, 'Anarchs': 1, 'Fornax Drowners': 1 },
   Heat: { 'Kuva Grineer': -1, 'Infested': 1 },
-  Toxin: { 'Narmer': 1 },
+  Toxin: { 'Narmer': 1, 'Fornax Drowners': -1 },
   Blast: { 'Corpus Amalgam': -1, 'Infested Deimos': 1 },
   Corrosive: { 'Grineer': 1, 'Kuva Grineer': 1, 'Sentient': -1, 'Scaldra': 1 },
   Gas: { 'Infested Deimos': 1, 'Scaldra': -1, 'Techrot': 1 },
   Magnetic: { 'Corpus': 1, 'Corpus Amalgam': 1, 'Narmer': -1, 'Techrot': 1 },
-  Radiation: { 'Orokin': -1, 'Sentient': 1, 'The Murmur': 1, 'Anarchs': -1 },
+  Radiation: { 'Orokin': -1, 'Sentient': 1, 'The Murmur': 1, 'Anarchs': -1, 'Sump Dazannah': -1 },
   Viral: { 'Infested Deimos': -1, 'Orokin': 1, 'The Murmur': -1 },
-  Void: { 'Zariman': 1 }
+  Void: { 'Zariman': 1 },
+  Tau: { 'Sump Dazannah': 1 }
 };
-const STATUS_DURATION = { Impact: 1, Puncture: 10, Slash: 6, Cold: 6, Electricity: 6, Heat: 6, Toxin: 6, Blast: 1.5, Corrosive: 8, Gas: 6, Magnetic: 6, Radiation: 12, Viral: 6, Void: 3, Tau: 8 };
+/* Update 45 (wiki Damage/Fornax_Drowners, Damage/Sump_Dazannah): Fornax Drowners take increased Cold and Electricity damage and resist Toxin; Sump Dazannah take increased Impact and Tau damage and resist Radiation.
+   The pages say "increased damage" / "resist" without numbers, so the app's standard x1.5 / x0.5 is used (provisional). Fornax Drowners are a Sentient sub-faction (mirrors the Sentient health, shield and bane group);
+   Sump Dazannah are an Anarchs sub-faction (mirrors the Anarchs health and shield group, no bane group). Bind, Marrow and Rend list no faction modifiers on the wiki, so they are x1 against every column. */
+const STATUS_DURATION = { Impact: 1, Puncture: 10, Slash: 6, Cold: 6, Electricity: 6, Heat: 6, Toxin: 6, Blast: 1.5, Corrosive: 8, Gas: 6, Magnetic: 6, Radiation: 12, Viral: 6, Void: 3, Tau: 8,
+  Bind: 6, Marrow: 6, Rend: 6 };   // Bind, Marrow, Rend: placeholder 6 s (the default), the duration is not stated on the wiki
 /* Stack caps (wiki Status Effect and damage type pages): Impact and Puncture 5; Cold, Corrosive, Viral, Magnetic, Radiation, Gas
-   and Tau 10; Blast detonates at 10. Slash, Toxin, Electricity and Heat damage instances stack without limit; Void does not stack. */
-const STATUS_MAX = { Impact: 5, Puncture: 5, Cold: 10, Corrosive: 10, Viral: 10, Magnetic: 10, Radiation: 10, Gas: 10, Blast: 10, Tau: 10 };
+   and Tau 10; Blast detonates at 10; Rend 10, Marrow 8 (Update 45). Slash, Toxin, Electricity and Heat damage instances stack without limit; Void does not stack. */
+const STATUS_MAX = { Impact: 5, Puncture: 5, Cold: 10, Corrosive: 10, Viral: 10, Magnetic: 10, Radiation: 10, Gas: 10, Blast: 10, Tau: 10,
+  Marrow: 8, Rend: 10 };   // Update 45 (provisional): Marrow "50% at 8 stacks from one enemy", Rend "10 stacks max". Bind: the wiki states no stack limit, so it stays uncapped.
 /* DoT types whose damage instances are capped: Gas, "up to 10 instances ... any instances after the 10th will replace the oldest" (wiki Gas Damage). */
 const DOT_INSTANCE_CAP = { Gas: 10 };
-const BANE_GROUP = { 'Grineer': 'Grineer', 'Kuva Grineer': 'Grineer', 'Corpus': 'Corpus', 'Corpus Amalgam': 'Corpus', 'Infested': 'Infested', 'Infested Deimos': 'Infested', 'Orokin': 'Orokin', 'Sentient': 'Sentient', 'The Murmur': 'The Murmur', 'Scaldra': 'Scaldra', 'Techrot': 'Techrot' };
+const BANE_GROUP = { 'Grineer': 'Grineer', 'Kuva Grineer': 'Grineer', 'Corpus': 'Corpus', 'Corpus Amalgam': 'Corpus', 'Infested': 'Infested', 'Infested Deimos': 'Infested', 'Orokin': 'Orokin', 'Sentient': 'Sentient', 'Fornax Drowners': 'Sentient', 'The Murmur': 'The Murmur', 'Scaldra': 'Scaldra', 'Techrot': 'Techrot' };
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const isNum = (x) => typeof x === 'number' && isFinite(x);
@@ -200,17 +209,17 @@ function healthGroup(f) {
     case 'Grineer': case 'Kuva Grineer': case 'Scaldra': case 'Narmer': return 'grineer';
     case 'Corpus': case 'Corpus Amalgam': return 'corpus';
     case 'Infested': case 'Infested Deimos': return 'infested';
-    case 'Orokin': case 'Anarchs': return 'corrupted';
+    case 'Orokin': case 'Anarchs': case 'Sump Dazannah': return 'corrupted';
     case 'Techrot': return 'techrot';
-    default: return 'murmur';
+    default: return 'murmur';   // also Sentient and Fornax Drowners (a Sentient sub-faction)
   }
 }
 function shieldGroup(f) {
   switch (f) {
     case 'Corpus': case 'Corpus Amalgam': return 'corpus';
-    case 'Orokin': case 'Anarchs': return 'corrupted';
+    case 'Orokin': case 'Anarchs': case 'Sump Dazannah': return 'corrupted';
     case 'Techrot': return 'techrot';
-    default: return 'grineer';
+    default: return 'grineer';   // also Sentient and Fornax Drowners
   }
 }
 function eximusGrowth(x) {
@@ -274,7 +283,7 @@ const STAT_PREFIXES = ['faction:', 'physical:', 'elementAdd:', 'element:', 'extr
 function knownStat(s) { return SUM_STATS.indexOf(s) >= 0 || SPECIAL_STATS.indexOf(s) >= 0 || STAT_PREFIXES.some((p) => s.indexOf(p) === 0); }
 function aggregate(effects, model) {
   const B = {
-    phys: { Impact: 0, Puncture: 0, Slash: 0 }, elem: [], elemAdd: [], faction: 0, sep: [], cdMult: [], ccBody: [], vuln: [],
+    phys: { Impact: 0, Puncture: 0, Slash: 0 }, physMod: [], elem: [], elemAdd: [], faction: 0, sep: [], cdMult: [], ccBody: [], vuln: [],
     vulnBy: {}, vulnAddBy: {}, statusDamageBy: {}, forced: {}, extraHit: [], derived: [], specials: [], set: {}, contrib: {},
     perStatus: 0, co: 0, ignored: [], convert: [], forcedX: [], sdMult: [], vulnFin: [], ccSetV: null, ccSetLabel: '', minStacks: {}
   };
@@ -309,9 +318,9 @@ function aggregate(effects, model) {
     else if (s === 'chargeTime') { B.chargeRate += v; note('chargeRate', lab, v); }
     else if (s === 'faction' || s === 'faction:*') { B.faction += v; note('faction', lab, v); }
     else if (s.startsWith('faction:')) { if (s.slice(8) === group) { B.faction += v; note('faction', lab, v); } }
-    else if (s.startsWith('physical:')) { const t = s.slice(9); if (t in B.phys) { B.phys[t] += v; note('physical ' + t, lab, v); } }
+    else if (s.startsWith('physical:')) { const t = s.slice(9); if (t in B.phys) { B.phys[t] += v; note('physical ' + t, lab, v); if (e.fromMod) B.physMod.push({ type: t, v, label: lab }); } }
     else if (s.startsWith('elementAdd:')) { B.elemAdd.push({ type: s.slice(11), v, label: lab, noDot: !!e.noDot }); }
-    else if (s.startsWith('element:')) { B.elem.push({ type: s.slice(8), v, label: lab }); }
+    else if (s.startsWith('element:')) { B.elem.push({ type: s.slice(8), v, label: lab, fromMod: !!e.fromMod }); }
     else if (s.startsWith('extraHit:')) { B.extraHit.push({ type: s.slice(9), v, label: lab, onlyOnTier: e.onlyOnTier }); }
     else if (s.startsWith('forcedProc:')) {
       const t = s.slice(11); B.forced[t] = (B.forced[t] || 0) + v;
@@ -601,24 +610,41 @@ function calculate(model, opts) {
   /* 3 physical and elemental */
   const raw = [];
   const removedPhys = [];
+  /* Bind / Marrow / Rend (Update 45, provisional): wiki "can only be acquired by using both an Impact damage mod and a Tau damage mod; it does not combine with a weapon's base damage types".
+     Only effects of equipped MODS take part (fromMod: slots, rivens, augments); buff, arcane, ability, innate and progenitor elements and the weapon's own base types never form them.
+     In slot order the first mod Tau entry pairs with the first positive mod physical entry; further mods of that same physical type and further Tau mods add into the combination, like a repeated element.
+     Other physical mods keep their normal effect, negative physical values (riven negatives) never combine. Like elemental mods the combination takes the full modded base: S x (consumed physical + consumed Tau bonuses). */
+  const physUse = Object.assign({}, B.phys);   // physical bonuses that still scale the weapon's own physical types
+  const modTau = B.elem.filter((e) => e.fromMod && e.type === 'Tau' && e.v > 0);
+  const modIPS = B.physMod.filter((p) => p.v > 0);
+  let sec = null;
+  if (modTau.length && modIPS.length) {
+    const pt = modIPS[0].type, used = modIPS.filter((p) => p.type === pt);
+    const physSum = sum(used.map((p) => p.v)), tauSum = sum(modTau.map((e) => e.v));
+    physUse[pt] -= physSum;
+    sec = { type: SECONDARY_PHYS[pt], phys: pt, physSum, tauSum, amount: S * (physSum + tauSum), physLabels: used.map((p) => p.label || 'mod'), tauLabels: modTau.map((e) => e.label || 'mod') };
+  }
   for (const t of PHYS) {
     if (!(Bt[t] > 0)) continue;
-    const physFac = Math.max(0, 1 + B.phys[t]);
-    if (physFac <= 0) { removedPhys.push(t + ' is removed by ' + n(B.phys[t] * 100) + '% (below -100%)'); continue; }
-    raw.push({ type: t, value: Bt[t] * gFlat * Ffac * physFac, base: Bt[t] * gFlat, mods: B.phys[t] });
+    const physFac = Math.max(0, 1 + physUse[t]);
+    if (physFac <= 0) { removedPhys.push(t + ' is removed by ' + n(physUse[t] * 100) + '% (below -100%)'); continue; }
+    raw.push({ type: t, value: Bt[t] * gFlat * Ffac * physFac, base: Bt[t] * gFlat, mods: physUse[t] });
   }
   if (removedPhys.length) T(removedPhys.join('; ') + '.');
-  const modEntries = B.elem.map((e) => ({ type: e.type, amount: S * e.v }));
+  const modEntries = B.elem.filter((e) => !(sec && e.fromMod && e.type === 'Tau' && e.v > 0)).map((e) => ({ type: e.type, amount: S * e.v }));
   const innateEntries = [];
   for (const t of TYPE_ORDER) if (!PHYS.includes(t) && t !== 'True' && Bt[t] > 0) innateEntries.push({ type: t, amount: Bt[t] * gFlat * Ffac });
   if (progEl) innateEntries.push({ type: progEl, amount: progAmt * gFlat * Ffac });
   const slots = combineElements(modEntries.concat(innateEntries));
   for (const s of slots) raw.push({ type: s.type, value: s.amount, parts: s.parts, base: 0, mods: 0 });
+  if (sec) raw.push({ type: sec.type, value: sec.amount, parts: [sec.phys, 'Tau'], base: 0, mods: 0, secondary: true });
   if (Bt.True > 0) raw.push({ type: 'True', value: Bt.True * gFlat * Ffac, base: Bt.True, mods: 0 });
   for (const e of B.elemAdd) raw.push({ type: e.type, label: e.type + ' (added)', value: S * e.v, parts: [], base: 0, mods: 0, added: true });
   raw.sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type));
   const combos = slots.filter((s) => s.parts.length === 2).map((s) => s.parts.join(' + ') + ' = ' + s.type);
   T(`Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last)${combos.length ? ': ' + combos.join('; ') : ' (no combinations formed)'}. Elemental bonuses use the full modded base: each point of bonus adds S = ${n(S)}.${B.elemAdd.length ? ' Added elements (' + B.elemAdd.map((e) => e.type).join(', ') + ') are separate types and never combine.' : ''}`);
+
+  if (sec) T(`${sec.type} formed (PROVISIONAL, Update 45 pre-release wiki pages Damage/Bind_Damage, Damage/Marrow_Damage, Damage/Rend_Damage and Module:DamageTypes/data, all marked Upcoming; the announced rework of the Impact, Puncture and Slash mods is not documented yet): ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} (${sec.physLabels.join(', ')}) ${n(sec.physSum * 100)}% + Tau mod${sec.tauLabels.length === 1 ? '' : 's'} (${sec.tauLabels.join(', ')}) ${n(sec.tauSum * 100)}% = ${sec.type} S x ${n((sec.physSum + sec.tauSum) * 100)}% = <code>${n(sec.amount, 3)}</code>. The consumed ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} no longer scale${sec.physLabels.length === 1 ? 's' : ''} the weapon's own ${sec.phys}, the consumed Tau does not appear as Tau, and ${sec.type} does not combine with the weapon's base damage types. Only equipped mods form it (not buffs, arcanes, abilities, innate or progenitor elements). No faction modifiers are listed for it: x1 against every column.`);
 
   /* 4 quantization */
   const quant = C.quantize !== false;
@@ -849,6 +875,7 @@ function calculate(model, opts) {
   const modFR = (A.fr || 1) * (1 + frPool);
   let eff = modFR, mode = 'auto';
   const trig = triggerMode(A, W);
+  let ignFR = false;   // wiki flag CalcIgnoresFireRate applies to this attack (charge attacks only)
   let chargeT = 0;   // modded charge time of a charge attack: the first shot leaves after it
   if (isMelee) {
     mode = heavy ? 'heavy' : 'melee';
@@ -857,7 +884,10 @@ function calculate(model, opts) {
   } else if (A.chargeTime > 0) {
     mode = 'charge';
     chargeT = A.chargeTime / (1 + frPool + B.chargeRate);
-    eff = 1 / (chargeT + 1 / modFR);
+    /* Wiki flag CalcIgnoresFireRate (Lanka): the wiki's DPS calculation leaves the fire rate out, so a charge attack fires once per charge time
+       and there is no reload delay term. Fire-rate mods still shorten the charge (charge rate), they just do not add a second wait. The listed fire rate is 1 only as a placeholder (it used to be infinite). */
+    ignFR = !!W.calcIgnoresFireRate;
+    eff = ignFR ? 1 / chargeT : 1 / (chargeT + 1 / modFR);
   } else if (A.burstCount > 1) {
     mode = 'burst';
     eff = A.burstCount / (1 / modFR + (A.burstCount - 1) * (A.burstDelay || 0));
@@ -876,10 +906,12 @@ function calculate(model, opts) {
   /* wiki: 0 < ammo < 1 rounds up to allow one more shot */
   const magShots = isFinite(shotsPerMag) && shotsPerMag > 0 ? Math.max(1, Math.ceil(shotsPerMag - 1e-9)) : Infinity;
   const countReloads = EG.reloads !== false;
-  const reloading = countReloads && !isMelee && !A.incarnonCharges && mag > 0 && reloadTime > 0 && eff > 0 && isFinite(magShots);
+  /* Wiki flag CalcIgnoresReload (Epitaph, Epitaph Prime): the wiki's DPS calculation leaves reloading out, so the magazine counts as endless, as with Count reloads off. */
+  const ignReload = !!W.calcIgnoresReload;
+  const reloading = countReloads && !ignReload && !isMelee && !A.incarnonCharges && mag > 0 && reloadTime > 0 && eff > 0 && isFinite(magShots);
   const interval = eff > 0 ? 1 / eff : Infinity;
   /* the shot after an empty magazine waits reload delay (1 / modded fire rate when firing until empty; 0 for magazine 1 and bows) + reload (+ charge time), never less than a normal interval */
-  const reloadDelay = (mag === 1 || W.class === 'Bow' || W.isBow) ? 0 : 1 / modFR;
+  const reloadDelay = (mag === 1 || W.class === 'Bow' || W.isBow || ignFR) ? 0 : 1 / modFR;
   const reloadGap = Math.max(interval, reloadDelay + reloadTime + chargeT);
   let uptime = 1;
   if (reloading) { const magTime = magShots * interval; uptime = magTime / (magTime + (reloadGap - interval)); }
@@ -893,7 +925,7 @@ function calculate(model, opts) {
   } else if (!stPlain) stNote = ' Heavy, slide, slam and Incarnon attacks keep the plain model: hit x attack speed (no stance combo).';
   else if (stIn && stIn.none) stNote = ' No stance combo chosen: melee DPS = hit x attack speed.';
   else stNote = ' No combo length in the wiki data: hits at listed attack speed (melee DPS = hit x attack speed).';
-  T(`Fire rate = ${n(A.fr || 1)} x (1 + ${n(frPool * 100)}%${isMelee && B.attackSpeed ? ', includes attack speed' : ''}) = ${n(modFR, 3)}/s; mode ${mode}${mode === 'semi' ? ' (the wiki assumes the player reaches the modded fire rate, so there is no cap)' : ''}, effective <code>${n(eff, 3)} shots/s</code>${chargeT > 0 ? '; the first shot leaves after the charge time ' + n(chargeT, 3) + ' s' : ''}. Magazine ${n(mag, 0)}${B.magFlat ? ' (incl. ' + n(B.magFlat, 0) + ' flat)' : ''} / ammo per shot ${n(ammoCost)}${ammoEff ? ' x (1 - ' + n(ammoEff * 100) + '% ammo efficiency)' : ''} = ${isFinite(magShots) ? n(shotsPerMag, 1) + ' (rounded up to ' + magShots + ' shots)' : 'unlimited'}. ${countReloads ? 'Reload ' + n(reloadTime, 2) + ' s' + (regen ? ' (Regenerate: recharge delay ' + n(Math.max(0, W.reloadDelayEmpty > 0 ? W.reloadDelayEmpty : W.reloadDelay || 0)) + ' s (at least 0.5 s after reload speed), ' + n(mag, 0) + ' rounds at ' + n(W.reloadRate) + '/s)' : '') + ', gap before the next shot = reload delay ' + n(reloadDelay, 3) + ' + reload + charge ' + n(chargeT, 3) + ' = ' + n(reloadGap, 3) + ' s, uptime ' + n(uptime * 100, 1) + '%.' : 'Reloads are not counted (Count reloads is off): the magazine is endless, uptime 100%.'}${stNote}`);
+  T(`Fire rate = ${n(A.fr || 1)} x (1 + ${n(frPool * 100)}%${isMelee && B.attackSpeed ? ', includes attack speed' : ''}) = ${n(modFR, 3)}/s; mode ${mode}${mode === 'semi' ? ' (the wiki assumes the player reaches the modded fire rate, so there is no cap)' : ''}, effective <code>${n(eff, 3)} shots/s</code>${ignFR ? ' (wiki flag CalcIgnoresFireRate: the fire rate is ignored, so a charge attack fires once per charge time, 1 / ' + n(chargeT, 3) + ' s, with no reload delay term)' : ''}${chargeT > 0 ? '; the first shot leaves after the charge time ' + n(chargeT, 3) + ' s' : ''}. Magazine ${n(mag, 0)}${B.magFlat ? ' (incl. ' + n(B.magFlat, 0) + ' flat)' : ''} / ammo per shot ${n(ammoCost)}${ammoEff ? ' x (1 - ' + n(ammoEff * 100) + '% ammo efficiency)' : ''} = ${isFinite(magShots) ? n(shotsPerMag, 1) + ' (rounded up to ' + magShots + ' shots)' : 'unlimited'}. ${ignReload ? 'Wiki flag CalcIgnoresReload: the wiki leaves the reload out of this weapon’s DPS calculation, so reloads are not counted: the magazine is endless, uptime 100%.' : countReloads ? 'Reload ' + n(reloadTime, 2) + ' s' + (regen ? ' (Regenerate: recharge delay ' + n(Math.max(0, W.reloadDelayEmpty > 0 ? W.reloadDelayEmpty : W.reloadDelay || 0)) + ' s (at least 0.5 s after reload speed), ' + n(mag, 0) + ' rounds at ' + n(W.reloadRate) + '/s)' : '') + ', gap before the next shot = reload delay ' + n(reloadDelay, 3) + ' + reload + charge ' + n(chargeT, 3) + ' = ' + n(reloadGap, 3) + ' s, uptime ' + n(uptime * 100, 1) + '%.' : 'Reloads are not counted (Count reloads is off): the magazine is endless, uptime 100%.'}${stNote}`);
   T(`Burst DPS = per ${ST ? 'average combo hit' : 'shot'} x fire rate = ${n(ST ? perShotHpC : perShotHp, 3)} x ${n(eff, 3)} = <code>${n(burstDPS, 2)}</code>; sustained = burst x uptime = <code>${n(sustDPS, 2)}</code>.${heavy ? ' Heavy attacks spend the combo, so these DPS figures are "if combo were kept" (per hit is the real headline).' : ''}`);
 
   /* 11 status */
@@ -1232,10 +1264,10 @@ function calculate(model, opts) {
     ms, projectiles, perShotHp, perShotSh, perShotOg, hpPerProj, burstDPS, sustDPS, effFR: eff, mode, uptime, mag, reloadTime, shotsPerMag,
     SC, scAbs, ccAbs, cdAbs, dotDps, ttk: valid ? ttk : null, shotsToKill: valid ? shotsToKill : null,
     enemy: sc, netArmor, DR, DM, viral, magnetic, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
-    perProjectileHealthAvg: hpPerProj * hitFactor, dotInfo, slots,
+    perProjectileHealthAvg: hpPerProj * hitFactor, dotInfo, slots, secondary: sec, physUse,
     engage: { stats: engStats, dist, tgtR, spState, pattern: pat, falloff: FOd, fS, rangeM, inRange, travel, theta: hcSel.theta, thetaP: hcSel.thetaP, c: hcSel.c, p: hcSel.p, q: hcSel.q, rho, rhoBase, rhoDefault, pellets, recoilOn, hitsExp, hitScale, kohmFirst: kohmFirst ? kohmFirst.hits : null },
     stance, perShotHpC,
-    ramp: rampInfo, hitsExp, hitScale, falloff: FOd.f, travel, reloads: reloadsDone, reloadsCounted: countReloads, magShots, reloadGap
+    ramp: rampInfo, hitsExp, hitScale, falloff: FOd.f, travel, reloads: reloadsDone, reloadsCounted: countReloads && !ignReload, ignReload, ignFR, magShots, reloadGap
   };
 }
 

@@ -154,22 +154,26 @@
     modsDetail.push('Modded base: ' + num(base2, 2) + ' × ' + num(res.BaseMult, 4) + ' = ' + num(res.S, 2) + (Math.abs(modsFactor - res.BaseMult) > 1e-6 ? ' (the per-status bonus is added on top of the original damage)' : '') + '.');
 
     /* 3 elements and physical types */
-    const modSum = (t) => sum(B.elem.filter((e) => e.type === t).map((e) => e.v));
+    const sec = res.secondary;   // Bind, Marrow or Rend formed from an equipped physical mod and Tau mod (Update 45, provisional)
+    const physNow = res.physUse || B.phys;   // physical bonuses left for the weapon's own types
+    const modSum = (t) => sum(B.elem.filter((e) => e.type === t && !(sec && e.fromMod && t === 'Tau' && e.v > 0)).map((e) => e.v));
     const elemName = (t) => t + (modSum(t) ? ' ' + signedPct(modSum(t)) : ' (innate)');
     const elemParts = [];
     for (const s of res.slots) {
       if (s.parts.length === 2) elemParts.push(s.type + ' from ' + s.parts.map(elemName).join(' and '));
       else elemParts.push(elemName(s.type));
     }
+    if (sec) elemParts.push(sec.type + ' from ' + sec.phys + ' ' + signedPct(sec.physSum) + ' and Tau ' + signedPct(sec.tauSum) + ' (provisional)');
     for (const e of B.elemAdd) elemParts.push((e.label ? e.label + ' ' : '') + e.type + ' ' + signedPct(e.v) + ' added');
-    for (const t of Object.keys(B.phys)) if (B.phys[t]) elemParts.push(t + ' ' + signedPct(B.phys[t]));
+    for (const t of Object.keys(physNow)) if (physNow[t]) elemParts.push(t + ' ' + signedPct(physNow[t]));
     const elemDetail = [];
     const combos = res.slots.filter((s) => s.parts.length === 2).map((s) => s.parts.join(' + ') + ' = ' + s.type);
     if (combos.length) elemDetail.push('Elements combine in slot order: ' + list(combos) + '.');
     if (res.slots.length) elemDetail.push('Each point of bonus adds the full modded base of ' + num(res.S, 2) + ': ' + list(res.slots.map((s) => s.type + ' ' + num(s.amount, 2))) + '.');
-    for (const t of Object.keys(B.phys)) {
-      if (!B.phys[t]) continue;
-      elemDetail.push(1 + B.phys[t] <= 0 ? t + ' is removed by ' + signedPct(B.phys[t]) + ' (below −100%): it deals no damage and applies no status.' : t + ' damage ' + signedPct(B.phys[t]) + ' on its own share of the base.');
+    if (sec) elemDetail.push(sec.type + ' = ' + sec.phys + ' mods ' + signedPct(sec.physSum) + ' + Tau mods ' + signedPct(sec.tauSum) + ', times the modded base: ' + num(sec.amount, 2) + '. Provisional: from the Update 45 pre-release wiki pages; the consumed mods no longer raise ' + sec.phys + ' or Tau, and it does not combine with the weapon’s base damage types.');
+    for (const t of Object.keys(physNow)) {
+      if (!physNow[t]) continue;
+      elemDetail.push(1 + physNow[t] <= 0 ? t + ' is removed by ' + signedPct(physNow[t]) + ' (below −100%): it deals no damage and applies no status.' : t + ' damage ' + signedPct(physNow[t]) + ' on its own share of the base.');
     }
     elemDetail.push(res.quant ? 'The game rounds every type to steps of 1/32 of that base. Arsenal total: ' + num(res.Q, 2) + '.' : 'Rounding to steps of 1/32 is switched off. Arsenal total: ' + num(res.Q, 2) + '.');
 
@@ -323,7 +327,7 @@
     const unit = melee ? 'attacks' : 'shots';
     const rateDetail = [
       frBits.length ? num(A.fr || 1, 3) + ' × (1 ' + contrib(res, 'fr').concat(melee ? contrib(res, 'attackSpeed') : []).map((c) => (c.v < 0 ? '− ' : '+ ') + pct(Math.abs(c.v))).join(' ') + ') = ' + num(res.arsenal.fr, 3) + ' per second.' : num(res.arsenal.fr, 3) + ' per second, nothing in the build changes it.',
-      'Counted as ' + (MODE_TEXT[res.mode] || res.mode) + ': ' + num(res.effFR, 3) + ' ' + unit + ' per second.',
+      'Counted as ' + (MODE_TEXT[res.mode] || res.mode) + ': ' + num(res.effFR, 3) + ' ' + unit + ' per second.' + (res.ignFR ? ' Wiki flag CalcIgnoresFireRate: the fire rate is left out of this weapon’s calculation, so it fires once per charge time.' : ''),
       res.stance && res.stance.active
         ? 'Stance combo ' + res.stance.name + ', ' + res.stance.comboName + ' (' + res.stance.key + '): ' + res.stance.hitCount + ' hits in ' + num(res.stance.duration, 2) + ' s at attack speed 1, so hits per second = attack speed × hits ÷ length = ' + num(res.effFR, 3) + '. Average hit = ' + times(res.stance.avgMult, 3) + ' of a hit at 100%' + (Object.keys(res.stance.typeF).length ? ', with the physical combo bonuses' : '') + '. Burst DPS = ' + num(res.perShotHpC) + ' per average hit × ' + num(res.effFR, 3) + ' = ' + num(res.burstDPS) + '.'
         : 'Burst DPS = per ' + (melee ? 'hit' : 'shot') + ' × ' + (melee ? 'attack speed' : 'fire rate') + ' = ' + num(res.perShotHp) + ' × ' + num(res.effFR, 3) + ' = ' + num(res.burstDPS) + '.'
@@ -334,7 +338,7 @@
     const reloads = res.mag > 0 && res.reloadTime > 0 && !melee && !A.incarnonCharges && res.reloadsCounted !== false;
     let reloadParts, reloadDetail;
     if (!reloads) {
-      reloadParts = melee ? 'Melee attacks do not reload' : (A.incarnonCharges ? 'Incarnon charges do not reload' : (res.reloadsCounted === false && res.mag > 0 ? 'Reloads are not counted' : 'No reload'));
+      reloadParts = melee ? 'Melee attacks do not reload' : (A.incarnonCharges ? 'Incarnon charges do not reload' : (res.ignReload ? 'The wiki leaves reloading out for this weapon' : res.reloadsCounted === false && res.mag > 0 ? 'Reloads are not counted' : 'No reload'));
       reloadDetail = [reloadParts + ': Sustained DPS equals Burst DPS.'];
     } else if (!isFinite(res.shotsPerMag)) {
       reloadParts = 'Ammo efficiency keeps the magazine full';
@@ -640,6 +644,9 @@
       else if (t === 'Cold') { inert = false; parts.push(res.cdAbs > 0 ? 'Critical multiplier +' + num(res.cdAbs, 2) : 'Raises the critical multiplier from the first full stack'); }
       else if (t === 'Puncture') { inert = false; parts.push(applied > 0 ? '+' + pct(punctureCCBonus(applied)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
       else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? '+' + pct(0.10 * clamp(applied, 0, 10)) + ' status chance' : 'Raises the status chance from the first full stack'); }
+      else if (t === 'Bind') parts.push('Pull-in of nearby enemies on death: not modelled (Update 45, no numbers beyond 5 m)');
+      else if (t === 'Marrow') parts.push('Damage redirection onto the afflicted enemy: not modelled (Update 45)');
+      else if (t === 'Rend') parts.push('Health and energy orb drops: not modelled (Update 45)');
       if (tick != null) {
         inert = false;
         if (t === 'Slash') parts.unshift('Bleeds for ' + num(tick) + ' per tick, armor ignored');

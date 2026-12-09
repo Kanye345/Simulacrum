@@ -61,6 +61,9 @@ for my $wf (@weapon_files) {
     put $o, reloadDelayEmpty => num($w->{ReloadDelayEmpty});
     put $o, reloadRate => num($w->{ReloadRate});
     $o->{isLich} = truthy($w->{IsLichWeapon});
+    # wiki calc flags (weapon level, only written when set): the wiki DPS calculation ignores the fire rate / the reload of these weapons (Lanka, Epitaph)
+    $o->{calcIgnoresFireRate} = 1 if $w->{CalcIgnoresFireRate};
+    $o->{calcIgnoresReload} = 1 if $w->{CalcIgnoresReload};
     put $o, family => $w->{Family};
     put $o, tags => $w->{CompatibilityTags};
     put $o, reloadStyle => $w->{ReloadStyle};
