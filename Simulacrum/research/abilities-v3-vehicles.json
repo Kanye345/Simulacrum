@@ -1,0 +1,169 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "conditional" : false,
+    "description" : "Not a Warframe (Atomicycle): enemies struck have +200% Damage Vulnerability for 9 s. Additive group.",
+    "effects" : [
+      {
+        "stat" : "vulnAdd",
+        "value" : 2
+      }
+    ],
+    "group" : "Atomicycle",
+    "helminth" : false,
+    "id" : "debuff-atomicycle-atomi-barrage",
+    "name" : "Atomi-Barrage",
+    "replaces" : [
+      "debuff-atomicycle-atomi-barrage"
+    ],
+    "scaling" : "none",
+    "slot" : "vehicle",
+    "source" : "debuff",
+    "target" : "enemy",
+    "variable" : false,
+    "wiki" : "https://wiki.warframe.com/w/Atomi-Barrage"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "condition" : "Lifted enemies",
+    "conditional" : true,
+    "description" : "Necramech ability (not a Warframe): lifted enemies take 1.5x damage. Listed in Damage Vulnerability page.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Bonewidow",
+    "helminth" : false,
+    "id" : "debuff-bonewidow-firing-line",
+    "name" : "Firing Line",
+    "replaces" : [
+      "debuff-bonewidow-firing-line"
+    ],
+    "scaling" : "none",
+    "slot" : "vehicle",
+    "source" : "debuff",
+    "target" : "enemy",
+    "variable" : false,
+    "wiki" : "https://wiki.warframe.com/w/Firing_Line"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "conditional" : false,
+    "description" : "Necramech ability; AoE benefits from Buffing Fields, no forced procs.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Bonewidow",
+    "helminth" : false,
+    "id" : "ability-bonewidow-meathook",
+    "name" : "Meathook",
+    "notModelled" : [
+      "Necramech."
+    ],
+    "replaces" : [
+      "ability-bonewidow-meathook"
+    ],
+    "scaling" : "none",
+    "slot" : "vehicle",
+    "source" : "ability",
+    "target" : "self",
+    "variable" : false,
+    "wiki" : "https://wiki.warframe.com/w/Meathook"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [
+      "description rewritten (previous text was copied from another entry)"
+    ],
+    "conditional" : false,
+    "description" : "Voidrig (Necramech) Gravemines: ability listed on the Buffing Fields page as benefiting from buffing fields. No weapon buff or debuff of its own.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Voidrig",
+    "helminth" : false,
+    "id" : "ability-voidrig-gravemines",
+    "name" : "Gravemines",
+    "notModelled" : [
+      "Necramech ability; no weapon effect."
+    ],
+    "replaces" : [
+      "ability-voidrig-gravemines"
+    ],
+    "scaling" : "none",
+    "slot" : "vehicle",
+    "source" : "ability",
+    "target" : "self",
+    "variable" : false,
+    "wiki" : "https://wiki.warframe.com/w/Gravemines"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Energy Shell applies to allies within 140 m.",
+        "key" : "energy-field",
+        "name" : "Energy Field",
+        "notModelled" : [
+          "Extends Energy Shell to allies within 140 m; no change to the weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Energy_Field"
+      }
+    ],
+    "changes" : [
+      "v3: Energy Field augment folded in as a toggle (was its own entry augment-odonata-energy-field)"
+    ],
+    "condition" : "Shots through the shield; Archwing, not a Warframe",
+    "conditional" : true,
+    "description" : "Odonata (Archwing) Energy Shell: shots fired through the shield gain +50% Heat damage (additive base-damage bonus, similar to an elemental mod, does not combine with other elements) and critical damage is multiplied by 2x (10 / 14 / 18 / 22 s). The Energy Field augment extends it to allies within 140 m.",
+    "effects" : [
+      {
+        "stat" : "elementAdd:Heat",
+        "value" : 0.5
+      },
+      {
+        "stat" : "cdMult",
+        "value" : 2
+      }
+    ],
+    "group" : "Odonata",
+    "helminth" : false,
+    "id" : "augment-odonata-energy-shell",
+    "name" : "Energy Shell",
+    "notModelled" : [
+      "Archwing, not a Warframe; Buffing Field rules apply (projectile weapons)."
+    ],
+    "replaces" : [
+      "augment-odonata-energy-shell",
+      "augment-odonata-energy-field"
+    ],
+    "scaling" : "none",
+    "slot" : "vehicle",
+    "source" : "ability",
+    "target" : "self",
+    "variable" : false,
+    "wiki" : "https://wiki.warframe.com/w/Energy_Shell"
+  }
+]

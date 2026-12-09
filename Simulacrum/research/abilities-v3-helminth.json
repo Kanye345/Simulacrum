@@ -1,0 +1,316 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "condition" : "Next ability cast only; lasts until it is applied to a different ability and does not affect Empower itself",
+    "conditional" : true,
+    "description" : "Costs 25 Energy. Gives the next ability you cast an additive Ability Strength bonus of 20% / 30% / 40% / 50% (max rank 50%). Works like the Energy Conversion mod; it lasts until it is applied to an ability.",
+    "effects" : [
+      {
+        "scaling" : "none",
+        "stat" : "strength",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Helminth",
+    "helminth" : false,
+    "id" : "ability-helminth-empower",
+    "maxStacks" : null,
+    "name" : "Empower",
+    "notModelled" : [
+      "Only the next ability cast gets the bonus (the calculator applies it to the abilities you have switched on).",
+      "The bonus is not itself scaled by Ability Strength (listed as a flat additive bonus)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "helminth",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Empower"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Costs 50 Energy. Improves all equipped weapons' Ammo Efficiency by 75% for 3 / 3.5 / 4 / 5 s (a weapon uses 1 ammo per 4 shots). The 75% is a fixed value (misc line); only the duration scales.",
+    "effects" : [
+      {
+        "scaling" : "none",
+        "stat" : "ammoEfficiency",
+        "value" : 0.75
+      }
+    ],
+    "group" : "Helminth",
+    "helminth" : false,
+    "id" : "ability-helminth-energized-munitions",
+    "maxStacks" : null,
+    "name" : "Energized Munitions",
+    "notModelled" : [
+      "Lasts only 3 to 5 s (Ability Duration scales it; 5 s at max rank); the calculator treats it as always on while toggled."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "helminth",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Energized_Munitions"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Costs 50 Energy. Enemies in a 45 degree cone (6 / 8 / 10 / 12 m) instantly take all remaining damage ticks of their active Slash and Toxin procs (times Ability Strength x1), and those procs are removed; enemies without them are only staggered.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Helminth",
+    "helminth" : false,
+    "id" : "ability-helminth-expedite-suffering",
+    "maxStacks" : null,
+    "name" : "Expedite Suffering",
+    "notModelled" : [
+      "No weapon effect: it deals its own burst damage from existing procs (ability damage is not calculated)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "helminth",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Expedite_Suffering"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Costs 50 Energy. Stuns and marks one enemy; the next damage instance you deal to it is shared as 35% / 45% / 60% / 75% (max rank 75%, strength scaled, capped at 150%) to all other enemies within 7 / 8 / 9 / 10 m in line of sight.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Helminth",
+    "helminth" : false,
+    "id" : "ability-helminth-marked-for-death",
+    "maxStacks" : null,
+    "name" : "Marked For Death",
+    "notModelled" : [
+      "No weapon effect: the shared damage is the ability's own AoE damage, based on the damage you deal (ability damage is not calculated); it cannot exceed the target's remaining health and shields, has no critical chance (Update 29.1), and the damage multiplier is capped at 150% (Update 29.2)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "helminth",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Marked_For_Death"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Costs 50 Energy. A 2 s expanding pulse (5 / 6 / 7 / 8 m start) adds 10 new stacks of every status effect already on the enemies it touches; Heat, Slash and Toxin instead add one new proc that deals the combined damage of all active procs of that type.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Helminth",
+    "helminth" : false,
+    "id" : "ability-helminth-sickening-pulse",
+    "maxStacks" : null,
+    "name" : "Sickening Pulse",
+    "notModelled" : [
+      "No weapon effect: it multiplies status damage already on the enemy with its own procs (ability damage is not calculated; not affected by Ability Strength)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "helminth",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sickening_Pulse"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "changes" : [],
+    "choices" : [
+      {
+        "default" : "None",
+        "key" : "offense",
+        "label" : "Offense",
+        "options" : [
+          "None",
+          "Ability Duration +100%",
+          "Ability Range +100%",
+          "Ability Strength +200%",
+          "Primary Crit Chance +200%",
+          "Primary Damage +250%",
+          "Secondary Crit Chance +200%",
+          "Secondary Damage +250%",
+          "Melee Crit Chance +200%",
+          "Melee Damage +250%"
+        ]
+      },
+      {
+        "default" : "None",
+        "key" : "utility",
+        "label" : "Utility",
+        "options" : [
+          "None",
+          "Armor +1000",
+          "Energy Max +200%",
+          "Energy Regen +2",
+          "Health +1000",
+          "Health Regen +25/s",
+          "Jump Resets 5",
+          "Sprint Speed +75%",
+          "Parkour Velocity +75%",
+          "Ability Efficiency +75%",
+          "Reload Speed +75%",
+          "Status Immunity"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Weekly Helminth buff for one Warframe: one offense and one utility buff, lasting seven days. Damage and Ability Strength add to bonuses of the same type (damage stacks like Serration, crit chance like Point Strike). The class buffs also affect Exalted Weapons of that class.",
+    "effects" : [
+      {
+        "scaling" : "none",
+        "stat" : "strength",
+        "value" : 2,
+        "when" : {
+          "offense" : "Ability Strength +200%"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary"
+        ],
+        "scaling" : "none",
+        "stat" : "cc",
+        "value" : 2,
+        "when" : {
+          "offense" : "Primary Crit Chance +200%"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary"
+        ],
+        "scaling" : "none",
+        "stat" : "base",
+        "value" : 2.5,
+        "when" : {
+          "offense" : "Primary Damage +250%"
+        }
+      },
+      {
+        "appliesTo" : [
+          "secondary"
+        ],
+        "scaling" : "none",
+        "stat" : "cc",
+        "value" : 2,
+        "when" : {
+          "offense" : "Secondary Crit Chance +200%"
+        }
+      },
+      {
+        "appliesTo" : [
+          "secondary"
+        ],
+        "scaling" : "none",
+        "stat" : "base",
+        "value" : 2.5,
+        "when" : {
+          "offense" : "Secondary Damage +250%"
+        }
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "scaling" : "none",
+        "stat" : "cc",
+        "value" : 2,
+        "when" : {
+          "offense" : "Melee Crit Chance +200%"
+        }
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "scaling" : "none",
+        "stat" : "base",
+        "value" : 2.5,
+        "when" : {
+          "offense" : "Melee Damage +250%"
+        }
+      },
+      {
+        "scaling" : "none",
+        "stat" : "reload",
+        "value" : 0.75,
+        "when" : {
+          "utility" : "Reload Speed +75%"
+        }
+      }
+    ],
+    "group" : "Helminth",
+    "helminth" : false,
+    "id" : "invigoration-helminth-invigoration",
+    "maxStacks" : null,
+    "name" : "Helminth Invigoration",
+    "notModelled" : [
+      "Ability Duration +100% and Ability Range +100% (no weapon effect; they feed ability duration/range only).",
+      "Utility without a weapon effect: Armor +1000, Energy Max +200%, Energy Regen +2, Health +1000, Health Regen +25/s, Jump Resets 5, Sprint Speed +75%, Parkour Velocity +75%, Ability Efficiency +75%, Status Immunity.",
+      "Energy buffs cannot roll on Hildryn and Lavos.",
+      "Reload Speed +75% is modelled for every weapon; the wiki does not say it excludes any class."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "helminth",
+    "source" : "invigoration",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Helminth#Invigoration"
+  }
+]

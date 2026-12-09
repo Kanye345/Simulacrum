@@ -1,0 +1,131 @@
+@layer base, components, views;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* The scene: one soft light from above, as if the Arsenal screen were lit
+     by the Orbiter. design-ok: ordered by the user on 2026-12-06 ("nicht zu
+     sehr am Framework festhalten"); the flat neutral ground read as no design. */
+  html {
+    background: var(--bg-base);
+  }
+
+  /* The app bar stays, the page under it scrolls: the scroll bar ends below the bar and its window buttons. */
+  body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background:
+      radial-gradient(ellipse var(--scene-w) var(--scene-h) at 34% 0%, var(--bg-glow) 0%, transparent 100%) no-repeat,
+      linear-gradient(180deg, var(--bg-surface) 0, var(--bg-base) var(--scene-fade)) no-repeat;
+    color: var(--text);
+    font: var(--weight-regular) var(--text-body) / 1.45 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--energy);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Scroll bars stay out of the way: thin, no track, the thumb seen only while the pointer is over its area. */
+  ::-webkit-scrollbar {
+    width: var(--space-2);
+    height: var(--space-2);
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-pill);
+    background: transparent;
+  }
+
+  :hover::-webkit-scrollbar-thumb {
+    background: var(--border);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+  }
+
+  :focus-visible {
+    outline: var(--focus-w) solid var(--energy);
+    outline-offset: var(--focus-offset);
+  }
+
+  .sprite {
+    display: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important; /* design-ok: the one place the user's system setting must win */
+    }
+  }
+}

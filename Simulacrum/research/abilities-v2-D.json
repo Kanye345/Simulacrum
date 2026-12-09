@@ -1,0 +1,2701 @@
+[
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 1000 Impact homing projectiles, 37% status. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Revenant",
+      "helminth" : false,
+      "id" : "ability-revenant-enthrall-receives-universal-buffs",
+      "name" : "Enthrall (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-revenant-enthrall-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Enthrall"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "changes" : [
+         "effect scaling made explicit: per-effect scaling strength (page: 'Damage bonus is affected by Ability Strength')",
+         "bucket confirmed additive with base damage (page: 'stacks additively with damage bonuses such as Serration')"
+      ],
+      "conditional" : false,
+      "description" : "Thrall Pact (Enthrall augment): +10/15/20/25% primary weapon damage per active Thrall (max rank 25%), scaled by Ability Strength. The bonus stacks additively with Serration-type base damage mods: Modified Damage = Base Damage x (1 + Thrall Pact Bonus x (1 + Ability Strength) x Number of Enthralled Enemies + Damage Mods). Up to 7 Thralls can exist at once.",
+      "effects" : [
+         {
+            "scaling" : "strength",
+            "stat" : "base",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Revenant",
+      "helminth" : false,
+      "id" : "augment-revenant-thrall-pact",
+      "maxStacks" : 7,
+      "name" : "Thrall Pact",
+      "notModelled" : [
+         "Thrall count is capped at 7 by Enthrall."
+      ],
+      "replaces" : [
+         "augment-revenant-thrall-pact"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "active Thralls",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Thrall_Pact"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "merged ability-rhino-roar and ability-rhino-roar-helminth into one entry with a 'version' choice (Helminth value 0.3 per 'Subsumed Roar's damage bonus is reduced to 2% / 9% / 15% / 30%')",
+         "effect values unchanged (Warframe 0.5, Helminth 0.3)"
+      ],
+      "choices" : [
+         {
+            "default" : "Warframe",
+            "key" : "version",
+            "label" : "Version",
+            "options" : [
+               "Warframe",
+               "Helminth"
+            ]
+         }
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Roar gives Rhino and allies in range 10% / 15% / 25% / 50% bonus damage to all weapons and abilities for 30 s (15 / 20 / 22 / 25 m, allies only need to be in range at cast). The damage buff is considered Faction Damage Bonus, additive with other sources of Faction Damage, and multiplicative with other types of bonus damage. As faction bonus damage, it is used twice in status damage. Subsumed (Helminth) Roar is reduced to 2% / 9% / 15% / 30% (30% at max rank). Multiple Roars do not stack; a stronger Roar overwrites a weaker one.",
+      "effects" : [
+         {
+            "stat" : "faction",
+            "value" : 0.5,
+            "when" : {
+               "version" : "Warframe"
+            }
+         },
+         {
+            "stat" : "faction",
+            "value" : 0.3,
+            "when" : {
+               "version" : "Helminth"
+            }
+         }
+      ],
+      "group" : "Rhino",
+      "helminth" : false,
+      "id" : "ability-rhino-roar",
+      "maxStacks" : null,
+      "name" : "Roar",
+      "notModelled" : [
+         "Applies to ability damage as well; allies need to be in range only when cast.",
+         "Faction bonus is also applied a second time to status (DoT) damage ticks (wiki example: 0.35 x 100 x (1+0.5) x (1+0.5)).",
+         "Cannot be recast while active (except with Piercing Roar)."
+      ],
+      "replaces" : [
+         "ability-rhino-roar",
+         "ability-rhino-roar-helminth"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "stackLabel" : null,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Roar"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary",
+         "melee"
+      ],
+      "changes" : [
+         "new entry: Piercing Roar was not in the data. Quote: 'increasing the critical chance of incoming weapon attacks by a flat +25%' (Piercing Roar page); Status Effect page: 'The victim receives 5% increased weapon Critical Chance per proc up to 25% ... additive after mods'"
+      ],
+      "condition" : "Enemies within 25 m of the cast (5 Puncture stacks; Puncture status lasts 10 s, scaled by Ability Duration)",
+      "conditional" : true,
+      "description" : "Piercing Roar (Roar augment) applies 5 Puncture stacks to all enemies in the Roar radius (10 / 15 / 20 / 25 m by mod rank). At 5 stacks Puncture gives the target +25% flat critical chance against incoming weapon attacks (5% per stack). The bonus is additive after mods but does not apply to area of effect damage or Warframe abilities. Also reduces enemy damage by 80% and knocks down.",
+      "effects" : [
+         {
+            "stat" : "enemyMinStacks:Puncture",
+            "value" : 5
+         }
+      ],
+      "group" : "Rhino",
+      "helminth" : false,
+      "id" : "augment-rhino-piercing-roar-puncture",
+      "maxStacks" : null,
+      "name" : "Piercing Roar (Puncture stacks)",
+      "notModelled" : [
+         "Enemy damage reduction (80% at 5 stacks) and Knockdown not modelled.",
+         "Does not apply to area-of-effect damage or abilities.",
+         "Puncture status duration scales with Ability Duration; the 10 s base is from the Status Effect page, not the augment page."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "augment",
+      "stackLabel" : null,
+      "target" : "enemy",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Piercing_Roar"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary"
+      ],
+      "changes" : [
+         "added forcedProc:Toxin 1 (page: 'which has a guaranteed Toxin proc on every strike')",
+         "kept extraHit:Toxin 0.3 (page: 'This damage buff is applied as an Extra Hit')"
+      ],
+      "conditional" : false,
+      "description" : "Toxic Lash adds an Extra Hit of 20% / 24% / 26% / 30% of the damage of each hit as Toxin damage on guns (doubled for melee), with a guaranteed Toxin proc on every strike, for 20 / 25 / 35 / 45 s. The extra Toxin damage does not combine with weapon elements. Faction mods multiply the Extra Hit a second time and its Toxin ticks a third time; Toxin mods multiply the Toxin status ticks.",
+      "effects" : [
+         {
+            "stat" : "extraHit:Toxin",
+            "value" : 0.3
+         },
+         {
+            "scaling" : "none",
+            "stat" : "forcedProc:Toxin",
+            "value" : 1
+         }
+      ],
+      "group" : "Saryn",
+      "helminth" : false,
+      "id" : "ability-saryn-toxic-lash-guns",
+      "name" : "Toxic Lash (Guns)",
+      "notModelled" : [
+         "Extra hit is added to every individual multishot hit, each with a guaranteed Toxin proc.",
+         "Extra Hit damage is reduced by Ancient Disruptor auras; does not charge Incarnon.",
+         "Faction mods multiply the Extra Hit again and the Toxin ticks a third time (triple dip)."
+      ],
+      "replaces" : [
+         "ability-saryn-toxic-lash-guns"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Toxic_Lash"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "added forcedProc:Toxin 1",
+         "kept extraHit:Toxin 0.6 (page strength line '40% / 48% / 52% / 60% (added melee damage)')"
+      ],
+      "conditional" : false,
+      "description" : "Toxic Lash on melee weapons: Extra Hit of 40% / 48% / 52% / 60% of each hit as Toxin damage, with a guaranteed Toxin proc on every strike (value doubled for melee weapons).",
+      "effects" : [
+         {
+            "stat" : "extraHit:Toxin",
+            "value" : 0.6
+         },
+         {
+            "scaling" : "none",
+            "stat" : "forcedProc:Toxin",
+            "value" : 1
+         }
+      ],
+      "group" : "Saryn",
+      "helminth" : false,
+      "id" : "ability-saryn-toxic-lash-melee",
+      "name" : "Toxic Lash (Melee)",
+      "notModelled" : [
+         "Extra hit applies to every hit; Toxin ticks are boosted by Toxin mods and faction mods again."
+      ],
+      "replaces" : [
+         "ability-saryn-toxic-lash-melee"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Toxic_Lash"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Status Effects inflicted upon enemies last 25% longer (Universal Weapon Bonuses: Status Duration 25%). Stacks additively with status duration mods such as Lasting Sting.",
+      "effects" : [
+         {
+            "stat" : "statusDuration",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Saryn",
+      "helminth" : false,
+      "id" : "passive-saryn-passive-status-duration",
+      "name" : "Passive: Status Duration",
+      "replaces" : [
+         "passive-saryn-passive-status-duration"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Saryn/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary",
+         "melee"
+      ],
+      "changes" : [
+         "scaling none -> strength (page: 'Damage bonus is affected by Ability Strength')",
+         "appliesTo all -> primary, secondary, melee (page: does not increase damage of Exalted Weapons)",
+         "elementAdd:Corrosive kept (page: 'Does not merge with Toxin or Electricity')"
+      ],
+      "condition" : "Hold-cast; allies within 15 m for 40 s",
+      "conditional" : true,
+      "description" : "Venom Dose (Spores augment): hold-cast to give the caster and allies within 15 m +50 / 65 / 80 / 100% Corrosive damage on weapon attacks for 28 / 32 / 36 / 40 s (max rank 100%). Damage bonus is affected by Ability Strength. Added alongside IPS and elemental mods; does not merge with Toxin or Electricity. Does not apply to most abilities or Exalted Weapons. Multiple casts do not stack; the highest strength applies.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Corrosive",
+            "value" : 1
+         }
+      ],
+      "group" : "Saryn",
+      "helminth" : false,
+      "id" : "augment-saryn-venom-dose",
+      "name" : "Venom Dose",
+      "notModelled" : [
+         "Does not increase the damage of most abilities, including Exalted Weapons.",
+         "Multiple casts do not stack; highest Ability Strength wins."
+      ],
+      "replaces" : [
+         "augment-saryn-venom-dose"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Venom_Dose"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "10 s; cannot be refreshed until it expires",
+      "conditional" : true,
+      "description" : "Survivors hit by Reap's Shadow receive 10% / 20% / 30% / 50% Damage Vulnerability for 10 s.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Sevagoth",
+      "helminth" : false,
+      "id" : "debuff-sevagoth-reap-deaths-harvest-debuff",
+      "name" : "Reap (Death's Harvest debuff)",
+      "replaces" : [
+         "debuff-sevagoth-reap-deaths-harvest-debuff"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Reap"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "5-10 s; cannot be refreshed",
+      "conditional" : true,
+      "description" : "The Shadow's wail debuffs all enemies within range with 10% / 20% / 30% / 50% Damage Vulnerability for 5 / 7 / 8 / 10 s.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Sevagoth",
+      "helminth" : false,
+      "id" : "debuff-sevagoth-deaths-harvest",
+      "name" : "Death's Harvest",
+      "replaces" : [
+         "debuff-sevagoth-deaths-harvest"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Death%27s_Harvest"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling none -> strength (page: 'Critical chance bonus is affected by Sevagoth's Ability Strength')",
+         "ccAbs kept (page: 'applied additively after mods, the same way as Arcane Avenger')"
+      ],
+      "condition" : "Enemies inflicted with Death's Harvest",
+      "conditional" : true,
+      "description" : "Shadow Haze (Reap augment): +50% critical chance from any source against enemies affected by Reap or Death's Harvest. Critical chance bonus is affected by Sevagoth's Ability Strength and is applied additively after mods, the same way as Arcane Avenger and Covenant. Does not work on abilities that can crit.",
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Sevagoth",
+      "helminth" : false,
+      "id" : "augment-sevagoth-shadow-haze",
+      "name" : "Shadow Haze",
+      "notModelled" : [
+         "Bonus does not work on abilities that are able to land critical hits (Null Star, Breach Surge, Minelayer).",
+         "A new Reap Shadow spawns from afflicted enemies when they die (max 3)."
+      ],
+      "replaces" : [
+         "augment-sevagoth-shadow-haze"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Shadow_Haze"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "description updated from Stalker (Playable)/Abilities/Passive page; bucket still not stated"
+      ],
+      "condition" : "Against enemies who do not see him",
+      "conditional" : true,
+      "description" : "Stalker gains 300% Critical Chance against enemies who do not see him, whether unalerted to his presence or invisible. The wiki does not say whether it is added before or after mods; treated as modded critical chance.",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 3
+         }
+      ],
+      "group" : "Stalker",
+      "helminth" : false,
+      "id" : "passive-stalker-passive-unaware-critical-chance",
+      "name" : "Passive: Unaware Critical Chance",
+      "notModelled" : [
+         "Wiki does not state the stacking bucket (before/after mods); modelled as cc."
+      ],
+      "replaces" : [
+         "passive-stalker-passive-unaware-critical-chance"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Stalker"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added choice 'weapon' for Speargun doubling (page: 'Passive bonus is doubled on Speargun primary Weapons')"
+      ],
+      "choices" : [
+         {
+            "default" : "Other weapons",
+            "key" : "weapon",
+            "label" : "Weapon",
+            "options" : [
+               "Other weapons",
+               "Speargun"
+            ]
+         }
+      ],
+      "conditional" : false,
+      "description" : "Styanax's weapon Critical Chance bonus increases by 1% per 40 Shield points (including Overshields); doubled on Speargun primary weapons (Afentis, Ferrox, Tenet Ferrox, Javlok). Applies to primary, secondary and melee; stacks additively with mods. Value is per 40 shield points.",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.01,
+            "when" : {
+               "weapon" : "Other weapons"
+            }
+         },
+         {
+            "stat" : "cc",
+            "value" : 0.02,
+            "when" : {
+               "weapon" : "Speargun"
+            }
+         }
+      ],
+      "group" : "Styanax",
+      "helminth" : false,
+      "id" : "passive-styanax-passive-hoplite",
+      "name" : "Passive: Hoplite",
+      "notModelled" : [
+         "Variable with shield pool.",
+         "Wiki also says the Hoplite buff displays the doubled value while a Speargun is equipped, even when holding another weapon; unclear whether the double applies to other weapons then."
+      ],
+      "replaces" : [
+         "passive-styanax-passive-hoplite"
+      ],
+      "scaling" : "stacks",
+      "source" : "passive",
+      "stackLabel" : "per 40 Shield points (incl. Overshield)",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Styanax/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added cap 1 (page: 'Defenses are fully removed at 200% Ability Strength')"
+      ],
+      "conditional" : false,
+      "description" : "Tharros Strike permanently strips 50% of enemy Armor and Shields on hit (scales with Ability Strength). Defenses are fully removed at 200% Ability Strength. Armor strip is a percentage of the enemy's total armor; shield strip is a percentage of current maximum.",
+      "effects" : [
+         {
+            "cap" : 1,
+            "stat" : "armorStrip",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Styanax",
+      "helminth" : false,
+      "id" : "debuff-styanax-tharros-strike",
+      "name" : "Tharros Strike",
+      "notModelled" : [
+         "Shield strip is not modelled.",
+         "Also deals 250 / 500 / 750 / 1000 Impact damage."
+      ],
+      "replaces" : [
+         "debuff-styanax-tharros-strike"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tharros_Strike"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling none -> strength (page: 'Scales with Ability Strength')",
+         "target self -> enemy (debuff on enemies hit; page: 'Debuff lasts for ... 10 seconds')",
+         "added Speargun choice (page: 'The bonus is doubled for Spearguns')",
+         "bucket cd confirmed (page: 'additive with Vital Sense')"
+      ],
+      "choices" : [
+         {
+            "default" : "Other weapons",
+            "key" : "weapon",
+            "label" : "Weapon",
+            "options" : [
+               "Other weapons",
+               "Speargun"
+            ]
+         }
+      ],
+      "condition" : "On enemies hit by Tharros Strike; 10 s",
+      "conditional" : true,
+      "description" : "Tharros Lethality (Tharros Strike augment): enemies hit take +25 / 50 / 75 / 100% more critical damage for 10 s (max rank 100%), doubled for Spearguns, scaled by Ability Strength. Critical Damage bonus is additive with Vital Sense, Target Cracker, Organ Shatter and similar buffs. Also applies to Amp critical damage.",
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 1,
+            "when" : {
+               "weapon" : "Other weapons"
+            }
+         },
+         {
+            "stat" : "cd",
+            "value" : 2,
+            "when" : {
+               "weapon" : "Speargun"
+            }
+         }
+      ],
+      "group" : "Styanax",
+      "helminth" : false,
+      "id" : "augment-styanax-tharros-lethality",
+      "name" : "Tharros Lethality",
+      "notModelled" : [
+         "Also applies to Amp critical damage."
+      ],
+      "replaces" : [
+         "augment-styanax-tharros-lethality"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tharros_Lethality"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 1250 Puncture direct hit; only direct hit benefits. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Styanax",
+      "helminth" : false,
+      "id" : "ability-styanax-axios-javelin-receives-universal-buffs",
+      "name" : "Axios Javelin (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-styanax-axios-javelin-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Axios_Javelin"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 1500 Slash direct / 1500 Blast AoE. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Styanax",
+      "helminth" : false,
+      "id" : "ability-styanax-final-stand-receives-universal-buffs",
+      "name" : "Final Stand (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-styanax-final-stand-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Final_Stand"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Weapon-coded augment ability (Universal Weapon Bonuses / Buffing Fields tables): Specters throw javelins; direct hits benefit from buffs. Gives no weapon buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Styanax",
+      "helminth" : false,
+      "id" : "augment-styanax-axios-javelineers",
+      "name" : "Axios Javelineers",
+      "notModelled" : [
+         "Ability damage target of buffs."
+      ],
+      "replaces" : [
+         "augment-styanax-axios-javelineers"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Axios_Javelineers"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling none -> strength (strength line '30% / 45% / 60% / 75% Heat Damage')",
+         "elementAdd:Heat kept (page: 'does not combine with a weapon's existing elements')",
+         "Backbeat growth split into its own entry"
+      ],
+      "condition" : "After the 3 s cast; extended by Backbeat hits",
+      "conditional" : true,
+      "description" : "Ripper's Wail: after the 3 s cast Temple imbues weapons with 30% / 45% / 60% / 75% Heat damage for 15 / 20 / 25 / 30 s and shares it with allies inside Affinity Range. Damage bonus is additive with mods and does not combine with a weapon's existing elements to create secondary elements such as Gas or Blast. The bonus grows with Backbeat-timed hits (see ability-temple-rippers-wail-backbeat), up to 750% total.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Heat",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Temple",
+      "helminth" : false,
+      "id" : "ability-temple-rippers-wail",
+      "name" : "Ripper's Wail",
+      "notModelled" : [
+         "Bonus decays after the ability ends at a rate the wiki leaves as '?'.",
+         "Backbeat stacking is in ability-temple-rippers-wail-backbeat; total cap 750%."
+      ],
+      "replaces" : [
+         "ability-temple-rippers-wail"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Ripper%27s_Wail"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "new entry for the Backbeat growth of Ripper's Wail (quote: 'increase Ripper's Wail weapon Heat damage bonus by 2% / 3% / 4% / 5% up to a maximum of 750%')"
+      ],
+      "condition" : "Backbeat-timed Pyrotechnics/Overdrive hits or a Backbeat recast of Ripper's Wail",
+      "conditional" : true,
+      "description" : "Time the Backbeat and strike enemies with Pyrotechnics or Overdrive, or recast Ripper's Wail on the Backbeat, to increase the Ripper's Wail weapon Heat damage bonus by 2% / 3% / 4% / 5% per application, up to a maximum of 750% Heat damage, and extend its duration by 3 / 4 / 5 / 6 s up to 60 s.",
+      "effects" : [
+         {
+            "scaling" : "strength",
+            "stat" : "elementAdd:Heat",
+            "value" : 0.05
+         }
+      ],
+      "group" : "Temple",
+      "helminth" : false,
+      "id" : "ability-temple-rippers-wail-backbeat",
+      "maxStacks" : 135,
+      "name" : "Ripper's Wail (Backbeat stacks)",
+      "notModelled" : [
+         "750% total cap includes the base 75% (135 stacks of 5% reach it at 100% Ability Strength); wiki does not say whether the cap scales with Ability Strength.",
+         "Stack count per Backbeat hit is not stated for multi-enemy hits.",
+         "Duration extension (3-6 s up to 60 s) not modelled."
+      ],
+      "replaces" : [],
+      "scaling" : "stacks",
+      "source" : "ability",
+      "stackLabel" : "Backbeat-timed hits/recasts (+5% each at max rank)",
+      "target" : "self",
+      "variable" : true,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Rippers_Wail"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added 'backbeat' choice (Backbeat doubles the value) instead of a note",
+         "ccAbs kept: page says 'final Critical Chance Vulnerability'"
+      ],
+      "choices" : [
+         {
+            "default" : "Normal",
+            "key" : "backbeat",
+            "label" : "Cast timing",
+            "options" : [
+               "Normal",
+               "On the Backbeat"
+            ]
+         }
+      ],
+      "condition" : "8-20 s; doubled on Backbeat",
+      "conditional" : true,
+      "description" : "Overdrive: enemies in the 100 degree cone receive 10% / 15% / 20% / 25% final Critical Chance Vulnerability for 8 / 12 / 16 / 20 s; doubled when cast on the Backbeat ('apply double the critical chance vulnerability').",
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 0.25,
+            "when" : {
+               "backbeat" : "Normal"
+            }
+         },
+         {
+            "stat" : "ccAbs",
+            "value" : 0.5,
+            "when" : {
+               "backbeat" : "On the Backbeat"
+            }
+         }
+      ],
+      "group" : "Temple",
+      "helminth" : false,
+      "id" : "debuff-temple-overdrive-crit-vulnerability",
+      "name" : "Overdrive (Crit Vulnerability)",
+      "notModelled" : [
+         "Heat damage of the blast (300 / 450 / 600 / 750) is ability damage only."
+      ],
+      "replaces" : [
+         "debuff-temple-overdrive-crit-vulnerability"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Overdrive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Weapon Damage Ability: 1000 damage split Impact/Puncture/Slash, 1 forced Heat. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Temple",
+      "helminth" : false,
+      "id" : "ability-temple-pyrotechnics-receives-universal-buffs",
+      "name" : "Pyrotechnics (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs."
+      ],
+      "replaces" : [
+         "ability-temple-pyrotechnics-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Pyrotechnics"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "While Razorwing is active, Titania commands 6 Razorfly drones (invulnerable, indefinite) that deal 10 / 24 / 48 / 80 damage each and inflict 100% Damage Vulnerability permanently on enemies they hit. Not in the additive vulnerability group.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 1
+         }
+      ],
+      "group" : "Titania",
+      "helminth" : false,
+      "id" : "ability-titania-razorwing-razorfly-vulnerability",
+      "name" : "Razorwing (Razorfly Vulnerability)",
+      "notModelled" : [
+         "Drone damage vulnerability; stated as 100% on the ability page."
+      ],
+      "replaces" : [
+         "ability-titania-razorwing-razorfly-vulnerability"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Razorwing"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling none -> strength (page: 'Weapon Damage Vulnerability is affected by Ability Strength')"
+      ],
+      "condition" : "Weapon damage only; enemies attracted by Lantern",
+      "conditional" : true,
+      "description" : "Beguiling Lantern (Lantern augment): enemies attracted to the Lantern take +25 / 50 / 75 / 100% more weapon damage (max rank 100%), scaled by Ability Strength. Does not affect damage over time (except Blast). Affects Razorwing's Dex Pixia and Diwata and Razorflies.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 1
+         }
+      ],
+      "group" : "Titania",
+      "helminth" : false,
+      "id" : "augment-titania-beguiling-lantern",
+      "name" : "Beguiling Lantern",
+      "notModelled" : [
+         "Does not affect damage over time (except Blast).",
+         "Does not work on Overguard (listed bug).",
+         "Damage vulnerability is multiplicative (Damage Vulnerability page)."
+      ],
+      "replaces" : [
+         "augment-titania-beguiling-lantern"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Beguiling_Lantern"
+   },
+   {
+      "appliesTo" : [
+         "exalted"
+      ],
+      "changes" : [
+         "appliesTo all -> exalted (page: 'Fire Rate buff increases both Dex Pixia's Fire Rate and Diwata's Attack Speed')",
+         "effect scaling per stack made explicit: strength"
+      ],
+      "condition" : "While Razorwing is active; 8 s",
+      "conditional" : true,
+      "description" : "Razorwing Blitz: while in Razorwing, each ability cast grants 25% Flight Speed and 25% Fire Rate for 8 s, stacking up to 4 times (100%). Fire Rate buff increases Dex Pixia's Fire Rate and Diwata's Attack Speed, stacking additively with mods such as Gunslinger and Fury. Values are affected by Ability Strength, determined when Razorwing is cast.",
+      "effects" : [
+         {
+            "scaling" : "strength",
+            "stat" : "fr",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Titania",
+      "helminth" : false,
+      "id" : "augment-titania-razorwing-blitz",
+      "maxStacks" : 4,
+      "name" : "Razorwing Blitz",
+      "notModelled" : [
+         "Only affects Razorwing's exalted weapons Dex Pixia and Diwata; stacks do not lose value over time, duration is refreshed by further casts."
+      ],
+      "replaces" : [
+         "augment-titania-razorwing-blitz"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "ability casts while in Razorwing",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Razorwing_Blitz"
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "changes" : [
+         "new entry: Tribute Full Moon (quote: 'increases the damage dealt by Companions and Razorwing's Razorflies by 75%')"
+      ],
+      "condition" : "Full Moon Tribute buff picked up (aura 120 s, 35 m)",
+      "conditional" : true,
+      "description" : "The Full Moon buff aura increases the damage dealt by Companions and Razorwing's Razorflies by 75% (and their Health and Armor by 50%). Bug note on the page: the damage bonus is currently only 50%; it overwrites Summoner's Wrath if the summon is created under the buff, otherwise they stack multiplicatively.",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Titania",
+      "helminth" : false,
+      "id" : "ability-titania-tribute-full-moon",
+      "maxStacks" : null,
+      "name" : "Tribute (Full Moon)",
+      "notModelled" : [
+         "Wiki bug note says the bonus is currently only 50%; 75% used from the misc line.",
+         "Misc line value does not scale with Ability Strength.",
+         "Extra health and armor not modelled."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "ability",
+      "stackLabel" : null,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Tribute"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "description rewritten (previous text was about another page)"
+      ],
+      "conditional" : false,
+      "description" : "Link redirects 50% / 60% / 70% / 75% of damage Trinity takes to linked enemies (1 / 2 / 2 / 3 enemies, scaled by Ability Strength) for 14 / 16 / 18 / 20 s. No weapon effect; the Abating Link augment is a separate entry.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Trinity",
+      "helminth" : false,
+      "id" : "ability-trinity-link",
+      "name" : "Link",
+      "notModelled" : [
+         "No direct weapon effect."
+      ],
+      "replaces" : [
+         "ability-trinity-link"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Link"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added cap 1 (page: 'fully removing Armor at 167% Ability Strength')"
+      ],
+      "condition" : "Duration of Link",
+      "conditional" : true,
+      "description" : "Abating Link (Link augment): reduces Armor by 30 / 40 / 50 / 60% on enemies targeted by Link while they are tethered (max rank 60%). Affected by Ability Strength; fully removes armor at 167% Ability Strength. Armor returns when the enemy is no longer tethered.",
+      "effects" : [
+         {
+            "cap" : 1,
+            "stat" : "armorStrip",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Trinity",
+      "helminth" : false,
+      "id" : "augment-trinity-abating-link",
+      "name" : "Abating Link",
+      "notModelled" : [
+         "Armor is regained when no longer tethered."
+      ],
+      "replaces" : [
+         "augment-trinity-abating-link"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Abating_Link"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary"
+      ],
+      "changes" : [],
+      "condition" : "Per percent of Health healed on allies; 30 s",
+      "conditional" : true,
+      "description" : "Gain Primary and Secondary Critical Chance for 30 s for each percent you heal on allies, up to 350%. Only restored Health counts; multiple Blessings add up to the cap.",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 3.5
+         }
+      ],
+      "group" : "Trinity",
+      "helminth" : false,
+      "id" : "augment-trinity-champions-blessing",
+      "name" : "Champion's Blessing",
+      "replaces" : [
+         "augment-trinity-champions-blessing"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Champion%27s_Blessing"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "element:Heat -> extraHit:Heat (page: 'grants an Extra Hit of 30% Heat damage')",
+         "added forcedProc:Heat 1 (page: 'with a guaranteed Heat status effect on every hit')",
+         "scaling none -> strength (values are on the Demonium strength line and 'determined by the current Ability Strength when picking up the rune')",
+         "added 'demonium' choice: replaced Demonium keeps unscaled 30% values"
+      ],
+      "choices" : [
+         {
+            "default" : "Original",
+            "key" : "demonium",
+            "label" : "Demonium ability",
+            "options" : [
+               "Original",
+               "Replaced (Helminth)"
+            ]
+         }
+      ],
+      "condition" : "After collecting Vythelas runes dropped by fallen foes",
+      "conditional" : true,
+      "description" : "Vythelas converts corpses (one ritual every 12 s) into Demonium Runes. A collected rune gives +30% Fire Rate and an Extra Hit of 30% Heat damage with a guaranteed Heat status on every hit, for 10 s; up to 3 runes may be active at once and allies may collect them. The strength is that of the Uriel who picks the rune up; if Demonium is replaced via Helminth the rune stays at its base 30% and 10 s.",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.3,
+            "when" : {
+               "demonium" : "Original"
+            }
+         },
+         {
+            "stat" : "extraHit:Heat",
+            "value" : 0.3,
+            "when" : {
+               "demonium" : "Original"
+            }
+         },
+         {
+            "scaling" : "none",
+            "stat" : "forcedProc:Heat",
+            "value" : 1,
+            "when" : {
+               "demonium" : "Original"
+            }
+         },
+         {
+            "scaling" : "none",
+            "stat" : "fr",
+            "value" : 0.3,
+            "when" : {
+               "demonium" : "Replaced (Helminth)"
+            }
+         },
+         {
+            "scaling" : "none",
+            "stat" : "extraHit:Heat",
+            "value" : 0.3,
+            "when" : {
+               "demonium" : "Replaced (Helminth)"
+            }
+         },
+         {
+            "scaling" : "none",
+            "stat" : "forcedProc:Heat",
+            "value" : 1,
+            "when" : {
+               "demonium" : "Replaced (Helminth)"
+            }
+         }
+      ],
+      "group" : "Uriel",
+      "helminth" : false,
+      "id" : "passive-uriel-passive-vythelas-runes",
+      "name" : "Passive: Vythelas Runes",
+      "notModelled" : [
+         "Wiki does not say whether multiple runes (max 3) stack their buffs; modelled as one rune.",
+         "Incarnon weapons receive the fire rate bonus only (not the extra hit) unless two charged incarnons are swapped (listed bug).",
+         "Enemies killed with Blast or under Molecular Prime do not drop runes."
+      ],
+      "replaces" : [
+         "passive-uriel-passive-vythelas-runes"
+      ],
+      "scaling" : "strength",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Uriel/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling none -> strength (Demonium strength line lists '35% / 40% / 45% / 50% Damage Vulnerability'; bugs section: 'The damage vulnerability functions normally')"
+      ],
+      "conditional" : false,
+      "description" : "Demonium souls explode on enemies, applying 35% / 40% / 45% / 50% Damage Vulnerability (strength line) that lasts indefinitely until death. Multiplicative with other vulnerabilities. The Demonium explosion damage itself is bugged and does not scale with strength; the vulnerability functions normally. Subsumed values are not listed as different.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Uriel",
+      "helminth" : false,
+      "id" : "debuff-uriel-demonium",
+      "name" : "Demonium",
+      "notModelled" : [
+         "Vulnerability lasts until the enemy dies.",
+         "Explosion damage (100 / 150 / 200 / 250 Heat) is ability damage only."
+      ],
+      "replaces" : [
+         "debuff-uriel-demonium"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Demonium"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Weapon-coded augment ability (Universal Weapon Bonuses / Buffing Fields tables): 1500 Heat fireballs; weapon-coded, does not benefit from Buffing Fields. Gives no weapon buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Uriel",
+      "helminth" : false,
+      "id" : "augment-uriel-infernum",
+      "name" : "Infernum",
+      "notModelled" : [
+         "Ability damage target of buffs."
+      ],
+      "replaces" : [
+         "augment-uriel-infernum"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Infernum"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "merged ability-valkyr-warcry and ability-valkyr-warcry-helminth into one entry with a 'version' choice",
+         "stat fr -> attackSpeed (page: 'Attack Speed bonus is additive to mods (e.g., Fury)'; melee attack speed)",
+         "values unchanged (Warframe 0.5, Helminth 0.3)"
+      ],
+      "choices" : [
+         {
+            "default" : "Warframe",
+            "key" : "version",
+            "label" : "Version",
+            "options" : [
+               "Warframe",
+               "Helminth"
+            ]
+         }
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Warcry gives Valkyr and allies in Affinity Range 15% / 20% / 25% / 50% Attack Speed and 25% / 35% / 45% / 50% Armor for 10 / 14 / 17 / 20 s. The Attack Speed bonus is additive to mods such as Fury: Attack Speed Mods + Warcry Modifier x (1 + Strength Mods). Subsumed Warcry's attack speed bonus is 9% / 12% / 15% / 30%.",
+      "effects" : [
+         {
+            "stat" : "attackSpeed",
+            "value" : 0.5,
+            "when" : {
+               "version" : "Warframe"
+            }
+         },
+         {
+            "stat" : "attackSpeed",
+            "value" : 0.3,
+            "when" : {
+               "version" : "Helminth"
+            }
+         }
+      ],
+      "group" : "Valkyr",
+      "helminth" : false,
+      "id" : "ability-valkyr-warcry",
+      "maxStacks" : null,
+      "name" : "Warcry",
+      "notModelled" : [
+         "Armor bonus (50%, tripled during Hysteria) not modelled.",
+         "Eternal War augment extends duration by 2 s per melee kill (no weapon stat)."
+      ],
+      "replaces" : [
+         "ability-valkyr-warcry",
+         "ability-valkyr-warcry-helminth"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "stackLabel" : null,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Warcry"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [],
+      "condition" : "Rage builds from melee hits (3%) and kills",
+      "conditional" : true,
+      "description" : "Valkyr accumulates Rage when hitting or killing enemies with melee weapons, gaining up to 300% additional melee damage. Taking fatal damage with Rage at or above 150% consumes it for invulnerability. The wiki does not state the stacking bucket; treated as additive melee damage.",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Valkyr",
+      "helminth" : false,
+      "id" : "passive-valkyr-passive-rage",
+      "name" : "Passive: Rage",
+      "notModelled" : [
+         "Variable: 0 to 300%.",
+         "Bucket not stated; assumed additive base."
+      ],
+      "replaces" : [
+         "passive-valkyr-passive-rage"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Valkyr/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [],
+      "condition" : "Melee damage only, 15 s",
+      "conditional" : true,
+      "description" : "Enemies in range suffer 15-30% Slow and 20% / 30% / 40% / 50% Melee Damage Vulnerability for 15 s.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Valkyr",
+      "helminth" : false,
+      "id" : "debuff-valkyr-paralysis",
+      "name" : "Paralysis",
+      "replaces" : [
+         "debuff-valkyr-paralysis"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Paralysis"
+   },
+   {
+      "appliesTo" : [
+         "exalted"
+      ],
+      "changes" : [
+         "appliesTo exalted+melee -> exalted (augment is for Hysteria claws only)",
+         "base/cc kept (page: 'stack additively with mods like Pressure Point and True Steel')"
+      ],
+      "condition" : "Hysteria (Hysteria claws), 15 s then matching cooldown",
+      "conditional" : true,
+      "description" : "Enraged (Hysteria augment): Hysteria claws gain +200 / 250 / 300 / 350% damage and critical chance (max rank 350%) for up to 15 s, then a matching cooldown. Bonus damage and critical chance are not affected by mods and stack additively with mods like Pressure Point and True Steel. Cannot be equipped with Hysterical Assault.",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3.5
+         },
+         {
+            "stat" : "cc",
+            "value" : 3.5
+         }
+      ],
+      "group" : "Valkyr",
+      "helminth" : false,
+      "id" : "augment-valkyr-enraged",
+      "name" : "Enraged",
+      "notModelled" : [
+         "Applies to the Hysteria Valkyr Talons only; fixed 15 s duration and matching cooldown; energy cost 50 and no drain."
+      ],
+      "replaces" : [
+         "augment-valkyr-enraged"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Enraged"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Against incapacitated enemies",
+      "conditional" : true,
+      "description" : "Vauban inflicts 25% bonus damage with his weapons and abilities against enemies that are incapacitated. Damage bonus applies multiplicatively to total damage (Damage x 1.25), multiplicative to Faction Damage Bonus and to Minelayer's Overdriver buff.",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Vauban",
+      "helminth" : false,
+      "id" : "passive-vauban-passive-incapacitated-damage",
+      "name" : "Passive: Incapacitated Damage",
+      "replaces" : [
+         "passive-vauban-passive-incapacitated-damage"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Vauban/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "unchanged values; confirmed bucket mult (page: 'Weapon Damage bonus stacks multiplicatively with other damage buffs')"
+      ],
+      "condition" : "While standing in/affected by a Vector-Overdrive Pad (hold-cast)",
+      "conditional" : true,
+      "description" : "Vector-Overdrive Pad (Minelayer hold-cast): allies crossing the pad gain 25% Movement Speed and 1.25x Weapon Damage for 25 s (25% damage bonus is on the strength line). Weapon Damage bonus stacks multiplicatively with other damage buffs and also affects companions. Stacking pads on top of each other stacks the multiplier (bug: 4 pads = 2.44x). Stacks with Vauban's passive for weapon damage only.",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Vauban",
+      "helminth" : false,
+      "id" : "ability-vauban-minelayer-overdriver",
+      "name" : "Minelayer (Overdriver)",
+      "notModelled" : [
+         "Movement speed bonus not modelled."
+      ],
+      "overrideAs" : "multiplier",
+      "powerStack" : {
+         "default" : 4,
+         "label" : "Pads launched over at once",
+         "max" : 4,
+         "toggle" : "Stack pads (multiplies, known game bug)",
+         "unit" : "pads"
+      },
+      "replaces" : [
+         "ability-vauban-minelayer-overdriver"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Minelayer"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added cap 1 (armor cannot go below 0)"
+      ],
+      "condition" : "Per second while suspended (cumulative)",
+      "conditional" : true,
+      "description" : "Bastille: armored enemies inside the field permanently lose 2.5% / 5% / 7.5% / 10% of their total Armor per second (max rank 10% per second, scaled by Ability Strength).",
+      "effects" : [
+         {
+            "cap" : 1,
+            "stat" : "armorStrip",
+            "value" : 0.1
+         }
+      ],
+      "group" : "Vauban",
+      "helminth" : false,
+      "id" : "debuff-vauban-bastille",
+      "name" : "Bastille",
+      "notModelled" : [
+         "Per second while inside the field; cumulative up to full removal."
+      ],
+      "replaces" : [
+         "debuff-vauban-bastille"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Bastille"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Weapon Damage Ability: Flechette orb benefits from Arcane Hot Shot crit chance; 300 Puncture, 50% crit chance, 2x crit multiplier, forced Puncture. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Vauban",
+      "helminth" : false,
+      "id" : "ability-vauban-minelayer-tether-flechette-orb-receives-universal-buffs",
+      "name" : "Minelayer (Tether-Flechette Orb) (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs."
+      ],
+      "replaces" : [
+         "ability-vauban-minelayer-tether-flechette-orb-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Minelayer"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Weapon Damage Ability: 12.5 per 0.25 s Magnetic; not affected by base buffs. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Vauban",
+      "helminth" : false,
+      "id" : "ability-vauban-bastille-vortex-receives-universal-buffs",
+      "name" : "Bastille (Vortex) (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs."
+      ],
+      "replaces" : [
+         "ability-vauban-bastille-vortex-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Bastille"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "appliesTo melee -> all (reload applies to all weapons; attackSpeed is a melee-only stat)"
+      ],
+      "conditional" : false,
+      "description" : "Speed: Volt and allies within 25 m gain 75% Movement Speed and melee Attack Speed (strength line 75%) and 10% / 15% / 20% / 25% weapon Reload Speed for 9 / 10 / 11 / 12 s. Attack speed stacks additively with mods like Fury; reload speed additively with Quickdraw.",
+      "effects" : [
+         {
+            "stat" : "attackSpeed",
+            "value" : 0.75
+         },
+         {
+            "stat" : "reload",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Volt",
+      "helminth" : false,
+      "id" : "ability-volt-speed",
+      "name" : "Speed",
+      "notModelled" : [
+         "Attack speed applies to melee weapons only; reload speed applies to all weapons.",
+         "Movement speed not modelled.",
+         "Conflict: Module:Ability/stats lists 50% / 17%; the ability page (with worked examples) says 75% / 25%, which is used."
+      ],
+      "replaces" : [
+         "ability-volt-speed"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Speed"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "Electricity bonus now per shield: scaling none -> stacks with maxStacks 6 (page: 'firing through 3 shields will grant a 150% Electricity damage bonus')",
+         "cd 1 -> cdMult 2 (page: 'critical damage bonus is multiplicative to all other sources of critical damage, effectively doubling the damage of critical hits'; Buffing Fields: '+100% Critical Damage (multiplicative)')",
+         "per-effect scaling none on cdMult (page: 'does not stack with additional shields')"
+      ],
+      "condition" : "Shots fired through the shield (Buffing Field); Electricity stacks per shield passed through",
+      "conditional" : true,
+      "description" : "Shots fired through an Electric Shield gain +50% Electricity damage per shield and +100% Critical Damage. The Electricity bonus is additive to the base damage, like an elemental mod, but does not combine with other elements and does not increase Electricity status damage. Firing through several shields stacks the Electricity bonus additively (3 shields = 150%) up to 6 shields; the critical damage bonus does not stack with additional shields and is multiplicative to all other sources of critical damage, effectively doubling the damage of critical hits. Duration 10 / 15 / 20 / 25 s.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Electricity",
+            "value" : 0.5
+         },
+         {
+            "scaling" : "none",
+            "stat" : "cdMult",
+            "value" : 2
+         }
+      ],
+      "group" : "Volt",
+      "helminth" : false,
+      "id" : "ability-volt-electric-shield",
+      "maxStacks" : 6,
+      "name" : "Electric Shield",
+      "notModelled" : [
+         "Buffing Field: a projectile only benefits from one source of buffing field and mainly projectile weapons are affected; melee attacks and most abilities do not benefit.",
+         "Electric Shield has no Ability Strength scaling (strength line is empty).",
+         "Conflict: Module:Ability/stats lists Critical Damage Bonus 200%; the ability page and Buffing Fields say +100% (multiplicative), i.e. a x2 factor, used as cdMult 2."
+      ],
+      "replaces" : [
+         "ability-volt-electric-shield"
+      ],
+      "scaling" : "stacks",
+      "source" : "ability",
+      "stackLabel" : "Electric Shields the shot passes through",
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Electric_Shield"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary",
+         "melee"
+      ],
+      "changes" : [
+         "scaling none -> strength (page: 'Damage bonus is affected by Ability Strength')",
+         "appliesTo all -> primary, secondary, melee (page: 'Does not apply to Archguns' / 'Exalted Weapon')",
+         "elementAdd:Electricity kept (page: 'does not combine with other elements, and is additive with elemental mods')"
+      ],
+      "condition" : "Hold-cast; allies within 15 m for 40 s",
+      "conditional" : true,
+      "description" : "Shock Trooper (Shock augment): hold-cast to give the caster and allies within 15 m +50 / 65 / 80 / 100% Electricity damage on weapon attacks for 28 / 32 / 36 / 40 s (max rank 100%), scaled by Ability Strength. Does not combine with other elements, additive with elemental mods. Multiple casts do not stack; highest strength wins.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Electricity",
+            "value" : 1
+         }
+      ],
+      "group" : "Volt",
+      "helminth" : false,
+      "id" : "augment-volt-shock-trooper",
+      "name" : "Shock Trooper",
+      "notModelled" : [
+         "Does not apply to Archguns or Exalted Weapons.",
+         "Electricity from Shock Trooper does not activate Archon Stretch."
+      ],
+      "replaces" : [
+         "augment-volt-shock-trooper"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Shock_Trooper"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Next weapon attack or ability cast after traveling",
+      "conditional" : true,
+      "description" : "Traveling along the ground builds static energy: 10 points of Electricity damage per meter, accumulating up to 1000 bonus damage added to the next weapon attack or ability cast. Does not combine with elements or elemental mods; remains a separate Electricity bonus.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Volt",
+      "helminth" : false,
+      "id" : "passive-volt-passive-static-discharge",
+      "name" : "Passive: Static Discharge",
+      "notModelled" : [
+         "Flat damage added to the next attack (no matching stat name); max 1000."
+      ],
+      "replaces" : [
+         "passive-volt-passive-static-discharge"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Volt/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "per-effect scaling: only cdAbs scales with Ability Strength (page: 'Ability Strength ... +0.5x / +1.0x / +1.5x / +2.0x flat Critical Damage'); crit chance 100% and status chance values are on the misc line, no strength"
+      ],
+      "condition" : "For 3 s after invisibility ends (extends 2-5 s per melee kill, once per cast)",
+      "conditional" : true,
+      "description" : "Shroud of Dynar (tap): after invisibility (8 / 10 / 12 / 14 s) the melee weapon keeps its buffs for 3 s (extended by 2 / 3 / 4 / 5 s on one melee kill, once per cast): +0.5x / 1.0x / 1.5x / 2.0x flat Critical Damage (scaled by Ability Strength), +100% flat Critical Chance, +25% / 50% / 75% / 100% flat Status Chance and a forced Slash status per hit. The wolf passive of Dynar (hold) is +50% Parkour Velocity.",
+      "effects" : [
+         {
+            "stat" : "cdAbs",
+            "value" : 2
+         },
+         {
+            "scaling" : "none",
+            "stat" : "ccAbs",
+            "value" : 1
+         },
+         {
+            "scaling" : "none",
+            "stat" : "scAbs",
+            "value" : 1
+         },
+         {
+            "scaling" : "none",
+            "stat" : "forcedProc:Slash",
+            "value" : 1
+         }
+      ],
+      "group" : "Voruna",
+      "helminth" : false,
+      "id" : "ability-voruna-shroud-of-dynar-melee-buff",
+      "name" : "Shroud of Dynar (Melee Buff)",
+      "notModelled" : [
+         "Forced Slash does not apply to non-melee strikes of melee weapons (explosions, projectiles, radial attacks, slams).",
+         "The buffs are also active during the invisibility phase."
+      ],
+      "replaces" : [
+         "ability-voruna-shroud-of-dynar-melee-buff"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Shroud_of_Dynar"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Against enemies afflicted by Status Effects",
+      "conditional" : true,
+      "description" : "The pack deals increased damage to targets and nearby enemies inflicted by Status Effects; lethal attacks double the damage of remaining charges. Listed on the Critical Hit page as one of the few abilities that can crit. No exact multiplier on the wiki.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Voruna",
+      "helminth" : false,
+      "id" : "ability-voruna-ulfruns-descent",
+      "name" : "Ulfrun's Descent",
+      "notModelled" : [
+         "Ability damage increase vs statused enemies (value not given)."
+      ],
+      "replaces" : [
+         "ability-voruna-ulfruns-descent"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Ulfrun%27s_Descent"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "effect forcedProc:Random 5 -> info (not a valid stat; random-only options go in notes)"
+      ],
+      "conditional" : false,
+      "description" : "Fangs of Raksh: Voruna lunges at an enemy, dealing 100 / 150 / 200 / 250 Slash damage and applying 5 random different status effects at 10 stacks each; on the target's death they spread to enemies within 4 / 5 / 6 / 7 m. The five types are randomized from 13 eligible (Impact, Puncture, Slash, Cold, Electricity, Heat, Toxin, Blast, Corrosive, Gas, Magnetic, Radiation, Viral).",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Voruna",
+      "helminth" : false,
+      "id" : "ability-voruna-fangs-of-raksh",
+      "name" : "Fangs of Raksh",
+      "notModelled" : [
+         "The five status types are random, so they cannot be offered as a selection; the debuff-type statuses (Puncture, Cold, Viral, Corrosive, Magnetic ...) affect enemy damage taken but are not modelled.",
+         "Wolf passive: complete resistance to new status effects (no weapon effect)."
+      ],
+      "replaces" : [
+         "ability-voruna-fangs-of-raksh"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Fangs_of_Raksh"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling none -> strength (page: 'Damage Vulnerability is affected by Ability Strength')"
+      ],
+      "conditional" : false,
+      "description" : "Prey of Dynar (Shroud of Dynar augment): while Shroud is active one random enemy within 25 m is marked and receives +50% Damage Vulnerability (affected by Ability Strength; mod rank only changes the Fangs of Raksh spread radius). Additive vulnerability group.",
+      "effects" : [
+         {
+            "stat" : "vulnAdd",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Voruna",
+      "helminth" : false,
+      "id" : "augment-voruna-prey-of-dynar",
+      "name" : "Prey of Dynar",
+      "notModelled" : [
+         "Marked enemy is re-targeted only while the invisibility is active."
+      ],
+      "replaces" : [
+         "augment-voruna-prey-of-dynar"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Prey_of_Dynar"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "new entry: Lycath's Hunt passive (quote: 'imbues Voruna's melee weapon with an additive 100% Heavy Attack Efficiency')"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Hold the Lycath's Hunt ability key to select Lycath as Voruna's active wolf passive: her melee weapon gets a permanent additive +100% Heavy Attack Efficiency for no energy cost. Only one wolf passive can be active at a time.",
+      "effects" : [
+         {
+            "stat" : "heavyEfficiency",
+            "value" : 1
+         }
+      ],
+      "group" : "Voruna",
+      "helminth" : false,
+      "id" : "ability-voruna-lycaths-hunt-passive",
+      "maxStacks" : null,
+      "name" : "Lycath's Hunt (wolf passive)",
+      "notModelled" : [
+         "Heavy attack efficiency is hard-capped at 90%, the extra 10% only matters with a Riven that penalizes it.",
+         "Only one wolf passive can be selected at a time (the others: Dynar +50% Parkour Velocity, Raksh status resistance, Ulfrun death prevention).",
+         "The tap-cast Lycath's Hunt (orb drops) has no weapon effect."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "passive",
+      "stackLabel" : null,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Lycaths_Hunt"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "merged ability-wisp-reservoirs-haste-mote, -shock-mote, -vitality-mote into one entry with a 'mote' choice (Haste, Shock, Vitality, Fused)",
+         "added 'Fused (all three)' option from the Fused Reservoir augment (page: 'a fourth reservoir that gives the effects of all three')",
+         "values unchanged: Haste fr 0.3 and attackSpeed 0.2 (infobox strength line, scale with Ability Strength)"
+      ],
+      "choices" : [
+         {
+            "default" : "Haste",
+            "key" : "mote",
+            "label" : "Mote",
+            "options" : [
+               "Haste",
+               "Shock",
+               "Vitality",
+               "Fused (all three)"
+            ]
+         }
+      ],
+      "condition" : "While carrying a Mote (19 / 22 / 26 / 30 s, refreshed while inside the pod's 5 m range)",
+      "conditional" : true,
+      "description" : "Wisp summons Reservoir pods (max 6, last indefinitely) that hold Motes. Haste Mote: +20% Movement Speed and melee Attack Speed and +30% Fire Rate. Vitality Mote: +300 max health and 30 health per second. Shock Mote: zaps up to 5 enemies within 15 m every 3 s for 10 Electricity damage with a guaranteed status. Pods take Wisp's Ability Strength when placed. With the Fused Reservoir augment a fourth pod gives all three effects (counts as 3 pods). Each mote also changes Sol Gate (Vitality and Shock +25% damage each; Haste applies Corrosive status on every instance).",
+      "effects" : [
+         {
+            "appliesTo" : [
+               "primary",
+               "secondary",
+               "archgun"
+            ],
+            "stat" : "fr",
+            "value" : 0.3,
+            "when" : {
+               "mote" : [
+                  "Haste",
+                  "Fused (all three)"
+               ]
+            }
+         },
+         {
+            "stat" : "attackSpeed",
+            "value" : 0.2,
+            "when" : {
+               "mote" : [
+                  "Haste",
+                  "Fused (all three)"
+               ]
+            }
+         },
+         {
+            "stat" : "info",
+            "value" : null,
+            "when" : {
+               "mote" : [
+                  "Shock",
+                  "Vitality"
+               ]
+            }
+         }
+      ],
+      "group" : "Wisp",
+      "helminth" : false,
+      "id" : "ability-wisp-reservoirs",
+      "maxStacks" : null,
+      "name" : "Reservoirs",
+      "notModelled" : [
+         "Haste: Movement Speed 20% not modelled. fr (30%) is for guns and attackSpeed (20%) for melee: apply fr to ranged weapons only and attackSpeed to melee only, otherwise melee double counts.",
+         "Vitality (health, healing) and Shock (stun, 10 Electricity) have no weapon effect; Sol Gate +25% damage per Vitality/Shock mote is ability damage.",
+         "If several pods overlap the strongest value applies; each entity has 1 mote per reservoir type."
+      ],
+      "replaces" : [
+         "ability-wisp-reservoirs-haste-mote",
+         "ability-wisp-reservoirs-shock-mote",
+         "ability-wisp-reservoirs-vitality-mote"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "stackLabel" : null,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Reservoirs"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added 'trigger' choice: 10% chance on hit (expected 0.2) vs every hit (2.0), instead of a note",
+         "extraHit:Radiation kept (page: 'dealing Radiation damage equal to the damage dealt to the surged enemy, then amplified by a damage multiplier')"
+      ],
+      "choices" : [
+         {
+            "default" : "10% on hit (average)",
+            "key" : "trigger",
+            "label" : "Spark chance",
+            "options" : [
+               "10% on hit (average)",
+               "Every hit (Sol Gate / kill)"
+            ]
+         }
+      ],
+      "condition" : "Blinded enemies inside Breach Surge (blind 7 / 9 / 12 / 16 s): spark on 10% of hits, 100% on kill, 100% on Sol Gate hits",
+      "conditional" : true,
+      "description" : "Blinded enemies have a 10% chance when damaged (100% when killed, 100% on Sol Gate beam hits) to release a surge spark: a homing projectile dealing Radiation damage equal to the damage dealt to the surged enemy, amplified by 1 / 1.25 / 1.6 / 2x (Ability Strength), 20% status chance, 100% critical chance and 1.5x critical multiplier. Sparks are affected by Vigorous Swap, Arcane Arachne, Eclipse and similar.",
+      "effects" : [
+         {
+            "stat" : "extraHit:Radiation",
+            "value" : 0.2,
+            "when" : {
+               "trigger" : "10% on hit (average)"
+            }
+         },
+         {
+            "stat" : "extraHit:Radiation",
+            "value" : 2,
+            "when" : {
+               "trigger" : "Every hit (Sol Gate / kill)"
+            }
+         }
+      ],
+      "group" : "Wisp",
+      "helminth" : false,
+      "id" : "ability-wisp-breach-surge-surge-sparks",
+      "maxStacks" : null,
+      "name" : "Breach Surge (Surge Sparks)",
+      "notModelled" : [
+         "Average value for the 10% case is 0.1 x 2.0 = 0.2 of the hit (expected value, not a real extra hit each time).",
+         "Spark has its own 100% crit chance and 1.5x multiplier (not modelled; sparks are not affected by Arcane Avenger or Cat's Eye).",
+         "Sparks cannot be created by a kill made by another spark."
+      ],
+      "replaces" : [
+         "ability-wisp-breach-surge-surge-sparks"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "stackLabel" : null,
+      "target" : "enemy",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Breach_Surge"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "changes" : [
+         "value 2.5 (the cap) -> 0.1 per meter x stacks with cap 2.5 (page: 'Critical chance per meter traveled is affected by Ability Strength', 'Additively stacks with ... Point Strike')"
+      ],
+      "condition" : "After teleporting to a Reservoir via Breach Surge; 9 s",
+      "conditional" : true,
+      "description" : "Critical Surge (Breach Surge augment): teleporting to a Reservoir costs 50% energy and grants +2.5 / 5 / 7.5 / 10% Critical Chance (max rank 10%) to Primary weapons per meter traveled for 9 s, scaled by Ability Strength, up to a maximum of 250% (cap not affected by mods). Additively stacks with Point Strike. Wisp cannot teleport to a pod within 10 m, so the minimum bonus is 100%.",
+      "effects" : [
+         {
+            "cap" : 2.5,
+            "scaling" : "strength",
+            "stat" : "cc",
+            "value" : 0.1
+         }
+      ],
+      "group" : "Wisp",
+      "helminth" : false,
+      "id" : "augment-wisp-critical-surge",
+      "maxStacks" : 25,
+      "name" : "Critical Surge",
+      "notModelled" : [
+         "Maximum critical chance (250%) is not affected by mods; wiki does not say whether the cap scales with Ability Strength (modelled as not scaling).",
+         "Primary weapons only (as listed by the augment text)."
+      ],
+      "replaces" : [
+         "augment-wisp-critical-surge"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "meters traveled to the Reservoir (min 10 m)",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Critical_Surge"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 500 per half second IPS; Cataclysmic Gate augment. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Wisp",
+      "helminth" : false,
+      "id" : "ability-wisp-sol-gate-receives-universal-buffs",
+      "name" : "Sol Gate (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-wisp-sol-gate-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Sol_Gate"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Sol Gate augment: Wisp and 2 spectral images cast a single blast of Sol Gate, leaving an area dealing 500 Heat/s with guaranteed Heat and Radiation status for 10 s. Sun Portal damage per 0.5 s (IPS) benefits from universal weapon bonuses; initial 5000 does not.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Wisp",
+      "helminth" : false,
+      "id" : "augment-wisp-cataclysmic-gate",
+      "name" : "Cataclysmic Gate",
+      "notModelled" : [
+         "Ability damage target of buffs."
+      ],
+      "replaces" : [
+         "augment-wisp-cataclysmic-gate"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Cataclysmic_Gate"
+   },
+   {
+      "appliesTo" : [
+         "exalted"
+      ],
+      "changes" : [
+         "added cap 1.5 and explicit per-effect scaling strength (page: 'Critical chance per kill is affected by Ability Strength', 'maximum bonus critical chance cap of 150% is not affected by mods')"
+      ],
+      "condition" : "Iron Staff (Primal Fury) only",
+      "conditional" : true,
+      "description" : "Primal Rage (Primal Fury augment): each kill gives Iron Staff +8 / 10 / 12 / 15% critical chance (max rank 15%, scaled by Ability Strength), up to a cap of 150% that is not affected by mods; decays 1% per second (scaled by Ability Duration) after 5 s without a kill. Additive with critical chance mods (25% x (1 + mods + Primal Rage)).",
+      "effects" : [
+         {
+            "cap" : 1.5,
+            "scaling" : "strength",
+            "stat" : "cc",
+            "value" : 0.15
+         }
+      ],
+      "group" : "Wukong",
+      "helminth" : false,
+      "id" : "augment-wukong-primal-rage",
+      "maxStacks" : 10,
+      "name" : "Primal Rage",
+      "notModelled" : [
+         "Bonus applies to Iron Staff only.",
+         "Decay rate is affected by Ability Duration."
+      ],
+      "replaces" : [
+         "augment-wukong-primal-rage"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "kills (15% each, decays 1%/s)",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Primal_Rage"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "new entry: Primal Forces passive (quote: 'Primal Forces: 300% Elemental Damage for 60 seconds') kept as info because the bucket is not stated"
+      ],
+      "condition" : "After Wukong's death-prevention triggers and Primal Forces is one of the 3 random techniques of the mission (60 s)",
+      "conditional" : true,
+      "description" : "On fatal damage Wukong avoids bleedout, is invulnerable for 2 s, restores 50% health and gains a buff. Primal Forces gives 300% Elemental Damage for 60 s. Wukong is randomly allowed 3 of 5 techniques per mission.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Wukong",
+      "helminth" : false,
+      "id" : "passive-wukong-primal-forces",
+      "maxStacks" : null,
+      "name" : "Primal Forces (death-save passive)",
+      "notModelled" : [
+         "The wiki says only '300% Elemental Damage'; it does not state whether it adds to elemental mods or is added in parallel, so no numeric stat is given.",
+         "Random per mission, so only a toggle is meaningful."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "passive",
+      "stackLabel" : null,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Wukong/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Twin wields weapons and can crit (Critical Hit page). Summon; no weapon buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Wukong",
+      "helminth" : false,
+      "id" : "ability-wukong-celestial-twin",
+      "name" : "Celestial Twin",
+      "notModelled" : [
+         "Summon; no weapon effect."
+      ],
+      "replaces" : [
+         "ability-wukong-celestial-twin"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Celestial_Twin"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "extraHit:Void 0.26 kept (page: 'inflict 1 Extra Hit per damage instance for 26% of total weapon damage as Void damage'); description expanded"
+      ],
+      "conditional" : false,
+      "description" : "Xata's Whisper empowers all equipped weapons with 1 Extra Hit per damage instance for 17% / 23% / 23% / 26% of total weapon damage as Void damage for 20 / 30 / 30 / 35 s. The damage is a separate instance, does not dilute weapon elements, is affected by base, elemental, critical and faction damage mods (double dips on faction and body part weaknesses) and can proc the Void status effect based on the weapon's total status chance. Subsumed values are not listed as different.",
+      "effects" : [
+         {
+            "stat" : "extraHit:Void",
+            "value" : 0.26
+         }
+      ],
+      "group" : "Xaku",
+      "helminth" : false,
+      "id" : "ability-xaku-xatas-whisper",
+      "name" : "Xata's Whisper",
+      "notModelled" : [
+         "Extra hit does not give melee combo or sniper combo gain.",
+         "Damage is affected by Ancient Disruptor auras; Void does not damage Eidolon shields or Thrax.",
+         "The Void status Bullet Attractor is a defensive effect."
+      ],
+      "replaces" : [
+         "ability-xaku-xatas-whisper"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Xata%27s_Whisper"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Void damage only",
+      "conditional" : true,
+      "description" : "Enemies in line of sight suffer +50% Void Damage Vulnerability and slow for 10-25 s. Only Void damage.",
+      "effects" : [
+         {
+            "stat" : "vuln:Void",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Xaku",
+      "helminth" : false,
+      "id" : "debuff-xaku-the-vast-untime",
+      "name" : "The Vast Untime",
+      "replaces" : [
+         "debuff-xaku-the-vast-untime"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/The_Vast_Untime"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "info -> vuln:Void 0.5 (page: 'this augment applies a second instance of it, meaning enemies take 125% more Void damage instead of 100%')"
+      ],
+      "condition" : "Enemies tethered to the rift (within 15 m, suffering Void status)",
+      "conditional" : true,
+      "description" : "Untime Rift (Vast Untime augment): tethers to enemies with Void status within 15 m. Instead of doubling The Vast Untime's Damage Vulnerability it applies a second instance of it, so enemies take 125% more Void damage instead of 100%. Needs Void status (Xata's Whisper).",
+      "effects" : [
+         {
+            "stat" : "vuln:Void",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Xaku",
+      "helminth" : false,
+      "id" : "augment-xaku-untime-rift",
+      "name" : "Untime Rift",
+      "notModelled" : [
+         "Bug: if the enemy was not hit by the original cast but links to the rift later it can suffer 200% more Void damage.",
+         "Also doubles the Slow."
+      ],
+      "replaces" : [
+         "augment-xaku-untime-rift"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Untime_Rift"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added cap 1 (misc line '100 % (reduction cap)')"
+      ],
+      "condition" : "While in the aura; 14 s",
+      "conditional" : true,
+      "description" : "Gaze (The Lost): the gazed target emits an aura (6 / 8 / 10 / 12 m) that reduces nearby enemies' shields and armor by 20 / 30 / 40 / 50% for 5 / 8 / 11 / 14 s (strength line; reduction cap 100%). Shields are prioritized over armor.",
+      "effects" : [
+         {
+            "cap" : 1,
+            "stat" : "armorStrip",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Xaku",
+      "helminth" : false,
+      "id" : "debuff-xaku-the-lost-gaze",
+      "name" : "The Lost (Gaze)",
+      "notModelled" : [
+         "Shield reduction not modelled; enemies regain defenses outside the aura (2 targets max)."
+      ],
+      "replaces" : [
+         "debuff-xaku-the-lost-gaze"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/The_Lost"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "changes" : [],
+      "condition" : "After moving for at least 1.5 s",
+      "conditional" : true,
+      "description" : "Yareli gains +200% Critical Chance for Secondary weapons when she has been moving for at least 1.5 s.",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 2
+         }
+      ],
+      "group" : "Yareli",
+      "helminth" : false,
+      "id" : "passive-yareli-passive-moving-secondary-crit",
+      "name" : "Passive: Moving Secondary Crit",
+      "replaces" : [
+         "passive-yareli-passive-moving-secondary-crit"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Yareli/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Enemies hit by the globules take increased damage from all sources: 25% / 50% / 75% / 100% damage vulnerability; applies to Aquablades and Riptide but not Sea Snares' own Cold damage.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 1
+         }
+      ],
+      "group" : "Yareli",
+      "helminth" : false,
+      "id" : "debuff-yareli-sea-snares",
+      "name" : "Sea Snares",
+      "replaces" : [
+         "debuff-yareli-sea-snares"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Sea_Snares"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "changes" : [],
+      "condition" : "After an enemy dies during Sea Snares while Merulina is hurt; 20 s",
+      "conditional" : true,
+      "description" : "Enemies eliminated during Sea Snares heal 20-25% of Merulina's health. On healing, gain +200% Reload Speed and Fire Rate on Secondary weapons for 20 s. Bonuses are not affected by mods.",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 2
+         },
+         {
+            "stat" : "reload",
+            "value" : 2
+         }
+      ],
+      "group" : "Yareli",
+      "helminth" : false,
+      "id" : "augment-yareli-merulina-guardian",
+      "name" : "Merulina Guardian",
+      "replaces" : [
+         "augment-yareli-merulina-guardian"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Merulina_Guardian"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Merulina follows Yareli and casts Sea Snares on nearby enemies (2-5 s cooldown); listed in the Fire Rate gallery for Yareli.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Yareli",
+      "helminth" : false,
+      "id" : "augment-yareli-loyal-merulina",
+      "name" : "Loyal Merulina",
+      "notModelled" : [
+         "No direct weapon buff; indirectly applies Sea Snares' damage vulnerability."
+      ],
+      "replaces" : [
+         "augment-yareli-loyal-merulina"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Loyal_Merulina"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "While airborne",
+      "conditional" : true,
+      "description" : "While airborne, Zephyr's equipped weapons gain a 150% Critical Chance bonus that additively stacks with critical chance mods.",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Zephyr",
+      "helminth" : false,
+      "id" : "passive-zephyr-passive-airborne-critical-chance",
+      "name" : "Passive: Airborne Critical Chance",
+      "replaces" : [
+         "passive-zephyr-passive-airborne-critical-chance"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Zephyr/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "changes" : [
+         "added cap 5 and per-effect scaling strength (page: 'Maximum damage bonus is not affected by Ability Strength', 'Damage bonus per enemy hit is affected by Ability Strength')"
+      ],
+      "condition" : "14 s after hitting enemies with Airburst",
+      "conditional" : true,
+      "description" : "Airburst Rounds (Airburst augment): each enemy hit by Airburst increases secondary weapon damage by +10 / 20 / 30 / 40% (max rank 40%, scaled by Ability Strength) for 5 / 8 / 11 / 14 s. Total capped at 500%, the cap is not affected by Ability Strength. Enemies hit by both the projectile and the explosion count twice. Additive with base damage mods such as Hornet Strike.",
+      "effects" : [
+         {
+            "cap" : 5,
+            "scaling" : "strength",
+            "stat" : "base",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Zephyr",
+      "helminth" : false,
+      "id" : "augment-zephyr-airburst-rounds",
+      "name" : "Airburst Rounds",
+      "notModelled" : [
+         "Applies to Zephyr's secondary; also Hildryn's Balefire Charger, Dante's Noctua and Jade's Glory but not Mesa's Regulators or Titania's Dex Pixia."
+      ],
+      "replaces" : [
+         "augment-zephyr-airburst-rounds"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "enemies hit by Airburst (cap 500%)",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Airburst_Rounds"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "info -> cdMult 2 (page: 'Critical damage dealt to enemies trapped within a tornado is multiplied by 2x'; 'Critical multiplier is applied after installed weapon mods')"
+      ],
+      "condition" : "Enemies trapped in a tornado that is shot (damage shared 100% to trapped enemies)",
+      "conditional" : true,
+      "description" : "Zephyr's tornadoes engulf enemies; damage (including critical hits) and statuses from weapons and abilities dealt to a tornado are distributed 100% to all enemies trapped in it, and critical damage dealt to enemies trapped within a tornado is multiplied by 2x, applied after installed weapon mods.",
+      "effects" : [
+         {
+            "stat" : "cdMult",
+            "value" : 2
+         }
+      ],
+      "group" : "Zephyr",
+      "helminth" : false,
+      "id" : "ability-zephyr-tornado",
+      "name" : "Tornado",
+      "notModelled" : [
+         "Tornado adapts to the highest elemental damage absorbed; tornado has its own 10% status chance.",
+         "Damage is shared across all trapped enemies (100% each)."
+      ],
+      "replaces" : [
+         "ability-zephyr-tornado"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tornado"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 500 +35% per enemy; direct hits benefit. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Zephyr",
+      "helminth" : false,
+      "id" : "ability-zephyr-airburst-receives-universal-buffs",
+      "name" : "Airburst (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-zephyr-airburst-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Airburst"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Not a Warframe (Atomicycle): enemies struck have +200% Damage Vulnerability for 9 s. Additive group.",
+      "effects" : [
+         {
+            "stat" : "vulnAdd",
+            "value" : 2
+         }
+      ],
+      "group" : "Atomicycle",
+      "helminth" : false,
+      "id" : "debuff-atomicycle-atomi-barrage",
+      "name" : "Atomi-Barrage",
+      "replaces" : [
+         "debuff-atomicycle-atomi-barrage"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Atomi-Barrage"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Lifted enemies",
+      "conditional" : true,
+      "description" : "Necramech ability (not a Warframe): lifted enemies take 1.5x damage. Listed in Damage Vulnerability page.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Bonewidow",
+      "helminth" : false,
+      "id" : "debuff-bonewidow-firing-line",
+      "name" : "Firing Line",
+      "replaces" : [
+         "debuff-bonewidow-firing-line"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Firing_Line"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Necramech ability; AoE benefits from Buffing Fields, no forced procs.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Bonewidow",
+      "helminth" : false,
+      "id" : "ability-bonewidow-meathook",
+      "name" : "Meathook",
+      "notModelled" : [
+         "Necramech."
+      ],
+      "replaces" : [
+         "ability-bonewidow-meathook"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Meathook"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "description rewritten (previous text was copied from another entry)"
+      ],
+      "conditional" : false,
+      "description" : "Voidrig (Necramech) Gravemines: ability listed on the Buffing Fields page as benefiting from buffing fields. No weapon buff or debuff of its own.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Voidrig",
+      "helminth" : false,
+      "id" : "ability-voidrig-gravemines",
+      "name" : "Gravemines",
+      "notModelled" : [
+         "Necramech ability; no weapon effect."
+      ],
+      "replaces" : [
+         "ability-voidrig-gravemines"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Gravemines"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "cd 1 -> cdMult 2 (page: 'critical damage will be multiplied by 2x'; Buffing Fields: '+100% Critical Damage (multiplicative)')"
+      ],
+      "condition" : "Shots through the shield; Archwing, not a Warframe",
+      "conditional" : true,
+      "description" : "Odonata (Archwing) Energy Shell: shots fired through the shield gain +50% Heat damage (additive base-damage bonus, similar to an elemental mod, does not combine with other elements) and critical damage is multiplied by 2x (10 / 14 / 18 / 22 s). The Energy Field augment extends it to allies within 140 m.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Heat",
+            "value" : 0.5
+         },
+         {
+            "stat" : "cdMult",
+            "value" : 2
+         }
+      ],
+      "group" : "Odonata",
+      "helminth" : false,
+      "id" : "augment-odonata-energy-shell",
+      "name" : "Energy Shell",
+      "notModelled" : [
+         "Archwing, not a Warframe; Buffing Field rules apply (projectile weapons)."
+      ],
+      "replaces" : [
+         "augment-odonata-energy-shell"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Energy_Shell"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Energy Shell augment (Archwing, not a Warframe): Energy Shell applies to allies within 140 m.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Odonata",
+      "helminth" : false,
+      "id" : "augment-odonata-energy-field",
+      "name" : "Energy Field",
+      "notModelled" : [
+         "Archwing."
+      ],
+      "replaces" : [
+         "augment-odonata-energy-field"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Energy_Field"
+   }
+]

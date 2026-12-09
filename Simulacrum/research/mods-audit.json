@@ -1,0 +1,5931 @@
+[
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+350% Weak Point Damage, +350% Weak Point Critical Chance. Multishot cannot be modified.",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 3.5
+         },
+         {
+            "stat" : "ccWeakPoint",
+            "value" : 3.5
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-pistol-acuity",
+      "maxStacks" : null,
+      "name" : "Pistol Acuity",
+      "notModelled" : [
+         "Multishot cannot be modified: equipping the mod resets weapon multishot to its default, ignoring every other multishot bonus including negative ones (wiki). Weak point bonus is applied at 1.5x on weak points that are also headshots and at 1.0x on non-head weak points: headshot multiplier = 3 + 1.5*3.5 = 8.25x."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pistol_Acuity"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+350% Weak Point Damage, +350% Weak Point Critical Chance. Multishot cannot be modified.",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 3.5
+         },
+         {
+            "stat" : "ccWeakPoint",
+            "value" : 3.5
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-primary-acuity",
+      "maxStacks" : null,
+      "name" : "Primary Acuity",
+      "notModelled" : [
+         "Multishot cannot be modified: equipping the mod resets weapon multishot to its default, ignoring every other multishot bonus including negative ones (wiki). Weak point bonus is applied at 1.5x on weak points that are also headshots and at 1.0x on non-head weak points: headshot multiplier = 3 + 1.5*3.5 = 8.25x."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Acuity"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Heavy Attack",
+      "conditional" : true,
+      "description" : "+120% Melee Damage On Heavy Attack +60% Heavy Attack Wind Up Speed",
+      "effects" : [
+         {
+            "condition" : "On Heavy Attack",
+            "conditional" : true,
+            "stat" : "heavyDamage",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-killing-blow",
+      "maxStacks" : null,
+      "name" : "Killing Blow",
+      "notModelled" : [
+         "+60% Heavy Attack wind up speed not modelled. Wiki: damage bonus is additive to Pressure Point and similar mods. Does not raise a thrown Glaive's direct damage, only its mid-air explosion."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Killing_Blow"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Slam Attack",
+      "conditional" : true,
+      "description" : "+200% Slam Attack Damage",
+      "effects" : [
+         {
+            "condition" : "On Slam Attack",
+            "conditional" : true,
+            "stat" : "slamDamage",
+            "value" : 2
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-seismic-wave",
+      "maxStacks" : null,
+      "name" : "Seismic Wave",
+      "notModelled" : [
+         "Wiki: slam damage bonus is multiplicative to base damage (Pressure Point etc.). Nira's Set bonus is additive to it."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Seismic_Wave"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Slide Attack",
+      "conditional" : true,
+      "description" : "+150% Critical Chance for Slide Attack",
+      "effects" : [
+         {
+            "condition" : "On Slide Attack",
+            "conditional" : true,
+            "stat" : "slideCC",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-maiming-strike",
+      "maxStacks" : null,
+      "name" : "Maiming Strike",
+      "notModelled" : [
+         "Additive with other crit chance mods (wiki). Also applies to aerial slide attacks and heavy attacks started from a slide."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Maiming_Strike"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+16 Initial Combo +100% Finisher Damage",
+      "effects" : [
+         {
+            "stat" : "initialCombo",
+            "value" : 16
+         },
+         {
+            "stat" : "finisherDamage",
+            "value" : 1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-covert-lethality",
+      "maxStacks" : null,
+      "name" : "Covert Lethality",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "combo",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Covert_Lethality"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Finisher Damage",
+      "effects" : [
+         {
+            "stat" : "finisherDamage",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-finishing-touch",
+      "maxStacks" : null,
+      "name" : "Finishing Touch",
+      "notModelled" : [],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Finishing_Touch"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : "During a Wall Latch",
+      "conditional" : true,
+      "description" : "During a Wall Latch gain +120% Status Chance and Critical Chance.",
+      "effects" : [
+         {
+            "condition" : "During a Wall Latch",
+            "conditional" : true,
+            "stat" : "cc",
+            "value" : 1.2
+         },
+         {
+            "condition" : "During a Wall Latch",
+            "conditional" : true,
+            "stat" : "sc",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-proton-jet",
+      "maxStacks" : null,
+      "name" : "Proton Jet",
+      "notModelled" : [
+         "Set bonus is not modelled here (see set source)."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Proton_Jet"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "After holding a Wall Latch for 2s (20s duration)",
+      "conditional" : true,
+      "description" : "Hold Wall Latch for 2s to gain +100% Toxin Damage and +50% Status Chance for 20s.",
+      "effects" : [
+         {
+            "condition" : "After holding a Wall Latch for 2s (20s duration)",
+            "conditional" : true,
+            "stat" : "element:Toxin",
+            "value" : 1
+         },
+         {
+            "condition" : "After holding a Wall Latch for 2s (20s duration)",
+            "conditional" : true,
+            "stat" : "scAbs",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-proton-snap",
+      "maxStacks" : null,
+      "name" : "Proton Snap",
+      "notModelled" : [
+         "Wiki: the status chance is added after multiplication (Base SC x (1 + mods) + 50%), so it is scAbs, not sc. The Toxin combines with other elements by slot order."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Proton_Snap"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Per grown Cyst on the Helminth Charger",
+      "conditional" : true,
+      "description" : "Melee Attacks gain +20% Critical Damage per Cyst.",
+      "effects" : [
+         {
+            "condition" : "Per grown Cyst on the Helminth Charger",
+            "conditional" : true,
+            "maxStacks" : 8,
+            "stackLabel" : "cysts",
+            "stat" : "cd",
+            "value" : 0.2
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-strain-infection",
+      "maxStacks" : 8,
+      "name" : "Strain Infection",
+      "notModelled" : [
+         "Requires the Strain set companion (Helminth Charger) with cysts. +20% per cyst at max rank, 8 cysts = +160% (wiki). Additive with Organ Shatter. Not applied to Exalted weapons."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "cysts",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Strain_Infection"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : "On Consecutive Glaive throw",
+      "conditional" : true,
+      "description" : "+2 Punch Through. On consecutive throw (Max stacks 3): +100% Throw Damage",
+      "effects" : [
+         {
+            "stat" : "punchThrough",
+            "value" : 2
+         },
+         {
+            "condition" : "On Consecutive Glaive throw",
+            "conditional" : true,
+            "stat" : "mult",
+            "value" : 1
+         }
+      ],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-power-throw",
+      "maxStacks" : null,
+      "name" : "Power Throw",
+      "notModelled" : [
+         "Unsure: description says 'Max stacks 3' but the wiki table gives only one value (+100% throw damage at max rank) and says it is lost unless the melee button is held to buffer the next throw. Wiki is contradictory on bucket: 'multiplicative to Pressure Point' and 'additive with Universal Weapon Bonuses as it gives Weapon Damage'. Modelled as a separate multiplier; verify."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Power_Throw"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : "On Consecutive Glaive throw",
+      "conditional" : true,
+      "description" : "+1.3 Punch Through On Consecutive throw (Max stacks 3): +66.7% Throw Damage",
+      "effects" : [
+         {
+            "stat" : "punchThrough",
+            "value" : 1.3
+         },
+         {
+            "condition" : "On Consecutive Glaive throw",
+            "conditional" : true,
+            "stat" : "mult",
+            "value" : 0.667
+         }
+      ],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-flawed-power-throw",
+      "maxStacks" : null,
+      "name" : "Flawed Power Throw",
+      "notModelled" : [
+         "See Power Throw: same uncertainty about stacks and bucket."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Power_Throw"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Kill (10s)",
+      "conditional" : true,
+      "description" : "On Melee Kill: +35% Attack Speed for 10s. Stacks up to 2x.",
+      "effects" : [
+         {
+            "condition" : "On Melee Kill (10s)",
+            "conditional" : true,
+            "maxStacks" : 2,
+            "stackLabel" : "kills",
+            "stat" : "fr",
+            "value" : 0.35
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-berserker-fury",
+      "maxStacks" : 2,
+      "name" : "Berserker Fury",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Berserker_Fury"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Kill (10s)",
+      "conditional" : true,
+      "description" : "On Melee Kill: +23.3% Attack Speed for 10s. Stacks up to 2x.",
+      "effects" : [
+         {
+            "condition" : "On Melee Kill (10s)",
+            "conditional" : true,
+            "maxStacks" : 2,
+            "stackLabel" : "kills",
+            "stat" : "fr",
+            "value" : 0.233
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-flawed-berserker-fury",
+      "maxStacks" : 2,
+      "name" : "Flawed Berserker Fury",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Berserker_Fury"
+   },
+   {
+      "appliesTo" : [
+         "bow"
+      ],
+      "condition" : "On Hit (2s, Non-AOE bows)",
+      "conditional" : true,
+      "description" : "On Hit: +100% Multishot -180% Accuracy for 2s. Stacks up to 4x. (Non-AOE Bows)",
+      "effects" : [
+         {
+            "condition" : "On Hit (2s, Non-AOE bows)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "hits",
+            "stat" : "ms",
+            "value" : 1
+         },
+         {
+            "condition" : "On Hit (2s, Non-AOE bows)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "hits",
+            "stat" : "accuracy",
+            "value" : -1.8
+         }
+      ],
+      "group" : "Bow",
+      "helminth" : false,
+      "id" : "mod-bow-split-flights",
+      "maxStacks" : 4,
+      "name" : "Split Flights",
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "hits",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Split_Flights"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Against Lifted enemies",
+      "conditional" : true,
+      "description" : "+100% Status Chance on Lifted enemies",
+      "effects" : [
+         {
+            "condition" : "Against Lifted enemies",
+            "conditional" : true,
+            "stat" : "sc",
+            "value" : 1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-enduring-affliction",
+      "maxStacks" : null,
+      "name" : "Enduring Affliction",
+      "notModelled" : [],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Enduring_Affliction"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+85% Critical Damage +60% Heavy Attack Wind Up Speed",
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 0.85
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-amalgam-organ-shatter",
+      "maxStacks" : null,
+      "name" : "Amalgam Organ Shatter",
+      "notModelled" : [
+         "+60% Heavy Attack wind up speed (no damage effect)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amalgam_Organ_Shatter"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Status Damage +60% Heavy Attack Wind Up Speed",
+      "effects" : [
+         {
+            "stat" : "statusDamage",
+            "value" : 0.9
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-melee-elementalist",
+      "maxStacks" : null,
+      "name" : "Melee Elementalist",
+      "notModelled" : [
+         "+60% Heavy Attack wind up speed (no damage effect)."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Elementalist"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Per unique Status Effect type on the target",
+      "conditional" : true,
+      "description" : "+80% Melee Damage per Status Type affecting the target",
+      "effects" : [
+         {
+            "condition" : "Per unique Status Effect type on the target",
+            "conditional" : true,
+            "maxStacks" : 16,
+            "stackLabel" : "status types on target",
+            "stat" : "coPerStatus",
+            "value" : 0.8
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-condition-overload",
+      "maxStacks" : 16,
+      "name" : "Condition Overload",
+      "notModelled" : [
+         "Wiki: bonus is additive with other melee damage mods (Pressure Point, Spoiled Strike) and counts every status type incl. Lifted and Knockdown (max 16 unique). It does not apply to Slams, Heavy Slams or radial explosions, and a new status does not boost the hit that applied it. stat coPerStatus is the calculator's existing name (not in SCHEMA.md)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "status types on target",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Condition_Overload"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : "On Kill (20s)",
+      "conditional" : true,
+      "description" : "+80% Status Chance On Kill: +40% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x.",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.8
+         },
+         {
+            "condition" : "On Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 2,
+            "stackLabel" : "kills",
+            "stat" : "coPerStatus",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-galvanized-aptitude",
+      "maxStacks" : 2,
+      "name" : "Galvanized Aptitude",
+      "notModelled" : [
+         "Second effect is +40% Direct Damage per status type on the target (additive with damage mods, like Condition Overload); per stack, total = value x stacks x statuses. stat coPerStatus is the calculator's existing name."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Aptitude"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : "On Kill (20s)",
+      "conditional" : true,
+      "description" : "+80% Status Chance On Kill: +40% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x.",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.8
+         },
+         {
+            "condition" : "On Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 2,
+            "stackLabel" : "kills",
+            "stat" : "coPerStatus",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-galvanized-savvy",
+      "maxStacks" : 2,
+      "name" : "Galvanized Savvy",
+      "notModelled" : [
+         "Second effect is +40% Direct Damage per status type on the target (additive with damage mods, like Condition Overload); per stack, total = value x stacks x statuses. stat coPerStatus is the calculator's existing name."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Savvy"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "On Kill (14s)",
+      "conditional" : true,
+      "description" : "+80% Status Chance On Kill: +40% Direct Damage per Status Type affecting the target for 14s. Stacks up to 3x.",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.8
+         },
+         {
+            "condition" : "On Kill (14s)",
+            "conditional" : true,
+            "maxStacks" : 3,
+            "stackLabel" : "kills",
+            "stat" : "coPerStatus",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-galvanized-shot",
+      "maxStacks" : 3,
+      "name" : "Galvanized Shot",
+      "notModelled" : [
+         "Second effect is +40% Direct Damage per status type on the target (additive with damage mods, like Condition Overload); per stack, total = value x stacks x statuses. stat coPerStatus is the calculator's existing name."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Shot"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : "On Kill (20s)",
+      "conditional" : true,
+      "description" : "+80% Multishot On Kill: +30% Multishot for 20s. Stacks up to 5x.",
+      "effects" : [
+         {
+            "stat" : "ms",
+            "value" : 0.8
+         },
+         {
+            "condition" : "On Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 5,
+            "stackLabel" : "kills",
+            "stat" : "ms",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-galvanized-chamber",
+      "maxStacks" : 5,
+      "name" : "Galvanized Chamber",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Chamber"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "On Kill (20s)",
+      "conditional" : true,
+      "description" : "+110% Multishot On Kill: +30% Multishot for 20s. Stacks up to 4x.",
+      "effects" : [
+         {
+            "stat" : "ms",
+            "value" : 1.1
+         },
+         {
+            "condition" : "On Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "kills",
+            "stat" : "ms",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-galvanized-diffusion",
+      "maxStacks" : 4,
+      "name" : "Galvanized Diffusion",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Diffusion"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : "On Kill (20s)",
+      "conditional" : true,
+      "description" : "+110% Multishot On Kill: +30% Multishot for 20s. Stacks up to 4x.",
+      "effects" : [
+         {
+            "stat" : "ms",
+            "value" : 1.1
+         },
+         {
+            "condition" : "On Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "kills",
+            "stat" : "ms",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-galvanized-hell",
+      "maxStacks" : 4,
+      "name" : "Galvanized Hell",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Hell"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Kill (20s)",
+      "conditional" : true,
+      "description" : "+80% Status Damage On Melee Kill: +30% Status Chance for 20s. Stacks up to 4x.",
+      "effects" : [
+         {
+            "stat" : "statusDamage",
+            "value" : 0.8
+         },
+         {
+            "condition" : "On Melee Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "kills",
+            "stat" : "sc",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-galvanized-elementalist",
+      "maxStacks" : 4,
+      "name" : "Galvanized Elementalist",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Elementalist"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Kill (20s)",
+      "conditional" : true,
+      "description" : "+50% Heavy Attack Efficiency On Melee Kill: +20 Initial Combo for 20s. Stacks up to 4x.",
+      "effects" : [
+         {
+            "stat" : "heavyEfficiency",
+            "value" : 0.5
+         },
+         {
+            "condition" : "On Melee Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "kills",
+            "stat" : "initialCombo",
+            "value" : 20
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-galvanized-reflex",
+      "maxStacks" : 4,
+      "name" : "Galvanized Reflex",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Reflex"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Kill (20s)",
+      "conditional" : true,
+      "description" : "+110% Critical Chance (x2 for Heavy Attacks) On Melee Kill: +30% Critical Damage for 20s. Stacks up to 4x.",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 1.1
+         },
+         {
+            "condition" : "On Melee Kill (20s)",
+            "conditional" : true,
+            "maxStacks" : 4,
+            "stackLabel" : "kills",
+            "stat" : "cd",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-galvanized-steel",
+      "maxStacks" : 4,
+      "name" : "Galvanized Steel",
+      "notModelled" : [
+         "Crit chance is x2 for Heavy Attacks."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Steel"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "On Weak Point Hit, while aiming (12s); On Weak Point Kill, while aiming (12s)",
+      "conditional" : true,
+      "description" : "On Weak Point Hit: +120% Critical Chance when Aiming for 12s On Weak Point Kill: +40% Critical Chance when Aiming for 12s. Stacks up to 5x.",
+      "effects" : [
+         {
+            "condition" : "On Weak Point Hit, while aiming (12s)",
+            "conditional" : true,
+            "stat" : "cc",
+            "value" : 1.2
+         },
+         {
+            "condition" : "On Weak Point Kill, while aiming (12s)",
+            "conditional" : true,
+            "maxStacks" : 5,
+            "stackLabel" : "weak point kills",
+            "stat" : "cc",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-galvanized-crosshairs",
+      "maxStacks" : 5,
+      "name" : "Galvanized Crosshairs",
+      "notModelled" : [
+         "Wiki (Argon Scope page, same trigger family): the buff is general crit chance after a weak point hit, not weak-point-only crit chance."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "weak point kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Crosshairs"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : "On Weak Point Hit, while aiming (12s); On Weak Point Kill, while aiming (12s)",
+      "conditional" : true,
+      "description" : "On Weak Point Hit: +120% Critical Chance when Aiming for 12s On Weak Point Kill: +40% Critical Chance when Aiming for 12s. Stacks up to 5x.",
+      "effects" : [
+         {
+            "condition" : "On Weak Point Hit, while aiming (12s)",
+            "conditional" : true,
+            "stat" : "cc",
+            "value" : 1.2
+         },
+         {
+            "condition" : "On Weak Point Kill, while aiming (12s)",
+            "conditional" : true,
+            "maxStacks" : 5,
+            "stackLabel" : "weak point kills",
+            "stat" : "cc",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-galvanized-scope",
+      "maxStacks" : 5,
+      "name" : "Galvanized Scope",
+      "notModelled" : [
+         "Wiki (Argon Scope page, same trigger family): the buff is general crit chance after a weak point hit, not weak-point-only crit chance."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "weak point kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Scope"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+30% Projectile Speed and +30% Beam Range On Kill: +30% Projectile Speed and +30% Beam Range for 10s. Stacks up to 2x.",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "projSpeed",
+            "value" : 0.3
+         },
+         {
+            "condKey" : "kill",
+            "condition" : "On Kill (10s)",
+            "conditional" : true,
+            "maxStacks" : 2,
+            "stackLabel" : "kills",
+            "stat" : "projSpeed",
+            "value" : 0.3
+         },
+         {
+            "conditional" : false,
+            "stat" : "beamRangePct",
+            "value" : 0.3
+         },
+         {
+            "condKey" : "kill",
+            "condition" : "On Kill (10s)",
+            "conditional" : true,
+            "maxStacks" : 2,
+            "stackLabel" : "kills",
+            "stat" : "beamRangePct",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-galvanized-acceleration",
+      "maxStacks" : null,
+      "name" : "Galvanized Acceleration",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Galvanized_Acceleration"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Tennokai attacks",
+      "conditional" : true,
+      "description" : "Enables Tennokai. Increases Tennokai damage by 60%.",
+      "effects" : [
+         {
+            "condition" : "On Tennokai attacks",
+            "conditional" : true,
+            "stat" : "base",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-master-s-edge",
+      "maxStacks" : null,
+      "name" : "Master's Edge",
+      "notModelled" : [
+         "Enables Tennokai. Wiki: additive to Pressure Point etc."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Master's_Edge"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Tennokai attacks",
+      "conditional" : true,
+      "description" : "Enables Tennokai. Increases status chance by +100% on Tennokai attacks.",
+      "effects" : [
+         {
+            "condition" : "On Tennokai attacks",
+            "conditional" : true,
+            "stat" : "sc",
+            "value" : 1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-condition-s-perfection",
+      "maxStacks" : null,
+      "name" : "Condition's Perfection",
+      "notModelled" : [
+         "Enables Tennokai."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Condition's_Perfection"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Tennokai attacks",
+      "conditional" : true,
+      "description" : "Enables Tennokai. Increases opportunity chance by 50% and critical damage by 32% for Tennokai attacks.",
+      "effects" : [
+         {
+            "condition" : "On Tennokai attacks",
+            "conditional" : true,
+            "stat" : "cd",
+            "value" : 0.32
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-dreamer-s-wrath",
+      "maxStacks" : null,
+      "name" : "Dreamer's Wrath",
+      "notModelled" : [
+         "Enables Tennokai; +50% opportunity chance not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Dreamer's_Wrath"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "After a Tennokai kill (chained opportunity)",
+      "conditional" : true,
+      "description" : "Enables Tennokai. Tennokai kills grant an additional 4s Tennokai opportunity and increase Tennokai damage by 120%. CURSE: Suffer 100 Heat Damage/s for 6s. +1 'Truth'",
+      "effects" : [
+         {
+            "condition" : "After a Tennokai kill (chained opportunity)",
+            "conditional" : true,
+            "stat" : "base",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-truth-s-flame",
+      "maxStacks" : null,
+      "name" : "Truth's Flame",
+      "notModelled" : [
+         "Enables Tennokai. Wiki: damage bonus is only active after the first kill and is additive with Pressure Point. Curse (100 Heat damage/s for 6s to self and combo reset on a failed opportunity) not modelled. +1 Truth radial effect not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Truth's_Flame"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-internal-bleeding",
+      "maxStacks" : null,
+      "name" : "Internal Bleeding",
+      "notModelled" : [
+         "Each Impact status proc has a 35% chance (x2 = 70% when the weapon's fire rate is below 2.5, exactly 2.5 does not count) to also produce a Slash status proc. Not a forcedProc per hit: it needs an Impact proc first, so effective chance = Impact proc rate x 35%/70%. Cannot produce multiple Slash procs in one damage instance alongside other forced procs (Hunter Munitions, innate). The calculator needs a dedicated 'impact-to-Slash' stat; SCHEMA.md has none."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Internal_Bleeding"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-hemorrhage",
+      "maxStacks" : null,
+      "name" : "Hemorrhage",
+      "notModelled" : [
+         "Each Impact status proc has a 35% chance (x2 = 70% when the weapon's fire rate is below 2.5, exactly 2.5 does not count) to also produce a Slash status proc. Not a forcedProc per hit: it needs an Impact proc first, so effective chance = Impact proc rate x 35%/70%. Cannot produce multiple Slash procs in one damage instance alongside other forced procs (Hunter Munitions, innate). The calculator needs a dedicated 'impact-to-Slash' stat; SCHEMA.md has none."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Hemorrhage"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Impact Status Effects have 35% chance to apply a Magnetic Status Effect (x2 when Fire Rate is below 2.5)",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-magnetic-welt",
+      "maxStacks" : null,
+      "name" : "Magnetic Welt",
+      "notModelled" : [
+         "Each Impact status proc has a 35% chance (x2 = 70% when the weapon's fire rate is below 2.5, exactly 2.5 does not count) to also produce a Magnetic status proc. Not a forcedProc per hit: it needs an Impact proc first, so effective chance = Impact proc rate x 35%/70%. Cannot produce multiple Magnetic procs in one damage instance alongside other forced procs (Hunter Munitions, innate). The calculator needs a dedicated 'impact-to-Magnetic' stat; SCHEMA.md has none."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Magnetic_Welt"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Enemies killed explode, dealing 600 Damage shortly after death.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "mod-primary-combustion-beam",
+      "maxStacks" : null,
+      "name" : "Combustion Beam",
+      "notModelled" : [
+         "Enemies killed by a primary continuous weapon explode after ~death for 600 Blast damage in 18m (0% status chance, 100% falloff). Only faction bonuses, extra-hit abilities and vulnerability scale it, not weapon mods. Flat extra damage instance on kill."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Combustion_Beam"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts 200% of Energy used to up to 200 Bonus Damage on next Melee Attack.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-energy-channel",
+      "maxStacks" : null,
+      "name" : "Energy Channel",
+      "notModelled" : [
+         "Converts spent ability energy into up to +200 flat bonus damage on the next melee hit (one target, one hit), added after the crit multiplier; not amplified by damage mods."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Energy_Channel"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Per melee hit dealing Impact damage",
+      "conditional" : true,
+      "description" : "Impact Damage reduces enemy Armor by 6.",
+      "effects" : [
+         {
+            "condition" : "Per melee hit dealing Impact damage",
+            "conditional" : true,
+            "stat" : "armorStripFlat",
+            "value" : 6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-shattering-impact",
+      "maxStacks" : null,
+      "name" : "Shattering Impact",
+      "notModelled" : [
+         "Permanent base armor reduction of 6 per hit (at max rank) that deals Impact damage, not a status. Applied before percentage strips. target is the enemy."
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shattering_Impact"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Kill: Refresh Double Jump up to 6x while Airborne.",
+      "effects" : [],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-aerial-ace",
+      "maxStacks" : null,
+      "name" : "Aerial Ace",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: On Kill: Refresh Double Jump up to 6x while Airborne."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Aerial_Ace"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-50% Zoom while Aim Gliding",
+      "effects" : [],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "mod-primary-aero-periphery",
+      "maxStacks" : null,
+      "name" : "Aero Periphery",
+      "notModelled" : [
+         "Zoom only; no damage effect. Wiki/Description: -50% Zoom while Aim Gliding"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Aero_Periphery"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Ammo Maximum",
+      "effects" : [],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-ammo-chain",
+      "maxStacks" : null,
+      "name" : "Ammo Chain",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +100% Ammo Maximum"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Ammo_Chain"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Ammo Maximum",
+      "effects" : [],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-ammo-drum",
+      "maxStacks" : null,
+      "name" : "Ammo Drum",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +90% Ammo Maximum"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Ammo_Drum"
+   },
+   {
+      "appliesTo" : [
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Bow",
+      "helminth" : false,
+      "id" : "mod-bow-arrow-mutation",
+      "maxStacks" : null,
+      "name" : "Arrow Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 50% of Ammo Pick Up."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arrow_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Fatal strikes against an enemy also perform a Codex Scan. Scans require an equipped Codex Scanner and an available charge.",
+      "effects" : [],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-astral-autopsy",
+      "maxStacks" : null,
+      "name" : "Astral Autopsy",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: Fatal strikes against an enemy also perform a Codex Scan. Scans require an equipped Codex Scanner and an available charge."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Astral_Autopsy"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20% Range",
+      "effects" : [],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-ballista-measure",
+      "maxStacks" : null,
+      "name" : "Ballista Measure",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +20% Range"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Ballista_Measure"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+30% Chance to Explode (Use with Caution)",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-cannonade",
+      "maxStacks" : null,
+      "name" : "Cannonade",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +30% Chance to Explode (Use with Caution)"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Cannonade"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% chance to reduce the Stagger effect from self-imposed Radial Attacks",
+      "effects" : [],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-cautious-shot",
+      "maxStacks" : null,
+      "name" : "Cautious Shot",
+      "notModelled" : [
+         "No damage effect (utility). Wiki/Description: +100% chance to reduce the Stagger effect from self-imposed Radial Attacks"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Cautious_Shot"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-60% Weapon Recoil",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.6
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-counterbalance",
+      "maxStacks" : null,
+      "name" : "Counterbalance",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Counterbalance"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Enables Tennokai. Opportunities occur every 4 melee hits instead of at random.",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-discipline-s-merit",
+      "maxStacks" : null,
+      "name" : "Discipline's Merit",
+      "notModelled" : [
+         "Tennokai utility only. Wiki/Description: Enables Tennokai. Opportunities occur every 4 melee hits instead of at random."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Discipline's_Merit"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Heavy Attack Hit: +60% Movement Speed for 15s",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-dispatch-overdrive",
+      "maxStacks" : null,
+      "name" : "Dispatch Overdrive",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: On Heavy Attack Hit: +60% Movement Speed for 15s"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Dispatch_Overdrive"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+40% Zoom",
+      "effects" : [],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-eagle-eye",
+      "maxStacks" : null,
+      "name" : "Eagle Eye",
+      "notModelled" : [
+         "Zoom only; no damage effect. Wiki/Description: +40% Zoom"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Eagle_Eye"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20% Additional Combo Count Chance on Lifted enemies",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-enduring-strike",
+      "maxStacks" : null,
+      "name" : "Enduring Strike",
+      "notModelled" : [
+         "Combo gain utility; not a damage stat. Wiki/Description: +20% Additional Combo Count Chance on Lifted enemies"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Enduring_Strike"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100 Attraction Range (In Space) +3 Melee Range",
+      "effects" : [],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-extend",
+      "maxStacks" : null,
+      "name" : "Extend",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +100 Attraction Range (In Space) +3 Melee Range"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Extend"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+40% Projectile Speed",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "projSpeed",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-fatal-acceleration",
+      "maxStacks" : null,
+      "name" : "Fatal Acceleration",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Fatal_Acceleration"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Improves the Blast Radius of weapons with Radial Attacks. +24% Blast Range",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "blastRadius",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-firestorm",
+      "maxStacks" : null,
+      "name" : "Firestorm",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Firestorm"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+10% Ammo Maximum",
+      "effects" : [],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-flawed-ammo-drum",
+      "maxStacks" : null,
+      "name" : "Flawed Ammo Drum",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +10% Ammo Maximum"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Ammo_Drum"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+48% chance to open enemies to Finisher Attacks after Warframe blocks Melee",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-flawed-parry",
+      "maxStacks" : null,
+      "name" : "Flawed Parry",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: +48% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Parry"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+12% Ammo Maximum",
+      "effects" : [],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-flawed-shell-compression",
+      "maxStacks" : null,
+      "name" : "Flawed Shell Compression",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +12% Ammo Maximum"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Shell_Compression"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+40% Ammo Maximum",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-flawed-trick-mag",
+      "maxStacks" : null,
+      "name" : "Flawed Trick Mag",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +40% Ammo Maximum"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Trick_Mag"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+120% Projectile Speed",
+      "effects" : [],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-flawed-whirlwind",
+      "maxStacks" : null,
+      "name" : "Flawed Whirlwind",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +120% Projectile Speed"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flawed_Whirlwind"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20 Parry Angle",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-focused-defense",
+      "maxStacks" : null,
+      "name" : "Focused Defense",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: +20 Parry Angle"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Focused_Defense"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Improves the Blast Radius of weapons with Radial Attacks. +24% Blast Range",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "blastRadius",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-fulmination",
+      "maxStacks" : null,
+      "name" : "Fulmination",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Fulmination"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Blocking taunts enemies within 15 meters to target you instead of allies. +30% Combo Count Chance while Blocking",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-guardian-derision",
+      "maxStacks" : null,
+      "name" : "Guardian Derision",
+      "notModelled" : [
+         "Combo gain utility; not a damage stat. Wiki/Description: Blocking taunts enemies within 15 meters to target you instead of allies. +30% Combo Count Chance while Blocking"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Guardian_Derision"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Hit: +30% Accuracy when Aiming for 9s",
+      "effects" : [
+         {
+            "condKey" : "aim",
+            "condition" : "On Hit, when Aiming (9s)",
+            "conditional" : true,
+            "stat" : "accuracy",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Assault Rifle",
+      "helminth" : false,
+      "id" : "mod-assault-rifle-guided-ordnance",
+      "maxStacks" : null,
+      "name" : "Guided Ordnance",
+      "notModelled" : [
+         "The 9 s window after a hit is not tracked: the bonus is on whenever the Aiming toggle is on."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Guided_Ordnance"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+80% Zoom",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-hawk-eye",
+      "maxStacks" : null,
+      "name" : "Hawk Eye",
+      "notModelled" : [
+         "Zoom only; no damage effect. Wiki/Description: +80% Zoom"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Hawk_Eye"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Restores 11 Health per Status Type affecting the target",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-healing-return",
+      "maxStacks" : null,
+      "name" : "Healing Return",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: Restores 11 Health per Status Type affecting the target"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Healing_Return"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Reduces the chance an enemy will hear gunfire by 100%.",
+      "effects" : [],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-hush",
+      "maxStacks" : null,
+      "name" : "Hush",
+      "notModelled" : [
+         "Stealth utility (noise) only; no damage effect. Wiki/Description: Reduces the chance an enemy will hear gunfire by 100%."
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Hush"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+40% Projectile Speed",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "projSpeed",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-lethal-momentum",
+      "maxStacks" : null,
+      "name" : "Lethal Momentum",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Lethal_Momentum"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20% Life Steal on Heavy Attack",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-life-strike",
+      "maxStacks" : null,
+      "name" : "Life Strike",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: +20% Life Steal on Heavy Attack"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Life_Strike"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Increase range of aerial melee attacks by +2m.",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-motus-impact",
+      "maxStacks" : null,
+      "name" : "Motus Impact",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: Increase range of aerial melee attacks by +2m."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Motus_Impact"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Hit: +30% Accuracy when Aiming for 9s",
+      "effects" : [
+         {
+            "condKey" : "aim",
+            "condition" : "On Hit, when Aiming (9s)",
+            "conditional" : true,
+            "stat" : "accuracy",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-narrow-barrel",
+      "maxStacks" : null,
+      "name" : "Narrow Barrel",
+      "notModelled" : [
+         "The 9 s window after a hit is not tracked: the bonus is on whenever the Aiming toggle is on."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Narrow_Barrel"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Enables Tennokai. Increases opportunity window to 4.0s and melee range by 3m for Tennokai attacks.",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-opportunity-s-reach",
+      "maxStacks" : null,
+      "name" : "Opportunity's Reach",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: Enables Tennokai. Increases opportunity window to 4.0s and melee range by 3m for Tennokai attacks."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Opportunity's_Reach"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+96% chance to open enemies to Finisher Attacks after Warframe blocks Melee",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-parry",
+      "maxStacks" : null,
+      "name" : "Parry",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: +96% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Parry"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Primary ammo pickups to 50% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-pistol-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Pistol Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Primary ammo pickups to 50% of Ammo Pick Up."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pistol_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+165% Ammo Maximum",
+      "effects" : [],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-primed-ammo-chain",
+      "maxStacks" : null,
+      "name" : "Primed Ammo Chain",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +165% Ammo Maximum"
+      ],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Ammo_Chain"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-85% Weapon Recoil",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.85
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-primed-counterbalance",
+      "maxStacks" : null,
+      "name" : "Primed Counterbalance",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Counterbalance"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Improves the Blast Radius of weapons with Radial Attacks. +44% Blast Range",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "blastRadius",
+            "value" : 0.44
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-primed-firestorm",
+      "maxStacks" : null,
+      "name" : "Primed Firestorm",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Firestorm"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Improves the Blast Radius of weapons with Radial Attacks. +44% Blast Range",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "blastRadius",
+            "value" : 0.44
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-primed-fulmination",
+      "maxStacks" : null,
+      "name" : "Primed Fulmination",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Fulmination"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Primary ammo pickups to 92% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-primed-pistol-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Primed Pistol Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Primary ammo pickups to 92% of Ammo Pick Up."
+      ],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Pistol_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+3 Range",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-primed-reach",
+      "maxStacks" : null,
+      "name" : "Primed Reach",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +3 Range"
+      ],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Reach"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 92% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Assault Rifle",
+      "helminth" : false,
+      "id" : "mod-assault-rifle-primed-rifle-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Primed Rifle Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 92% of Ammo Pick Up."
+      ],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Rifle_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 92% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-primed-shotgun-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Primed Shotgun Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 92% of Ammo Pick Up."
+      ],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Shotgun_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "sniper"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 92% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Sniper",
+      "helminth" : false,
+      "id" : "mod-sniper-primed-sniper-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Primed Sniper Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 92% of Ammo Pick Up."
+      ],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Sniper_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-85% Weapon Recoil",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.85
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-primed-stabilizer",
+      "maxStacks" : null,
+      "name" : "Primed Stabilizer",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Stabilizer"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-85% Weapon Recoil",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.85
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-primed-steady-hands",
+      "maxStacks" : null,
+      "name" : "Primed Steady Hands",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Steady_Hands"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-4 Bounce",
+      "effects" : [],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-quick-return",
+      "maxStacks" : null,
+      "name" : "Quick Return",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: -4 Bounce"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Quick_Return"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+1.5 Range",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-reach",
+      "maxStacks" : null,
+      "name" : "Reach",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +1.5 Range"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Reach"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+4 Bounce",
+      "effects" : [],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-rebound",
+      "maxStacks" : null,
+      "name" : "Rebound",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +4 Bounce"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Rebound"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% chance to increase Melee Combo Counter when Slash Status deals damage.",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-relentless-combination",
+      "maxStacks" : null,
+      "name" : "Relentless Combination",
+      "notModelled" : [
+         "Combo gain utility; not a damage stat. Wiki/Description: +100% chance to increase Melee Combo Counter when Slash Status deals damage."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Relentless_Combination"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Chance to Resist Staggers/Knockdowns when Aiming +50% Accuracy when Aiming",
+      "effects" : [
+         {
+            "condKey" : "aim",
+            "condition" : "when Aiming",
+            "conditional" : true,
+            "stat" : "accuracy",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-resolute-focus",
+      "maxStacks" : null,
+      "name" : "Resolute Focus",
+      "notModelled" : [
+         "Chance to resist staggers and knockdowns is not modelled."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Resolute_Focus"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Assault Rifle",
+      "helminth" : false,
+      "id" : "mod-assault-rifle-rifle-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Rifle Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 50% of Ammo Pick Up."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Rifle_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+8m Beam Range",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "beamRange",
+            "value" : 8
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-ruinous-extension",
+      "maxStacks" : null,
+      "name" : "Ruinous Extension",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Ruinous_Extension"
+   },
+   {
+      "appliesTo" : [
+         "sniper"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Weak Point Kill: +15 Energy",
+      "effects" : [],
+      "group" : "Sniper",
+      "helminth" : false,
+      "id" : "mod-sniper-sharpshooter",
+      "maxStacks" : null,
+      "name" : "Sharpshooter",
+      "notModelled" : [
+         "Defensive / movement / utility effect; no damage effect. Wiki/Description: On Weak Point Kill: +15 Energy"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sharpshooter"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Ammo Maximum",
+      "effects" : [],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-shell-compression",
+      "maxStacks" : null,
+      "name" : "Shell Compression",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +90% Ammo Maximum"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shell_Compression"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Cold Status Effect: 100% chance to spread that status to other enemies within 6m.",
+      "effects" : [],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "mod-primary-shivering-contagion",
+      "maxStacks" : null,
+      "name" : "Shivering Contagion",
+      "notModelled" : [
+         "No damage effect (utility). Wiki/Description: On Cold Status Effect: 100% chance to spread that status to other enemies within 6m."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shivering_Contagion"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-shotgun-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Shotgun Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 50% of Ammo Pick Up."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shotgun_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Reduces the chance an enemy will hear gunfire by 100%.",
+      "effects" : [],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-silent-battery",
+      "maxStacks" : null,
+      "name" : "Silent Battery",
+      "notModelled" : [
+         "Stealth utility (noise) only; no damage effect. Wiki/Description: Reduces the chance an enemy will hear gunfire by 100%."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Silent_Battery"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+12m Beam Range",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "beamRange",
+            "value" : 12
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "mod-primary-sinister-reach",
+      "maxStacks" : null,
+      "name" : "Sinister Reach",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sinister_Reach"
+   },
+   {
+      "appliesTo" : [
+         "sniper"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Sniper",
+      "helminth" : false,
+      "id" : "mod-sniper-sniper-ammo-mutation",
+      "maxStacks" : null,
+      "name" : "Sniper Ammo Mutation",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 50% of Ammo Pick Up."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sniper_Ammo_Mutation"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Status Effect: +1 Range for 24s. Stacks up to 2 times.",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-spring-loaded-blade",
+      "maxStacks" : null,
+      "name" : "Spring-Loaded Blade",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: On Status Effect: +1 Range for 24s. Stacks up to 2 times."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Spring-Loaded_Blade"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-60% Weapon Recoil",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.6
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-stabilizer",
+      "maxStacks" : null,
+      "name" : "Stabilizer",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Stabilizer"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-60% Weapon Recoil",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-steady-hands",
+      "maxStacks" : null,
+      "name" : "Steady Hands",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Steady_Hands"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Reduces the chance an enemy will hear gunfire by 100%.",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-suppress",
+      "maxStacks" : null,
+      "name" : "Suppress",
+      "notModelled" : [
+         "Stealth utility (noise) only; no damage effect. Wiki/Description: Reduces the chance an enemy will hear gunfire by 100%."
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Suppress"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Hit: +30% Accuracy when Aiming for 9s",
+      "effects" : [
+         {
+            "condKey" : "aim",
+            "condition" : "On Hit, when Aiming (9s)",
+            "conditional" : true,
+            "stat" : "accuracy",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-targeting-subsystem",
+      "maxStacks" : null,
+      "name" : "Targeting Subsystem",
+      "notModelled" : [
+         "The 9 s window after a hit is not tracked: the bonus is on whenever the Aiming toggle is on."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Targeting_Subsystem"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Slam Attacks in the Marked Zone pull all enemies within 20m.",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-tek-gravity",
+      "maxStacks" : null,
+      "name" : "Tek Gravity",
+      "notModelled" : [
+         "No damage effect (utility). Wiki/Description: Slam Attacks in the Marked Zone pull all enemies within 20m."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Tek_Gravity"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "sniper",
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Projectile Speed",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "projSpeed",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-terminal-velocity",
+      "maxStacks" : null,
+      "name" : "Terminal Velocity",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Terminal_Velocity"
+   },
+   {
+      "appliesTo" : [
+         "bow"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+30% Chance to Explode (Use with Caution)",
+      "effects" : [],
+      "group" : "Bow",
+      "helminth" : false,
+      "id" : "mod-bow-thunderbolt",
+      "maxStacks" : null,
+      "name" : "Thunderbolt",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +30% Chance to Explode (Use with Caution)"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Thunderbolt"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Ammo Maximum",
+      "effects" : [],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-trick-mag",
+      "maxStacks" : null,
+      "name" : "Trick Mag",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: +90% Ammo Maximum"
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Trick_Mag"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Converts Secondary ammo pickups to 30% of Ammo Pick Up.",
+      "effects" : [],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "mod-primary-vigilante-supplies",
+      "maxStacks" : null,
+      "name" : "Vigilante Supplies",
+      "notModelled" : [
+         "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 30% of Ammo Pick Up."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Vigilante_Supplies"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-4 Bounce +3 Blast Radius +100% Chance to explode on Bounce (Disables Punch Through)",
+      "effects" : [],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-volatile-quick-return",
+      "maxStacks" : null,
+      "name" : "Volatile Quick Return",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: -4 Bounce +3 Blast Radius +100% Chance to explode on Bounce (Disables Punch Through)"
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Volatile_Quick_Return"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Chance to explode on Bounce (Disables Punch Through)",
+      "effects" : [],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-volatile-rebound",
+      "maxStacks" : null,
+      "name" : "Volatile Rebound",
+      "notModelled" : [
+         "Range / projectile speed / bounce / explosion-chance utility; no damage-stat effect. Wiki/Description: +100% Chance to explode on Bounce (Disables Punch Through)"
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Volatile_Rebound"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+180% Projectile Speed",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "projSpeed",
+            "value" : 1.8
+         }
+      ],
+      "group" : "Thrown Melee",
+      "helminth" : false,
+      "id" : "mod-thrown-melee-whirlwind",
+      "maxStacks" : null,
+      "name" : "Whirlwind",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Whirlwind"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Enemies explode on death, dealing 450 Corrosive Damage (+45% Enemy Max Health) in a 10m radius.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Sobek (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-sobek-shotgun-acid-shells",
+      "maxStacks" : null,
+      "name" : "Acid Shells",
+      "notModelled" : [
+         "Enemies explode on death: 450 Corrosive (+45% enemy max health) in 10m, max rank. Recursive explode-on-death chains were nerfed in 44.1.3. Flat/health-scaled extra damage instance, not a fraction of weapon damage."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Acid_Shells"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+3 Punch Through Damage from Daggers reduces Armor by 6. Enemies are revealed by Punch Through.",
+      "effects" : [],
+      "group" : "Argonak (Rifle)",
+      "helminth" : false,
+      "id" : "mod-argonak-rifle-amalgam-argonak-metal-auger",
+      "maxStacks" : null,
+      "name" : "Amalgam Argonak Metal Auger",
+      "notModelled" : [
+         "+3 Punch Through; Dagger damage reduces armor by 6 (info only)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amalgam_Argonak_Metal_Auger"
+   },
+   {
+      "appliesTo" : [
+         "bow",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+75% to Headshot Multiplier +3% Life Steal on Nikanas 60% chance to pickup used arrows.",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Daikyu (Bow)",
+      "helminth" : false,
+      "id" : "mod-daikyu-bow-amalgam-daikyu-target-acquired",
+      "maxStacks" : null,
+      "name" : "Amalgam Daikyu Target Acquired",
+      "notModelled" : [
+         "Also +3% life steal on Nikanas, 60% chance to pick up arrows. Additive with Target Acquired-style headshot bonuses."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amalgam_Daikyu_Target_Acquired"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+15s Combo Duration +45% Fire Rate for Secondary Weapons Melee kills Blast and stagger enemies in 15m",
+      "effects" : [
+         {
+            "stat" : "comboDuration",
+            "value" : 15
+         },
+         {
+            "appliesTo" : [
+               "secondary"
+            ],
+            "stat" : "fr",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Furax (Fist)",
+      "helminth" : false,
+      "id" : "mod-furax-fist-amalgam-furax-body-count",
+      "maxStacks" : null,
+      "name" : "Amalgam Furax Body Count",
+      "notModelled" : [
+         "+45% fire rate applies to the equipped Secondary weapon (not the Furax). Melee kills Blast and stagger in 15m (not modelled)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amalgam_Furax_Body_Count"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+45% Magazine Capacity +100% Combo Count Chance while Blocking with a Shield",
+      "effects" : [
+         {
+            "stat" : "mag",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Javlok (Speargun)",
+      "helminth" : false,
+      "id" : "mod-javlok-speargun-amalgam-javlok-magazine-warp",
+      "maxStacks" : null,
+      "name" : "Amalgam Javlok Magazine Warp",
+      "notModelled" : [
+         "+100% combo count chance while blocking with a shield: no damage effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amalgam_Javlok_Magazine_Warp"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+187% Critical Chance (x2 for Heavy Attacks) +20% Reload Speed on Shotguns +100% Gore Chance",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 1.87
+         },
+         {
+            "appliesTo" : [
+               "shotgun"
+            ],
+            "stat" : "reload",
+            "value" : 0.2
+         }
+      ],
+      "group" : "Ripkas (Claws)",
+      "helminth" : false,
+      "id" : "mod-ripkas-claws-amalgam-ripkas-true-steel",
+      "maxStacks" : null,
+      "name" : "Amalgam Ripkas True Steel",
+      "notModelled" : [
+         "Crit chance is x2 for Heavy Attacks. +20% reload speed applies to equipped Shotguns. +100% Gore chance not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amalgam_Ripkas_True_Steel"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Heavy Attack at 8x combo",
+      "conditional" : true,
+      "description" : "When Combo Multiplier reaches 8x, Heavy attacks apply a random Status Effect to enemies hit. +330% Melee Damage",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3.3
+         },
+         {
+            "condition" : "Heavy Attack at 8x combo",
+            "conditional" : true,
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Amanata (Polearm)",
+      "helminth" : false,
+      "id" : "mod-amanata-polearm-amanata-pressure",
+      "maxStacks" : null,
+      "name" : "Amanata Pressure",
+      "notModelled" : [
+         "Heavy attacks at 8x combo apply one random status effect per enemy hit (no Void/Tau). Cannot be equipped with Pressure Point, Primed Pressure Point or Sacrificial Pressure."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amanata_Pressure"
+   },
+   {
+      "appliesTo" : [
+         "sniper",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "-50% Zoom",
+      "effects" : [],
+      "group" : "Rubico (Sniper Rifle)",
+      "helminth" : false,
+      "id" : "mod-rubico-sniper-rifle-ambush-optics",
+      "maxStacks" : null,
+      "name" : "Ambush Optics",
+      "notModelled" : [
+         "Zoom only."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Ambush_Optics"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Blocking absorbs 50% of incoming damage, stored as Extra Damage for the next charge attack. +1 'Truth'",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Silva & Aegis (Sword and Shield)",
+      "helminth" : false,
+      "id" : "mod-silva-aegis-sword-and-shield-avenging-truth",
+      "maxStacks" : null,
+      "name" : "Avenging Truth",
+      "notModelled" : [
+         "Blocking absorbs 50% of incoming damage, stored as extra damage for the next charge attack (amount not given by wiki description); +1 Truth radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Avenging_Truth"
+   },
+   {
+      "appliesTo" : [
+         "bow",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Restore 300 Health for every 3 Status effects. +90% Status Chance",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.9
+         }
+      ],
+      "group" : "Paris Prime (Bow)",
+      "helminth" : false,
+      "id" : "mod-paris-prime-bow-bhisaj-bal",
+      "maxStacks" : null,
+      "name" : "Bhisaj-Bal",
+      "notModelled" : [
+         "Healing: restore 300 health every 3 status effects."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Bhisaj-Bal"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Melee Damage +1 'Truth'",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1
+         }
+      ],
+      "group" : "Jaw Sword (Sword)",
+      "helminth" : false,
+      "id" : "mod-jaw-sword-sword-blade-of-truth",
+      "maxStacks" : null,
+      "name" : "Blade of Truth",
+      "notModelled" : [
+         "+1 Truth radial effect not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Blade_of_Truth"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Melee Damage +1 'Purity'",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1
+         }
+      ],
+      "group" : "Skana (Sword)",
+      "helminth" : false,
+      "id" : "mod-skana-sword-bright-purity",
+      "maxStacks" : null,
+      "name" : "Bright Purity",
+      "notModelled" : [
+         "+1 Purity radial effect not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Bright_Purity"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Headshot: 40% chance for Infinite Ammo for 2s",
+      "effects" : [],
+      "group" : "Grakata (Rifle)",
+      "helminth" : false,
+      "id" : "mod-grakata-rifle-brain-storm",
+      "maxStacks" : null,
+      "name" : "Brain Storm",
+      "notModelled" : [
+         "Infinite ammo chance on headshot; no damage effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Brain_Storm"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Target afflicted with Heat status",
+      "conditional" : true,
+      "description" : "When Hate damages enemies inflicted with Heat Status, they become vulnerable to 120% more Status Damage.",
+      "effects" : [
+         {
+            "condition" : "Target afflicted with Heat status",
+            "conditional" : true,
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Hate (Scythe)",
+      "helminth" : false,
+      "id" : "mod-hate-scythe-burning-hate",
+      "maxStacks" : null,
+      "name" : "Burning Hate",
+      "notModelled" : [
+         "Heat-afflicted enemies damaged by Hate take +120% Status (DoT) Damage from all sources, persisting after the Heat proc ends; only for procs applied after the vulnerability, multiplicative with Melee Elementalist and faction damage, additive with Dante's Final Verse (wiki). Not the additive statusDamage bucket, so left as info."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Burning_Hate"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "The infested mass accumulates 200% of the damage that goes through it and deals it in 15m radius when it expires. Secondary fire will manually detonate an existing mass.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Mutalist Quanta (Rifle)",
+      "helminth" : false,
+      "id" : "mod-mutalist-quanta-rifle-bursting-mass",
+      "maxStacks" : null,
+      "name" : "Bursting Mass",
+      "notModelled" : [
+         "Infested mass accumulates 200% of the damage passing through it and releases it in a 15m radius when it expires or is detonated (secondary fire)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Bursting_Mass"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : "If 5 pellets are headshots (3s)",
+      "conditional" : true,
+      "description" : "If 5 pellets are headshots, increase reload speed by +120% for 3s.",
+      "effects" : [
+         {
+            "condition" : "If 5 pellets are headshots (3s)",
+            "conditional" : true,
+            "stat" : "reload",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Tigris (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-tigris-shotgun-combat-reload",
+      "maxStacks" : null,
+      "name" : "Combat Reload",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Combat_Reload"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : "Per headshot in burst-fire mode",
+      "conditional" : true,
+      "description" : "Burst Fire Only: Headshots increase Critical Chance by 10% up to 500%. Missing with all shots in a burst removes up to 100% of this bonus Critical Chance.",
+      "effects" : [
+         {
+            "condition" : "Per headshot in burst-fire mode",
+            "conditional" : true,
+            "maxStacks" : 50,
+            "stackLabel" : "headshots",
+            "stat" : "cc",
+            "value" : 0.1
+         }
+      ],
+      "group" : "Tiberon (Rifle)",
+      "helminth" : false,
+      "id" : "mod-tiberon-rifle-critical-precision",
+      "maxStacks" : 50,
+      "name" : "Critical Precision",
+      "notModelled" : [
+         "Cap is 500% total (Lua description 'up to 500%'), i.e. 50 headshots at +10%. Missing every shot in a burst removes up to 100% of the bonus. Additive with Point Strike (wiki)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "headshots",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Critical_Precision"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+240% Viral",
+      "effects" : [
+         {
+            "stat" : "element:Viral",
+            "value" : 2.4
+         }
+      ],
+      "group" : "Akbronco Prime (Dual Shotguns)",
+      "helminth" : false,
+      "id" : "mod-akbronco-prime-dual-shotguns-damzav-vati",
+      "maxStacks" : null,
+      "name" : "Damzav-Vati",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Damzav-Vati"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "On Dodge: next 2 headshots",
+      "conditional" : true,
+      "description" : "On Dodge, gain 400% Headshot Critical Chance for your next 2 shots.",
+      "effects" : [
+         {
+            "condition" : "On Dodge: next 2 headshots",
+            "conditional" : true,
+            "stat" : "ccAbsHeadshot",
+            "value" : 4
+         }
+      ],
+      "group" : "Magnus (Pistol)",
+      "helminth" : false,
+      "id" : "mod-magnus-pistol-deadly-maneuvers",
+      "maxStacks" : null,
+      "name" : "Deadly Maneuvers",
+      "notModelled" : [
+         "Unsure of bucket: the wiki example (108.14% crit chance becomes 648.84% on headshot) shows the bonus is applied multiplicatively after other crit buffs, not additively, so ccAbsHeadshot is the closest SCHEMA stat."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Deadly_Maneuvers"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+200% Critical Chance +1 'Sequence'",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 2
+         }
+      ],
+      "group" : "Grinlok (Rifle)",
+      "helminth" : false,
+      "id" : "mod-grinlok-rifle-deadly-sequence",
+      "maxStacks" : null,
+      "name" : "Deadly Sequence",
+      "notModelled" : [
+         "+1 Sequence radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Deadly_Sequence"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Accuracy when Aiming",
+      "effects" : [
+         {
+            "condKey" : "aim",
+            "condition" : "when Aiming",
+            "conditional" : true,
+            "stat" : "accuracy",
+            "value" : 1
+         }
+      ],
+      "group" : "Supra (Rifle)",
+      "helminth" : false,
+      "id" : "mod-supra-rifle-directed-convergence",
+      "maxStacks" : null,
+      "name" : "Directed Convergence",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Directed_Convergence"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Secondary Fire mode has a 40% chance to disarm enemies. +1 'Purity'",
+      "effects" : [],
+      "group" : "Panthera (Rifle)",
+      "helminth" : false,
+      "id" : "mod-panthera-rifle-disarming-purity",
+      "maxStacks" : null,
+      "name" : "Disarming Purity",
+      "notModelled" : [
+         "Disarm chance and Purity radial effect; no damage effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Disarming_Purity"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Shots from less than 8m stun enemies and open them to finishers. +200% Status Chance",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 2
+         }
+      ],
+      "group" : "Bronco (Shotgun Sidearm)",
+      "helminth" : false,
+      "id" : "mod-bronco-shotgun-sidearm-dizzying-rounds",
+      "maxStacks" : null,
+      "name" : "Dizzying Rounds",
+      "notModelled" : [
+         "Shots from under 8m stun enemies and open them to finishers."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Dizzying_Rounds"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : "On Hit (2s per hit)",
+      "conditional" : true,
+      "description" : "ON HIT: 20% Bonus Damage on next Shot for 2s. Stacks up to 20x outside of Conclave.",
+      "effects" : [
+         {
+            "condition" : "On Hit (2s per hit)",
+            "conditional" : true,
+            "maxStacks" : 20,
+            "stackLabel" : "hits",
+            "stat" : "base",
+            "value" : 0.2
+         }
+      ],
+      "group" : "Latron (Rifle)",
+      "helminth" : false,
+      "id" : "mod-latron-rifle-double-tap",
+      "maxStacks" : 20,
+      "name" : "Double Tap",
+      "notModelled" : [
+         "Per wiki: +20% per stack at max rank, 20 stacks (+400%), 2s duration refreshed. In Conclave capped differently. Additive base damage (wiki Hornet Strike-style, 'Bonus Damage')."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "hits",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Double_Tap"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Only consume ammo when dealing damage. +150% Status Chance",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Convectrix (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-convectrix-shotgun-efficient-beams",
+      "maxStacks" : null,
+      "name" : "Efficient Beams",
+      "notModelled" : [
+         "Ammo only consumed when damage is dealt."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Efficient_Beams"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "While blocking, redirect 50% of damage taken by allies within 12m to yourself.",
+      "effects" : [],
+      "group" : "Ack & Brunt (Sword and Shield)",
+      "helminth" : false,
+      "id" : "mod-ack-brunt-sword-and-shield-electromagnetic-shielding",
+      "maxStacks" : null,
+      "name" : "Electromagnetic Shielding",
+      "notModelled" : [
+         "Defensive redirect only."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Electromagnetic_Shielding"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20 Final Status Chance +1 'Entropy'",
+      "effects" : [
+         {
+            "stat" : "scAbs",
+            "value" : 0.2
+         }
+      ],
+      "group" : "Supra (Rifle)",
+      "helminth" : false,
+      "id" : "mod-supra-rifle-entropy-burst",
+      "maxStacks" : null,
+      "name" : "Entropy Burst",
+      "notModelled" : [
+         "Unsure: '+20 Final Status Chance' interpreted as +20% flat added after mods. +1 Entropy radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Entropy_Burst"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Lethal ground attacks cause enemies to explode dealing +1,000 (+20% Enemy Max Health) Blast Damage in a 10m radius. +1 'Entropy'",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Obex (Sparring)",
+      "helminth" : false,
+      "id" : "mod-obex-sparring-entropy-detonation",
+      "maxStacks" : null,
+      "name" : "Entropy Detonation",
+      "notModelled" : [
+         "Lethal ground attacks cause a 1,000 (+20% enemy max health) Blast explosion in 10m. Extra damage instance; +1 Entropy."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Entropy_Detonation"
+   },
+   {
+      "appliesTo" : [
+         "thrown",
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+140% Projectile Speed +1 'Entropy'",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "projSpeed",
+            "value" : 1.4
+         }
+      ],
+      "group" : "Kestrel (Glaive)",
+      "helminth" : false,
+      "id" : "mod-kestrel-glaive-entropy-flight",
+      "maxStacks" : null,
+      "name" : "Entropy Flight",
+      "notModelled" : [
+         "Projectile speed + Entropy radial effect only."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Entropy_Flight"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20% Chance to Explode (Use with Caution) +1 'Entropy'",
+      "effects" : [],
+      "group" : "Bolto (Pistol)",
+      "helminth" : false,
+      "id" : "mod-bolto-pistol-entropy-spike",
+      "maxStacks" : null,
+      "name" : "Entropy Spike",
+      "notModelled" : [
+         "Chance to explode + Entropy radial effect only."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Entropy_Spike"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+200% Magazine Capacity +1 'Blight'",
+      "effects" : [
+         {
+            "stat" : "mag",
+            "value" : 2
+         }
+      ],
+      "group" : "Embolist (Pistol)",
+      "helminth" : false,
+      "id" : "mod-embolist-pistol-eroding-blight",
+      "maxStacks" : null,
+      "name" : "Eroding Blight",
+      "notModelled" : [
+         "+1 Blight radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Eroding_Blight"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : "After hitting an enemy with Alt Fire (15s)",
+      "conditional" : true,
+      "description" : "Pulling an enemy will give +300% Critical Chance for 15s.",
+      "effects" : [
+         {
+            "condition" : "After hitting an enemy with Alt Fire (15s)",
+            "conditional" : true,
+            "stat" : "cc",
+            "value" : 3
+         }
+      ],
+      "group" : "Harpak (Rifle)",
+      "helminth" : false,
+      "id" : "mod-harpak-rifle-exposing-harpoon",
+      "maxStacks" : null,
+      "name" : "Exposing Harpoon",
+      "notModelled" : [
+         "Additive with Point Strike (wiki)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exposing_Harpoon"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : "While the beam is fired",
+      "conditional" : true,
+      "description" : "Status Chance fluctuates between +150% and +250% over 5s while the beam is fired.",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 1.5
+         },
+         {
+            "condition" : "While the beam is fired",
+            "conditional" : true,
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Flux Rifle (Rifle)",
+      "helminth" : false,
+      "id" : "mod-flux-rifle-rifle-flux-overdrive",
+      "maxStacks" : null,
+      "name" : "Flux Overdrive",
+      "notModelled" : [
+         "Wiki: +150% status chance is always applied and additive with other status mods; an additional oscillating bonus between 0% and +100.8% (rank 5) is MULTIPLICATIVE to other status chance bonuses (average about +50%). The oscillation is not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flux_Overdrive"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "When Aiming: +80% Projectile Speed",
+      "effects" : [
+         {
+            "condKey" : "aim",
+            "condition" : "when Aiming",
+            "conditional" : true,
+            "stat" : "projSpeed",
+            "value" : 0.8
+         }
+      ],
+      "group" : "Tetra (Rifle)",
+      "helminth" : false,
+      "id" : "mod-tetra-rifle-focused-acceleration",
+      "maxStacks" : null,
+      "name" : "Focused Acceleration",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Focused_Acceleration"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Flak now bounces up to 4x and travels 60% faster.",
+      "effects" : [],
+      "group" : "Drakgoon (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-drakgoon-shotgun-fomorian-accelerant",
+      "maxStacks" : null,
+      "name" : "Fomorian Accelerant",
+      "notModelled" : [
+         "Flak bounce count / speed only."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Fomorian_Accelerant"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+80% Fire Rate +1 'Truth'",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.8
+         }
+      ],
+      "group" : "Burston Prime (Rifle)",
+      "helminth" : false,
+      "id" : "mod-burston-prime-rifle-gilded-truth",
+      "maxStacks" : null,
+      "name" : "Gilded Truth",
+      "notModelled" : [
+         "+1 Truth radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Gilded_Truth"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Status Chance +1 'Blight'",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 1
+         }
+      ],
+      "group" : "Dark Dagger (Dagger)",
+      "helminth" : false,
+      "id" : "mod-dark-dagger-dagger-gleaming-blight",
+      "maxStacks" : null,
+      "name" : "Gleaming Blight",
+      "notModelled" : [
+         "+1 Blight radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Gleaming_Blight"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : "On every hit until reload / holster",
+      "conditional" : true,
+      "description" : "Each hit increases Critical Chance by 1.2%. Resets upon reloading or holstering.",
+      "effects" : [
+         {
+            "condition" : "On every hit until reload / holster",
+            "conditional" : true,
+            "maxStacks" : 417,
+            "stackLabel" : "hits",
+            "stat" : "cc",
+            "value" : 0.012
+         }
+      ],
+      "group" : "Soma Prime (Rifle)",
+      "helminth" : false,
+      "id" : "mod-soma-prime-rifle-hata-satya",
+      "maxStacks" : 417,
+      "name" : "Hata-Satya",
+      "notModelled" : [
+         "Capped at +500% crit chance (417 hits at +1.2%, max rank). Multishot / punch-through hits count; Toxic Lash and Xata's Whisper count as one extra hit. Additive with Point Strike (wiki)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "hits",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Hata-Satya"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Alternate Fire applies a random Status Effect to enemies hit. +450% Damage",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 4.5
+         }
+      ],
+      "group" : "Higasa (Rifle)",
+      "helminth" : false,
+      "id" : "mod-higasa-rifle-higasa-serration",
+      "maxStacks" : null,
+      "name" : "Higasa Serration",
+      "notModelled" : [
+         "Alt fire applies a random status effect. Cannot be equipped with Serration / Amalgam Serration."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Higasa_Serration"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Against knocked down / prone enemies",
+      "conditional" : true,
+      "description" : "Increase Finisher Damage by 120% against prone enemies.",
+      "effects" : [
+         {
+            "condition" : "Against knocked down / prone enemies",
+            "conditional" : true,
+            "stat" : "finisherDamage",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Ripkas (Claws)",
+      "helminth" : false,
+      "id" : "mod-ripkas-claws-hunter-s-bonesaw",
+      "maxStacks" : null,
+      "name" : "Hunter's Bonesaw",
+      "notModelled" : [
+         "Wiki: ground finishers deal Finisher Damage, which does not proc status."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Hunter's_Bonesaw"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Melee Damage +1 'Justice'",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1
+         }
+      ],
+      "group" : "Dual Cleavers (Dual Swords)",
+      "helminth" : false,
+      "id" : "mod-dual-cleavers-dual-swords-justice-blades",
+      "maxStacks" : null,
+      "name" : "Justice Blades",
+      "notModelled" : [
+         "+1 Justice radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Justice_Blades"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Shots now bounce up to 6x and travel 30% further.",
+      "effects" : [],
+      "group" : "Tetra (Rifle)",
+      "helminth" : false,
+      "id" : "mod-tetra-rifle-kinetic-ricochet",
+      "maxStacks" : null,
+      "name" : "Kinetic Ricochet",
+      "notModelled" : [
+         "Bounces / range only."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Kinetic_Ricochet"
+   },
+   {
+      "appliesTo" : [
+         "sniper",
+         "primary"
+      ],
+      "condition" : "While aiming",
+      "conditional" : true,
+      "description" : "+60% Damage when Aiming +1 'Purity'",
+      "effects" : [
+         {
+            "condition" : "While aiming",
+            "conditional" : true,
+            "stat" : "mult",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Vulkar (Sniper Rifle)",
+      "helminth" : false,
+      "id" : "mod-vulkar-sniper-rifle-lasting-purity",
+      "maxStacks" : null,
+      "name" : "Lasting Purity",
+      "notModelled" : [
+         "Wiki: Dead Aim bonus is multiplicative with base damage, elemental and headshot bonuses, so mult. +1 Purity radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Lasting_Purity"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Sentinel will occasionally heal its owner, restoring 12% Health over 4s.",
+      "effects" : [],
+      "group" : "Robotic",
+      "helminth" : false,
+      "id" : "mod-robotic-medi-ray",
+      "maxStacks" : null,
+      "name" : "Medi-Ray",
+      "notModelled" : [
+         "Healing only."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Medi-Ray"
+   },
+   {
+      "appliesTo" : [
+         "sniper",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+105% Headshot Damage -45% Bodyshot Damage",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.05
+         }
+      ],
+      "group" : "Vulkar (Sniper Rifle)",
+      "helminth" : false,
+      "id" : "mod-vulkar-sniper-rifle-meticulous-aim",
+      "maxStacks" : null,
+      "name" : "Meticulous Aim",
+      "notModelled" : [
+         "Also -45% bodyshot damage (not modelled; applies to non-headshot hits). Wiki: additive with Vulkar's scope headshot bonus (70% + 105% = 175%) and then multiplicative with overall damage."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Meticulous_Aim"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Grenades leave a burning patch on impact. +30 Final Status Chance",
+      "effects" : [
+         {
+            "stat" : "scAbs",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Penta (Launcher)",
+      "helminth" : false,
+      "id" : "mod-penta-launcher-napalm-grenades",
+      "maxStacks" : null,
+      "name" : "Napalm Grenades",
+      "notModelled" : [
+         "Unsure: '+30 Final Status Chance' interpreted as +30% flat. Grenades leave a burning patch (not modelled)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Napalm_Grenades"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Each Miter blade has a +90% chance to immediately destroy a Nullifier field. +1 'Justice'",
+      "effects" : [],
+      "group" : "Miter (Rifle)",
+      "helminth" : false,
+      "id" : "mod-miter-rifle-neutralizing-justice",
+      "maxStacks" : null,
+      "name" : "Neutralizing Justice",
+      "notModelled" : [
+         "Nullifier-bubble utility and Justice radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Neutralizing_Justice"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Rockets disperse napalm, inflicting 30% damage over 6s across 90% of the explosion area.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Ogris (Launcher)",
+      "helminth" : false,
+      "id" : "mod-ogris-launcher-nightwatch-napalm",
+      "maxStacks" : null,
+      "name" : "Nightwatch Napalm",
+      "notModelled" : [
+         "Rockets disperse napalm dealing 30% damage over 6s across 90% of the explosion area. DoT extra damage."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Nightwatch_Napalm"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "On Weak Point hits with Primary Fire (5s)",
+      "conditional" : true,
+      "description" : "On Weak Point hits with Primary Fire: +60% Weak Point Damage for 5s. Stacks up to 10x.",
+      "effects" : [
+         {
+            "condition" : "On Weak Point hits with Primary Fire (5s)",
+            "conditional" : true,
+            "maxStacks" : 10,
+            "stackLabel" : "weak point hits",
+            "stat" : "weakPoint",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Athodai (Pistol)",
+      "helminth" : false,
+      "id" : "mod-athodai-pistol-pain-points",
+      "maxStacks" : 10,
+      "name" : "Pain Points",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "weak point hits",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pain_Points"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "primary"
+      ],
+      "condition" : "After a direct grenade hit (5s)",
+      "conditional" : true,
+      "description" : "Hitting an enemy directly with the grenade increases Reload Speed by 150% for 5s.",
+      "effects" : [
+         {
+            "condition" : "After a direct grenade hit (5s)",
+            "conditional" : true,
+            "stat" : "reload",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Tonkor (Launcher)",
+      "helminth" : false,
+      "id" : "mod-tonkor-launcher-precision-strike",
+      "maxStacks" : null,
+      "name" : "Precision Strike",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Precision_Strike"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "No enemies within 10m",
+      "conditional" : true,
+      "description" : "+300% damage if no enemies are within 10m.",
+      "effects" : [
+         {
+            "condition" : "No enemies within 10m",
+            "conditional" : true,
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Akjagara (Dual Pistols)",
+      "helminth" : false,
+      "id" : "mod-akjagara-dual-pistols-range-advantage",
+      "maxStacks" : null,
+      "name" : "Range Advantage",
+      "notModelled" : [
+         "Additive with Hornet Strike (wiki)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Range_Advantage"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Heavy attacks now step through the rift to attack enemies up to 25m away",
+      "effects" : [],
+      "group" : "Twin Basolk (Dual Swords)",
+      "helminth" : false,
+      "id" : "mod-twin-basolk-dual-swords-rift-strike",
+      "maxStacks" : null,
+      "name" : "Rift Strike",
+      "notModelled" : [
+         "Heavy attacks teleport through the rift; no damage effect."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Rift_Strike"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+200% Multishot +1 'Justice'",
+      "effects" : [
+         {
+            "stat" : "ms",
+            "value" : 2
+         }
+      ],
+      "group" : "Hek (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-hek-shotgun-scattered-justice",
+      "maxStacks" : null,
+      "name" : "Scattered Justice",
+      "notModelled" : [
+         "+1 Justice radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Scattered_Justice"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20m Beam Range +1 'Sequence'",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "beamRange",
+            "value" : 20
+         }
+      ],
+      "group" : "Spectra (Pistol)",
+      "helminth" : false,
+      "id" : "mod-spectra-pistol-sequence-burn",
+      "maxStacks" : null,
+      "name" : "Sequence Burn",
+      "notModelled" : [
+         "The +1 'Sequence' radial effect is not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sequence_Burn"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Status Chance +1 'Justice'",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.9
+         }
+      ],
+      "group" : "Sobek (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-sobek-shotgun-shattering-justice",
+      "maxStacks" : null,
+      "name" : "Shattering Justice",
+      "notModelled" : [
+         "+1 Justice radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shattering_Justice"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+200% Multishot -66% Damage",
+      "effects" : [
+         {
+            "stat" : "ms",
+            "value" : 2
+         },
+         {
+            "stat" : "base",
+            "value" : -0.66
+         }
+      ],
+      "group" : "Marelok (Pistol)",
+      "helminth" : false,
+      "id" : "mod-marelok-pistol-shrapnel-rounds",
+      "maxStacks" : null,
+      "name" : "Shrapnel Rounds",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shrapnel_Rounds"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Headshot: 40% chance for Infinite Ammo for 2s",
+      "effects" : [],
+      "group" : "Viper (Pistol)",
+      "helminth" : false,
+      "id" : "mod-viper-pistol-skull-shots",
+      "maxStacks" : null,
+      "name" : "Skull Shots",
+      "notModelled" : [
+         "Infinite ammo chance on headshot; no damage effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Skull_Shots"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Orbs that strike targets will explode immediately with 90% Bonus Damage and a 18% chance of Singularity that pulls in more targets. Orbs do not bounce or combine.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Simulor (Rifle)",
+      "helminth" : false,
+      "id" : "mod-simulor-rifle-spontaneous-singularity",
+      "maxStacks" : null,
+      "name" : "Spontaneous Singularity",
+      "notModelled" : [
+         "Orbs that strike targets explode immediately with 90% bonus damage and an 18% chance of a Singularity; orbs do not bounce or combine. Wiki gives no clearer formula."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Spontaneous_Singularity"
+   },
+   {
+      "appliesTo" : [
+         "bow",
+         "primary"
+      ],
+      "condition" : "Target more than 15m away",
+      "conditional" : true,
+      "description" : "Increase damage by +40% if the target is over 15m away.",
+      "effects" : [
+         {
+            "condition" : "Target more than 15m away",
+            "conditional" : true,
+            "stat" : "mult",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Daikyu (Bow)",
+      "helminth" : false,
+      "id" : "mod-daikyu-bow-spring-loaded-broadhead",
+      "maxStacks" : null,
+      "name" : "Spring-Loaded Broadhead",
+      "notModelled" : [
+         "Wiki: applied after base and elemental mods (multiplicative); +40% base and elemental damage at 15m minimum range at max rank."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Spring-Loaded_Broadhead"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Heavy Attack (within 4m of the player)",
+      "conditional" : true,
+      "description" : "Heavy Attacks electrify nearby enemies for Electricity Damage equal to 80% of weapon damage.",
+      "effects" : [
+         {
+            "condition" : "On Heavy Attack (within 4m of the player)",
+            "conditional" : true,
+            "stat" : "extraHit:Electricity",
+            "value" : 0.8
+         }
+      ],
+      "group" : "Prova (Machete)",
+      "helminth" : false,
+      "id" : "mod-prova-machete-static-discharge",
+      "maxStacks" : null,
+      "name" : "Static Discharge",
+      "notModelled" : [
+         "Extra hit(s) of Electricity equal to 80% of weapon damage (rank 5): the spin hits every 0.2s for 24% (or 80% as a second heavy), the overhead hit once for 800% (or 240%). Wiki gives per-sequence figures; value is the table's flat % of weapon damage."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Static_Discharge"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+40 Magazine Capacity +1 'Truth'",
+      "effects" : [
+         {
+            "stat" : "mag",
+            "value" : 40
+         }
+      ],
+      "group" : "Viper (Pistol)",
+      "helminth" : false,
+      "id" : "mod-viper-pistol-stinging-truth",
+      "maxStacks" : null,
+      "name" : "Stinging Truth",
+      "notModelled" : [
+         "+40 flat magazine; +1 Truth radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Stinging_Truth"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+200% Magazine Capacity +1 'Blight'",
+      "effects" : [
+         {
+            "stat" : "mag",
+            "value" : 2
+         }
+      ],
+      "group" : "Kunai (Thrown)",
+      "helminth" : false,
+      "id" : "mod-kunai-thrown-stockpiled-blight",
+      "maxStacks" : null,
+      "name" : "Stockpiled Blight",
+      "notModelled" : [
+         "+1 Blight radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Stockpiled_Blight"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Grenades tether up to 5 enemies from 9m away.",
+      "effects" : [],
+      "group" : "Penta (Launcher)",
+      "helminth" : false,
+      "id" : "mod-penta-launcher-tether-grenades",
+      "maxStacks" : null,
+      "name" : "Tether Grenades",
+      "notModelled" : [
+         "Tethers up to 5 enemies; no damage effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Tether_Grenades"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Enemies explode on death, dealing 80 Magnetic Damage (+40% Enemy Max Health) in a 6m radius.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Detron (Shotgun Sidearm)",
+      "helminth" : false,
+      "id" : "mod-detron-shotgun-sidearm-thermagnetic-shells",
+      "maxStacks" : null,
+      "name" : "Thermagnetic Shells",
+      "notModelled" : [
+         "Enemies explode on death: 80 Magnetic (+40% enemy max health) in 6m. Extra damage instance."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Thermagnetic_Shells"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+100% Toxin +1 'Blight'",
+      "effects" : [
+         {
+            "stat" : "element:Toxin",
+            "value" : 1
+         }
+      ],
+      "group" : "Mire (Sword)",
+      "helminth" : false,
+      "id" : "mod-mire-sword-toxic-blight",
+      "maxStacks" : null,
+      "name" : "Toxic Blight",
+      "notModelled" : [
+         "+1 Blight radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Toxic_Blight"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+200% Status Duration +1 'Sequence'",
+      "effects" : [
+         {
+            "stat" : "statusDuration",
+            "value" : 2
+         }
+      ],
+      "group" : "Acrid (Pistol)",
+      "helminth" : false,
+      "id" : "mod-acrid-pistol-toxic-sequence",
+      "maxStacks" : null,
+      "name" : "Toxic Sequence",
+      "notModelled" : [
+         "+1 Sequence radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Toxic_Sequence"
+   },
+   {
+      "appliesTo" : [
+         "bow",
+         "primary"
+      ],
+      "condition" : "While invisible",
+      "conditional" : true,
+      "description" : "Become invisible for 5 seconds when you strike 3 or more enemies with a single projectile. Deal 175% more Critical Damage with Dread while invisible.",
+      "effects" : [
+         {
+            "condition" : "While invisible",
+            "conditional" : true,
+            "stat" : "cd",
+            "value" : 1.75
+         }
+      ],
+      "group" : "Dread (Bow)",
+      "helminth" : false,
+      "id" : "mod-dread-bow-unseen-dread",
+      "maxStacks" : null,
+      "name" : "Unseen Dread",
+      "notModelled" : [
+         "Invisible for 5s when one shot hits 3+ enemies. Additive with Vital Sense (wiki)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Unseen_Dread"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Damage is accumulated up to 30,000. Use Alt-fire to launch an explosive vile sac dealing and resetting the accumulated damage.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Embolist (Pistol)",
+      "helminth" : false,
+      "id" : "mod-embolist-pistol-vile-discharge",
+      "maxStacks" : null,
+      "name" : "Vile Discharge",
+      "notModelled" : [
+         "Damage dealt is accumulated up to 30,000; alt fire launches an explosive sac dealing the accumulated damage."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Vile_Discharge"
+   },
+   {
+      "appliesTo" : [
+         "sniper",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Killing a flying enemy creates a lightning trap from their remains, lasting 8s +1 'Sequence'",
+      "effects" : [],
+      "group" : "Lanka (Sniper Rifle)",
+      "helminth" : false,
+      "id" : "mod-lanka-sniper-rifle-voltage-sequence",
+      "maxStacks" : null,
+      "name" : "Voltage Sequence",
+      "notModelled" : [
+         "Lightning trap from flying kills; trap damage not given."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Voltage_Sequence"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Enemies explode on death, dealing 300 Blast Damage (+60% Enemy Max Health) in a 6m radius.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Jat Kittag (Hammer)",
+      "helminth" : false,
+      "id" : "mod-jat-kittag-hammer-vulcan-blitz",
+      "maxStacks" : null,
+      "name" : "Vulcan Blitz",
+      "notModelled" : [
+         "Enemies explode on death: 300 Blast (+60% enemy max health) in 6m. Extra damage instance."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Vulcan_Blitz"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : "Secondary Fire until the magazine is empty",
+      "conditional" : true,
+      "description" : "Secondary Fire will shoot with +400% Fire Rate until the magazine is empty. Killing 2 or more enemies will refund 100% of the ammo.",
+      "effects" : [
+         {
+            "condition" : "Secondary Fire until the magazine is empty",
+            "conditional" : true,
+            "stat" : "fr",
+            "value" : 4
+         }
+      ],
+      "group" : "Grakata (Rifle)",
+      "helminth" : false,
+      "id" : "mod-grakata-rifle-wild-frenzy",
+      "maxStacks" : null,
+      "name" : "Wild Frenzy",
+      "notModelled" : [
+         "Killing 2 or more enemies refunds 100% of ammo."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Wild_Frenzy"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+20% Life Steal +1 'Purity'",
+      "effects" : [],
+      "group" : "Furis (Pistol)",
+      "helminth" : false,
+      "id" : "mod-furis-pistol-winds-of-purity",
+      "maxStacks" : null,
+      "name" : "Winds of Purity",
+      "notModelled" : [
+         "Life steal + Purity radial effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Winds_of_Purity"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "While airborne",
+      "conditional" : true,
+      "description" : "+75% Ammo Efficiency while Airborne",
+      "effects" : [
+         {
+            "condition" : "While airborne",
+            "conditional" : true,
+            "stat" : "ammoEfficiency",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Akstiletto Prime (Dual Pistols)",
+      "helminth" : false,
+      "id" : "mod-akstiletto-prime-dual-pistols-zazvat-kar",
+      "maxStacks" : null,
+      "name" : "Zazvat-Kar",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Zazvat-Kar"
+   },
+   {
+      "appliesTo" : [
+         "shotgun",
+         "primary"
+      ],
+      "condition" : "On Reload: next magazine per shot landed with the previous magazine",
+      "conditional" : true,
+      "description" : "On Reload: Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine. Max 15 stacks.",
+      "effects" : [
+         {
+            "condition" : "On Reload: next magazine per shot landed with the previous magazine",
+            "conditional" : true,
+            "maxStacks" : 15,
+            "stackLabel" : "shots landed",
+            "stat" : "ms",
+            "value" : 0.15
+         },
+         {
+            "condition" : "On Reload: next magazine per shot landed with the previous magazine",
+            "conditional" : true,
+            "maxStacks" : 15,
+            "stackLabel" : "shots landed",
+            "stat" : "sc",
+            "value" : 0.15
+         }
+      ],
+      "group" : "Sobek (Shotgun)",
+      "helminth" : false,
+      "id" : "mod-sobek-shotgun-clip-delegation",
+      "maxStacks" : 15,
+      "name" : "Clip Delegation",
+      "notModelled" : [
+         "Counts trigger pulls only, not pellets / punch-through. Does not affect Acid Shells explosions."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "stacks",
+      "source" : "mod",
+      "stackLabel" : "shots landed",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Clip_Delegation"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "On weak point hit against Eximus (10s)",
+      "conditional" : true,
+      "description" : "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs.",
+      "effects" : [
+         {
+            "condition" : "On weak point hit against Eximus (10s)",
+            "conditional" : true,
+            "stat" : "base",
+            "value" : 6
+         }
+      ],
+      "group" : "Zylok (Pistol)",
+      "helminth" : false,
+      "id" : "mod-zylok-pistol-eximus-advantage",
+      "maxStacks" : null,
+      "name" : "Eximus Advantage",
+      "notModelled" : [
+         "Wiki: stacks additively with base damage mods (Hornet Strike); not applied to Exalted weapons (Dex Pixia, Regulators). Description says headshot but any weak point triggers it."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Eximus_Advantage"
+   },
+   {
+      "appliesTo" : [
+         "rifle",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Magazine Capacity +90% Ammo Maximum Inflicting 20 cumulative attacks on an enemy will petrify them for 5s.",
+      "effects" : [
+         {
+            "stat" : "mag",
+            "value" : 0.9
+         }
+      ],
+      "group" : "Gorgon (Rifle)",
+      "helminth" : false,
+      "id" : "mod-gorgon-rifle-metamorphic-magazine",
+      "maxStacks" : null,
+      "name" : "Metamorphic Magazine",
+      "notModelled" : [
+         "+90% ammo maximum; 20 cumulative attacks on an enemy petrify it for 5s (CC, not modelled)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Metamorphic_Magazine"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Melee Damage +30% Slash",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.9
+         },
+         {
+            "stat" : "physical:Slash",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Dual Daggers (set mod)",
+      "helminth" : false,
+      "id" : "mod-dual-daggers-set-mod-amar-s-contempt",
+      "maxStacks" : null,
+      "name" : "Amar's Contempt",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Amar's_Contempt"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Melee Damage +60% Status Damage",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.9
+         },
+         {
+            "stat" : "statusDamage",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Polearms (set mod)",
+      "helminth" : false,
+      "id" : "mod-polearms-set-mod-boreal-s-contempt",
+      "maxStacks" : null,
+      "name" : "Boreal's Contempt",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Boreal's_Contempt"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+90% Melee Damage +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.9
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Whips (set mod)",
+      "helminth" : false,
+      "id" : "mod-whips-set-mod-nira-s-contempt",
+      "maxStacks" : null,
+      "name" : "Nira's Contempt",
+      "notModelled" : [
+         "Nira's Set bonus is additive to Seismic Wave (slam damage)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Nira's_Contempt"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Inside the Tek set Marked Zone",
+      "conditional" : true,
+      "description" : "Increased Pistol Ammo recovery. +100% Critical Damage when inside the Marked Zone.",
+      "effects" : [
+         {
+            "condition" : "Inside the Tek set Marked Zone",
+            "conditional" : true,
+            "stat" : "cd",
+            "value" : 1
+         }
+      ],
+      "group" : "Warframe (Tek set mod)",
+      "helminth" : false,
+      "id" : "mod-warframe-tek-set-mod-tek-collateral",
+      "maxStacks" : null,
+      "name" : "Tek Collateral",
+      "notModelled" : [
+         "Requires a Kavat companion; wiki: additive to other crit multiplier mods."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Tek_Collateral"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Against a Marked Enemy",
+      "conditional" : true,
+      "description" : "Increased Pistol Ammo recovery. Squad deals +150% extra Damage against a Marked Enemy",
+      "effects" : [
+         {
+            "condition" : "Against a Marked Enemy",
+            "conditional" : true,
+            "stat" : "mult",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Aura (Mecha set mod)",
+      "helminth" : false,
+      "id" : "mod-aura-mecha-set-mod-mecha-empowered",
+      "maxStacks" : null,
+      "name" : "Mecha Empowered",
+      "notModelled" : [
+         "Requires a Kubrow or Predasite companion. Multiplicative each time damage is calculated: it applies twice to damaging status procs (Electricity, Heat, Slash, Toxin, Blast, Gas). Applies to weapons and Warframe abilities, not operator/companion. The 'squad' scope is covered by the aura source."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Mecha_Empowered"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On standard Heavy Attacks",
+      "conditional" : true,
+      "description" : "Squad receives +60% Status Chance and Status Damage on Heavy Attacks, but lose 90 Shields per hit.",
+      "effects" : [
+         {
+            "condition" : "On standard Heavy Attacks",
+            "conditional" : true,
+            "stat" : "sc",
+            "value" : 0.6
+         },
+         {
+            "condition" : "On standard Heavy Attacks",
+            "conditional" : true,
+            "stat" : "statusDamage",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Aura",
+      "helminth" : false,
+      "id" : "mod-aura-empowered-blades",
+      "maxStacks" : null,
+      "name" : "Empowered Blades",
+      "notModelled" : [
+         "Squad receives it but loses 90 shields per hit. Not applied to sliding heavy attacks, heavy slams, or heavy attack projectiles. Additive with Melee Prowess and Melee Elementalist (wiki)."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Empowered_Blades"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Melee Damage",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Necramech (melee)",
+      "helminth" : false,
+      "id" : "mod-necramech-melee-necramech-pressure-point",
+      "maxStacks" : null,
+      "name" : "Necramech Pressure Point",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Necramech_Pressure_Point"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+40% Melee Attack Speed",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Necramech (melee)",
+      "helminth" : false,
+      "id" : "mod-necramech-melee-necramech-fury",
+      "maxStacks" : null,
+      "name" : "Necramech Fury",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Necramech_Fury"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Slam Attack",
+      "conditional" : true,
+      "description" : "+45% Slam Attack Damage",
+      "effects" : [
+         {
+            "condition" : "On Slam Attack",
+            "conditional" : true,
+            "stat" : "slamDamage",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Necramech (melee)",
+      "helminth" : false,
+      "id" : "mod-necramech-melee-necramech-seismic-wave",
+      "maxStacks" : null,
+      "name" : "Necramech Seismic Wave",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Necramech_Seismic_Wave"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Slide Attack",
+      "conditional" : true,
+      "description" : "+80% Slide Attack Damage",
+      "effects" : [
+         {
+            "condition" : "On Slide Attack",
+            "conditional" : true,
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Necramech (melee)",
+      "helminth" : false,
+      "id" : "mod-necramech-melee-necramech-blitz",
+      "maxStacks" : null,
+      "name" : "Necramech Blitz",
+      "notModelled" : [
+         "+80% Slide Attack Damage: no slide damage stat in SCHEMA.md."
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Necramech_Blitz"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+1 Melee Range",
+      "effects" : [],
+      "group" : "Necramech (melee)",
+      "helminth" : false,
+      "id" : "mod-necramech-melee-necramech-reach",
+      "maxStacks" : null,
+      "name" : "Necramech Reach",
+      "notModelled" : [
+         "Range only."
+      ],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Necramech_Reach"
+   },
+   {
+      "appliesTo" : [
+         "thrown"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+80% Chance to Explode (Use with Caution)",
+      "effects" : [],
+      "group" : "Thrown",
+      "helminth" : false,
+      "id" : "mod-thrown-concealed-explosives",
+      "maxStacks" : null,
+      "name" : "Concealed Explosives",
+      "notModelled" : [
+         "Chance to explode only."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Concealed_Explosives"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Grenades have 100% chance to stick to surfaces.",
+      "effects" : [],
+      "group" : "Unique",
+      "helminth" : false,
+      "id" : "mod-unique-adhesive-blast",
+      "maxStacks" : null,
+      "name" : "Adhesive Blast",
+      "notModelled" : [
+         "Grenades stick to surfaces; no damage effect."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Adhesive_Blast"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Shoot Energy Orbs to obtain them with +110% extra effect.",
+      "effects" : [],
+      "group" : "Pistol (No AoE)",
+      "helminth" : false,
+      "id" : "mod-pistol-no-aoe-energizing-shot",
+      "maxStacks" : null,
+      "name" : "Energizing Shot",
+      "notModelled" : [
+         "Orb pickup utility."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Energizing_Shot"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Shoot Health Orbs to obtain them with +110% extra effect.",
+      "effects" : [],
+      "group" : "Rifle (No AoE)",
+      "helminth" : false,
+      "id" : "mod-rifle-no-aoe-mending-shot",
+      "maxStacks" : null,
+      "name" : "Mending Shot",
+      "notModelled" : [
+         "Orb pickup utility."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Mending_Shot"
+   }
+]

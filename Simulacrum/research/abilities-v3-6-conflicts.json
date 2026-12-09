@@ -1,0 +1,208 @@
+[
+  {
+    "ability" : "Eclipse",
+    "evidence" : [
+      {
+        "quote" : "Solar Eclipse has a base 30% increased Weapon Damage.",
+        "update" : "35.5"
+      },
+      {
+        "quote" : "This was previously 150%, it was reduced",
+        "update" : "35.5"
+      }
+    ],
+    "frame" : "Mirage",
+    "id" : "ability-mirage-eclipse",
+    "module" : "150%",
+    "note" : "Module:Ability/data/stats HelminthValues is stale (pre-35.5).",
+    "page" : "30% at max rank (2 / 9 / 15 / 30%)",
+    "status" : "resolved",
+    "used" : "30%",
+    "what" : "subsumed (Helminth) Solar Eclipse weapon damage bonus"
+  },
+  {
+    "ability" : "Eclipse",
+    "evidence" : [
+      {
+        "quote" : "lowered the Damage Reduction cap to 90% (previously 95%)",
+        "update" : "35.5"
+      }
+    ],
+    "frame" : "Mirage",
+    "id" : "ability-mirage-eclipse",
+    "module" : "95%",
+    "note" : "Module is stale. Damage reduction is not a weapon stat.",
+    "page" : "90%",
+    "status" : "resolved",
+    "used" : "90%",
+    "what" : "Lunar Eclipse damage reduction cap (not modelled)"
+  },
+  {
+    "ability" : "Terrify",
+    "evidence" : [
+      {
+        "quote" : "Increase Nekros' Terrify armor reduction from 20% to 60%.",
+        "update" : "32"
+      }
+    ],
+    "frame" : "Nekros",
+    "id" : "debuff-nekros-terrify",
+    "module" : "20%",
+    "note" : "Module is stale.",
+    "page" : "60%",
+    "status" : "resolved",
+    "used" : "60%",
+    "what" : "armor reduction at max rank"
+  },
+  {
+    "ability" : "Molecular Prime",
+    "evidence" : [
+      {
+        "quote" : "Increased base Slow/Speed effect from 30% to 50%.",
+        "update" : "37"
+      }
+    ],
+    "frame" : "Nova",
+    "id" : "debuff-nova-molecular-prime",
+    "module" : "30%",
+    "note" : "Module is stale. The +100% vulnerability (2x) agrees in page and module.",
+    "page" : "50%",
+    "status" : "resolved",
+    "used" : "50%",
+    "what" : "slow / speed-up at max rank (not modelled)"
+  },
+  {
+    "ability" : "Null Star",
+    "evidence" : [
+      {
+        "quote" : "Changed damage type from Slash to Blast damage, with a guaranteed Blast Proc.",
+        "update" : "37"
+      },
+      {
+        "quote" : "Increased base particle count from 6 to 12.",
+        "update" : "37"
+      }
+    ],
+    "frame" : "Nova",
+    "id" : "ability-nova-null-star-receives-universal-buffs",
+    "module" : "Slash, 6 particles",
+    "note" : "Module is stale.",
+    "page" : "Blast, 12 particles",
+    "status" : "resolved",
+    "used" : "Blast, 12 particles",
+    "what" : "damage type and particle count (not modelled)"
+  },
+  {
+    "ability" : "Null Star",
+    "evidence" : [
+      {
+        "quote" : "Base Null Star damage has also been increased from 150 to 300.",
+        "update" : "37"
+      },
+      {
+        "quote" : "Fixed Nova's Null Stars saying they do 300 base damage but only doing 200.",
+        "update" : "39"
+      }
+    ],
+    "frame" : "Nova",
+    "id" : "ability-nova-null-star-receives-universal-buffs",
+    "module" : "200",
+    "note" : "Update 39 fix does not say which value was corrected. Check the in-game Arsenal / damage numbers for max-rank Null Star. Ability damage only, no effect on weapon stats.",
+    "page" : "300 (150 / 200 / 250 / 300)",
+    "status" : "unresolved",
+    "used" : "300 (page)",
+    "what" : "max-rank base damage per particle (not modelled)"
+  },
+  {
+    "ability" : "Parasitic Link",
+    "evidence" : [
+      {
+        "quote" : "Parasitic Link no longer costs Mutation Stacks to cast. It now costs 25 Energy.",
+        "update" : "43"
+      }
+    ],
+    "frame" : "Nidus",
+    "id" : "ability-nidus-parasitic-link",
+    "module" : "0",
+    "note" : "Infobox and module are stale. The weapon damage bonus (10 / 15 / 20 / 25%) is only on the page; the module lists the strength bonus and redirection only, so it could not be compared.",
+    "page" : "0 in infobox, 25 in info text",
+    "status" : "resolved",
+    "used" : "25 energy",
+    "what" : "energy cost (not modelled)"
+  },
+  {
+    "ability" : "Virulence (Teeming Virulence)",
+    "evidence" : [
+      {
+        "quote" : "Increased Primary Weapon Critical Chance from 120% to 150%.",
+        "update" : "43"
+      }
+    ],
+    "frame" : "Nidus",
+    "id" : "ability-nidus-virulence",
+    "module" : "200% (Module:Mods/data description)",
+    "note" : "User decision 2026-12-09: the newest patch note wins (Update 43: 150%). Earlier note: Page and Mods module agree on 200%, but the Update 43 note names 150% as the new value. Check the augment's max-rank text in the Arsenal.",
+    "page" : "+200% (125 / 150 / 175 / 200%)",
+    "status" : "resolved",
+    "used" : "150%",
+    "what" : "primary crit chance bonus at max rank"
+  },
+  {
+    "ability" : "Hakchum",
+    "evidence" : [],
+    "frame" : "Narin",
+    "id" : "debuff-narin-hakchum",
+    "module" : "no module data",
+    "note" : "The Hakchum page disagrees with itself and Narin patch history has no note. Check in game.",
+    "page" : "5 (misc line and description); 6 (tips); 7 (Naraemagi tips)",
+    "status" : "unresolved",
+    "used" : "not modelled",
+    "what" : "Cold statuses applied on landing (not modelled)"
+  },
+  {
+    "ability" : "Sangodae (passive)",
+    "evidence" : [],
+    "frame" : "Narin",
+    "id" : "passive-narin-passive-sangodae",
+    "module" : "10 s (Module:Warframes passive text)",
+    "note" : "Narin patch history has no note on the duration. Duration is only in the description, not an effect value; check in game.",
+    "page" : "15 s",
+    "status" : "unresolved",
+    "used" : "15 s",
+    "what" : "Sangodae duration"
+  },
+  {
+    "ability" : "Ravenous",
+    "evidence" : [
+      {
+        "quote" : "Increased Health Regen per second from 20 to 75.",
+        "update" : "43"
+      }
+    ],
+    "frame" : "Nidus",
+    "id" : "ability-nidus-ravenous",
+    "module" : "20",
+    "note" : "Module is stale. Not a weapon stat.",
+    "page" : "55 / 65 / 75 at max rank",
+    "status" : "resolved",
+    "used" : "75",
+    "what" : "health regen per second (not modelled)"
+  },
+  {
+    "ability" : "Stinkbrain / Reroot / Sporespring",
+    "evidence" : [
+      {
+        "quote" : "Nokko row lists Brightbonnet only",
+        "update" : "Helminth page"
+      }
+    ],
+    "frame" : "Nokko",
+    "id" : "ability-nokko-stinkbrain-receives-universal-buffs",
+    "module" : "false (Stinkbrain, Reroot, Sporespring); true only for Brightbonnet",
+    "note" : "Nokko_Patch_History has no note; settled by the Helminth overview page agreeing with the module.",
+    "page" : "true (infobox of each page)",
+    "status" : "resolved",
+    "used" : "false (module); only Brightbonnet is subsumable",
+    "what" : "subsumable flag"
+  }
+]

@@ -1,0 +1,1764 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive was missing)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sliding lasts 85% longer and acrobatic maneuvers are 50% faster.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mirage",
+    "helminth" : false,
+    "id" : "passive-mirage-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Mirage",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mirage/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each hologram kill adds a damage bonus to the holograms (5% per kill at max rank, up to 10 kills for +50%), multiplicative and not scaled by Ability Strength.",
+        "key" : "hall-of-malevolence",
+        "name" : "Hall of Malevolence",
+        "notModelled" : [
+          "Only boosts the holograms' own damage, not the player's weapons."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Hall_of_Malevolence"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Hall of Malevolence listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Creates 1 / 2 / 3 / 4 holographic copies of Mirage that mimic her attacks for 10 to 25 s, each dealing a fraction of the active weapon's damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mirage",
+    "helminth" : false,
+    "id" : "ability-mirage-hall-of-mirrors",
+    "maxStacks" : null,
+    "name" : "Hall of Mirrors",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Hall_of_Mirrors"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Turns eligible pickups into proximity mines that explode for up to 1000 damage (Cold, Toxin, Electricity or Heat by pickup type) with up to 100% status chance, lasting 60 s.",
+        "key" : "explosive-legerdemain",
+        "name" : "Explosive Legerdemain",
+        "notModelled" : [
+          "Ability damage only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Explosive_Legerdemain"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Explosive Legerdemain listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Booby-traps nearby pickups and objects and throws a jewel that attracts and blinds enemies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mirage",
+    "helminth" : false,
+    "id" : "ability-mirage-sleight-of-hand",
+    "maxStacks" : null,
+    "name" : "Sleight of Hand",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sleight_of_Hand"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Eclipse also applies to allies within 8 / 10 / 12 / 15 m (other players, Companions, Specters, friendly AI, Hall of Mirrors holograms). Does not stack with the caster's own Eclipse.",
+        "key" : "total-eclipse",
+        "name" : "Total Eclipse",
+        "notModelled" : [
+          "Defense Objects cap their damage reduction at 50%.",
+          "Buff on other players' weapons equals the caster's Eclipse; use the Eclipse entry for your own weapons."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Total_Eclipse"
+      }
+    ],
+    "changes" : [
+      "Total Eclipse folded in as augment toggle (companion effect); old augment entry id in replaces",
+      "slot/subsumable added"
+    ],
+    "choices" : [
+      {
+        "default" : "Solar Eclipse (hold)",
+        "key" : "mode",
+        "label" : "Cast",
+        "options" : [
+          "Solar Eclipse (hold)",
+          "Lunar Eclipse (tap)"
+        ]
+      },
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      }
+    ],
+    "condition" : "Hold-cast gives Solar Eclipse (damage); tap-cast gives Lunar Eclipse (damage reduction only); 10-25 s",
+    "conditional" : true,
+    "description" : "Hold: Solar Eclipse, +50% / 100% / 150% / 200% weapon and melee damage (strength line), 10 / 15 / 20 / 25 s. Multiplicative with almost all other flat damage buffs (only additive Condition Overload is additive with it). Subsumed (Helminth) Solar Eclipse: 2% / 9% / 15% / 30%. Tap: Lunar Eclipse, 25% / 40% / 60% / 75% damage reduction (cap 90%, Helminth cap 75%), no weapon effect. Companions and Hall of Mirrors holograms do not gain it without Total Eclipse. Applies twice on Exodia Contagion and glaive explosions.",
+    "effects" : [
+      {
+        "stat" : "mult",
+        "value" : 2,
+        "when" : {
+          "mode" : "Solar Eclipse (hold)",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "stat" : "mult",
+        "value" : 0.3,
+        "when" : {
+          "mode" : "Solar Eclipse (hold)",
+          "version" : "Helminth"
+        }
+      },
+      {
+        "stat" : "info",
+        "value" : null,
+        "when" : {
+          "mode" : "Lunar Eclipse (tap)"
+        }
+      },
+      {
+        "appliesTo" : [
+          "companion"
+        ],
+        "aug" : "total-eclipse",
+        "scaling" : "strength",
+        "stat" : "mult",
+        "value" : 2,
+        "when" : {
+          "mode" : "Solar Eclipse (hold)",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "appliesTo" : [
+          "companion"
+        ],
+        "aug" : "total-eclipse",
+        "scaling" : "strength",
+        "stat" : "mult",
+        "value" : 0.3,
+        "when" : {
+          "mode" : "Solar Eclipse (hold)",
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Mirage",
+    "helminth" : false,
+    "id" : "ability-mirage-eclipse",
+    "maxStacks" : null,
+    "name" : "Eclipse",
+    "notModelled" : [
+      "Lunar Eclipse damage reduction and enemy accuracy reduction.",
+      "Eclipse doubles Prism's per-hit bonus when cast as Solar (ability damage only).",
+      "Both choices must match in `when` (AND)."
+    ],
+    "replaces" : [
+      "ability-mirage-eclipse-solar-eclipse",
+      "ability-mirage-eclipse-solar-eclipse-helminth",
+      "augment-mirage-total-eclipse"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Eclipse"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The prism follows above Mirage for 1 / 2 / 3 / 4 s after casting.",
+        "key" : "prism-guard",
+        "name" : "Prism Guard",
+        "notModelled" : [
+          "Positioning only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Prism_Guard"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Prism Guard listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Fires a prism that shoots seeking Radiation lasers (80 to 250 damage) whose damage grows 25% per hit, and blinds enemies when detonated.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mirage",
+    "helminth" : false,
+    "id" : "ability-mirage-prism",
+    "maxStacks" : null,
+    "name" : "Prism",
+    "notModelled" : [
+      "No weapon effect (ability damage only). Solar Eclipse doubles Prism's per-hit bonus; Lunar Eclipse halves its energy cost."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Prism"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot/subsumable added; duration conflict recorded (module passive text 10 s, page 15 s; page kept)"
+    ],
+    "condition" : "After collecting a Sangodae ammo rune (15 s)",
+    "conditional" : true,
+    "description" : "Sangodae gives primary and secondary weapons an Extra Hit of 50% Cold damage with a guaranteed Cold status on every hit for 15 s (duration does not scale). The Extra Hit deals 50% of the triggering hit's damage after mods and crits, as a separate Cold instance: Cold vulnerability (Hakchum), armor and Viral apply; it inherits crit damage; each multishot projectile triggers its own Extra Hit. Not used by melee or Incarnon forms.",
+    "effects" : [
+      {
+        "stat" : "extraHit:Cold",
+        "value" : 0.5
+      },
+      {
+        "stat" : "forcedProc:Cold",
+        "value" : 1
+      }
+    ],
+    "group" : "Narin",
+    "helminth" : false,
+    "id" : "passive-narin-passive-sangodae",
+    "maxStacks" : null,
+    "name" : "Passive: Sangodae",
+    "notModelled" : [
+      "+25% Cold damage on Narin's own abilities (x1.25 on Nurinarim aura and slashes and Hakchum storm).",
+      "Drop chance of the ammo rune (1% per Cold status, 10% at 10)."
+    ],
+    "replaces" : [
+      "passive-narin-passive-sangodae"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Passive:_Sangodae"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: Neote applies 10 Cold and 5 Puncture stacks, the page says they raise weapon crit chance and crit damage (Cold 10 stacks = Frozen, Puncture 5 stacks = +25% crit chance)"
+    ],
+    "condition" : "Enemy hit by Neote (5 strikes: 10 Cold and 5 Puncture status effects)",
+    "conditional" : true,
+    "description" : "Narin lunges and unleashes 5 spectral strikes (250 / 300 / 350 / 400 Cold damage each, 9 to 12 m cone) that each inflict 2 Cold and 1 Puncture status, leaving a surviving enemy with 10 Cold (frozen for 3 s) and 5 Puncture stacks. Subsumable; the wiki lists no different Helminth values.",
+    "effects" : [
+      {
+        "stat" : "enemyMinStacks:Cold",
+        "value" : 10
+      },
+      {
+        "stat" : "enemyMinStacks:Puncture",
+        "value" : 5
+      }
+    ],
+    "group" : "Narin",
+    "helminth" : false,
+    "id" : "debuff-narin-neote",
+    "maxStacks" : null,
+    "name" : "Neote",
+    "notModelled" : [
+      "Neote's own damage (ability damage).",
+      "The Cold and Puncture bonuses on the target do not apply to area-of-effect damage or abilities (Status Effect page).",
+      "Stacks decay with the status duration; value is the stacks right after the cast.",
+      "Stagger, Ice generation for Nurinarim."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Neote"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (info only)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Absorbs all Cold statuses from nearby enemies, restoring 40 to 75 shields per stack, overflowing into Overguard (cap 9,000 to 15,000).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Narin",
+    "helminth" : false,
+    "id" : "ability-narin-naraemagi",
+    "maxStacks" : null,
+    "name" : "Naraemagi",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Naraemagi"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot/subsumable added; landing Cold status count conflict recorded (unresolved)"
+    ],
+    "condition" : "Enemies inside the ice storm (15 s); uncombined Cold damage only",
+    "conditional" : true,
+    "description" : "Enemies in the ice storm take +120% / +130% / +140% / +150% Cold damage vulnerability (strength line, so it scales). It multiplies all uncombined Cold damage from any source, including weapons and the Sangodae Extra Hit; combined elements containing Cold (Blast, Magnetic, Viral) are not boosted. Removed when the enemy leaves the storm. Multiplicative (not in the additive list).",
+    "effects" : [
+      {
+        "stat" : "vuln:Cold",
+        "value" : 1.5
+      }
+    ],
+    "group" : "Narin",
+    "helminth" : false,
+    "id" : "debuff-narin-hakchum",
+    "maxStacks" : null,
+    "name" : "Hakchum",
+    "notModelled" : [
+      "Cold damage and status from the storm itself (landing 400 to 1000, then 100 per second).",
+      "Cold statuses applied on landing and each second (page text disagrees: 5, 6 and 7 on landing)."
+    ],
+    "replaces" : [
+      "debuff-narin-hakchum"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Hakchum"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Enemy hit by an icy slash; per Cold status effect on the enemy (4 max on bosses and Overguarded enemies)",
+    "conditional" : true,
+    "description" : "Before dealing damage, each icy slash removes 2% / 3% / 4% / 5% (strength) of the enemy's max armor per Cold status effect on that enemy; the armor reduction from several slashes stacks additively. Value is per Cold status (up to 10, so 50% per slash at rank 3 and 100% strength). Shields are reduced the same way (current shields).",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.05
+      }
+    ],
+    "group" : "Narin",
+    "helminth" : false,
+    "id" : "debuff-narin-nurinarim-armor",
+    "maxStacks" : 10,
+    "name" : "Nurinarim (armor reduction)",
+    "notModelled" : [
+      "Value is per stack: the calculator must multiply by the Cold status count (max 10).",
+      "Shield reduction.",
+      "Number of slashes is not modelled."
+    ],
+    "replaces" : [],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : "Cold status effects on the enemy",
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nurinarim"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot/subsumable added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sword dance for up to 20 s: a 200 to 500 Cold per second radial aura with 200% status chance and icy slashes (12,500 to 20,000 Cold). Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses); gives no buff itself. Sangodae multiplies its damage by 1.25.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Narin",
+    "helminth" : false,
+    "id" : "ability-narin-nurinarim-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Nurinarim (receives universal buffs)",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source."
+    ],
+    "replaces" : [
+      "ability-narin-nurinarim-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nurinarim"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive was missing)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Restore 5 Health with every enemy death within 10 m.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nekros",
+    "helminth" : false,
+    "id" : "passive-nekros-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Nekros",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nekros/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Soul Punch can target an ally in bleedout and revive them with 30% of their max health (costs the same as Soul Punch).",
+        "key" : "soul-survivor",
+        "name" : "Soul Survivor",
+        "notModelled" : [
+          "Revive only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Soul_Survivor"
+      }
+    ],
+    "changes" : [
+      "slot/subsumable added; Soul Survivor listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Fires a soul projectile that deals 50 Impact on contact and 200 Impact in an area (500 at max rank, strength), knocks enemies back and can instantly kill weak enemies. Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses); gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nekros",
+    "helminth" : false,
+    "id" : "ability-nekros-soul-punch-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Soul Punch",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source."
+    ],
+    "replaces" : [
+      "ability-nekros-soul-punch-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Soul_Punch"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Terrified enemies are also slowed by 30% / 40% / 50% / 60% (scales with Ability Strength, cannot exceed 80%).",
+        "key" : "creeping-terrify",
+        "name" : "Creeping Terrify",
+        "notModelled" : [
+          "Enemy movement slow only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Creeping_Terrify"
+      }
+    ],
+    "changes" : [
+      "slot added; Creeping Terrify listed as augment; conflict armor 20% (module) vs 60% (page) settled by Update 32"
+    ],
+    "condition" : "Panicked enemies (up to 20), 10-25 s; bosses unaffected",
+    "conditional" : true,
+    "description" : "Panicked enemies have their armor reduced by 30% / 40% / 50% / 60% (strength line) for the panic duration. Armor is fully removed at 167% strength (137% with one Corrosive Projection). Subsumed (Helminth) version: the wiki lists no different values.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.6
+      }
+    ],
+    "group" : "Nekros",
+    "helminth" : false,
+    "id" : "debuff-nekros-terrify",
+    "maxStacks" : null,
+    "name" : "Terrify",
+    "notModelled" : [
+      "Panic/flee behaviour, bosses unaffected."
+    ],
+    "replaces" : [
+      "debuff-nekros-terrify"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Terrify"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Desecrate consumes health (16 / 14 / 12 / 10 per corpse) instead of energy.",
+        "key" : "despoil",
+        "name" : "Despoil",
+        "notModelled" : [
+          "Resource cost only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Despoil"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Despoil listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Desecrates nearby corpses within 10 to 25 m for 10 energy each, giving a chance of extra loot, health orbs and ammo from enemy drop tables.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nekros",
+    "helminth" : false,
+    "id" : "ability-nekros-desecrate",
+    "maxStacks" : null,
+    "name" : "Desecrate",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Desecrate"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Nekros redirects 3% / 4% / 5% / 6% (per shadow, within 50 m) of the damage he takes to his shadows, capped at 90% total.",
+        "key" : "shield-of-shadows",
+        "name" : "Shield of Shadows",
+        "notModelled" : [
+          "Defensive; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Shield_of_Shadows"
+      }
+    ],
+    "changes" : [
+      "new info entry for the ability; Shield of Shadows folded in as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons 4 / 5 / 6 / 7 shadows of killed enemies with up to +150% damage and +100% health and shields (strength); they decay 3 to 6% health per second. The shadows fight for Nekros; no buff to the player's own weapons.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nekros",
+    "helminth" : false,
+    "id" : "ability-nekros-shadows-of-the-dead",
+    "maxStacks" : null,
+    "name" : "Shadows of the Dead",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "augment-nekros-shield-of-shadows"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shadows_of_the_Dead"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive was missing)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Slide 60% faster and go 35% farther.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nezha",
+    "helminth" : false,
+    "id" : "passive-nezha-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Nezha",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nezha/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Fire Walker accumulates its damage (250% at max rank) and releases it as a 20 m trail of fire with a guaranteed Heat proc when recast.",
+        "key" : "pyroclastic-flow",
+        "name" : "Pyroclastic Flow",
+        "notModelled" : [
+          "Ability damage only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Pyroclastic_Flow"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Pyroclastic Flow listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Ignites Nezha's Wind Fire Wheels for 15 to 30 s: +15% to +25% movement speed and a Heat flame trail that burns enemies (200 Heat per tick at max rank).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nezha",
+    "helminth" : false,
+    "id" : "ability-nezha-fire-walker",
+    "maxStacks" : null,
+    "name" : "Fire Walker",
+    "notModelled" : [
+      "No weapon effect (movement speed and ability damage only)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fire_Walker"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Chakram damage is multiplied by 1.25 / 1.5 / 1.75 / 2 per time it passes through an enemy, and health orb chance rises by 10% to 25% per enemy hit.",
+        "key" : "reaping-chakram",
+        "name" : "Reaping Chakram",
+        "notModelled" : [
+          "Chakram damage and orb chance only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Reaping_Chakram"
+      }
+    ],
+    "changes" : [
+      "slot added; Reaping Chakram listed as augment"
+    ],
+    "condition" : "Marked enemies, 10-15 s",
+    "conditional" : true,
+    "description" : "Marked enemies receive +60% / +75% / +85% / +100% damage vulnerability (strength line) for 10 / 11 / 13 / 15 s. Applies to shields and Overguard since update 37. Multiplicative (not in the additive list).",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 1
+      }
+    ],
+    "group" : "Nezha",
+    "helminth" : false,
+    "id" : "debuff-nezha-blazing-chakram",
+    "maxStacks" : null,
+    "name" : "Blazing Chakram",
+    "notModelled" : [
+      "Health and energy orb chance.",
+      "Chakram damage (ability damage)."
+    ],
+    "replaces" : [
+      "debuff-nezha-blazing-chakram"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Blazing_Chakram"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Warding Halo can be cast on allies (Warframes, Companions, objectives) with 20% / 30% / 40% / 50% of its durability.",
+        "key" : "safeguard",
+        "name" : "Safeguard",
+        "notModelled" : [
+          "Defensive; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Safeguard"
+      }
+    ],
+    "changes" : [
+      "slot/subsumable added; Safeguard listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "A halo that blocks 90% of damage taken and deals Slash damage per second (50 to 125, strength) to nearby enemies. Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses); gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nezha",
+    "helminth" : false,
+    "id" : "ability-nezha-warding-halo-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Warding Halo",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source."
+    ],
+    "replaces" : [
+      "ability-nezha-warding-halo-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Warding_Halo"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Status effects on a speared enemy spread to all speared enemies; retraction deals the full remaining Slash, Heat and Toxin damage multiplied by 0.75x to 1.5x. Base range becomes 14 m.",
+        "key" : "divine-retribution",
+        "name" : "Divine Retribution",
+        "notModelled" : [
+          "Status spreading and burst damage are ability damage; not modelled."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Divine_Retribution"
+      }
+    ],
+    "changes" : [
+      "new info entry for the ability; Divine Retribution folded in as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Raises spears that impale enemies in range (10 to 19 m, 6 to 12 s) and slam them for Puncture and Impact damage; impaled enemies count as knocked down for melee Finishers.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nezha",
+    "helminth" : false,
+    "id" : "ability-nezha-divine-spears",
+    "maxStacks" : null,
+    "name" : "Divine Spears",
+    "notModelled" : [
+      "No weapon effect (the Finisher-opening knockdown is not modelled)."
+    ],
+    "replaces" : [
+      "augment-nezha-divine-retribution"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Divine_Spears"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive was missing)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "If Nidus is killed with at least 15 stacks of Mutation, those stacks are consumed to grant 5 s of invulnerability and restore Health to 50%.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nidus",
+    "helminth" : false,
+    "id" : "passive-nidus-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Nidus",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nidus/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "After hitting 4 enemies with one Virulence, primary weapons gain +125% / +150% / +175% / +200% critical chance for 9 to 15 s (additive with crit mods, affected by Ability Strength and Duration). Archguns excluded.",
+        "key" : "teeming-virulence",
+        "name" : "Teeming Virulence",
+        "notModelled" : [
+          "Parasitic Link's second Virulence counts toward the 4 enemies."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Teeming_Virulence"
+      }
+    ],
+    "changes" : [
+      "new info entry for Virulence; Teeming Virulence folded in as augment effect (cc 2, strength, primary)",
+      "v3 decision: Teeming Virulence primary crit chance 2.0 -> 1.5: the user chose the newest patch note (Update 43: \"from 120% to 150%\")"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sends a fungal growth that deals Puncture and Viral damage (up to 200 and 100) and refunds energy per hit; hits build Mutation stacks.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary"
+        ],
+        "aug" : "teeming-virulence",
+        "condition" : "After hitting 4 enemies with one Virulence; 9-15 s (duration scales)",
+        "scaling" : "strength",
+        "stat" : "cc",
+        "value" : 1.5
+      }
+    ],
+    "group" : "Nidus",
+    "helminth" : false,
+    "id" : "ability-nidus-virulence",
+    "maxStacks" : null,
+    "name" : "Virulence",
+    "notModelled" : [
+      "Virulence damage and energy refund (ability damage).",
+      "Value set by the user's decision of 2026-12-09 (see research/ABILITIES-V3-CONFLICTS.md)."
+    ],
+    "replaces" : [
+      "augment-nidus-teeming-virulence"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Virulence"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Recasting Larva detonates it for up to 600 Toxin damage per grabbed enemy plus Toxin status in an 8 m radius.",
+        "key" : "larva-burst",
+        "name" : "Larva Burst",
+        "notModelled" : [
+          "Ability damage only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Larva_Burst"
+      }
+    ],
+    "changes" : [
+      "new info entry for Larva; Larva Burst folded in as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Tosses a larva that grabs and pulls enemies together for 4 to 7 s (grab radius 8 to 12 m); each grabbed enemy may add a Mutation stack. Subsumed grab radius is smaller (5.33 to 8 m).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nidus",
+    "helminth" : false,
+    "id" : "ability-nidus-larva",
+    "maxStacks" : null,
+    "name" : "Larva",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "augment-nidus-larva-burst"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Larva"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Parasitic Link grants Nidus and his linked ally bonus health per Mutation stack (1% / 2% / 3% / 4% of base health per stack, up to 200 stacks, scaled by Ability Strength).",
+        "key" : "parasitic-vitality",
+        "name" : "Parasitic Vitality",
+        "notModelled" : [
+          "Health only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Parasitic_Vitality"
+      }
+    ],
+    "changes" : [
+      "slot/subsumable added; Parasitic Vitality listed as augment; module lists no weapon damage line, page value kept"
+    ],
+    "condition" : "While linked to an ally Warframe or Companion (an enemy link gives damage redirection only)",
+    "conditional" : true,
+    "description" : "Nidus and his ally both get +10% / 15% / 20% / 25% weapon damage (strength line, e.g. 200% strength gives +50%) and a 10% / 15% / 20% / 25% Ability Strength bonus. Damage bonus is multiplicative with Serration and is a Universal Weapon Bonus; it does not affect additive Condition Overload damage. Strength bonus is multiplicative: Modified Strength Bonus = Strength Bonus x (1 + Ability Strength); Modified Ability Strength = (1 + Ability Strength) x (1 + Modified Strength Bonus).",
+    "effects" : [
+      {
+        "stat" : "mult",
+        "value" : 0.25
+      },
+      {
+        "stat" : "strengthMult",
+        "value" : 0.25,
+        "scalesWithStrength" : true
+      }
+    ],
+    "group" : "Nidus",
+    "helminth" : false,
+    "id" : "ability-nidus-parasitic-link",
+    "maxStacks" : null,
+    "name" : "Parasitic Link",
+    "notModelled" : [
+      "Enemy link: 20% / 30% / 40% / 50% damage redirection (cap 90%).",
+      "A linked ally's own strength decides its modified strength."
+    ],
+    "replaces" : [
+      "ability-nidus-parasitic-link"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Parasitic_Link"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "While standing on Ravenous' spawning grounds, each Mutation stack gained has a 35% / 40% / 50% / 60% chance (scales with Ability Strength) to give an extra stack.",
+        "key" : "insatiable",
+        "name" : "Insatiable",
+        "notModelled" : [
+          "Mutation stack generation only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Insatiable"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Insatiable listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Spends 3 Mutation stacks to create infested spawning grounds that spawn 9 maggots which latch onto enemies and explode (100 to 150 Blast, scaled by Mutation stacks), healing Nidus and giving Mutation stacks.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nidus",
+    "helminth" : false,
+    "id" : "ability-nidus-ravenous",
+    "maxStacks" : null,
+    "name" : "Ravenous",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Ravenous"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive was missing)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "On fatal damage Nokko reverts to his Sprodling form and his active mushrooms glow; touching one revives him, otherwise he self-revives. Orbs spawned grant a speed boost but no healing.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nokko",
+    "helminth" : false,
+    "id" : "passive-nokko-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Vital Decay",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nokko/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot added"
+    ],
+    "condition" : "Enemy put to sleep by a Stinkbrain pulse (3 s); Finisher damage only",
+    "conditional" : true,
+    "description" : "Enemies affected by Stinkbrain sleep are opened to melee Finishers and receive 100% damage vulnerability to Finisher damage (misc line, no strength scaling).",
+    "effects" : [
+      {
+        "stat" : "vuln:Finisher",
+        "value" : 1
+      }
+    ],
+    "group" : "Nokko",
+    "helminth" : false,
+    "id" : "debuff-nokko-stinkbrain",
+    "maxStacks" : null,
+    "name" : "Stinkbrain (Finisher vulnerability)",
+    "notModelled" : [
+      "Sleep lasts 3 s per pulse; pulses every 3 s (1.5 s Invigorated).",
+      "Pulse damage 175-250 Viral (ability damage)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Stinkbrain"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot added; subsumable false per Module:Ability/data (the Stinkbrain page infobox says true, the Helminth list has only Brightbonnet)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "A poisonous mushroom that pulses 175-250 Viral damage with 100% status chance and puts enemies to sleep. Listed in the Universal Weapon Bonuses ability table (Buffing Fields test bugged). Gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nokko",
+    "helminth" : false,
+    "id" : "ability-nokko-stinkbrain-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Stinkbrain (receives universal buffs)",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source."
+    ],
+    "replaces" : [
+      "ability-nokko-stinkbrain-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Stinkbrain"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot/subsumable added; Helminth values now listed on the page (Helminth page and Brightbonnet page), recorded in description/notModelled only",
+      "Helminth version choice added: strength 0.3 -> 0.2 (cap 1.5 -> 1), Invigorated 0.6 -> 0.4 (cap 3 -> 2); Warframe values unchanged"
+    ],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      },
+      {
+        "default" : "No",
+        "key" : "invigorated",
+        "label" : "Invigorated",
+        "options" : [
+          "No",
+          "Yes (hit by Sporespring or Arbucep)"
+        ]
+      }
+    ],
+    "condition" : "For 5 s after each mushroom pulse (every 3 s, 1.5 s when Invigorated)",
+    "conditional" : true,
+    "description" : "Pulse gives Nokko and allies +15% / 20% / 25% / 30% Ability Strength for 5 s (strength line), capped at +150% (+300% when Invigorated, where the buff is doubled). Players keep only the strongest Brightbonnet buff. The bonus does not raise Brightbonnet's own bonus, only its energy restore. Subsumed (Helminth) version (Version choice): strength bonus 10% / 13% / 17% / 20%, cap 100% (200% when Invigorated by Arbucep); energy restore 6.67 to 10.",
+    "effects" : [
+      {
+        "cap" : 1.5,
+        "stat" : "strength",
+        "value" : 0.3,
+        "when" : {
+          "invigorated" : "No",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "cap" : 3,
+        "stat" : "strength",
+        "value" : 0.6,
+        "when" : {
+          "invigorated" : "Yes (hit by Sporespring or Arbucep)",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "cap" : 1,
+        "stat" : "strength",
+        "value" : 0.2,
+        "when" : {
+          "invigorated" : "No",
+          "version" : "Helminth"
+        }
+      },
+      {
+        "cap" : 2,
+        "stat" : "strength",
+        "value" : 0.4,
+        "when" : {
+          "invigorated" : "Yes (hit by Sporespring or Arbucep)",
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Nokko",
+    "helminth" : false,
+    "id" : "ability-nokko-brightbonnet",
+    "maxStacks" : null,
+    "name" : "Brightbonnet",
+    "notModelled" : [
+      "Energy restore (10 / 12 / 13 / 15).",
+      "Helminth Invigorated: the wiki says the doubling still applies when Invigorated by Arbucep (Sporespring belongs to Nokko)."
+    ],
+    "replaces" : [
+      "ability-nokko-brightbonnet"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Brightbonnet"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Collecting Fungal Spores spawns Sprodlings (up to 10) that follow Nokko and bounce on enemies for 250 Toxin damage (8 m radius) with rising bounce damage and crit chance.",
+        "key" : "reroot-rampage",
+        "name" : "Reroot Rampage",
+        "notModelled" : [
+          "Ability damage only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Reroot_Rampage"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Reroot Rampage listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Nokko becomes an invulnerable, invisible Sprodling for 7 to 10 s (weapons and other abilities disabled), healing over time and spawning Fungal Spores that heal and give a 100% movement speed boost.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nokko",
+    "helminth" : false,
+    "id" : "ability-nokko-reroot",
+    "maxStacks" : null,
+    "name" : "Reroot",
+    "notModelled" : [
+      "No weapon effect (weapons are disabled while rooted)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Reroot"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot/subsumable added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Bouncing mushroom: 1,750-2,500 Toxin, 75% crit chance, 2x crit damage, can crit and benefits from Arcane Crepuscular; not affected by universal weapon boosts. No weapon buff.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nokko",
+    "helminth" : false,
+    "id" : "ability-nokko-sporespring",
+    "maxStacks" : null,
+    "name" : "Sporespring",
+    "notModelled" : [
+      "Ability damage only."
+    ],
+    "replaces" : [
+      "ability-nokko-sporespring"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sporespring"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive was missing)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Enemies killed while slowed down have a 15% chance to drop health orbs; enemies killed while sped up have a 15% chance to drop energy orbs.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nova",
+    "helminth" : false,
+    "id" : "passive-nova-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Nova",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nova/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Null Star particles deal 120 / 160 / 200 / 240 Heat damage with guaranteed status in a 4 to 8 m radius; recasting sends the particles out to seek enemies (double search radius) and replenishes them.",
+        "key" : "neutron-star",
+        "name" : "Neutron Star",
+        "notModelled" : [
+          "Ability damage only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Neutron_Star"
+      }
+    ],
+    "changes" : [
+      "slot/subsumable added; Neutron Star folded in as augment; module Null Star line (Slash 200, 6 particles) is stale (Update 37: Blast, 6 -> 12 particles)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Orbiting particles (12 at base, 5% damage reduction each, cap 90%; Helminth cap 75%) that detonate on enemies for 150-300 Blast with 100% status. Listed as a Weapon Damage Ability: particles benefit from generic base damage and flat crit buffs, not class-specific mods. Gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nova",
+    "helminth" : false,
+    "id" : "ability-nova-null-star-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Null Star",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source.",
+      "Damage reduction from particles."
+    ],
+    "replaces" : [
+      "ability-nova-null-star-receives-universal-buffs",
+      "augment-nova-neutron-star"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Null_Star"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The drop absorbs enemy gunfire within 2 / 3 / 4 / 5 m, adding up to 25,000 damage to its explosion.",
+        "key" : "antimatter-absorb",
+        "name" : "Antimatter Absorb",
+        "notModelled" : [
+          "Ability damage only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Antimatter_Absorb"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Antimatter Absorb listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Launches an antimatter orb that absorbs damage from shots fired into it (up to 5 hits, 2x to 8x absorb multiplier, 25,000 cap) and explodes for Blast damage (100 to 200 base) in 5 to 15 m.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nova",
+    "helminth" : false,
+    "id" : "ability-nova-antimatter-drop",
+    "maxStacks" : null,
+    "name" : "Antimatter Drop",
+    "notModelled" : [
+      "No weapon buff; the absorbed-weapon-damage explosion is ability damage."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Antimatter_Drop"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies that travel through a Wormhole gain 30% / 35% / 40% / 50% movement speed for 4 to 7 s.",
+        "key" : "escape-velocity",
+        "name" : "Escape Velocity",
+        "notModelled" : [
+          "Movement speed only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Escape_Velocity"
+      }
+    ],
+    "changes" : [
+      "new entry (info only); Escape Velocity listed as augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Opens a portal up to 50 m away (up to 4 uses, 1 to 4 active) that teleports allies, enemies and weapon fire passing through it.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nova",
+    "helminth" : false,
+    "id" : "ability-nova-wormhole",
+    "maxStacks" : null,
+    "name" : "Wormhole",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Wormhole"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Primed enemies restore Null Star particles when killed (25% to 100% chance of an extra charge, two at max rank) and Null Star particles prime the enemies they hit.",
+        "key" : "molecular-fission",
+        "name" : "Molecular Fission",
+        "notModelled" : [
+          "Null Star particles apply the same Molecular Prime vulnerability already modelled by this entry; turn it on when your enemies are primed by either source."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Molecular_Fission"
+      }
+    ],
+    "changes" : [
+      "slot added; Molecular Fission listed as augment; module slow 30% stale (Update 37: 50%)"
+    ],
+    "condition" : "Primed enemies for 10 / 15 / 20 / 30 s (duration scales)",
+    "conditional" : true,
+    "description" : "Primed enemies receive +100% damage vulnerability (2x, misc line: fixed, no strength scaling); multiplicative (not in the additive list); applies to shields and Overguard since update 37. Tap = slow, hold = speed-up (35% / 40% / 45% / 50%, cap 75%, strength). Does not stack from several Novas. Explosions on death count as weapon hits and inherit Extra Hits of the killing weapon. Not subsumable.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 1
+      }
+    ],
+    "group" : "Nova",
+    "helminth" : false,
+    "id" : "debuff-nova-molecular-prime",
+    "maxStacks" : null,
+    "name" : "Molecular Prime",
+    "notModelled" : [
+      "Slow / speed-up of enemies and Blast explosion on death."
+    ],
+    "replaces" : [
+      "debuff-nova-molecular-prime"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Molecular_Prime"
+  }
+]

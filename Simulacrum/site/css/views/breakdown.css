@@ -1,0 +1,9 @@
+/* What the Breakdown view needs beyond the mockup (views.css). */
+
+@layer views {
+  /* The engine marks its figures in the long text as code; they stay in the text's own face so the lines read like the mockup's. */
+  .step code {
+    color: var(--text);
+    font: inherit;
+  }
+}

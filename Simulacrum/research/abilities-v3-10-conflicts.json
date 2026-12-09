@@ -1,0 +1,53 @@
+[
+  {
+    "ability" : "The Vast Untime",
+    "evidence" : [
+      {
+        "quote" : "Xaku's Vast Untime slow is now capped at 95% to prevent it breaking enemy behaviour.",
+        "update" : "40"
+      }
+    ],
+    "frame" : "Xaku",
+    "id" : "debuff-xaku-the-vast-untime",
+    "module" : "100%",
+    "note" : "The module is stale. The vulnerability (+50% Void) is the same in page and module (module shows -50% as a sign convention).",
+    "page" : "95%",
+    "status" : "resolved",
+    "used" : "95% (not modelled)",
+    "what" : "slow cap (not a weapon stat, recorded for completeness)"
+  },
+  {
+    "ability" : "The Vast Untime (Untime Rift)",
+    "evidence" : [
+      {
+        "quote" : "Introduced (no later change to the value in the patch history)",
+        "update" : "40"
+      }
+    ],
+    "frame" : "Xaku",
+    "id" : "debuff-xaku-the-vast-untime",
+    "module" : "mod text: doubling debuffs applied by The Vast Untime",
+    "note" : "The page's own intro says doubling while its notes say a second instance giving 125%; no patch note settles it. Check in game: damage taken by a Void-status enemy under Untime Rift (2.25x vs 2x).",
+    "page" : "second instance: 125% more Void damage (1.5 x 1.5), the page intro also says 'doubling'",
+    "status" : "unresolved",
+    "used" : "second multiplicative vuln:Void 0.5 instance (125% more Void damage in total)",
+    "what" : "Void vulnerability with the Untime Rift augment"
+  },
+  {
+    "ability" : "Sea Snares",
+    "evidence" : [
+      {
+        "quote" : "now have 200% Damage Vulnerability from all other sources",
+        "update" : "32.2"
+      }
+    ],
+    "frame" : "Yareli",
+    "id" : "debuff-yareli-sea-snares",
+    "module" : "no vulnerability line in the game-data stats",
+    "note" : "User decision 2026-12-09: the newest patch note wins (Update 32.2: 200%). Earlier note: The only patch note giving a number (32.2: 200%) disagrees with the current page (100% at max rank) and no later note changes it; the module has no value. Check the in-game Arsenal ability description for Sea Snares at max rank.",
+    "page" : "25 / 50 / 75 / 100% by rank (100% at max, scales with Ability Strength)",
+    "status" : "resolved",
+    "used" : "200%",
+    "what" : "damage vulnerability on ensnared enemies"
+  }
+]

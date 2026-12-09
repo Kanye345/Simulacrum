@@ -1,0 +1,232 @@
+/* The Buffs view beyond what the mockup draws: the frame of a tile that has no picture, a buff without a
+   switch, the "?" detail of a box, the settings of a chosen Incarnon perk. The rest is views.css and pickers.css. */
+
+@layer views {
+  /* The frame keeps its square when a picture is missing or fails to load. */
+  .tile__plate {
+    display: block;
+    aspect-ratio: 1;
+  }
+
+  /* An entry without an effect on the numbers has no switch: name and value only. */
+  .ability--plain {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* A buff that does not fit the selected weapon stays visible but quiet. */
+  .ability[data-fit="grey"] {
+    opacity: 0.6;
+  }
+
+  /* What a "?" opens: set off from the sentence by a line, the lines of the app one under the other. */
+  .ability__detail {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--border);
+    color: var(--text-muted);
+    font-size: var(--text-label);
+  }
+
+  /* The augments of an ability: a switch each, the settings of one that is on stand under it. */
+  .augments {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  /* The amount of a variable buff: a slider with its percent beside it. */
+  .slider {
+    width: var(--col-factor);
+    height: var(--control-h-sm);
+    accent-color: var(--accent);
+  }
+
+  /* ---- Incarnon: the plates of a stage, their "?" and the chosen perk's settings ---- */
+
+  .evo__body {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .evo__choice {
+    position: relative;
+    display: grid;
+  }
+
+  .evo__hint {
+    position: absolute;
+    inset: 0 0 auto auto;
+    z-index: 1;
+  }
+
+  /*
+    The settings and the help of a stage stand under its plates, in the column of the plates. They carry their
+    own piece of the rail so that it runs on from node to node; after the last node it ends.
+  */
+  .evo__detail {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    margin-inline-start: calc(var(--node) + var(--space-5));
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 2px solid var(--accent-dim);
+    background: var(--accent-wash);
+  }
+
+  .evo__detail::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--tier-gap) / -2);
+    inset-inline-start: calc((var(--node) + var(--space-5)) * -1 + var(--node) / 2 - var(--rim) / 2 - 2px);
+    width: var(--rim);
+    background: var(--accent-dim);
+  }
+
+  .evo__detail--end::before,
+  .evo__tier--end::after {
+    content: none;
+  }
+
+  .evo__settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .evo__chosen {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    color: var(--accent-bright);
+    font: var(--weight-strong) var(--text-heading) var(--font-display);
+  }
+
+  .evo__value {
+    color: var(--energy);
+  }
+
+  /* The star of a buff: in Favorites when pressed (filled), else an outline. */
+  .star {
+    display: inline-grid;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-dim);
+    vertical-align: middle;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .star:hover,
+  .star[aria-pressed="true"] {
+    color: var(--accent-bright);
+  }
+
+  .star[aria-pressed="true"] .icon {
+    fill: currentColor;
+  }
+
+  /* ---- Favorites: the star in the corner of every box, tile and card ---- */
+
+  /* A box has the star as the last cell of its head row, after the switch, the name and the value. */
+  .ability {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .ability--plain {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .star--corner {
+    grid-column: -2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    color: var(--text-muted);
+  }
+
+  .star--corner:hover {
+    color: var(--accent-bright);
+  }
+
+  .star:focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: 0;
+  }
+
+  .star[aria-pressed="true"] {
+    color: var(--accent);
+  }
+
+  /* On a tile or a card it floats in the top right corner, over the picture. */
+  .tilecell,
+  .mcard {
+    position: relative;
+  }
+
+  .tilecell {
+    display: grid;
+  }
+
+  .tilecell > .star--corner,
+  .mcard > .star--corner {
+    position: absolute;
+    grid-area: auto;
+    z-index: 6;
+    background: color-mix(in srgb, var(--bg-well) 78%, transparent);
+  }
+
+  .tilecell > .star--corner {
+    inset: var(--space-1) var(--space-1) auto auto;
+  }
+
+  /* The card's own corner holds the drain, so the star sits half outside it. */
+  .mcard > .star--corner {
+    inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1) auto auto;
+  }
+
+  /* The count of switched-on buffs moves to the other corner. */
+  .tilecell .tile__count {
+    inset: 0 auto auto 0;
+  }
+
+  /* The labelled button in an opened box. */
+  .ability__fav {
+    margin: 0;
+  }
+
+  .star-button .icon {
+    width: var(--icon);
+    height: var(--icon);
+  }
+
+  .star-button[aria-pressed="true"] {
+    color: var(--accent);
+  }
+
+  .star-button[aria-pressed="true"] .icon {
+    fill: currentColor;
+  }
+
+  /* "Add favorites": a tile of the same size with a plus on a dashed plate. */
+  .tile--add .tile__plate {
+    display: grid;
+    place-items: center;
+    margin: var(--space-2);
+    border: 1px dashed var(--border-strong);
+    color: var(--text-dim);
+  }
+
+  .tile--add:hover .tile__plate {
+    color: var(--accent-bright);
+  }
+
+  .tile--add .icon {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+  }
+}

@@ -1,0 +1,1961 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Roar gains +40% range, can be recast, and knocks down enemies within 25 m while applying 5 Puncture stacks to them.",
+        "key" : "piercing-roar",
+        "name" : "Piercing Roar",
+        "notModelled" : [
+          "Puncture reduces enemy damage by 80% at 5 stacks; knockdown; +40% range of the Roar buff only; Roar recast.",
+          "Puncture critical chance bonus (+25% flat after mods) does not apply to AoE damage or abilities.",
+          "Puncture status duration scales with Ability Duration (10 s base from the Status Effect page)."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Piercing_Roar"
+      }
+    ],
+    "changes" : [
+      "added slot 3 and subsumable true",
+      "Piercing Roar (augment) moved to debuff-rhino-roar; values unchanged (page strength line 10 / 15 / 25 / 50%, game data 50%; Helminth 30% from the Roar page)",
+      "v3 fixup: augment(s) Piercing Roar moved in from `debuff-rhino-roar` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Roar gives Rhino and allies in range 10% / 15% / 25% / 50% bonus damage to all weapons and abilities for 30 s; the buff counts as Faction Damage Bonus (additive with Bane mods), and the subsumed (Helminth) version is 2% / 9% / 15% / 30%.",
+    "effects" : [
+      {
+        "stat" : "faction",
+        "value" : 0.5,
+        "when" : {
+          "version" : "Warframe"
+        }
+      },
+      {
+        "stat" : "faction",
+        "value" : 0.3,
+        "when" : {
+          "version" : "Helminth"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee"
+        ],
+        "aug" : "piercing-roar",
+        "condition" : "Enemies within 25 m of the cast; Puncture duration scales with Ability Duration",
+        "scaling" : "none",
+        "stat" : "enemyMinStacks:Puncture",
+        "value" : 5
+      }
+    ],
+    "group" : "Rhino",
+    "helminth" : false,
+    "id" : "ability-rhino-roar",
+    "maxStacks" : null,
+    "name" : "Roar",
+    "notModelled" : [
+      "Applies to ability damage as well; allies need to be in range only when cast.",
+      "Faction bonus is also applied a second time to status (DoT) damage ticks (wiki example: 0.35 x 100 x (1+0.5) x (1+0.5)).",
+      "Cannot be recast while active (except with Piercing Roar, see debuff-rhino-roar).",
+      "Entry only does anything while Piercing Roar is toggled on; Roar itself has no enemy debuff."
+    ],
+    "replaces" : [
+      "ability-rhino-roar",
+      "ability-rhino-roar-helminth",
+      "augment-rhino-piercing-roar-puncture"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Roar"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each enemy hit by Rhino Charge increases Rhino's Armor by up to 50% for 10 s.",
+        "key" : "ironclad-charge",
+        "name" : "Ironclad Charge",
+        "notModelled" : [
+          "Armor buff only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Ironclad_Charge"
+      }
+    ],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Rhino dashes forward through enemies, dealing Impact damage and knocking them aside.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Rhino",
+    "helminth" : false,
+    "id" : "ability-rhino-rhino-charge",
+    "maxStacks" : null,
+    "name" : "Rhino Charge",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rhino_Charge"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Recasting Iron Skin detonates it, dealing 100% of its remaining health as Puncture damage and knocking enemies down.",
+        "key" : "iron-shrapnel",
+        "name" : "Iron Shrapnel",
+        "notModelled" : [
+          "Ability damage and knockdown only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Iron_Shrapnel"
+      }
+    ],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Rhino turns his skin to iron, gaining Overguard and extra armor and briefly becoming invulnerable.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Rhino",
+    "helminth" : false,
+    "id" : "ability-rhino-iron-skin",
+    "maxStacks" : null,
+    "name" : "Iron Skin",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Iron_Skin"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Restores 4% of Iron Skin health for each enemy affected by Rhino Stomp.",
+        "key" : "reinforcing-stomp",
+        "name" : "Reinforcing Stomp",
+        "notModelled" : [
+          "Iron Skin health restore only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Reinforcing_Stomp"
+      }
+    ],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Rhino slams the ground, dealing Blast damage and holding nearby enemies in stasis.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Rhino",
+    "helminth" : false,
+    "id" : "ability-rhino-rhino-stomp",
+    "maxStacks" : null,
+    "name" : "Rhino Stomp",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rhino_Stomp"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (passive was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Rhino emits a shockwave dealing 100 damage after landing from a great height.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Rhino",
+    "helminth" : false,
+    "id" : "passive-rhino-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Heavy Impact",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rhino/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary",
+      "melee"
+    ],
+    "augments" : [
+      {
+        "description" : "Infected enemies within 40 m appear on the minimap (+40 enemy radar).",
+        "key" : "revealing-spores",
+        "name" : "Revealing Spores",
+        "notModelled" : [
+          "Radar only, no weapon effect. Cannot be equipped together with Venom Dose."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Revealing_Spores"
+      },
+      {
+        "description" : "Hold-casting Spores gives Saryn and allies within 15 m +100% Corrosive damage on weapon attacks for 40 s at max rank; scales with Ability Strength and is added alongside IPS and elemental mods.",
+        "key" : "venom-dose",
+        "name" : "Venom Dose",
+        "notModelled" : [
+          "Does not merge with Toxin or Electricity; does not boost most abilities or Exalted Weapons.",
+          "Multiple casts do not stack; the highest Ability Strength wins.",
+          "Cannot be equipped together with Revealing Spores."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Venom_Dose"
+      }
+    ],
+    "changes" : [
+      "new entry for the ability; the augment entry augment-saryn-venom-dose folded in as an augment toggle (elementAdd:Corrosive 1, strength scaling, unchanged)",
+      "added Revealing Spores (info augment)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Saryn infects enemies with spores that deal damage over time, spread between enemies and are amplified by Toxic Lash and Miasma.",
+    "effects" : [
+      {
+        "aug" : "venom-dose",
+        "condition" : "Spores hold-cast; caster and allies within 15 m; 40 s",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Corrosive",
+        "value" : 1
+      }
+    ],
+    "group" : "Saryn",
+    "helminth" : false,
+    "id" : "ability-saryn-spores",
+    "maxStacks" : null,
+    "name" : "Spores",
+    "notModelled" : [
+      "Spores itself gives no weapon effect; only the Venom Dose augment does."
+    ],
+    "replaces" : [
+      "augment-saryn-venom-dose"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Spores"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "After casting Molt, Saryn regenerates 50 health per second for 10 s.",
+        "key" : "regenerative-molt",
+        "name" : "Regenerative Molt",
+        "notModelled" : [
+          "Health regeneration only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Regenerative_Molt"
+      }
+    ],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Saryn sheds her skin into a decoy that explodes with Toxin damage and gives her a short speed boost and a status cleanse.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Saryn",
+    "helminth" : false,
+    "id" : "ability-saryn-molt",
+    "maxStacks" : null,
+    "name" : "Molt",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Molt"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [
+      {
+        "description" : "Kills with Toxic Lash leave 5 m toxic clouds dealing 300 Toxin damage per second for 12 s; melee kills double the damage.",
+        "key" : "contagion-cloud",
+        "name" : "Contagion Cloud",
+        "notModelled" : [
+          "Ability (cloud) damage only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Contagion_Cloud"
+      }
+    ],
+    "changes" : [
+      "added slot 3, subsumable false; Contagion Cloud listed as an info augment (host entry; melee entry shares it)",
+      "values rechecked against the page (20 / 24 / 26 / 30% guns) and game data (30% gun / 60% melee): unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Toxic Lash adds an Extra Hit of 20% / 24% / 26% / 30% of each hit as Toxin damage on guns with a guaranteed Toxin proc on every strike, for 20 / 25 / 35 / 45 s.",
+    "effects" : [
+      {
+        "stat" : "extraHit:Toxin",
+        "value" : 0.3
+      },
+      {
+        "scaling" : "none",
+        "stat" : "forcedProc:Toxin",
+        "value" : 1
+      }
+    ],
+    "group" : "Saryn",
+    "helminth" : false,
+    "id" : "ability-saryn-toxic-lash-guns",
+    "maxStacks" : null,
+    "name" : "Toxic Lash (Guns)",
+    "notModelled" : [
+      "Extra hit is added to every individual multishot hit, each with a guaranteed Toxin proc.",
+      "Extra Hit damage is reduced by Ancient Disruptor auras; does not charge Incarnon.",
+      "Faction mods multiply the Extra Hit again and the Toxin ticks a third time (triple dip).",
+      "The Extra Hit does not combine with weapon elements; Toxin mods raise the Toxin tick damage."
+    ],
+    "replaces" : [
+      "ability-saryn-toxic-lash-guns"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Toxic_Lash"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot 3, subsumable false; values rechecked, unchanged (page 40 / 48 / 52 / 60%, game data 60%)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Toxic Lash on melee weapons adds an Extra Hit of 40% / 48% / 52% / 60% of each hit as Toxin damage with a guaranteed Toxin proc on every strike.",
+    "effects" : [
+      {
+        "stat" : "extraHit:Toxin",
+        "value" : 0.6
+      },
+      {
+        "scaling" : "none",
+        "stat" : "forcedProc:Toxin",
+        "value" : 1
+      }
+    ],
+    "group" : "Saryn",
+    "helminth" : false,
+    "id" : "ability-saryn-toxic-lash-melee",
+    "maxStacks" : null,
+    "name" : "Toxic Lash (Melee)",
+    "notModelled" : [
+      "Extra hit applies to every hit; Toxin ticks are boosted by Toxin mods and faction mods again.",
+      "Augment Contagion Cloud (no weapon effect) is listed in ability-saryn-toxic-lash-guns."
+    ],
+    "replaces" : [
+      "ability-saryn-toxic-lash-melee"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Toxic_Lash"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Saryn releases a toxic cloud that deals Viral damage in a radius and multiplies the damage of Spores on enemies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Saryn",
+    "helminth" : false,
+    "id" : "ability-saryn-miasma",
+    "maxStacks" : null,
+    "name" : "Miasma",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Miasma"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot passive; value rechecked (25%), unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Status Effects inflicted upon enemies last 25% longer.",
+    "effects" : [
+      {
+        "stat" : "statusDuration",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Saryn",
+    "helminth" : false,
+    "id" : "passive-saryn-passive-status-duration",
+    "maxStacks" : null,
+    "name" : "Passive: Status Duration",
+    "notModelled" : [
+      "Stacks additively with status duration mods such as Lasting Sting."
+    ],
+    "replaces" : [
+      "passive-saryn-passive-status-duration"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Saryn/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Adds +50% critical chance (flat, after mods, scaled by Ability Strength) against enemies inflicted with Reap or Death's Harvest, and a new Shadow spawns from them when they die (max 3).",
+        "key" : "shadow-haze",
+        "name" : "Shadow Haze",
+        "notModelled" : [
+          "Does not work on abilities that can crit (Null Star, Breach Surge, Minelayer) or on radial attacks such as Ogris.",
+          "The extra Reap Shadows (up to 3) are not modelled.",
+          "Also applies to enemies debuffed by Death's Harvest (Sevagoth's Shadow); only toggled here, in the Reap entry."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Shadow_Haze"
+      }
+    ],
+    "changes" : [
+      "added slot 1",
+      "Shadow Haze (augment-sevagoth-shadow-haze) folded in as an augment toggle: ccAbs 0.5, strength scaling (patch history: fix so Shadow Haze crit chance scales with Ability Strength)",
+      "vuln 0.5 and duration rechecked against page (5/7/10/10 s) and game data (50%, 10 s): unchanged"
+    ],
+    "condition" : "10 s; cannot be refreshed until it expires",
+    "conditional" : true,
+    "description" : "Reap sends out Sevagoth's Shadow, which deals Radiation damage and gives survivors 10% / 20% / 30% / 50% Damage Vulnerability for 5 / 7 / 10 / 10 s.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      },
+      {
+        "aug" : "shadow-haze",
+        "condition" : "Enemies inflicted with Reap or Death's Harvest",
+        "scaling" : "strength",
+        "stat" : "ccAbs",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "debuff-sevagoth-reap-deaths-harvest-debuff",
+    "maxStacks" : null,
+    "name" : "Reap (Death's Harvest debuff)",
+    "notModelled" : [
+      "Radiation damage and Death Well gain are ability effects.",
+      "Reap and Death's Harvest are the same debuff; either must expire before new values apply."
+    ],
+    "replaces" : [
+      "debuff-sevagoth-reap-deaths-harvest-debuff",
+      "augment-sevagoth-shadow-haze"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Reap"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies killed while inflicted with Sow spread it in a radius of up to 15 m, and Death's Harvest also inflicts Sow.",
+        "key" : "dark-propagation",
+        "name" : "Dark Propagation",
+        "notModelled" : [
+          "Spreads Sow (ability damage), no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Dark_Propagation"
+      }
+    ],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sevagoth plants death seeds in nearby enemies that deal True damage over time and detonate when hit by Reap.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "ability-sevagoth-sow",
+    "maxStacks" : null,
+    "name" : "Sow",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sow"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sevagoth emits an expanding aura that slows nearby enemies and lets him and allies steal health, filling the Death Well.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "ability-sevagoth-gloom",
+    "maxStacks" : null,
+    "name" : "Gloom",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Gloom"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Once the Death Well is above 75%, Sevagoth becomes his Shadow, who fights with the Shadow Claws and a second set of abilities.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "ability-sevagoth-exalted-shadow",
+    "maxStacks" : null,
+    "name" : "Exalted Shadow",
+    "notModelled" : [
+      "No weapon effect modelled here; the Shadow Claws are an Exalted Weapon."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Exalted_Shadow"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (Shadow ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sevagoth's Shadow tethers and pulls enemies in a cone into a helpless cluster, exposing them to ground finishers.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Shadow",
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "ability-sevagoth-shadow-embrace",
+    "maxStacks" : null,
+    "name" : "Embrace (Shadow)",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "shadow1",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Embrace"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (Shadow ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sevagoth's Shadow lunges at a target, dealing Radiation damage and healing itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Shadow",
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "ability-sevagoth-shadow-consume",
+    "maxStacks" : null,
+    "name" : "Consume (Shadow)",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "shadow2",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Consume"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added form Shadow, slot shadow3; vuln 0.5 and durations rechecked (page 5/7/8/10 s, game data 50% / 10 s): unchanged"
+    ],
+    "condition" : "5-10 s; cannot be refreshed",
+    "conditional" : true,
+    "description" : "The Shadow's wail gives all enemies within range 10% / 20% / 30% / 50% Damage Vulnerability for 5 / 7 / 8 / 10 s.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "form" : "Shadow",
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "debuff-sevagoth-deaths-harvest",
+    "maxStacks" : null,
+    "name" : "Death's Harvest (Shadow)",
+    "notModelled" : [
+      "Same debuff as Reap's: either must expire before new values apply.",
+      "Shadow Haze (toggled in the Reap entry) also boosts crit chance against enemies debuffed by Death's Harvest."
+    ],
+    "replaces" : [
+      "debuff-sevagoth-deaths-harvest"
+    ],
+    "scaling" : "strength",
+    "slot" : "shadow3",
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Deaths_Harvest"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (Shadow ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sevagoth and his Shadow become one again, converting the remaining Death Well into health.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Shadow",
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "ability-sevagoth-shadow-reunite",
+    "maxStacks" : null,
+    "name" : "Reunite (Shadow)",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "shadow4",
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Reunite"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (passive was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "On death, Sevagoth becomes his Shadow and fights to resurrect him by collecting the souls needed to rebuild his tombstone.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Sevagoth",
+    "helminth" : false,
+    "id" : "passive-sevagoth-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Death Well",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sevagoth"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sirius hurls his Pride scythe infused with Jade Light, dealing Heat damage to enemies it hits.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Sirius",
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "ability-sirius-coronal-ejection",
+    "maxStacks" : null,
+    "name" : "Coronal Ejection",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Coronal_Ejection"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added form Orion, slot 1; value rechecked (page 35 / 40 / 45 / 50%, cap at 200% strength): unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Orion's Wrath slash deals Slash damage and permanently reduces enemy armor and shields by 35% / 40% / 45% / 50%.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.5
+      }
+    ],
+    "form" : "Orion",
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "debuff-orion-gravitic-slash",
+    "maxStacks" : null,
+    "name" : "Gravitic Slash",
+    "notModelled" : [
+      "Shield strip (percentage of current shields) and Slash damage not modelled.",
+      "Defense strip happens once per cast; armor is a percentage of total (two casts at 100% strength strip it all), fully removed at 200% strength (164% with one Corrosive Projection)."
+    ],
+    "replaces" : [
+      "debuff-orion-gravitic-slash"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Gravitic_Slash"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added form Sirius, slot 2, subsumable true; description shortened, universal-buff text moved to notModelled"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sirius summons 7 Jade Light motes that launch at enemies struck by weapons and abilities, dealing Heat damage with 100% status chance.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Sirius",
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "ability-sirius-jade-stars-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Jade Stars",
+    "notModelled" : [
+      "Motes are an ability damage target of buffs, not a buff source: affected by elemental universal bonuses (Nourish, Valence Formation) and flat crit, but not by base damage bonuses or multipliers such as Eclipse.",
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-sirius-jade-stars-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Jade_Stars"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Orion wraps both partners in a shell that negates a hit and leaves a taunting decoy that explodes with Blast damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Orion",
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "ability-orion-astral-shell",
+    "maxStacks" : null,
+    "name" : "Astral Shell",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Astral_Shell"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sirius creates an expanding sanctum of Jade Light that heals allies and reduces the damage they take.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Sirius",
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "ability-sirius-lights-sanctuary",
+    "maxStacks" : null,
+    "name" : "Light's Sanctuary",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lights_Sanctuary"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added form Orion, slot 3; description shortened"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Orion conjures a black hole that pulls enemies in and collapses for Heat damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Orion",
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "ability-orion-event-horizon-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Event Horizon",
+    "notModelled" : [
+      "Ability damage target of universal buffs (Universal Weapon Bonuses table), not a buff source.",
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-orion-event-horizon-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Event_Horizon"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Whichever partner casts it takes flight and strikes enemies with Heat (Sirius) or Slash (Orion) damage, matching Constellation Stars to build damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "ability-sirius-orion-celestial-clash",
+    "maxStacks" : null,
+    "name" : "Celestial Clash",
+    "notModelled" : [
+      "Shared ability, no form. Cannot use weapons while active; no weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Celestial_Clash"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (shared passive was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Swapping between Sirius and Orion grants 45% Ability Efficiency for the next 2 casts, and below 50 energy they steal energy from each other.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Sirius & Orion",
+    "helminth" : false,
+    "id" : "passive-sirius-orion-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Swap Efficiency",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sirius_%26_Orion"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: Teleport was info only/uncovered. Quote: 'with a 200% damage bonus' (Teleport (Stalker) page)"
+    ],
+    "condition" : "Only the finisher performed by the Teleport itself",
+    "conditional" : true,
+    "description" : "Stalker teleports to a target and performs a melee or Parazon finisher with a 200% damage bonus, refunding half the energy if it kills.",
+    "effects" : [
+      {
+        "stat" : "finisherDamage",
+        "value" : 2
+      }
+    ],
+    "group" : "Stalker",
+    "helminth" : false,
+    "id" : "ability-stalker-teleport",
+    "maxStacks" : null,
+    "name" : "Teleport (Stalker)",
+    "notModelled" : [
+      "Only the single finisher done by Teleport gets the bonus; 50% energy refund and +30% parkour velocity for 12 s on kill.",
+      "Enemies that cannot be finished are staggered and open to stealth multipliers instead.",
+      "Wiki states the 200% as a strength-line damage bonus; modelled as finisher damage (+200%, scales with Ability Strength)."
+    ],
+    "replaces" : [],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Teleport_(Stalker)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Stalker stuns and marks a target; when it dies, the damage it accumulated (up to 150%) is dealt to nearby enemies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Stalker",
+    "helminth" : false,
+    "id" : "ability-stalker-marked",
+    "maxStacks" : null,
+    "name" : "Marked",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Marked"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Stalker staggers enemies in 10 m and turns invisible for 12 s, which triggers his unseen passive.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Stalker",
+    "helminth" : false,
+    "id" : "ability-stalker-smoke-screen",
+    "maxStacks" : null,
+    "name" : "Smoke Screen (Stalker)",
+    "notModelled" : [
+      "No direct weapon effect; the invisibility enables the Passive: Unaware Critical Chance bonus."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Smoke_Screen_(Stalker)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Stalker becomes invulnerable for 2 s, stores the damage he takes multiplied by 7.5, then hurls it back as 60 projectiles.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Stalker",
+    "helminth" : false,
+    "id" : "ability-stalker-punishment",
+    "maxStacks" : null,
+    "name" : "Punishment",
+    "notModelled" : [
+      "No weapon effect (projectile damage is ability damage affected by melee damage bonuses)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Punishment"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot passive; text rechecked against Stalker (Playable)/Abilities/Passive, value unchanged"
+    ],
+    "condition" : "Against enemies who do not see him",
+    "conditional" : true,
+    "description" : "Stalker gains 300% Critical Chance against enemies who do not see him, whether unalerted to his presence or invisible.",
+    "effects" : [
+      {
+        "stat" : "cc",
+        "value" : 3
+      }
+    ],
+    "group" : "Stalker",
+    "helminth" : false,
+    "id" : "passive-stalker-passive-unaware-critical-chance",
+    "maxStacks" : null,
+    "name" : "Passive: Unaware Critical Chance",
+    "notModelled" : [
+      "Wiki does not state the stacking bucket (before or after mods); modelled as cc (see conflicts file)."
+    ],
+    "replaces" : [
+      "passive-stalker-passive-unaware-critical-chance"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Stalker_(Playable)/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Two Styanax Specters spawn to throw extra javelins, each with a guaranteed vortex; direct hits add 5 s to vortex duration.",
+        "key" : "axios-javelineers",
+        "name" : "Axios Javelineers",
+        "notModelled" : [
+          "Extra javelins are ability damage only (they receive universal buffs but give none)."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Axios_Javelineers"
+      }
+    ],
+    "changes" : [
+      "added slot 1; augment-styanax-axios-javelineers folded in as an info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Styanax hurls an Axios Javelin that impales an enemy and, against a wall, pulls surrounding enemies into a damaging vortex.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Styanax",
+    "helminth" : false,
+    "id" : "ability-styanax-axios-javelin-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Axios Javelin",
+    "notModelled" : [
+      "Weapon Damage Ability: 500 / 750 / 1000 / 1250 Puncture direct hit receives Universal Weapon Bonuses and Buffing Fields (direct hit only); gives no buff itself."
+    ],
+    "replaces" : [
+      "ability-styanax-axios-javelin-receives-universal-buffs",
+      "augment-styanax-axios-javelineers"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Axios_Javelin"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies hit take +100% critical damage for 10 s at max rank (doubled for Spearguns), scaled by Ability Strength and additive with Vital Sense.",
+        "key" : "tharros-lethality",
+        "name" : "Tharros Lethality",
+        "notModelled" : [
+          "Also applies to Amp critical damage."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Tharros_Lethality"
+      }
+    ],
+    "changes" : [
+      "added slot 2, subsumable true; augment-styanax-tharros-lethality folded in as an augment toggle (cd 1 / 2 Speargun, strength scaling, unchanged)"
+    ],
+    "choices" : [
+      {
+        "aug" : "tharros-lethality",
+        "default" : "Other weapons",
+        "key" : "weapon",
+        "label" : "Weapon",
+        "options" : [
+          "Other weapons",
+          "Speargun"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Tharros Strike bashes enemies with Impact damage and permanently strips 50% of their armor and shields, fully removing them at 200% Ability Strength.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.5
+      },
+      {
+        "aug" : "tharros-lethality",
+        "condition" : "Enemies hit by Tharros Strike; 10 s",
+        "scaling" : "strength",
+        "stat" : "cd",
+        "value" : 1,
+        "when" : {
+          "weapon" : "Other weapons"
+        }
+      },
+      {
+        "aug" : "tharros-lethality",
+        "condition" : "Enemies hit by Tharros Strike; 10 s",
+        "scaling" : "strength",
+        "stat" : "cd",
+        "value" : 2,
+        "when" : {
+          "weapon" : "Speargun"
+        }
+      }
+    ],
+    "group" : "Styanax",
+    "helminth" : false,
+    "id" : "debuff-styanax-tharros-strike",
+    "maxStacks" : null,
+    "name" : "Tharros Strike",
+    "notModelled" : [
+      "Shield strip is not modelled; also deals 250 / 500 / 750 / 1000 Impact damage and heals Styanax.",
+      "Armor strip is a percentage of total armor (two casts at 100% strength remove it all); shield strip a percentage of current."
+    ],
+    "replaces" : [
+      "debuff-styanax-tharros-strike",
+      "augment-styanax-tharros-lethality"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Tharros_Strike"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Styanax draws enemy attention and gives himself and allies energy regeneration and shields for each kill.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Styanax",
+    "helminth" : false,
+    "id" : "ability-styanax-rally-point",
+    "maxStacks" : null,
+    "name" : "Rally Point",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rally_Point"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each javelin that damages an enemy grants 60 Overguard to Styanax and 30 to allies in Affinity Range (cap 15,000).",
+        "key" : "intrepid-stand",
+        "name" : "Intrepid Stand",
+        "notModelled" : [
+          "Overguard only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Intrepid_Stand"
+      }
+    ],
+    "changes" : [
+      "added slot 4; Intrepid Stand listed as an info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Styanax rises into the air and, with shadow warriors, throws a barrage of 30 javelins dealing Slash on direct hits and Blast in an explosion.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Styanax",
+    "helminth" : false,
+    "id" : "ability-styanax-final-stand-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Final Stand",
+    "notModelled" : [
+      "Weapon Damage Ability: 1000 / 1100 / 1300 / 1500 Slash direct and Blast AoE receive Universal Weapon Bonuses (cannot crit); gives no buff itself."
+    ],
+    "replaces" : [
+      "ability-styanax-final-stand-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Final_Stand"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot passive; values rechecked against the passive page, unchanged"
+    ],
+    "choices" : [
+      {
+        "default" : "Other weapons",
+        "key" : "weapon",
+        "label" : "Weapon",
+        "options" : [
+          "Other weapons",
+          "Speargun"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Styanax's weapon critical chance bonus increases by 1% per 40 Shield points (including Overshields) and doubles on Speargun primary weapons.",
+    "effects" : [
+      {
+        "stat" : "cc",
+        "value" : 0.01,
+        "when" : {
+          "weapon" : "Other weapons"
+        }
+      },
+      {
+        "stat" : "cc",
+        "value" : 0.02,
+        "when" : {
+          "weapon" : "Speargun"
+        }
+      }
+    ],
+    "group" : "Styanax",
+    "helminth" : false,
+    "id" : "passive-styanax-passive-hoplite",
+    "maxStacks" : null,
+    "name" : "Passive: Hoplite",
+    "notModelled" : [
+      "Variable with shield pool.",
+      "Wiki also says the Hoplite buff displays the doubled value while a Speargun is equipped, even when holding another weapon; unclear whether the double applies to other weapons then."
+    ],
+    "replaces" : [
+      "passive-styanax-passive-hoplite"
+    ],
+    "scaling" : "stacks",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : "per 40 Shield points (incl. Overshield)",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Styanax/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot 1, subsumable true"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Temple shreds the guitar to raise pillars of Heat-forced physical damage under enemies near the reticle.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Temple",
+    "helminth" : false,
+    "id" : "ability-temple-pyrotechnics-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Pyrotechnics",
+    "notModelled" : [
+      "Weapon Damage Ability: 550 / 700 / 850 / 1000 damage split Impact/Puncture/Slash with a forced Heat proc receives universal buffs; gives no buff itself.",
+      "On the Backbeat it adds pillars and extends Ripper's Wail (see ability-temple-rippers-wail-backbeat)."
+    ],
+    "replaces" : [
+      "ability-temple-pyrotechnics-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Pyrotechnics"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot 2; values rechecked against the page, unchanged"
+    ],
+    "choices" : [
+      {
+        "default" : "Normal",
+        "key" : "backbeat",
+        "label" : "Cast timing",
+        "options" : [
+          "Normal",
+          "On the Backbeat"
+        ]
+      }
+    ],
+    "condition" : "8-20 s; doubled on Backbeat",
+    "conditional" : true,
+    "description" : "Overdrive blasts enemies in a 100 degree cone with Heat damage and gives them 10% / 15% / 20% / 25% final Critical Chance Vulnerability for 8 / 12 / 16 / 20 s, doubled on the Backbeat.",
+    "effects" : [
+      {
+        "stat" : "ccAbs",
+        "value" : 0.25,
+        "when" : {
+          "backbeat" : "Normal"
+        }
+      },
+      {
+        "stat" : "ccAbs",
+        "value" : 0.5,
+        "when" : {
+          "backbeat" : "On the Backbeat"
+        }
+      }
+    ],
+    "group" : "Temple",
+    "helminth" : false,
+    "id" : "debuff-temple-overdrive-crit-vulnerability",
+    "maxStacks" : null,
+    "name" : "Overdrive (Crit Vulnerability)",
+    "notModelled" : [
+      "Heat damage of the blast (300 / 450 / 600 / 750) is ability damage only.",
+      "On the Backbeat it also extends Ripper's Wail by 3 to 6 s."
+    ],
+    "replaces" : [
+      "debuff-temple-overdrive-crit-vulnerability"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Overdrive"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary",
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot 3",
+      "appliesTo all -> primary, secondary, melee (Update 38.5.3: 'Heat damage bonus applying to Abilities instead just to Primary, Secondary, and Melee')"
+    ],
+    "condition" : "After the 3 s cast; extended by Backbeat hits",
+    "conditional" : true,
+    "description" : "Ripper's Wail makes Temple invulnerable and healing for 3 s, then imbues his and allies' weapons with 30% / 45% / 60% / 75% Heat damage for 15 / 20 / 25 / 30 s.",
+    "effects" : [
+      {
+        "stat" : "elementAdd:Heat",
+        "value" : 0.75
+      }
+    ],
+    "group" : "Temple",
+    "helminth" : false,
+    "id" : "ability-temple-rippers-wail",
+    "maxStacks" : null,
+    "name" : "Ripper's Wail",
+    "notModelled" : [
+      "Bonus decays after the ability ends at a rate the wiki leaves as '?'.",
+      "Backbeat stacking is in ability-temple-rippers-wail-backbeat; total cap 750%."
+    ],
+    "replaces" : [
+      "ability-temple-rippers-wail"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rippers_Wail"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary",
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added slot 3; appliesTo all -> primary, secondary, melee (Update 38.5.3, as for the base entry)"
+    ],
+    "condition" : "Backbeat-timed Pyrotechnics/Overdrive hits or a Backbeat recast of Ripper's Wail",
+    "conditional" : true,
+    "description" : "Backbeat-timed hits and recasts add 2% / 3% / 4% / 5% Heat damage to Ripper's Wail each, up to 750% total, and extend its duration up to 60 s.",
+    "effects" : [
+      {
+        "scaling" : "strength",
+        "stat" : "elementAdd:Heat",
+        "value" : 0.05
+      }
+    ],
+    "group" : "Temple",
+    "helminth" : false,
+    "id" : "ability-temple-rippers-wail-backbeat",
+    "maxStacks" : 135,
+    "name" : "Ripper's Wail (Backbeat stacks)",
+    "notModelled" : [
+      "750% total cap includes the base 75% (135 stacks of 5% reach it at 100% Ability Strength); wiki does not say whether the cap scales with Ability Strength.",
+      "Stack count per Backbeat hit is not stated for multi-enemy hits.",
+      "Duration extension (3-6 s up to 60 s) not modelled."
+    ],
+    "replaces" : [],
+    "scaling" : "stacks",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : "Backbeat-timed hits/recasts (+5% each at max rank)",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rippers_Wail"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (ability was not covered)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Temple summons the Exalted flamethrower Lizzie, which fires Heat or elemental sound waves while aimed.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Temple",
+    "helminth" : false,
+    "id" : "ability-temple-exalted-solo",
+    "maxStacks" : null,
+    "name" : "Exalted Solo",
+    "notModelled" : [
+      "Lizzie is a separate Exalted Weapon (damage multiplier 1x to 1.25x by mod rank); no weapon effect on Temple's own weapons."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Exalted_Solo"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Gain 100 Overguard when using an ability on the Backbeat, doubling each beat up to 1600 per beat and resetting if the beat is missed.",
+        "key" : "rhythm-guard",
+        "name" : "Rhythm Guard",
+        "notModelled" : [
+          "Overguard only, no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Rhythm_Guard"
+      }
+    ],
+    "changes" : [
+      "new info entry (passive was not covered); Rhythm Guard (Update 43 passive augment) listed"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Playing abilities in sync with the Backbeat metronome invigorates their effects and adds 50% Ability Efficiency.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Temple",
+    "helminth" : false,
+    "id" : "passive-temple-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Backbeat",
+    "notModelled" : [
+      "Backbeat effects on weapon stats are modelled in the Overdrive and Ripper's Wail entries."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Temple/Abilities/Passive"
+  }
+]

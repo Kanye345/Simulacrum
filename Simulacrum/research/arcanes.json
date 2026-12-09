@@ -1,0 +1,4188 @@
+[
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "While sliding or aim gliding (Dual Pistols only)",
+      "conditional" : true,
+      "description" : "While sliding or aim gliding: Gain 65% ammo efficiency with Dual Pistols.",
+      "effects" : [
+         {
+            "stat" : "ammoEfficiency",
+            "value" : 0.65
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-akimbo-slip-shot",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Akimbo Slip Shot",
+      "notModelled" : [
+         "Cannot be equipped on Dex Pixia; only dual pistols/dual shotguns.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Akimbo_Slip_Shot"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "chance" : 0.3,
+      "condition" : "On Critical Hit: 30% chance",
+      "conditional" : true,
+      "description" : "On Critical Hit: 30% chance for +90% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s",
+      "duration" : 9,
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.9
+         }
+      ],
+      "excludes" : [
+         "shotgun"
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-acceleration",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Acceleration",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with fire rate mods (Speed Trigger). Does not double for bows.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Acceleration"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Shield Damaged: 3% chance for +30% Shield Recharge for 12s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-aegis",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Aegis",
+      "notModelled" : [
+         "Shield recharge only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Aegis"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Damaged: 60% chance for +60% Parkour Velocity for 18s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-agility",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Agility",
+      "notModelled" : [
+         "Parkour velocity only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Agility"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary"
+      ],
+      "condition" : "On Wall Latch (cannot be refreshed while active)",
+      "conditional" : true,
+      "description" : "On Wall Latch: +150% Damage to Primary and Secondary weapons for 30s",
+      "duration" : 30,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-arachne",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Arachne",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with Serration/Hornet Strike/Holster Amp/Vigorous Swap. Universal Weapon Bonuses page: also works on abilities but not on normal melee attacks.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Arachne"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "chance" : 0.21,
+      "condition" : "On Damaged: 21% chance",
+      "conditional" : true,
+      "description" : "On Damaged: 21% chance for +45% Critical Chance for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-avenger",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Avenger",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Absolute (flat percentage points) crit chance added after all other bonuses; additive with Covenant/Cat's Eye.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Avenger"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "chance" : 0.6,
+      "condition" : "On Reload: 60% chance",
+      "conditional" : true,
+      "description" : "On Reload: 60% chance for +150% Damage to Pistols for 24s",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-awakening",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Awakening",
+      "notModelled" : [
+         "Module description says 'Pistols' but wiki page says secondary weapons; modelled as secondary."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with base damage mods (Hornet Strike).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Awakening"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Shield Damaged: 6% chance to instantly restore all Shields 6s cooldown",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-barrier",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Barrier",
+      "notModelled" : [
+         "Instant shield restore only (defensive)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Barrier"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Gain 0.30 maximum Energy per Armor point, up to 1000 Energy.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-battery",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Battery",
+      "notModelled" : [
+         "Max energy from armor; no direct weapon effect (can fuel Primary Overcharge/Secondary Surge)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Battery"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Per 250 max Health (formula round(MaxHealth/250*6%))",
+      "conditional" : true,
+      "description" : "Gain 6% Ability Strength for every 250 Max Health up to 72%.",
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.06
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-bellicose",
+      "maxRank" : 5,
+      "maxStacks" : 12,
+      "name" : "Arcane Bellicose",
+      "notModelled" : [
+         "Per-stack value is the rank 5 6% per 250 Health; wiki uses a continuous formula (0.024% per 1 Health)."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "250 max Health",
+      "stacking" : "Ability strength; additive with Intensify and other strength arcanes (like Molt Augmented). Cap 72% at rank 5 (about 2,980 max Health).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Bellicose"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 0.3,
+      "condition" : "On Primary Weapon Kill: 30% chance",
+      "conditional" : true,
+      "description" : "On Primary Weapon Kill: 30% chance for +300% Melee Damage for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-blade-charger",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Blade Charger",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with damage mods (Pressure Point).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Blade_Charger"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Health Pickup: +24 Max Health. Stacks up to 50x.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-blessing",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Blessing",
+      "notModelled" : [
+         "Max health only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Blessing"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On 6 Melee Kills within 30s: Heal Companion for 900",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-bodyguard",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Bodyguard",
+      "notModelled" : [
+         "Companion healing only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Bodyguard"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Attacks from summoned minions boost the NEXT ability cast",
+      "conditional" : true,
+      "description" : "Attacks from summoned minions increase Ability Strength by 6% up to 60% on the next Ability Cast. Summons gain 20% Movement Speed.",
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.06
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-camisado",
+      "maxRank" : 5,
+      "maxStacks" : 10,
+      "name" : "Arcane Camisado",
+      "notModelled" : [
+         "Applies only to the next ability cast; also gives summons +20% movement speed (not modelled).",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "minion attacks",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Camisado"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Roll through enemies to steal 50% of their defenses for yourself. Stolen Armor lasts 15s.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-circumvent",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Circumvent",
+      "notModelled" : [
+         "Steals defenses from enemies; no weapon effect."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Circumvent"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Ability Cast: +60% Ability Duration for 3s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-concentration",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Concentration",
+      "notModelled" : [
+         "Ability duration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Concentration"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Headshot: +60% Parkour Velocity for 18s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-consequence",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Consequence",
+      "notModelled" : [
+         "Parkour velocity only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Consequence"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "While invisible",
+      "conditional" : true,
+      "description" : "While invisible, gain +30% Ability Strength and +3x Final Critical Damage.",
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.3
+         },
+         {
+            "stat" : "cdAbs",
+            "value" : 3
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-crepuscular",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Crepuscular",
+      "notModelled" : [],
+      "scaling" : "strength",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Ability strength is additive with Intensify. +3.0x is flat added to final crit multiplier (Universal Weapon Bonuses: absolute critical damage); applies to all weapons and abilities except Gyre's.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Crepuscular"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+102% chance to resist a Slash Status effect.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-deflection",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Deflection",
+      "notModelled" : [
+         "Slash status resistance (player defence); listed on Status Effect page."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Deflection"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Gain +25% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-double-back",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Double Back",
+      "notModelled" : [
+         "Damage resistance only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Double_Back"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Energy Pickup: 60% chance to replenish 150 Energy to self and allies within 15m 15s cooldown",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-energize",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Energize",
+      "notModelled" : [
+         "Energy restore to allies only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Energize"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Energy Pickup: 100% chance to Knockdown nearby enemies",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-eruption",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Eruption",
+      "notModelled" : [
+         "Knockdown on energy pickup; crowd control only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Eruption"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 12s.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-escapist",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Escapist",
+      "notModelled" : [
+         "Revive/invulnerability only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Escapist"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "100% of Ability Strength modifiers are also applied to Max Shields.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-expertise",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Expertise",
+      "notModelled" : [
+         "Converts ability strength to shields; no weapon effect."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Expertise"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 0.6,
+      "condition" : "On Critical Hit: 60% chance",
+      "conditional" : true,
+      "description" : "On Critical Hit: 60% chance for +180% Melee Damage to Melee Weapons for 18s",
+      "duration" : 18,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.8
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-fury",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Fury",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with base damage mods (Pressure Point).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Fury"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Health Damaged: 9% chance for +6% Health Regeneration/s for 9s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-grace",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Grace",
+      "notModelled" : [
+         "Health regeneration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Grace"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Damaged: 15% chance for +900 Armor for 20s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-guardian",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Guardian",
+      "notModelled" : [
+         "Armor buff only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Guardian"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+102% chance to resist a Radiation Status effect.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-healing",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Healing",
+      "notModelled" : [
+         "Radiation status resistance (player defence)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Healing"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "When abilities inflict Heat status on enemies",
+      "conditional" : true,
+      "description" : "Gain 6% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks.",
+      "duration" : 10,
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.06
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-hot-shot",
+      "maxRank" : 5,
+      "maxStacks" : 50,
+      "name" : "Arcane Hot Shot",
+      "notModelled" : [
+         "Stacks come only from ability/companion Heat status inflictions, not weapon Heat procs of the equipped weapon."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Heat status infliction by abilities",
+      "stacking" : "Modded crit chance (additive with Point Strike/Pistol Gambit/True Steel); Universal Weapon Bonuses lists it under modded critical chance. 6% per stack, max 300%.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Hot_Shot"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+102% chance to resist a Heat Status effect.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-ice",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Ice",
+      "notModelled" : [
+         "Heat status resistance (player defence)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Ice"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Enemy Frozen (10 Cold stacks)",
+      "conditional" : true,
+      "description" : "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 20x.",
+      "duration" : 15,
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.02
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-ice-storm",
+      "maxRank" : 5,
+      "maxStacks" : 20,
+      "name" : "Arcane Ice Storm",
+      "notModelled" : [
+         "Also grants +2% Ability Duration per stack (not modelled). Max stacks equal rank-based (rank 5 = 20). Companion freezes do not count.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "enemies frozen",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Ice_Storm"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Unique Status Effects inflicted by Abilities",
+      "conditional" : true,
+      "description" : "Unique Status Effects from Abilities grant +6% Ability Strength and +3% Ability Efficiency for 20s.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.06
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-impetus",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Impetus",
+      "notModelled" : [
+         "Also +3% Ability Efficiency per stack (not modelled). Wiki gives no hard cap; max realistic 14 stacks (84% strength).",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "unique status effects from abilities",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Impetus"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Gain +250 Max Health per active channeled ability.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-intention",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Intention",
+      "notModelled" : [
+         "Max health from channeled abilities only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Intention"
+   },
+   {
+      "appliesTo" : [
+         "sniper"
+      ],
+      "chance" : 0.6,
+      "condition" : "On Critical Hit: 60% chance",
+      "conditional" : true,
+      "description" : "On Critical Hit: 60% chance for +150% Reload Speed to Sniper Rifles for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "reload",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-momentum",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Momentum",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with reload speed mods (Fast Hands).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Momentum"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+102% chance to resist a Magnetic Status effect.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-nullifier",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Nullifier",
+      "notModelled" : [
+         "Magnetic status resistance (player defence)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Nullifier"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Remove all Shields. If Armor is above 700: Cannot be hit for more than 500 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-persistence",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Persistence",
+      "notModelled" : [
+         "Damage cap protection only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Persistence"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Block: 45% chance for +60% Speed for 18s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-phantasm",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Phantasm",
+      "notModelled" : [
+         "Movement speed on block only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Phantasm"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "chance" : 0.6,
+      "condition" : "On Secondary Weak Point Kill (direct damage/Gas/Electricity): 60% chance",
+      "conditional" : true,
+      "description" : "On Pistol Weak Point Kill: 60% chance for Infinite Ammo for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "note" : "Infinite Ammo; not a numeric efficiency on wiki",
+            "stat" : "ammoEfficiency",
+            "value" : 1
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-pistoleer",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Pistoleer",
+      "notModelled" : [
+         "Infinite ammo modelled as 100% ammo efficiency; buff then also works on primary/heavy weapons but not special weapons.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Pistoleer"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Ability Cast: next ability gains strength; resets when the same ability is recast consecutively",
+      "conditional" : true,
+      "description" : "On Ability Cast: Next Ability cast gains +9% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively.",
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.09
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-power-ramp",
+      "maxRank" : 5,
+      "maxStacks" : 4,
+      "name" : "Arcane Power Ramp",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "consecutive different ability casts",
+      "stacking" : "Additive ability strength (36% max at rank 5).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Power_Ramp"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Weak Point Hit",
+      "conditional" : true,
+      "description" : "On Weak Point Hit: +300% Damage for 18s on Secondary Weapon",
+      "duration" : 18,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-precision",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Precision",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with base damage mods (Hornet Strike). Further weak point hits do not refresh the duration.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Precision"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "chance" : 0.3,
+      "condition" : "On Melee Kill: 30% chance",
+      "conditional" : true,
+      "description" : "On Melee Kill: 30% chance for +300% Primary Weapon Damage for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-primary-charger",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Primary Charger",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with damage mods (Serration).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Primary_Charger"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Health Pickup: 60% chance to restore 500 Health to allies within 25m 15s cooldown",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-pulse",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Pulse",
+      "notModelled" : [
+         "Ally healing only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Pulse"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "chance" : 0.15,
+      "condition" : "On Headshot: 15% chance",
+      "conditional" : true,
+      "description" : "On Headshot: 15% chance for +180% Damage to Primary Weapons for 24s",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.8
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-rage",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Rage",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with base damage mods (Serration). Further headshots can refresh the duration.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Rage"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Melee Kill: +24 Health Regen/s and +660 Armor for 10s.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-reaper",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Reaper",
+      "notModelled" : [
+         "Health regen and armor only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Reaper"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+102% chance to resist a Toxin Status effect.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-resistance",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Resistance",
+      "notModelled" : [
+         "Toxin status resistance (player defence)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Resistance"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "chance" : 0.6,
+      "condition" : "On Reload: 60% chance",
+      "conditional" : true,
+      "description" : "On Reload: 60% chance for +150% Damage to Primary Weapons for 24s",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-rise",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Rise",
+      "notModelled" : [
+         "stacking not stated on wiki (no Notes section); assumed base like Arcane Rage / Arcane Awakening."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Rise"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Ability Cast: 20% chance that the next three Abilities will not cost Energy.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-steadfast",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Steadfast",
+      "notModelled" : [
+         "Free ability energy only (efficiency)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Steadfast"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On creating an object with abilities: casts have 175% Ability Efficiency for 12 seconds",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-sculptor",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Sculptor",
+      "notModelled" : [
+         "Ability efficiency only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Sculptor"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 0.15,
+      "condition" : "On Hit (any weapon): 15% chance",
+      "conditional" : true,
+      "description" : "On Hit: 15% chance for +60% Attack Speed to Melee Weapons for 18s",
+      "duration" : 18,
+      "effects" : [
+         {
+            "stat" : "attackSpeed",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-strike",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Strike",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with melee attack speed mods (Fury). Also affects Exalted Blade, Hysteria, Primal Fury, Blade Storm and archmelee.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Strike"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Archgun Equipped: +1,200 Armor for 60s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-tanker",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Tanker",
+      "notModelled" : [
+         "Armor only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Tanker"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "chance" : 0.15,
+      "condition" : "On Critical Hit: 15% chance",
+      "conditional" : true,
+      "description" : "On Critical Hit: 15% chance for +90% Fire Rate to Shotguns for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.9
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-tempo",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Tempo",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with fire rate mods (Shotgun Barrage).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Tempo"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Finisher Kill: 15% chance to become invisible for 30s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-trickery",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Trickery",
+      "notModelled" : [
+         "Invisibility on finisher kill; no direct damage numbers (invisibility enables Arcane Crepuscular but is not itself a buff)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Trickery"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Each 3,000 Overguard gained: 30m radial attack",
+      "conditional" : true,
+      "description" : "When gaining 3,000 or more Overguard threshold, release a 30m Radial Attack that applies max Viral Status stacks.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-truculence",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Truculence",
+      "notModelled" : [
+         "Applies max Viral status stacks to enemies in 30m (rank 5); Viral effect itself is a status effect, not a weapon-damage mod. Radius 5m per rank."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Truculence"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Finisher Kill: +1,200 Armor for 45s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-ultimatum",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Ultimatum",
+      "notModelled" : [
+         "Armor only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Ultimatum"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Each Radiation Status Effect inflicted on enemies by Abilities gives a 6% chance to drop a Universal Orb on enemy death.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-universal-fallout",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Universal Fallout",
+      "notModelled" : [
+         "Universal Orb drops only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Universal_Fallout"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "chance" : 0.9,
+      "condition" : "On Critical Hit: 90% chance",
+      "conditional" : true,
+      "description" : "On Critical Hit: 90% chance for +120% Fire Rate to Pistols for 9s",
+      "duration" : 9,
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-velocity",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Velocity",
+      "notModelled" : [
+         "Module description says 'Pistols' but wiki page says Secondaries (works with Regulators, Dex Pixia, Noctua etc.); modelled as secondary."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with fire rate mods (Gunslinger).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Velocity"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Headshot Kill: 75% chance for +3% Health Regeneration/s for 9s",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-victory",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Victory",
+      "notModelled" : [
+         "Health regen only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Victory"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+102% chance to resist a Cold Status effect.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-warmth",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Warmth",
+      "notModelled" : [
+         "Cold status resistance (player defence)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Warmth"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Roll",
+      "conditional" : true,
+      "description" : "On Roll: +300% Critical Chance on Weak Point Hits for 4s",
+      "duration" : 4,
+      "effects" : [
+         {
+            "stat" : "ccWeakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-cascadia-accuracy",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Cascadia Accuracy",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Weak point critical chance bonus, additive with Pistol Gambit and Pistol Acuity.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Cascadia_Accuracy"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Status Effect",
+      "conditional" : true,
+      "description" : "On Status Effect: Deals +750 Damage matching the Damage Type of the Status Effect",
+      "effects" : [
+         {
+            "flatPerStatusProc" : 750,
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-cascadia-empowered",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Cascadia Empowered",
+      "notModelled" : [
+         "Flat 750 damage per status proc, a separate instance; no schema stat fits (flatBase is pre-mod)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Separate flat damage instance (750 at rank 5) matching the status type; not affected by damage/element/crit mods; affected by faction bonuses once.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Cascadia_Empowered"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Heat status effect applied (any source)",
+      "conditional" : true,
+      "description" : "On Heat Status Effect: +12% Damage for 10s. Stacks up to 480%.",
+      "duration" : 10,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-cascadia-flare",
+      "maxRank" : 5,
+      "maxStacks" : 40,
+      "name" : "Cascadia Flare",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Heat status effects (one per damage instance)",
+      "stacking" : "Wiki states 480% BASE damage bonus at max (additive with Hornet Strike).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Cascadia_Flare"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "While Overshields active",
+      "conditional" : true,
+      "description" : "While Overshields Active: +300% Critical Chance",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 3
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-cascadia-overcharge",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Cascadia Overcharge",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with modded crit chance mods (Pistol Gambit, Creeping Bullseye); only applies to the equipped weapon.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Cascadia_Overcharge"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Electricity status effect applied (any source)",
+      "conditional" : true,
+      "description" : "On Electricity Status Effect: +1.5% Reload Speed and +3% Multishot for 12s. Stacks up to 40x.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "reload",
+            "value" : 0.015
+         },
+         {
+            "stat" : "ms",
+            "value" : 0.03
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-conjunction-voltage",
+      "maxRank" : 5,
+      "maxStacks" : 40,
+      "name" : "Conjunction Voltage",
+      "notModelled" : [
+         "stacking with other reload/multishot mods not stated on wiki; presumed additive.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Electricity procs",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Conjunction_Voltage"
+   },
+   {
+      "appliesTo" : [
+         "amp"
+      ],
+      "condition" : "On Operator Energy Depleted (25 or lower)",
+      "conditional" : true,
+      "description" : "On Energy Depleted: 180% Critical Chance for 8s",
+      "duration" : 8,
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 1.8
+         }
+      ],
+      "group" : "Amp",
+      "helminth" : false,
+      "id" : "arcane-amp-eternal-onslaught",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Eternal Onslaught",
+      "notModelled" : [
+         "Amp only; stacking not stated on wiki (+180% Amp crit chance)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Eternal_Onslaught"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "condition" : "On Heavy Attack Kill",
+      "conditional" : true,
+      "description" : "On Heavy Attack Kill: +5 Energy Rate for 4s. Stacks up to 3x.",
+      "duration" : 4,
+      "effects" : [],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-brave",
+      "maxRank" : 3,
+      "maxStacks" : 3,
+      "name" : "Exodia Brave",
+      "notModelled" : [
+         "Energy regeneration only."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "heavy attack kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Brave"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "condition" : "Melee while Aim Gliding after Bullet/Double Jump",
+      "conditional" : true,
+      "description" : "After a Bullet Jump or Double Jump: Melee while Aim Gliding launches a projectile that explodes on impact",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-contagion",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Contagion",
+      "notModelled" : [
+         "Launches a projectile: 400% damage (after 30m) at rank 3 with 8m explosion; IPS mods only affect the direct hit. Melee Duplicate can proc on it."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Contagion"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "condition" : "Slam after Bullet/Double Jump",
+      "conditional" : true,
+      "description" : "After a Bullet Jump or Double Jump: Slam emits a shockwave forwards that suspends enemies in the air for a short period",
+      "effects" : [],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-epidemic",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Epidemic",
+      "notModelled" : [
+         "Suspends enemies (wave deals 10 Blast then Viral in ~7m); not scaled by weapon mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Epidemic"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "chance" : 0.5,
+      "condition" : "On Status Effect: 50% chance",
+      "conditional" : true,
+      "description" : "On Status Effect: 50% chance to deal 200% Weapon Damage to enemies within 6m.",
+      "effects" : [
+         {
+            "radiusM" : 6,
+            "stat" : "extraHit:Weapon",
+            "value" : 2
+         }
+      ],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-force",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Force",
+      "notModelled" : [
+         "Radial blast around the player (6m, 100% falloff) dealing 200% of weapon damage."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Scales with combo counter ((combo-1)/4+1 like pseudo-exalted), stance, base/elemental/faction mods; not Condition Overload/Reach.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Force"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "chance" : 0.5,
+      "condition" : "On Ground Slam: 50% chance",
+      "conditional" : true,
+      "description" : "On Ground Slam: 50% chance to pull enemies within 12m into melee range.",
+      "effects" : [],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-hunt",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Hunt",
+      "notModelled" : [
+         "Pulls enemies in 12m; crowd control only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Hunt"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "chance" : 0.5,
+      "condition" : "On Finisher Kill: 50% chance",
+      "conditional" : true,
+      "description" : "On Finisher Kill: 50% chance for +30% Life Steal for 8s",
+      "duration" : 8,
+      "effects" : [],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-might",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Might",
+      "notModelled" : [
+         "Life steal only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Might"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "condition" : "Always",
+      "conditional" : true,
+      "description" : "+50% Additional Combo Count Chance",
+      "effects" : [
+         {
+            "extraComboCountChance" : 0.5,
+            "stat" : "info",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-triumph",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Triumph",
+      "notModelled" : [
+         "+50% chance of extra Combo Count per hit; schema has no stat for combo gain chance."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Triumph"
+   },
+   {
+      "appliesTo" : [
+         "zaw"
+      ],
+      "condition" : "Against Lifted enemies",
+      "conditional" : true,
+      "description" : "+200% Additional Combo Count Chance on Lifted enemies",
+      "effects" : [
+         {
+            "extraComboCountChance" : 2,
+            "stat" : "info",
+            "value" : 2
+         }
+      ],
+      "group" : "Zaw",
+      "helminth" : false,
+      "id" : "arcane-zaw-exodia-valor",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exodia Valor",
+      "notModelled" : [
+         "+200% additional chance of extra Combo Count against Lifted enemies; schema has no stat for combo gain chance."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exodia_Valor"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Ability Cast",
+      "conditional" : true,
+      "description" : "On Ability Cast: +240% Reload Speed for 5s",
+      "duration" : 5,
+      "effects" : [
+         {
+            "stat" : "reload",
+            "value" : 2.4
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-fractalized-reset",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Fractalized Reset",
+      "notModelled" : [
+         "stacking not stated on wiki (page has no Notes); presumed additive with reload mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Fractalized_Reset"
+   },
+   {
+      "appliesTo" : [
+         "bow"
+      ],
+      "condition" : "On Weak Point Hit: next shot",
+      "conditional" : true,
+      "description" : "On Weak Point Hit: Gain +300% damage on your next shot.",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 3
+         }
+      ],
+      "group" : "Bow",
+      "helminth" : false,
+      "id" : "arcane-bow-longbow-sharpshot",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Longbow Sharpshot",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Multiplicative with mods like Serration; does not multiply Galvanized Aptitude's bonus portion. Not equippable on crossbows. Always active if every consecutive shot is a weak point hit.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Longbow_Sharpshot"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Void Sling hit on enemy (permanent, stacks without limit)",
+      "conditional" : true,
+      "description" : "On Void Sling: Reduce Enemy Resistance to Heat Damage by 65%.",
+      "effects" : [
+         {
+            "stat" : "vulnAdd:Heat",
+            "value" : 0.65
+         }
+      ],
+      "group" : "Operator",
+      "helminth" : false,
+      "id" : "arcane-operator-magus-accelerant",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Magus Accelerant",
+      "notModelled" : [
+         "Wiki says 'Reduce Enemy Resistance to Heat Damage by 65%' per application; modelled as +65% Heat damage per stack."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Void Slings on target",
+      "stacking" : "Damage Vulnerability page: additive group (with Petrify, Atomi-Barrage etc.); only Heat damage; stacks additively with itself; no effect on Eidolons.",
+      "target" : "enemy",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Magus_Accelerant"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Warframe Melee Transference: next 4 attacks (Heavy Blades and Hammers only, 20s cooldown)",
+      "conditional" : true,
+      "description" : "On Warframe Melee Transference: Heavy Blades deal +300% Critical Damage for 4 consecutive attacks. Cooldown 20s.",
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 3
+         }
+      ],
+      "excludes" : [
+         "non heavy blade/hammer melee"
+      ],
+      "group" : "Operator",
+      "helminth" : false,
+      "id" : "arcane-operator-magus-aggress",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Magus Aggress",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Critical Damage page lists it with modded critical damage.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Magus_Aggress"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Void Sling hit on enemy (permanent, stacks without limit)",
+      "conditional" : true,
+      "description" : "On Void Sling: Reduce Enemy Resistance to Puncture Damage by 65%.",
+      "effects" : [
+         {
+            "stat" : "vulnAdd:Puncture",
+            "value" : 0.65
+         }
+      ],
+      "group" : "Operator",
+      "helminth" : false,
+      "id" : "arcane-operator-magus-destruct",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Magus Destruct",
+      "notModelled" : [
+         "Wiki says 'Reduce Enemy Resistance to Puncture Damage by 65%' per application; modelled as +65% Puncture damage per stack."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Void Slings on target",
+      "stacking" : "Damage Vulnerability page: additive group; only Puncture damage; stacks additively with itself; no effect on Eidolons.",
+      "target" : "enemy",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Magus_Destruct"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Enemy with status knocked down/flung by melee",
+      "conditional" : true,
+      "description" : "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : 6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-afflictions",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Afflictions",
+      "notModelled" : [
+         "Adds 6 extra stacks to every existing status on the enemy; bonus status DoT scaling reported as bugged by wiki."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Afflictions"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Hit: builds critical chance for next Heavy Attack",
+      "conditional" : true,
+      "description" : "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.42
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-animosity",
+      "maxRank" : 5,
+      "maxStacks" : 10,
+      "name" : "Melee Animosity",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "normal melee hits",
+      "stacking" : "Additive with modded crit chance (True Steel). At rank 5 one stack is 42% and max is 420% (10 hits); only consumed by a Heavy Attack that connects.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Animosity"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Shield Break: Heavy Attack",
+      "conditional" : true,
+      "description" : "On Shield Break: +150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-assimilation",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Assimilation",
+      "notModelled" : [
+         "Heavy attack kills restore 30% max shields (not modelled). The +150% applies to Heavy Attacks only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Melee damage bonus additive with Pressure Point.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Assimilation"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Against fully Frozen enemies (10 Cold stacks)",
+      "conditional" : true,
+      "description" : "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown.",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-careen",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Careen",
+      "notModelled" : [
+         "x2.50 damage vs frozen = +150% multiplier; stacking not explicitly stated (wiki: 'damage multiplier'). Also: frozen enemies take +1.0x critical damage from any source (general Freeze property). Rolling applies Cold stacks to enemies within 5.5m (2s cooldown)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Careen"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Finisher Kill: Initial Combo for rest of mission",
+      "conditional" : true,
+      "description" : "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission",
+      "effects" : [
+         {
+            "stat" : "initialCombo",
+            "value" : 6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-crescendo",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Crescendo",
+      "notModelled" : [
+         "6 initial combo per finisher kill; for most weapons 37 kills for permanent 12x combo; lost on death.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "finisher kills",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Crescendo"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Always (scales with modded Puncture-weighted status chance)",
+      "conditional" : true,
+      "description" : "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon.",
+      "effects" : [
+         {
+            "cap" : 50,
+            "formula" : "round(punctureShare*modStatusChance*0.1*1.0,1)",
+            "per" : "10% Puncture-weighted modded status chance",
+            "stat" : "cdAbs",
+            "value" : 1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-doughty",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Doughty",
+      "notModelled" : [
+         "Value depends on weapon's Puncture share and status chance."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Critical Damage page lists it with absolute critical damage (flat to multiplier). Capped at +50x.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Doughty"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 1,
+      "condition" : "On Base (yellow) Critical Hit: 100% chance",
+      "conditional" : true,
+      "description" : "On Base Critical Hits: 100% chance for your attack to strike a second time",
+      "effects" : [
+         {
+            "onlyOnTier" : 1,
+            "stat" : "extraHit:Weapon",
+            "value" : 1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-duplicate",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Duplicate",
+      "notModelled" : [
+         "Second full damage instance with rerolled status and crit tier.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Duplicate"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Ability Cast (Transference/Operator abilities do not count)",
+      "conditional" : true,
+      "description" : "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
+      "duration" : 25,
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-exposure",
+      "maxRank" : 5,
+      "maxStacks" : 4,
+      "name" : "Melee Exposure",
+      "notModelled" : [
+         "Combination behavior with other elements not stated on page; assumed same as elemental mods."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "ability casts",
+      "stacking" : "Corrosive damage like a mod; combines with other modded elements by slot order (assumed). Limit 240%.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Exposure"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "On Melee Kill",
+      "conditional" : true,
+      "description" : "On Melee Kill: +210 Armor for 10s",
+      "duration" : 10,
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-fortification",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Fortification",
+      "notModelled" : [
+         "Armor buff only (+210 per kill)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Fortification"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 0.2,
+      "condition" : "On Melee Electricity Status: 20% chance",
+      "conditional" : true,
+      "description" : "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
+      "duration" : 18,
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-influence",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Influence",
+      "notModelled" : [
+         "Spreads elemental melee status effects (and that element's damage) to enemies within 20m; not a damage multiplier."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Influence"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : "Per 200 current Shields (Overshields count half)",
+      "conditional" : true,
+      "description" : "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-retaliation",
+      "maxRank" : 5,
+      "maxStacks" : 14,
+      "name" : "Melee Retaliation",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "200 shields",
+      "stacking" : "Additive with Pressure Point. Max 420% (needs 2,800 shields).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Retaliation"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 0.45,
+      "condition" : "On kill of Magnetic-afflicted enemy: 45% chance",
+      "conditional" : true,
+      "description" : "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius",
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-vortex",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Vortex",
+      "notModelled" : [
+         "Pulls enemies within 18m; crowd control only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Vortex"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Kill",
+      "conditional" : true,
+      "description" : "On Kill: +0.24% Ability Strength. Stacks up to 250x.",
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.0024
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-molt-augmented",
+      "maxRank" : 5,
+      "maxStacks" : 250,
+      "name" : "Molt Augmented",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "kills",
+      "stacking" : "Additive with Intensify and Molt Vigor; max 60% at 250 kills; persists until death.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Molt_Augmented"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "While Shields are Active: Gain 6% Ability Duration per second, up to a maximum of 36%",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-molt-efficiency",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Molt Efficiency",
+      "notModelled" : [
+         "Ability duration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Molt_Efficiency"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Heal yourself and allies within Affinity Range 6 Health for each Energy point spent on the initial casting cost of abilities.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-molt-reconstruct",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Molt Reconstruct",
+      "notModelled" : [
+         "Healing only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Molt_Reconstruct"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Operator Ability: next Warframe ability cast",
+      "conditional" : true,
+      "description" : "On Operator Ability: 45% Ability Strength on next Warframe Ability Cast",
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-molt-vigor",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Molt Vigor",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with Intensify and Molt Augmented. Applies to next Warframe ability only.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Molt_Vigor"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "condition" : "On Headshot Kill: next ability used within 4s",
+      "conditional" : true,
+      "description" : "On Headshot Kill: +30% Ability Efficiency and +30% Ability Strength on the next Ability used within 4s.",
+      "duration" : 4,
+      "effects" : [
+         {
+            "stat" : "strength",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-pax-bolt",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Pax Bolt",
+      "notModelled" : [
+         "Also +30% Ability Efficiency (not modelled)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with Intensify (wiki example).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pax_Bolt"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Battery Recharge Delay is reduced by +50%",
+      "effects" : [],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-pax-charge",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Pax Charge",
+      "notModelled" : [
+         "Converts magazine to battery; recharge delay -50%. No damage effect."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pax_Charge"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "condition" : "On Headshot Kill",
+      "conditional" : true,
+      "description" : "On Headshot Kill: 4 projectiles burst from the target and seek the heads of nearby enemies.",
+      "effects" : [
+         {
+            "extraProjectiles" : 4,
+            "stat" : "info",
+            "value" : 4
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-pax-seeker",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Pax Seeker",
+      "notModelled" : [
+         "Releases up to 4 homing projectiles of 50% Puncture/50% Slash; damage per formula 2*[(BarrelBase+GripBonus)*(1+BaseDmgBuffs)*(1+MultishotBuffs)]+GripBonus (varies by kitgun chamber)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pax_Seeker"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "condition" : "While airborne",
+      "conditional" : true,
+      "description" : "+50% Accuracy while Airborne -50% Weapon Recoil while Airborne +5s Aim Glide/Wall Latch Duration",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "recoil",
+            "value" : -0.5
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-pax-soar",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Pax Soar",
+      "notModelled" : [
+         "Accuracy and aim glide / wall latch duration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pax_Soar"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Toxin status inflicted by the equipped primary",
+      "conditional" : true,
+      "description" : "On Toxin Status Effect: +3.6% Critical Damage and +1.8% Multishot for 12s. Stacks up to 40x.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 0.036
+         },
+         {
+            "stat" : "ms",
+            "value" : 0.018
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-blight",
+      "maxRank" : 5,
+      "maxStacks" : 40,
+      "name" : "Primary Blight",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Toxin procs",
+      "stacking" : "Modded critical damage (wiki: same bonus as Vital Sense) and multishot (like Split Chamber) per stack; additive with those mods. All stacks lost when timer expires.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Blight"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "Armor above 1,000 (cap reached at 1,500 Armor)",
+      "conditional" : true,
+      "description" : "Gain +1% damage for each unit of armor past 1,000, up to a max of +500%.",
+      "effects" : [
+         {
+            "cap" : 5,
+            "formula" : "min(max(Armor-1000,0),500)*0.01",
+            "perArmorOver1000" : 0.01,
+            "stat" : "base",
+            "value" : 5
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-bulwark",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Bulwark",
+      "notModelled" : [
+         "Value shown is the cap (+500%); real value depends on Warframe Armor."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Stacks additively with base damage mods (Serration/Hornet Strike/Pressure Point).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Bulwark"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On aim: explosion radius x0.2",
+      "conditional" : true,
+      "description" : "On aim: x0.2 explosion radius, +100% damage and +5.5% ammo efficiency for every 1m radius lost.",
+      "effects" : [
+         {
+            "perMeterRadiusLost" : 1,
+            "stat" : "mult",
+            "value" : null
+         },
+         {
+            "perMeterRadiusLost" : 0.055,
+            "stat" : "ammoEfficiency",
+            "value" : null
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-compression",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Compression",
+      "notModelled" : [
+         "Values depend on the weapon's explosion radius (+100% damage and +5.5% ammo efficiency per metre of radius lost, smooth between whole metres); no fixed number."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "On projectile weapons the damage bonus is multiplicative with Serration etc. Does not work on continuous/beam weapons; archguns get only the ammo efficiency.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Compression"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Primary Weapon Weak Point Hit",
+      "conditional" : true,
+      "description" : "On Weak Point Hit: Gain +30% Status Chance and +6% Ammo Efficiency for 10s. Stacks up to 10x.",
+      "duration" : 10,
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.3
+         },
+         {
+            "stat" : "ammoEfficiency",
+            "value" : 0.06
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-crux",
+      "maxRank" : 5,
+      "maxStacks" : 10,
+      "name" : "Primary Crux",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "weak point hits",
+      "stacking" : "Status chance additive with Rifle Aptitude/Shotgun Savvy; ammo efficiency capped at 75% total. All stacks lost when timer expires.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Crux"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Weak Point Kill",
+      "conditional" : true,
+      "description" : "On Weak Point Kill: +120% Damage for 24s. Stacks up to 3x. +30% to Headshot Multiplier -50% Weapon Recoil",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.2
+         },
+         {
+            "flat" : true,
+            "stat" : "weakPoint",
+            "value" : 0.3
+         },
+         {
+            "flat" : true,
+            "stat" : "recoil",
+            "value" : -0.5
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-deadhead",
+      "maxRank" : 5,
+      "maxStacks" : 3,
+      "name" : "Primary Deadhead",
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "weak point kills",
+      "stacking" : "Damage additive with Serration; headshot multiplier bonus additive with Target Acquired (Cernos Prime's is multiplicative). Headshot bonus and -50% recoil are passive at rank 5. Timeout drops one stack at a time.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Deadhead"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "chance" : 1,
+      "condition" : "Enemy has 10 stacks of a combined Status Effect and the same Status is inflicted again: 100% chance",
+      "conditional" : true,
+      "description" : "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects it is composed of.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-debilitate",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Debilitate",
+      "notModelled" : [
+         "Applies one of the base statuses of the combined element as an extra, separate status instance; faction bonuses apply to each DoT instance."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Debilitate"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Melee Kill",
+      "conditional" : true,
+      "description" : "On Melee Kill: +60% Damage for 20s. Stacks up to 6x. +7.5s Combo Duration",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.6
+         },
+         {
+            "flat" : true,
+            "stat" : "comboDuration",
+            "value" : 7.5
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-dexterity",
+      "maxRank" : 5,
+      "maxStacks" : 6,
+      "name" : "Primary Dexterity",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "melee kills",
+      "stacking" : "Damage additive with Serration. +7.5s combo duration is passive at rank 5. Timeout drops one stack at a time.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Dexterity"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Weapon Impact Status",
+      "conditional" : true,
+      "description" : "On Weapon Impact Status Effect: +1.2 Energy Regen/s for 10s. Stacks up to 3x.",
+      "duration" : 10,
+      "effects" : [],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-exhilarate",
+      "maxRank" : 5,
+      "maxStacks" : 3,
+      "name" : "Primary Exhilarate",
+      "notModelled" : [
+         "Energy regen only (+1.2 Energy/s per stack); no weapon effect."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Exhilarate"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Cold status inflicted (any source)",
+      "conditional" : true,
+      "description" : "On Cold Status Effect: +3% Critical Damage and +2.25% Multishot for 12s. Stacks up to 40x.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 0.03
+         },
+         {
+            "stat" : "ms",
+            "value" : 0.0225
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-frostbite",
+      "maxRank" : 5,
+      "maxStacks" : 40,
+      "name" : "Primary Frostbite",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Cold procs",
+      "stacking" : "Modded critical damage and multishot per stack (wiki: max equals Vital Sense + Split Chamber combined); additive with those mods.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Frostbite"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Kill (kills by the equipped weapon only)",
+      "conditional" : true,
+      "description" : "On Kill: +30% Damage for 4s. Stacks up to 12x. +30% Reload Speed",
+      "duration" : 4,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.3
+         },
+         {
+            "flat" : true,
+            "stat" : "reload",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-merciless",
+      "maxRank" : 5,
+      "maxStacks" : 12,
+      "name" : "Primary Merciless",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "kills",
+      "stacking" : "Damage additive with Serration; +30% reload is passive at rank 5. Timeout drops one stack at a time (48s to fully expire at 12 stacks).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Merciless"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Weapon Magnetic Status",
+      "conditional" : true,
+      "description" : "On Weapon Magnetic Status Effect: Enemy weapons jam within 15m of target. Cooldown 10s.",
+      "effects" : [],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-obstruct",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Obstruct",
+      "notModelled" : [
+         "Jams enemy weapons within 15m (10s cooldown); crowd control only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Obstruct"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "While at or above 90% Energy: 35% of Max Energy as Multishot, capped at 350%",
+      "conditional" : true,
+      "description" : "While at or above 90% Energy: Gain 35% of Max Energy as Multishot, capped at 350%.",
+      "effects" : [
+         {
+            "formula" : "min(3.5,0.35*maxEnergy/100)",
+            "stat" : "ms",
+            "value" : 3.5
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-overcharge",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Overcharge",
+      "notModelled" : [
+         "Value is the rank 5 cap, needing 1,000 max energy; stacking with other multishot mods not stated (assumed additive like other multishot mods). No effect on Hildryn/Lavos.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Overcharge"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Reload (refilling magazine)",
+      "conditional" : true,
+      "description" : "On Reload: Deal increased damage per round loaded based on max magazine size. Lasts for 10s.",
+      "duration" : 10,
+      "effects" : [
+         {
+            "formula" : "0.15*sqrt(5*magazineSize)*(roundsLoaded/magazineSize)",
+            "stat" : "base",
+            "value" : null
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-plated-round",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Plated Round",
+      "notModelled" : [
+         "Value depends on magazine size: max bonus at full reload = 15*sqrt(5*MagazineSize) percent (e.g. 40 rounds = 212%). Partial reloads are scaled by rounds loaded/magazine size. Does nothing on bows; not on battery weapons."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with base damage sources such as Serration.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Plated_Round"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "chance" : 0.2,
+      "condition" : "On Kitgun Kill: 20% chance",
+      "conditional" : true,
+      "description" : "On Kitgun Kill: 20% chance to spawn volatile hives for 12s that explode when enemies approach for 80 Heat Damage in 10m. Standing in the area applies Heat Damage type to Theorem Arcanes.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "element" : "Heat",
+            "stat" : "info",
+            "value" : 80
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-residual-boils",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Residual Boils",
+      "notModelled" : [
+         "Spawns a zone for 12s: hive explosion 80 Heat damage in 10m (no per-second); 20% status chance; explosion does not combine with weapon elements. Max two zones active. Zone also powers Theorem arcanes (Demulcent/Contagion/Infection). Extra damage source independent of weapon mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Residual_Boils"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "chance" : 0.2,
+      "condition" : "On Kitgun Kill: 20% chance",
+      "conditional" : true,
+      "description" : "On Kitgun Kill: 20% chance to create a frigid mist for 12s, dealing 40 Cold Damage/s. Standing in the area applies Cold Damage to Theorem Arcanes.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "element" : "Cold",
+            "stat" : "info",
+            "value" : 40
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-residual-malodor",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Residual Malodor",
+      "notModelled" : [
+         "Spawns a zone for 12s: 40 Cold damage/s in 9m; combines with weapon elements. Max two zones active. Zone also powers Theorem arcanes (Demulcent/Contagion/Infection). Extra damage source independent of weapon mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Residual_Malodor"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "chance" : 0.2,
+      "condition" : "On Kitgun Kill: 20% chance",
+      "conditional" : true,
+      "description" : "On Kitgun Kill: 20% chance to spawn an electrified spike for 12s, dealing 200 Electricity Damage to enemies within 10m. Standing in the area applies Electricity Damage to Theorem Arcanes.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "element" : "Electricity",
+            "stat" : "info",
+            "value" : 200
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-residual-shock",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Residual Shock",
+      "notModelled" : [
+         "Spawns a zone for 12s: 200 Electricity damage in 10m; 20% status chance; does not combine with weapon elements. Max two zones active. Zone also powers Theorem arcanes (Demulcent/Contagion/Infection). Extra damage source independent of weapon mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Residual_Shock"
+   },
+   {
+      "appliesTo" : [
+         "kitgun"
+      ],
+      "chance" : 0.2,
+      "condition" : "On Kitgun Kill: 20% chance",
+      "conditional" : true,
+      "description" : "On Kitgun Kill: 20% chance to create pool of toxic blood for 12s, dealing 40 Toxin Damage/s. Standing in the area applies the Toxin Damage to Theorem Arcanes.",
+      "duration" : 12,
+      "effects" : [
+         {
+            "element" : "Toxin",
+            "stat" : "info",
+            "value" : 40
+         }
+      ],
+      "group" : "Kitgun",
+      "helminth" : false,
+      "id" : "arcane-kitgun-residual-viremia",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Residual Viremia",
+      "notModelled" : [
+         "Spawns a zone for 12s: 40 Toxin damage/s in 9m. Max two zones active. Zone also powers Theorem arcanes (Demulcent/Contagion/Infection). Extra damage source independent of weapon mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Residual_Viremia"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Puncture status",
+      "conditional" : true,
+      "description" : "On Puncture: Apply 3 Cold stacks on targets within 15m.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-cryogenic",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Cryogenic",
+      "notModelled" : [
+         "Applies 3 Cold stacks to enemies within 15m of the target; status application only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Cryogenic"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Weak Point Kill",
+      "conditional" : true,
+      "description" : "On Weak Point Kill: +120% Damage for 24s. Stacks up to 3x. +30% to Headshot Multiplier -50% Weapon Recoil",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1.2
+         },
+         {
+            "flat" : true,
+            "stat" : "weakPoint",
+            "value" : 0.3
+         },
+         {
+            "flat" : true,
+            "stat" : "recoil",
+            "value" : -0.5
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-deadhead",
+      "maxRank" : 5,
+      "maxStacks" : 3,
+      "name" : "Secondary Deadhead",
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "weak point kills",
+      "stacking" : "Damage additive with Hornet Strike; headshot bonus additive with similar buffs (Prowl). Passive at rank 5. Timeout drops one stack at a time.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Deadhead"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Melee Kill",
+      "conditional" : true,
+      "description" : "On Melee Kill: +60% Damage for 20s. Stacks up to 6x. +7.5s Combo Duration",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.6
+         },
+         {
+            "flat" : true,
+            "stat" : "comboDuration",
+            "value" : 7.5
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-dexterity",
+      "maxRank" : 5,
+      "maxStacks" : 6,
+      "name" : "Secondary Dexterity",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "melee kills",
+      "stacking" : "Damage additive with Hornet Strike. Combo duration passive at rank 5.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Dexterity"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "chance" : 0.24,
+      "condition" : "On status effect from the secondary: 24% chance",
+      "conditional" : true,
+      "description" : "On Status Effect: +24% chance to trigger a second random Status Effect.",
+      "effects" : [
+         {
+            "stat" : "forcedProc:Random",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-encumber",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Encumber",
+      "notModelled" : [
+         "Adds one extra uniformly random status (max 1 extra per instant). Value is chance per status proc, not per hit.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Encumber"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Hit; stacks reset after 6 Big Critical Hits",
+      "conditional" : true,
+      "description" : "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit.",
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 0.1
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-enervate",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Enervate",
+      "notModelled" : [
+         "Average effect depends on weapon crit chance (wiki AFCC tables); no fixed stack count."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "hits",
+      "stacking" : "Wiki: critical chance is an absolute bonus (+10 percentage points per stack, no hard cap, resets after 6 big crits at rank 5).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Enervate"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "Always: x8 damage to Overguard",
+      "conditional" : true,
+      "description" : "Gain 1 Overguard for every 100 Damage dealt to an enemy's Overguard. Deals x8 Extra Damage to Overguard.",
+      "effects" : [
+         {
+            "overguardDamageMult" : 8,
+            "stat" : "info",
+            "value" : 8
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-fortifier",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Fortifier",
+      "notModelled" : [
+         "Only affects damage vs Overguard (x8 at rank 5) and steals 1 Overguard per 100 damage; not a standard damage bucket."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Fortifier"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On hitting enemy with 10 Radiation stacks",
+      "conditional" : true,
+      "description" : "On hitting enemies afflicted by 10 stacks of Radiation: Deal 180% of the hit damage to enemies within 7m.",
+      "effects" : [
+         {
+            "aoeRadiusM" : 7,
+            "note" : "hits OTHER enemies within 7m, not the target",
+            "stat" : "extraHit:Weapon",
+            "value" : 1.8
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-irradiate",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Irradiate",
+      "notModelled" : [
+         "Spread hits deal 180% of hit damage to nearby enemies; elemental mods 33% less effective on spread hits; independent crit rolls; nothing extra on the primary target.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Irradiate"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "While buffing ally Warframes (per unique buff per ally)",
+      "conditional" : true,
+      "description" : "While Buffing Ally Warframes: +20% Critical Chance per buff",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.2004
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-kinship",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Kinship",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "ally buffs",
+      "stacking" : "Additive with modded crit chance mods (Pistol Gambit).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Kinship"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Kill (kills by the equipped weapon only)",
+      "conditional" : true,
+      "description" : "On Kill: +30% Damage for 4s. Stacks up to 12x. +30% Reload Speed",
+      "duration" : 4,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.3
+         },
+         {
+            "flat" : true,
+            "stat" : "reload",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-merciless",
+      "maxRank" : 5,
+      "maxStacks" : 12,
+      "name" : "Secondary Merciless",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "kills",
+      "stacking" : "Damage additive with base damage mods; +30% reload passive at rank 5.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Merciless"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On swapping to Secondary: consumes all melee combo (20% per combo count)",
+      "conditional" : true,
+      "description" : "On swapping to Secondary Weapon, consume all Combo Multipliers to increase Secondary Weapon Critical Chance and Critical Damage by 20% per Combo consumed for 30s.",
+      "duration" : 30,
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.2
+         },
+         {
+            "stat" : "cd",
+            "value" : 0.2
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-outburst",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Outburst",
+      "notModelled" : [
+         "Larger existing buff is not overridden by smaller one."
+      ],
+      "scaling" : "combo",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Additive with mods like Pistol Gambit and Target Cracker. Value is per combo count consumed (12x combo = +240%).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Outburst"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "Per Cold status effect on the target",
+      "conditional" : true,
+      "description" : "Enemies take +45% damage per Cold Status",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-shiver",
+      "maxRank" : 5,
+      "maxStacks" : 10,
+      "name" : "Secondary Shiver",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "Cold statuses on target",
+      "stacking" : "Additive with Hornet Strike and with Galvanized Shot damage-per-status; does not apply to radial damage.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Shiver"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Ability Cast: next shot gains +0.5% damage per Energy remaining, accumulates up to x8",
+      "conditional" : true,
+      "description" : "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to x8.",
+      "effects" : [
+         {
+            "formula" : "min(7.0,0.005*energyAfterCast)",
+            "stat" : "mult",
+            "value" : 7
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-surge",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Surge",
+      "notModelled" : [
+         "Value is the rank 5 cap (x8 = +700%)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Multiplicative with Hornet Strike and similar bonuses; also applies to all multishot pellets; consumed on firing.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Surge"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : "On shotgun kill within 5m of target",
+      "conditional" : true,
+      "description" : "On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s.",
+      "duration" : 15,
+      "effects" : [
+         {
+            "stat" : "ms",
+            "value" : 1.8
+         },
+         {
+            "stat" : "reload",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "arcane-shotgun-shotgun-vendetta",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Shotgun Vendetta",
+      "notModelled" : [
+         "stacking not stated on wiki (page has no Notes); presumed additive with multishot/reload mods."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shotgun_Vendetta"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Boils: orbiting globe strikes nearest enemy within 15m",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 200% for 6s. Globes will persist for 30s upon leaving the zone.",
+      "duration" : 6,
+      "effects" : [
+         {
+            "stat" : "vulnAdd:Heat",
+            "value" : 2
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-contagion-heat",
+      "maxRank" : 5,
+      "maxStacks" : "null",
+      "name" : "Theorem Contagion (Heat)",
+      "notModelled" : [
+         "Rank 5: +200% Heat vulnerability for 6s; globe also deals 150 ability damage; globes last 30s after leaving zone; multiple globes stack additively; vulnerability only to globe element."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "globes (stack additively)",
+      "stacking" : "Damage Vulnerability page: additive group; only vs the damage type of the globe (Heat).",
+      "target" : "enemy",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Contagion"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Malodor: orbiting globe strikes nearest enemy within 15m",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 200% for 6s. Globes will persist for 30s upon leaving the zone.",
+      "duration" : 6,
+      "effects" : [
+         {
+            "stat" : "vulnAdd:Cold",
+            "value" : 2
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-contagion-cold",
+      "maxRank" : 5,
+      "maxStacks" : "null",
+      "name" : "Theorem Contagion (Cold)",
+      "notModelled" : [
+         "Rank 5: +200% Cold vulnerability for 6s; globe also deals 150 ability damage; globes last 30s after leaving zone; multiple globes stack additively; vulnerability only to globe element."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "globes (stack additively)",
+      "stacking" : "Damage Vulnerability page: additive group; only vs the damage type of the globe (Cold).",
+      "target" : "enemy",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Contagion"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Shock: orbiting globe strikes nearest enemy within 15m",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 200% for 6s. Globes will persist for 30s upon leaving the zone.",
+      "duration" : 6,
+      "effects" : [
+         {
+            "stat" : "vulnAdd:Electricity",
+            "value" : 2
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-contagion-electricity",
+      "maxRank" : 5,
+      "maxStacks" : "null",
+      "name" : "Theorem Contagion (Electricity)",
+      "notModelled" : [
+         "Rank 5: +200% Electricity vulnerability for 6s; globe also deals 150 ability damage; globes last 30s after leaving zone; multiple globes stack additively; vulnerability only to globe element."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "globes (stack additively)",
+      "stacking" : "Damage Vulnerability page: additive group; only vs the damage type of the globe (Electricity).",
+      "target" : "enemy",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Contagion"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Viremia: orbiting globe strikes nearest enemy within 15m",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 200% for 6s. Globes will persist for 30s upon leaving the zone.",
+      "duration" : 6,
+      "effects" : [
+         {
+            "stat" : "vulnAdd:Toxin",
+            "value" : 2
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-contagion-toxin",
+      "maxRank" : 5,
+      "maxStacks" : "null",
+      "name" : "Theorem Contagion (Toxin)",
+      "notModelled" : [
+         "Rank 5: +200% Toxin vulnerability for 6s; globe also deals 150 ability damage; globes last 30s after leaving zone; multiple globes stack additively; vulnerability only to globe element."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "globes (stack additively)",
+      "stacking" : "Damage Vulnerability page: additive group; only vs the damage type of the globe (Toxin).",
+      "target" : "enemy",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Contagion"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Boils (+12% per second, Heat)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases weapon damage by 12%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Heat",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-demulcent-heat",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Demulcent (Heat)",
+      "notModelled" : [
+         "Max +180% at 15 stacks; stacks accrue 1/s in zone; separate stacks per Residual element. Effect lasts 20s after leaving. Module description says 'weapon damage' but wiki page says elemental damage matching the zone."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Heat elemental mods and combines with modded elements like them (wiki example: Battacor with Cryo Rounds and Viremia).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Demulcent"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Malodor (+12% per second, Cold)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases weapon damage by 12%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Cold",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-demulcent-cold",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Demulcent (Cold)",
+      "notModelled" : [
+         "Max +180% at 15 stacks; stacks accrue 1/s in zone; separate stacks per Residual element. Effect lasts 20s after leaving. Module description says 'weapon damage' but wiki page says elemental damage matching the zone."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Cold elemental mods and combines with modded elements like them (wiki example: Battacor with Cryo Rounds and Viremia).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Demulcent"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Shock (+12% per second, Electricity)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases weapon damage by 12%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Electricity",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-demulcent-electricity",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Demulcent (Electricity)",
+      "notModelled" : [
+         "Max +180% at 15 stacks; stacks accrue 1/s in zone; separate stacks per Residual element. Effect lasts 20s after leaving. Module description says 'weapon damage' but wiki page says elemental damage matching the zone."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Electricity elemental mods and combines with modded elements like them (wiki example: Battacor with Cryo Rounds and Viremia).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Demulcent"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Standing in a zone created by Residual Viremia (+12% per second, Toxin)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases weapon damage by 12%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Toxin",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-demulcent-toxin",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Demulcent (Toxin)",
+      "notModelled" : [
+         "Max +180% at 15 stacks; stacks accrue 1/s in zone; separate stacks per Residual element. Effect lasts 20s after leaving. Module description says 'weapon damage' but wiki page says elemental damage matching the zone."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Toxin elemental mods and combines with modded elements like them (wiki example: Battacor with Cryo Rounds and Viremia).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Demulcent"
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : "Standing in a zone created by Residual Boils (+24% per second, Heat)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 24%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Heat",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-infection-heat",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Infection (Heat)",
+      "notModelled" : [
+         "Companion and summoned allies within 90m only; max +360% at 15 stacks."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Heat elemental bonuses on companion weapons.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Infection"
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : "Standing in a zone created by Residual Malodor (+24% per second, Cold)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 24%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Cold",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-infection-cold",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Infection (Cold)",
+      "notModelled" : [
+         "Companion and summoned allies within 90m only; max +360% at 15 stacks."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Cold elemental bonuses on companion weapons.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Infection"
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : "Standing in a zone created by Residual Shock (+24% per second, Electricity)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 24%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Electricity",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-infection-electricity",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Infection (Electricity)",
+      "notModelled" : [
+         "Companion and summoned allies within 90m only; max +360% at 15 stacks."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Electricity elemental bonuses on companion weapons.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Infection"
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : "Standing in a zone created by Residual Viremia (+24% per second, Toxin)",
+      "conditional" : true,
+      "description" : "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 24%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Toxin",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-theorem-infection-toxin",
+      "maxRank" : 5,
+      "maxStacks" : 15,
+      "name" : "Theorem Infection (Toxin)",
+      "notModelled" : [
+         "Companion and summoned allies within 90m only; max +360% at 15 stacks."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "seconds in zone",
+      "stacking" : "Additive with Toxin elemental bonuses on companion weapons.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Theorem_Infection"
+   },
+   {
+      "appliesTo" : [
+         "amp"
+      ],
+      "chance" : 0.4,
+      "condition" : "On Headshot: 40% chance",
+      "conditional" : true,
+      "description" : "On Headshot: 40% chance for +60% Critical Chance for 12s",
+      "duration" : 12,
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Amp",
+      "helminth" : false,
+      "id" : "arcane-amp-virtuos-shadow",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Virtuos Shadow",
+      "notModelled" : [
+         "Amp only. Wiki states it is multiplicative on crit chance, which no schema stat represents exactly; stored as cc."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Wiki: multiplicative with final crit chance ((base+brace)*(1+0.6)).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Virtuos_Shadow"
+   },
+   {
+      "appliesTo" : [
+         "amp"
+      ],
+      "chance" : 0.2,
+      "condition" : "On Critical Hit: 20% chance",
+      "conditional" : true,
+      "description" : "On Critical Hit: 20% chance for +80% Critical Damage for 4s",
+      "duration" : 4,
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 0.8
+         }
+      ],
+      "group" : "Amp",
+      "helminth" : false,
+      "id" : "arcane-amp-virtuos-strike",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Virtuos Strike",
+      "notModelled" : [
+         "Amp only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Wiki Notes: critical damage multiplier bonus is multiplicative.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Virtuos_Strike"
+   },
+   {
+      "appliesTo" : [
+         "amp"
+      ],
+      "chance" : 0.6,
+      "condition" : "On Kill: 60% chance",
+      "conditional" : true,
+      "description" : "On Kill: 60% chance for +60% Fire Rate for 8s",
+      "duration" : 8,
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Amp",
+      "helminth" : false,
+      "id" : "arcane-amp-virtuos-tempo",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Virtuos Tempo",
+      "notModelled" : [
+         "Amp only; stacking not stated on wiki."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Virtuos_Tempo"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "Per enemy hit with Tauron Strike",
+      "conditional" : true,
+      "description" : "6% Status chance for all Warframe weapons for each enemy hit with Tauron Strike, up to 300%. Buff lasts for 30s +18% Tauron Strike Initial Charge.",
+      "duration" : 30,
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.06
+         }
+      ],
+      "group" : "Tektolyst Artifacts",
+      "helminth" : false,
+      "id" : "arcane-tektolyst-zid-an-asheir",
+      "maxRank" : 5,
+      "maxStacks" : 50,
+      "name" : "Zid-An Asheir",
+      "notModelled" : [
+         "Max 300%; also +18% Tauron Strike initial charge."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "enemies hit by Tauron Strike",
+      "stacking" : "Status chance for all Warframe weapons; additive assumed (stacking not stated on wiki).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Zid-An_Asheir"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "After executing Tauron Strike",
+      "conditional" : true,
+      "description" : "48% Warframe Ammo Efficiency for 30s after executing Tauron Strike +18% Amp Ammo Efficiency",
+      "duration" : 30,
+      "effects" : [
+         {
+            "stat" : "ammoEfficiency",
+            "value" : 0.48
+         }
+      ],
+      "group" : "Tektolyst Artifacts",
+      "helminth" : false,
+      "id" : "arcane-tektolyst-zid-an-haras",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Zid-An Haras",
+      "notModelled" : [
+         "Also +18% Amp ammo efficiency.",
+         "stacking not stated on wiki"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Zid-An_Haras"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Operator and Tauron Strike Kill (lasts the mission)",
+      "conditional" : true,
+      "description" : "On Operator and Tauron Strike Kill: 2.4% Heat Damage for Secondary Weapon for duration of mission, max 250%",
+      "effects" : [
+         {
+            "stat" : "element:Heat",
+            "value" : 0.024
+         }
+      ],
+      "group" : "Tektolyst Artifacts",
+      "helminth" : false,
+      "id" : "arcane-tektolyst-zid-an-uskos",
+      "maxRank" : 5,
+      "maxStacks" : 104,
+      "name" : "Zid-An Uskos",
+      "notModelled" : [],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "kills",
+      "stacking" : "Heat damage bonus to Secondary weapons, max 250% (about 104 kills at rank 5); combination with other elements not stated on wiki (assumed like elemental mods).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Zid-An_Uskos"
+   }
+]

@@ -1,0 +1,2130 @@
+[
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Crystallized enemies for 10-16 s",
+      "conditional" : true,
+      "description" : "Crystallized enemies receive 20% / 30% / 40% / 50% Damage Vulnerability.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Gara",
+      "helminth" : false,
+      "id" : "debuff-gara-mass-vitrify",
+      "name" : "Mass Vitrify",
+      "replaces" : [
+         "debuff-gara-mass-vitrify"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Mass_Vitrify"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Targeted enemy encircled by the storm",
+      "conditional" : true,
+      "description" : "Damage vulnerability 15% / 20% / 25% / 35% on the affected enemy target; also affects the storm's own damage per second.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 0.35
+         }
+      ],
+      "group" : "Gara",
+      "helminth" : false,
+      "id" : "debuff-gara-splinter-storm",
+      "name" : "Splinter Storm",
+      "replaces" : [
+         "debuff-gara-splinter-storm"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Splinter_Storm"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Has its own Ability Combo Counter.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Gara",
+      "helminth" : false,
+      "id" : "ability-gara-shattered-lash",
+      "name" : "Shattered Lash",
+      "notModelled" : [
+         "Ability combo counter."
+      ],
+      "replaces" : [
+         "ability-gara-shattered-lash"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Shattered_Lash"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Per kill/assist; decays 1% per 2 s after 5 s without a kill",
+      "conditional" : true,
+      "description" : "Garuda gains 5% additional Weapon Damage and Melee Damage for each kill or assisted kill, up to a maximum of 100%, which begins to slowly decay after 5 s. Damage bonus is multiplicative to all other damage multipliers (Eclipse, Overdriver, faction bonuses). Value is per stack (max 20 stacks = 100%).",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 0.05
+         }
+      ],
+      "group" : "Garuda",
+      "helminth" : false,
+      "id" : "passive-garuda-passive-deaths-gate",
+      "maxStacks" : 20,
+      "name" : "Passive: Death's Gate",
+      "notModelled" : [
+         "Variable: 0 to 100% depending on recent kills."
+      ],
+      "replaces" : [
+         "passive-garuda-passive-deaths-gate"
+      ],
+      "scaling" : "stacks",
+      "source" : "passive",
+      "stackLabel" : "kills or assisted kills",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Garuda/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): Explosion = stored damage, Impact, 100% status; affected by buffs and by Garuda's passive. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Garuda",
+      "helminth" : false,
+      "id" : "ability-garuda-dread-mirror-receives-universal-buffs",
+      "name" : "Dread Mirror (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-garuda-dread-mirror-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Dread_Mirror"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Talons' forced Slash procs apply after multishot (Multishot page); talon projectile hit damage is affected by Garuda's passive.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Garuda",
+      "helminth" : false,
+      "id" : "ability-garuda-seeking-talons",
+      "name" : "Seeking Talons",
+      "notModelled" : [
+         "Forced Slash status; ability damage."
+      ],
+      "replaces" : [
+         "ability-garuda-seeking-talons"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Seeking_Talons"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added"
+      ],
+      "conditional" : false,
+      "description" : "Bloodletting augment: Garuda's equipped weapon is reloaded up to 25% / 50% / 75% / 100% (rank 3: 100%) from its ammo reserves. Works for primary, secondary and archguns with Gravimag. Does not generate ammo and does not count as a reload for some on-reload effects.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Garuda",
+      "helminth" : false,
+      "id" : "augment-garuda-blood-forge",
+      "name" : "Blood Forge (Bloodletting)",
+      "notModelled" : [
+         "Instant reload of the equipped weapon (not a reload speed or magazine stat); the calculator has no stat for it."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Blood_Forge"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "added"
+      ],
+      "conditional" : false,
+      "description" : "Seeking Talons augment: adds a 6 / 7 / 8 / 9 m AoE around Garuda and gives Garuda Talons (her exclusive melee weapon, only when no melee is equipped) +25% / 50% / 75% / 100% Combo Count Chance against enemies affected by Slash procs from any source. Not affected by mods.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Garuda",
+      "helminth" : false,
+      "id" : "augment-garuda-blending-talons",
+      "name" : "Blending Talons (Seeking Talons)",
+      "notModelled" : [
+         "Combo count chance for Garuda Talons only; no combo-count-chance stat in the calculator."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Blending_Talons"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary"
+      ],
+      "changes" : [
+         "split melee Attack Speed into ability-gauss-redline-melee (the calculator counts fr as melee attack speed too, so one entry with fr and attackSpeed would give melee 115%)",
+         "appliesTo all -> primary, secondary"
+      ],
+      "condition" : "Scales with battery level while Redline is active",
+      "conditional" : true,
+      "description" : "Push Gauss' battery beyond the redline, setting Fire Rate and Reload Speed (and melee Attack Speed, see ability-gauss-redline-melee) into overdrive. At rank 3 and full battery: Fire Rate +75%, Reload Speed +50% (page duration line: '6 - 30% / 9 - 45% / 12 - 60% / 15 - 75% (fire rate buff)', so the values scale with Ability Duration and with battery level; the low end is 20% of the maximum). Lasts 15 / 20 / 25 / 30 s. Redline's arcing bolts (400 damage, 80% Impact / 20% Puncture) are a universal-weapon-damage ability and are not a buff.",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.75
+         },
+         {
+            "stat" : "reload",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Gauss",
+      "helminth" : false,
+      "id" : "ability-gauss-redline",
+      "name" : "Redline",
+      "notModelled" : [
+         "Variable: the value depends on battery level (low end is 20% of the maximum); slider covers it.",
+         "Casting speed (+50%) and holster speed not modelled.",
+         "Whether the buff reaches archguns or companions is not stated on the wiki; appliesTo limited to primary and secondary."
+      ],
+      "replaces" : [
+         "ability-gauss-redline"
+      ],
+      "scaling" : "duration",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Redline"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "added: split from ability-gauss-redline (melee only attackSpeed 0.4)"
+      ],
+      "condition" : "While Redline is active; scales with battery level",
+      "conditional" : true,
+      "description" : "Redline grants melee Attack Speed '5 - 25% / 6 - 30% / 7 - 35% / 8 - 40%' based on battery (rank 3 and full battery: +40%). The values sit on the duration line, so they scale with Ability Duration, not Strength.",
+      "effects" : [
+         {
+            "stat" : "attackSpeed",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Gauss",
+      "helminth" : false,
+      "id" : "ability-gauss-redline-melee",
+      "name" : "Redline (melee attack speed)",
+      "notModelled" : [
+         "Variable: low end is about 20% of the maximum depending on battery level."
+      ],
+      "replaces" : [
+         "ability-gauss-redline"
+      ],
+      "scaling" : "duration",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Redline"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "added: missing melee damage bonus"
+      ],
+      "condition" : "Kinetic Plating active and Redline active with battery above 80%",
+      "conditional" : true,
+      "description" : "While Kinetic Plating is active and battery is above 80% during Redline, Gauss gains a 100% Melee Damage bonus (also Follow Through 100% and 100% stagger chance). 'Melee Damage bonus is additive with other source of Melee Damage such as Pressure Point'. The 100% is on the misc line, so it does not scale with Ability Strength.",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1
+         }
+      ],
+      "group" : "Gauss",
+      "helminth" : false,
+      "id" : "ability-gauss-kinetic-plating-redline-melee",
+      "name" : "Kinetic Plating (melee damage with Redline)",
+      "notModelled" : [
+         "Follow Through set to 100% and 100% stagger chance not modelled."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Kinetic_Plating"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added condition and notModelled text; value unchanged"
+      ],
+      "condition" : "Redline active and battery above 80%; enemy affected by both Cold and Heat Thermal Sunder (Blast)",
+      "conditional" : true,
+      "description" : "Combining Heat and Cold on an enemy while Redline is active above 80% battery permanently strips armor before damage is dealt: 0% at 80% battery rising linearly to 100% at 100% battery. Corrosive Projection lowers the battery needed to 96.4%.",
+      "effects" : [
+         {
+            "stat" : "armorStrip",
+            "value" : 1
+         }
+      ],
+      "group" : "Gauss",
+      "helminth" : false,
+      "id" : "debuff-gauss-thermal-sunder-blast-zone-with-redline",
+      "name" : "Thermal Sunder (Blast zone with Redline)",
+      "notModelled" : [
+         "Strip scales with battery level (0% at 80%, 100% at 100%); slider covers it."
+      ],
+      "replaces" : [
+         "debuff-gauss-thermal-sunder-blast-zone-with-redline"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Thermal_Sunder"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary",
+         "melee",
+         "archgun",
+         "archmelee"
+      ],
+      "changes" : [
+         "merged augment-gauss-thermal-transfer-cold and -heat into one entry with a field choice (Cold, Heat, Both = Blast)",
+         "scaling none -> strength (page: 'Elemental Damage bonus scales with Ability Strength')",
+         "added Both = Blast option, value 1.5 (sum of Cold and Heat)",
+         "appliesTo all -> non-exalted scopes (page: 'Does not affect exalted weapons or warframe abilities')"
+      ],
+      "choices" : [
+         {
+            "default" : "Cold",
+            "key" : "field",
+            "label" : "Thermal Sunder field",
+            "options" : [
+               "Cold",
+               "Heat",
+               "Both = Blast"
+            ]
+         }
+      ],
+      "condition" : "Within Thermal Sunder fields; lasts 30 s after leaving (paused while standing in a field)",
+      "conditional" : true,
+      "description" : "Thermal Sunder augment: Gauss and allies in range gain +40% / 50% / 60% / 75% Elemental Damage (rank 3: 75%) for 18 / 22 / 26 / 30 s. Tap cast gives Cold, hold cast gives Heat; holding both buffs combines them into a Blast buff equal to the sum of the two (1.5 at 100% strength). Added parallel to the weapon's elements (does not combine), additive with elemental mods. Does not affect exalted weapons or abilities. Elemental Damage bonus scales with Ability Strength; duration with Ability Duration.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Cold",
+            "value" : 0.75,
+            "when" : {
+               "field" : "Cold"
+            }
+         },
+         {
+            "stat" : "elementAdd:Heat",
+            "value" : 0.75,
+            "when" : {
+               "field" : "Heat"
+            }
+         },
+         {
+            "stat" : "elementAdd:Blast",
+            "value" : 1.5,
+            "when" : {
+               "field" : "Both = Blast"
+            }
+         }
+      ],
+      "group" : "Gauss",
+      "helminth" : false,
+      "id" : "augment-gauss-thermal-transfer",
+      "name" : "Thermal Transfer",
+      "notModelled" : [
+         "Status (DoT) damage: the Heat bonus is additive with other Heat bonuses for Heat status damage, Blast does not add status damage; not modelled.",
+         "Whether companion weapons are affected is not stated; appliesTo lists the non-exalted weapon scopes."
+      ],
+      "replaces" : [
+         "augment-gauss-thermal-transfer-cold",
+         "augment-gauss-thermal-transfer-heat"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Thermal_Transfer"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "merged ability-grendel-nourish-helminth into this entry via a version choice (0.75 Warframe, 0.45 Helminth)",
+         "element:Viral -> elementAdd:Viral (Viral is a pre-combined element; Extra Hit page calls Nourish 'an already combined Elemental Bonus')"
+      ],
+      "choices" : [
+         {
+            "default" : "Warframe",
+            "key" : "version",
+            "label" : "Version",
+            "options" : [
+               "Warframe",
+               "Helminth"
+            ]
+         }
+      ],
+      "conditional" : false,
+      "description" : "While Grendel digests, all weapons of allies within 10 / 15 / 20 / 25 m gain +40% / 50% / 60% / 75% Viral damage for 10 / 15 / 20 / 25 s (Helminth: +24% / 30% / 36% / 45%). 'Think of it like adding a +75% Viral mod to your weapons'. Viral is already a combined element, so it is added as its own Viral amount (sums with Viral produced by mods) and cannot combine further. Also: Viral explosion with 10 stacks (1 stack subsumed) when damaged, energy x1.5-2 (x1.3-1.6 subsumed), self heal (not subsumed).",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Viral",
+            "value" : 0.75,
+            "when" : {
+               "version" : "Warframe"
+            }
+         },
+         {
+            "stat" : "elementAdd:Viral",
+            "value" : 0.45,
+            "when" : {
+               "version" : "Helminth"
+            }
+         }
+      ],
+      "group" : "Grendel",
+      "helminth" : false,
+      "id" : "ability-grendel-nourish",
+      "name" : "Nourish",
+      "notModelled" : [
+         "Viral explosion on damage taken (100-250 damage) not modelled.",
+         "Energy multiplier and healing not modelled.",
+         "As an already combined elemental bonus it does not count as a matching bonus for Toxin status damage (Extra Hit page)."
+      ],
+      "replaces" : [
+         "ability-grendel-nourish",
+         "ability-grendel-nourish-helminth"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Nourish"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added cap 1.0 (page: 'Armor is fully removed at 200% Ability Strength')"
+      ],
+      "conditional" : false,
+      "description" : "Enemies impacted permanently lose 20% / 30% / 40% / 50% armor; all at 200% strength. Armor is fully removed at 200% Ability Strength (cap 100%).",
+      "effects" : [
+         {
+            "cap" : 1,
+            "capScales" : false,
+            "stat" : "armorStrip",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Grendel",
+      "helminth" : false,
+      "id" : "debuff-grendel-pulverize",
+      "name" : "Pulverize",
+      "replaces" : [
+         "debuff-grendel-pulverize"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Pulverize"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added cap 1.0 (page: 'Armor is fully removed at 134% Ability Strength')"
+      ],
+      "conditional" : false,
+      "description" : "Enemies impacted permanently lose 75% of their armor; all at 134% strength. Armor is fully removed at 134% Ability Strength (cap 100%).",
+      "effects" : [
+         {
+            "cap" : 1,
+            "capScales" : false,
+            "stat" : "armorStrip",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Grendel",
+      "helminth" : false,
+      "id" : "debuff-grendel-regurgitate",
+      "name" : "Regurgitate",
+      "replaces" : [
+         "debuff-grendel-regurgitate"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Regurgitate"
+   },
+   {
+      "appliesTo" : [
+         "primary",
+         "secondary"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Adds an Extra Hit (pure Gas) to primary and secondary weapons: 15% - 75% of the initial hit's damage based on enemies in Grendel's stomach. Each Multishot pellet triggers its own extra hit; extra hit forces a Gas status; double-dips faction damage. Value is per enemy.",
+      "effects" : [
+         {
+            "stat" : "extraHit:Gas",
+            "value" : 0.15
+         },
+         {
+            "stat" : "forcedProc:Gas",
+            "value" : 1
+         }
+      ],
+      "group" : "Grendel",
+      "helminth" : false,
+      "id" : "augment-grendel-gastroparesis",
+      "maxStacks" : 5,
+      "name" : "Gastroparesis",
+      "replaces" : [
+         "augment-grendel-gastroparesis"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "enemies in Grendel's stomach",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Gastroparesis"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named in the Status Effect / Critical Hit galleries. Utility or status-immunity/cleanse augment; no weapon damage buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Grendel",
+      "helminth" : false,
+      "id" : "augment-grendel-hearty-nourishment",
+      "name" : "Hearty Nourishment",
+      "notModelled" : [
+         "No weapon effect."
+      ],
+      "replaces" : [
+         "augment-grendel-hearty-nourishment"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Hearty_Nourishment"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named on the Armor page (armor strip section). The ability itself has no weapon buff or armor strip; its augment or a sibling ability does (see those entries). Hydroid's abilities deal Corrosive damage and status.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Grendel",
+      "helminth" : false,
+      "id" : "ability-grendel-feast",
+      "name" : "Feast",
+      "notModelled" : [
+         "No direct weapon effect."
+      ],
+      "replaces" : [
+         "ability-grendel-feast"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Feast"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "For 8 s, extended 3 s per kill (max 60 s); 60 s cooldown",
+      "conditional" : true,
+      "description" : "Gain a brief burst of increased Critical Chance and Energy Regen: +25% / 30% / 40% / 50% Critical Chance bonus to weapons and abilities (additive to mods such as Point Strike, Pistol Gambit and True Steel), 1-1.5 energy/s regeneration. Each kill extends duration by 3 s (cap 60 s).",
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Gyre",
+      "helminth" : false,
+      "id" : "ability-gyre-cathode-grace",
+      "name" : "Cathode Grace",
+      "replaces" : [
+         "ability-gyre-cathode-grace"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Cathode_Grace"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Gyre's abilities only; per Electricity status on the target (10% each), 2.0x crit damage",
+      "conditional" : true,
+      "description" : "Gyre's abilities gain a flat 10% Critical Chance per active Electricity status proc affecting an individual enemy to deal 2.0x Critical Damage; combined with Cathode Grace up to 300% ability critical chance. Applies to abilities only, not weapons.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Gyre",
+      "helminth" : false,
+      "id" : "passive-gyre-passive-electric-critical-chance",
+      "name" : "Passive: Electric Critical Chance",
+      "notModelled" : [
+         "Abilities only; no weapon effect."
+      ],
+      "replaces" : [
+         "passive-gyre-passive-electric-critical-chance"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Gyre/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Electric Field shocks nearby enemies; critical hits chain a discharge. Ability-only; no weapon buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Gyre",
+      "helminth" : false,
+      "id" : "ability-gyre-rotorswell",
+      "name" : "Rotorswell",
+      "notModelled" : [
+         "No weapon effect."
+      ],
+      "replaces" : [
+         "ability-gyre-rotorswell"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Rotorswell"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "target ally -> self (the field buffs Gyre's own weapons too; page: 'Standing inside the Conductive Sphere fields is a good way to benefit')",
+         "added notModelled for per-field stacking"
+      ],
+      "condition" : "Shooting through or standing inside an Arcsphere field (per field for damage and forced proc; status damage once)",
+      "conditional" : true,
+      "description" : "Projectiles that pass through Arcsphere have guaranteed Electricity Status Effect and +75% Electricity Damage per field (additive, does not combine with other elements); also +75% Electricity Status Damage and +1 forced Electricity proc per field. Buffing Field.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:Electricity",
+            "value" : 0.75
+         },
+         {
+            "stat" : "statusDamage:Electricity",
+            "value" : 0.75
+         },
+         {
+            "stat" : "forcedProc:Electricity",
+            "value" : 1
+         }
+      ],
+      "group" : "Gyre",
+      "helminth" : false,
+      "id" : "augment-gyre-conductive-sphere",
+      "name" : "Conductive Sphere",
+      "notModelled" : [
+         "Shooting through several fields adds Electricity damage and forced procs per field but not extra status damage (not modelled as stacks).",
+         "Does not buff Gyre's own abilities."
+      ],
+      "replaces" : [
+         "augment-gyre-conductive-sphere"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Conductive_Sphere"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "scaling strength -> none (the 50% and 200% caps are fixed; page misc line)",
+         "ccAbsHeadshot 2 -> 1.5 so that the weak point total is 2.0, not 2.5 (page: '200% weak point critical chance cap')"
+      ],
+      "condition" : "After the 3-6 s invulnerability phase; Retaliation buff lasts 6 / 8 / 10 / 12 s",
+      "conditional" : true,
+      "description" : "Retaliation buff after the invulnerability phase: flat weapon Critical Chance after mods of 5% plus 1.50% per 100 damage prevented, multiplied by 4 on weak point hits, capped at 50% on bodyshots and 200% on weak point hits. Values here are the caps: ccAbs 0.5 on every hit, plus ccAbsHeadshot 1.5 on weak point hits so a weak point hit totals 2.0 (the calculator adds ccAbs and ccAbsHeadshot). Stacks additively with Arcane Avenger (+95% bodyshot, +245% weak point with both).",
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 0.5
+         },
+         {
+            "stat" : "ccAbsHeadshot",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Harrow",
+      "helminth" : false,
+      "id" : "ability-harrow-covenant",
+      "name" : "Covenant",
+      "notModelled" : [
+         "Variable: depends on damage prevented; slider runs 0 to the cap. Ability Strength only changes how much damage must be prevented to reach the cap; the caps do not scale (they are not on the strength line).",
+         "Weak point value is 4x the body value up to the 200% cap; the slider cannot link the two."
+      ],
+      "replaces" : [
+         "ability-harrow-covenant"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Covenant"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Sacrifice Shields to gain 20% / 25% / 30% / 35% Fire Rate and Attack Speed and 40% / 50% / 60% / 70% Reload Speed while 5% of damage dealt is converted to health. Duration 4 s base + 1.54 s per 100 shields (max rank), max 120 s. Fire Rate and Attack Speed both 35%.",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.35
+         },
+         {
+            "stat" : "reload",
+            "value" : 0.7
+         }
+      ],
+      "group" : "Harrow",
+      "helminth" : false,
+      "id" : "ability-harrow-penance",
+      "name" : "Penance",
+      "notModelled" : [
+         "Lifesteal not modelled."
+      ],
+      "replaces" : [
+         "ability-harrow-penance"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Penance"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Energy return on kills (weak point kills give 4x); no weapon damage effect.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Harrow",
+      "helminth" : false,
+      "id" : "ability-harrow-thurible",
+      "name" : "Thurible",
+      "notModelled" : [
+         "Energy only."
+      ],
+      "replaces" : [
+         "ability-harrow-thurible"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Thurible"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "conditional false -> true with condition (page: 'Enemies that possess both shields and armor will need to have their shields broken before armor can be pillaged')",
+         "added cap 1.0 (page: 'fully removed at 400% Ability Strength')"
+      ],
+      "condition" : "Enemy in line of sight inside the Pillage pulse; enemies with shields lose shields first and armor only after shields are broken",
+      "conditional" : true,
+      "description" : "Marks enemies in the pulse and reduces their current Shields or total Armor by 10% / 15% / 20% / 25% (strength). Armor and shields are fully removed at 400% Ability Strength; the strip is additive with Corrosive Projection. Subsumed version costs 50 energy instead of shields; same values.",
+      "effects" : [
+         {
+            "cap" : 1,
+            "capScales" : false,
+            "stat" : "armorStrip",
+            "value" : 0.25
+         }
+      ],
+      "group" : "Hildryn",
+      "helminth" : false,
+      "id" : "debuff-hildryn-pillage",
+      "name" : "Pillage",
+      "notModelled" : [
+         "Overguard is not affected.",
+         "Helminth version uses the same strip values (only the cost changes)."
+      ],
+      "replaces" : [
+         "debuff-hildryn-pillage"
+      ],
+      "scaling" : "strength",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Pillage"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "element:Corrosive -> elementAdd:Corrosive (pre-combined element; same reasoning as Nourish)",
+         "added cap 2 with capScales true (page: strength line '200% (Corrosive bonus damage cap)')"
+      ],
+      "condition" : "Scales with enemies in range and Corrosive statuses consumed (cap 200%)",
+      "conditional" : true,
+      "description" : "Corrosive damage bonus to all weapons and abilities for 10 / 15 / 20 / 25 s: 5% / 6% / 7.5% / 10% per enemy plus the same per consumed Corrosive status, capped at 200% (the cap is on the strength line, so it scales with Ability Strength). Corrosive is a combined element, so it is added as its own Corrosive amount. Does not apply to Helminth-infused abilities. Also grants bonus armor (20-40 per enemy and per status, cap 750).",
+      "effects" : [
+         {
+            "cap" : 2,
+            "capScales" : true,
+            "stat" : "elementAdd:Corrosive",
+            "value" : 2
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "ability-hydroid-plunder-corrosive-bonus",
+      "name" : "Plunder (Corrosive Bonus)",
+      "notModelled" : [
+         "Variable: 0 to the cap; per-enemy and per-status counts are folded into the slider.",
+         "Bonus armor not modelled."
+      ],
+      "replaces" : [
+         "ability-hydroid-plunder-corrosive-bonus"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Plunder"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Consumes Corrosive status on targets",
+      "conditional" : true,
+      "description" : "Siphons armor from on-screen enemies within 25 m and consumes active Corrosive status to permanently remove their armor (amount not stated beyond Hydroid's passive allowing 10 Corrosive stacks to fully remove it).",
+      "effects" : [
+         {
+            "stat" : "armorStrip",
+            "value" : 1
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "debuff-hydroid-plunder-armor-removal",
+      "name" : "Plunder (Armor Removal)",
+      "notModelled" : [
+         "Exact amount removed not stated; 1.0 is an upper bound."
+      ],
+      "replaces" : [
+         "debuff-hydroid-plunder-armor-removal"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Plunder"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added notModelled text; values unchanged"
+      ],
+      "condition" : "Enemies damaged by Hydroid; first Corrosive status",
+      "conditional" : true,
+      "description" : "Enemies damaged by Hydroid are permanently more vulnerable to Corrosive Status: the first Corrosive stack reduces armor by 50% instead of 26%, and full stacks reach 100% armor reduction (normal cap 80%). Works with Corrosive from any source once Hydroid has damaged the enemy. Bosses are immune except in the Simulacrum.",
+      "effects" : [
+         {
+            "stat" : "armorStrip",
+            "value" : 0.5
+         },
+         {
+            "stat" : "corrosionMaxStacks",
+            "value" : 0
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "passive-hydroid-passive-corrosive-vulnerability",
+      "name" : "Passive: Corrosive Vulnerability",
+      "notModelled" : [
+         "armorStrip 0.5 is the first-stack value only; how the calculator combines it with its own Corrosion stacks (26% first, +6% each, normally 80% max, 100% with this passive) is not expressible with the current stats.",
+         "Tentacle Swarm alone reaches at most 8 stacks."
+      ],
+      "replaces" : [
+         "passive-hydroid-passive-corrosive-vulnerability"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Hydroid/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named on the Armor page (armor strip section). The ability itself has no weapon buff or armor strip; its augment or a sibling ability does (see those entries). Hydroid's abilities deal Corrosive damage and status.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "ability-hydroid-tempest-barrage",
+      "name" : "Tempest Barrage",
+      "notModelled" : [
+         "No direct weapon effect."
+      ],
+      "replaces" : [
+         "ability-hydroid-tempest-barrage"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tempest_Barrage"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named on the Armor page (armor strip section). The ability itself has no weapon buff or armor strip; its augment or a sibling ability does (see those entries). Hydroid's abilities deal Corrosive damage and status.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "ability-hydroid-tidal-surge",
+      "name" : "Tidal Surge",
+      "notModelled" : [
+         "No direct weapon effect."
+      ],
+      "replaces" : [
+         "ability-hydroid-tidal-surge"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tidal_Surge"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named on the Armor page (armor strip section). The ability itself has no weapon buff or armor strip; its augment or a sibling ability does (see those entries). Hydroid's abilities deal Corrosive damage and status.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "ability-hydroid-tentacle-swarm",
+      "name" : "Tentacle Swarm",
+      "notModelled" : [
+         "No direct weapon effect."
+      ],
+      "replaces" : [
+         "ability-hydroid-tentacle-swarm"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tentacle_Swarm"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named in the Status Effect / Critical Hit galleries. Utility or status-immunity/cleanse augment; no weapon damage buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Hydroid",
+      "helminth" : false,
+      "id" : "augment-hydroid-tidal-impunity",
+      "name" : "Tidal Impunity",
+      "notModelled" : [
+         "No weapon effect."
+      ],
+      "replaces" : [
+         "augment-hydroid-tidal-impunity"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Tidal_Impunity"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 125 per 0.25 s Slash; not affected by base buffs. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Inaros",
+      "helminth" : false,
+      "id" : "ability-inaros-sandstorm-receives-universal-buffs",
+      "name" : "Sandstorm (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-inaros-sandstorm-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Sandstorm"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "description clarified: ability-only status procs, no weapon effect"
+      ],
+      "conditional" : false,
+      "description" : "Sandstorm gains +50% Ability Range and inflicts Status procs based on the damage types of the equipped melee weapon: chance 25% / 50% / 75% / 100% (scales with Ability Strength), one proc of one chosen damage type per 100% status chance. This is a proc on enemies hit by Sandstorm only; it does not change the melee weapon's own damage. Universal Weapon Bonuses lists Sandstorm as not receiving universal buffs.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Inaros",
+      "helminth" : false,
+      "id" : "augment-inaros-elemental-sandstorm",
+      "name" : "Elemental Sandstorm",
+      "notModelled" : [
+         "Sandstorm status procs on enemies only; no weapon effect."
+      ],
+      "replaces" : [
+         "augment-inaros-elemental-sandstorm"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Elemental_Sandstorm"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added: missing enemy armor debuff"
+      ],
+      "condition" : "Enemy infested by Scarab Swarm for about 5 s or more (one guaranteed Corrosive proc per 0.5 s tick, 10 stacks reached)",
+      "conditional" : true,
+      "description" : "Swarmed enemies take Corrosive damage with a guaranteed Corrosive status every half second for 6 / 10 / 12 / 15 s. Ten Corrosive stacks reduce armor by 80% (Corrosive status rules: 26% first stack, stacks to 80%), and the swarm lasts long enough at every rank to reach 10 stacks; the status lasts 8 s per stack. Temporary (the stacks expire).",
+      "effects" : [
+         {
+            "stat" : "armorStrip",
+            "value" : 0.8
+         }
+      ],
+      "group" : "Inaros",
+      "helminth" : false,
+      "id" : "debuff-inaros-scarab-swarm",
+      "name" : "Scarab Swarm (Corrosive stacks)",
+      "notModelled" : [
+         "80% is derived from the Corrosive status rules (10 stacks), not stated on the Scarab Swarm page.",
+         "Overlaps with the calculator's own Corrosion stack handling; use one or the other.",
+         "Damage scales with Inaros's health; not a weapon effect."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Scarab_Swarm"
+   },
+   {
+      "appliesTo" : [
+         "bow",
+         "thrown",
+         "archgun",
+         "primary",
+         "secondary"
+      ],
+      "changes" : [
+         "notModelled clarified; values unchanged"
+      ],
+      "condition" : "Only on projectiles (not hitscan/continuous) controlled by Navigator; grows over time",
+      "conditional" : true,
+      "description" : "Assume control of any projectile launched by Ivara and guide it to the target. Total damage increases by an additional 25% / 50% / 75% / 100% per second up to a maximum damage multiplier of 2x / 3x / 4x / 5x (the 5x total at max rank is given as mult +4.0). Works by assuming control of already airborne projectiles; will not work if Navigator is pressed first and then the projectile activated per Universal Weapon Bonuses; does not work on hitscan projectiles. Multiplicative bucket (listed under Damage Multipliers).",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 4
+         }
+      ],
+      "group" : "Ivara",
+      "helminth" : false,
+      "id" : "ability-ivara-navigator",
+      "name" : "Navigator",
+      "notModelled" : [
+         "Variable: 1x up to the maximum, +1x per second at max rank (growth scales with Ability Duration, divided by 1 + duration).",
+         "The maximum multiplier (5x at rank 3) is on the strength line; the wiki does not give the formula for strength above 100% (5 x strength or 1 + 4 x strength), so value 4 is scaled linearly by strength.",
+         "appliesTo lists weapon scopes that fire projectiles; hitscan and continuous weapons are not affected."
+      ],
+      "replaces" : [
+         "ability-ivara-navigator"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Navigator"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "While Prowl (cloak) is active; headshots only",
+      "conditional" : true,
+      "description" : "While active, Ivara gains 10% / 20% / 30% / 40% bonus damage on headshots at the cost of 0.5x movement speed. The damage buff is a multiplier applied to total weapon damage on headshots but stacks additively with other headshot bonuses, e.g. 500 x (1 + 0.4 x 1.3).",
+      "effects" : [
+         {
+            "stat" : "headshotMult",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Ivara",
+      "helminth" : false,
+      "id" : "ability-ivara-prowl-headshot-bonus",
+      "name" : "Prowl (Headshot Bonus)",
+      "notModelled" : [
+         "headshotMult here is an additive bonus on headshot damage (0.4 = +40%), not a replacement of the 3x multiplier."
+      ],
+      "replaces" : [
+         "ability-ivara-prowl-headshot-bonus"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Prowl"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Cloak, Dashwire, Noise and Sleep arrows; Empowered Quiver and Power of Three augments. No weapon buff on its own.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Ivara",
+      "helminth" : false,
+      "id" : "ability-ivara-quiver",
+      "name" : "Quiver",
+      "replaces" : [
+         "ability-ivara-quiver"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Quiver"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "description clarified (additive with critical damage mods, snapshot at cast); value unchanged"
+      ],
+      "condition" : "Allies standing on the Dashwire arrow's wire",
+      "conditional" : true,
+      "description" : "Quiver augment: Dashwire grants allies (and the caster) +75% / 80% / 90% / 100% Critical Multiplier while standing on the wire (rank 3: 100%, scales with Ability Strength; snapshot at cast). 'The critical multiplier bonus stacks additively with critical damage mods' (Vital Sense 120% + 100% = +220%). Cloak arrow has a 100% chance to resist Status Effects.",
+      "effects" : [
+         {
+            "stat" : "cd",
+            "value" : 1
+         }
+      ],
+      "group" : "Ivara",
+      "helminth" : false,
+      "id" : "augment-ivara-empowered-quiver",
+      "name" : "Empowered Quiver",
+      "notModelled" : [
+         "Status resistance chance not modelled."
+      ],
+      "replaces" : [
+         "augment-ivara-empowered-quiver"
+      ],
+      "scaling" : "strength",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Empowered_Quiver"
+   },
+   {
+      "appliesTo" : [
+         "bow",
+         "thrown",
+         "archgun",
+         "primary",
+         "secondary"
+      ],
+      "changes" : [
+         "cc -> ccAbs (page: 'The Critical Chance bonus is flat, applying after mods'; example 10% x (1 + 150%) + 250%)",
+         "appliesTo all -> Navigator projectile scopes",
+         "scaling stays stacks; not strength-scaled (page: 'not affected by Ability Strength')"
+      ],
+      "condition" : "Projectile controlled by Navigator",
+      "conditional" : true,
+      "description" : "Navigator augment: each successful hit by the controlled projectile adds +50% (rank 3; 20% / 30% / 40% / 50%) flat Critical Chance, up to a maximum of +250% (5 hits), plus 3 m Punch Through. 'The Critical Chance bonus is flat, applying after mods' and 'is not affected by Ability Strength'. Value is per hit.",
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Ivara",
+      "helminth" : false,
+      "id" : "augment-ivara-piercing-navigator",
+      "maxStacks" : 5,
+      "name" : "Piercing Navigator",
+      "notModelled" : [
+         "Punch Through (3 m, scales with Ability Range) not modelled."
+      ],
+      "replaces" : [
+         "augment-ivara-piercing-navigator"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "hits by the controlled projectile",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Piercing_Navigator"
+   },
+   {
+      "appliesTo" : [
+         "exalted",
+         "bow"
+      ],
+      "changes" : [
+         "ccWeakPoint -> ccAbsHeadshot (page: 'Weakpoint hits (including headshots) will add a flat +50% critical chance to the weapon's final critical chance')"
+      ],
+      "condition" : "Full charge Artemis Bow shot; weak points",
+      "conditional" : true,
+      "description" : "Artemis Bow augment: one arrow instead of seven (240 damage, 25% crit chance, 2.0x crit multiplier, 20% status chance as a single arrow). Charged shots have +25% base critical chance (to 50%); weak point hits (including headshots) add a flat +50% critical chance to the final critical chance (rank 3; 20% / 30% / 40% / 50%). Neither bonus is affected by Ability Strength. Weak point hits explode for 500 Blast (strength). Removes Punch Through.",
+      "effects" : [
+         {
+            "stat" : "baseCC",
+            "value" : 0.25
+         },
+         {
+            "stat" : "ccAbsHeadshot",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Ivara",
+      "helminth" : false,
+      "id" : "augment-ivara-concentrated-arrow",
+      "name" : "Concentrated Arrow",
+      "notModelled" : [
+         "Weak point explosion (500 Blast, 7 m, 20% status chance, forced Impact proc) not modelled.",
+         "Single arrow replaces the 7-arrow spread (arrow count not modelled)."
+      ],
+      "replaces" : [
+         "augment-ivara-concentrated-arrow"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Concentrated_Arrow"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "merged ability-jade-symphony-of-mercy-deathbringer and -power-of-the-seven into one entry with a song choice",
+         "added cap 1.5 (not scaled) to Power of The Seven strength (page: 'capped at 150%, achievable with 600% Ability Strength')",
+         "added Spirit of Resilience option (no weapon effect)"
+      ],
+      "choices" : [
+         {
+            "default" : "Deathbringer",
+            "key" : "song",
+            "label" : "Song",
+            "options" : [
+               "Deathbringer",
+               "Power of The Seven",
+               "Spirit of Resilience"
+            ]
+         }
+      ],
+      "condition" : "Chosen song active for 15 / 20 / 25 / 30 s (extended 2 s per kill of a Judgments-debuffed enemy, capped at twice the duration)",
+      "conditional" : true,
+      "description" : "Cycle through three songs (one aura at a time). Deathbringer: adds 40% / 60% / 80% / 100% damage to weapons, 'additive to the damage increase from mods such as Serration'. Power of The Seven: adds 10% / 15% / 20% / 25% Ability Strength, capped at 150% (reached with 600% strength). Spirit of Resilience: shield regeneration and recharge delay only (no weapon effect). Recasting or cycling refreshes the cast.",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 1,
+            "when" : {
+               "song" : "Deathbringer"
+            }
+         },
+         {
+            "cap" : 1.5,
+            "capScales" : false,
+            "stat" : "strength",
+            "value" : 0.25,
+            "when" : {
+               "song" : "Power of The Seven"
+            }
+         }
+      ],
+      "group" : "Jade",
+      "helminth" : false,
+      "id" : "ability-jade-symphony-of-mercy",
+      "name" : "Symphony of Mercy",
+      "notModelled" : [
+         "Spirit of Resilience has no weapon effect (listed so every song is selectable).",
+         "Power of The Seven also raises the ability damage of Light's Judgment, Ophanim Eyes and Glory on High."
+      ],
+      "replaces" : [
+         "ability-jade-symphony-of-mercy-deathbringer",
+         "ability-jade-symphony-of-mercy-power-of-the-seven"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Symphony_of_Mercy"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "condition" : "Enemies in Light's Judgment well or hit by Glory on High primary fire (10% chance) for 10 s",
+      "conditional" : true,
+      "description" : "Judgments apply 50% Damage Vulnerability lasting 10 s. Additive vulnerability group.",
+      "effects" : [
+         {
+            "stat" : "vulnAdd",
+            "value" : 0.5
+         }
+      ],
+      "group" : "Jade",
+      "helminth" : false,
+      "id" : "passive-jade-passive-judgments",
+      "name" : "Passive: Judgments",
+      "replaces" : [
+         "passive-jade-passive-judgments"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Jade/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "value 0.1 (one second of gazing) -> 1 with slider (the strip accumulates, cap 100%)",
+         "scaling strength -> none (strength only changes the rate)"
+      ],
+      "condition" : "Enemy gazed upon; strip accumulates 4% / 6% / 8% / 10% of armor and shields per second (rank 3: 10% x strength), so about 10 s at 100% strength for a full strip",
+      "conditional" : true,
+      "description" : "Gazing enemies permanently lose 4% / 6% / 8% / 10% of their Armor and Shields per second (strength), then receive a Heat status once defenses are gone. Value 1 is the maximum (100%); the slider selects how much was stripped. Helminth version is the same except it cannot revive allies.",
+      "effects" : [
+         {
+            "stat" : "armorStrip",
+            "value" : 1
+         }
+      ],
+      "group" : "Jade",
+      "helminth" : false,
+      "id" : "debuff-jade-ophanim-eyes",
+      "name" : "Ophanim Eyes",
+      "notModelled" : [
+         "Strip accumulates over time at 10% x strength per second; slider covers it.",
+         "Slow, Heat damage and Heat status not modelled."
+      ],
+      "replaces" : [
+         "debuff-jade-ophanim-eyes"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : true,
+      "wiki" : "https://wiki.warframe.com/w/Ophanim_Eyes"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Kavat companion; can crit. 15% speed boost to Khora. No weapon buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Khora",
+      "helminth" : false,
+      "id" : "ability-khora-venari",
+      "name" : "Venari",
+      "notModelled" : [
+         "Companion/summon; no weapon effect."
+      ],
+      "replaces" : [
+         "ability-khora-venari"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Venari"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Has its own Ability Combo Counter; Strangledome vulnerability does not affect it.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Khora",
+      "helminth" : false,
+      "id" : "ability-khora-whipclaw",
+      "name" : "Whipclaw",
+      "notModelled" : [
+         "Ability combo counter."
+      ],
+      "replaces" : [
+         "ability-khora-whipclaw"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Whipclaw"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added: missing ability"
+      ],
+      "conditional" : false,
+      "description" : "Binds a target and pulls in nearby enemies for 10 / 12 / 13 / 15 s. Whipclaw and Venari deal double damage (2.0x, 1.5x listed in misc) to ensnared enemies; this is ability damage only, not a damage vulnerability for weapons. Subsumable; no different Helminth values given.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Khora",
+      "helminth" : false,
+      "id" : "ability-khora-ensnare",
+      "name" : "Ensnare",
+      "notModelled" : [
+         "2x Whipclaw/Venari damage on ensnared enemies is ability-only."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Ensnare"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "description clarified; value unchanged"
+      ],
+      "condition" : "Whipclaw does not benefit",
+      "conditional" : true,
+      "description" : "Captured enemies take 100 / 150 / 200 / 250 damage per second and receive +100% Damage Vulnerability (total 2x, multiplicative bucket). Whipclaw does not benefit from this vulnerability. The page's misc line says 200% (total) while the text says +100%; +100% used.",
+      "effects" : [
+         {
+            "stat" : "vuln",
+            "value" : 1
+         }
+      ],
+      "group" : "Khora",
+      "helminth" : false,
+      "id" : "debuff-khora-strangledome",
+      "name" : "Strangledome",
+      "replaces" : [
+         "debuff-khora-strangledome"
+      ],
+      "scaling" : "none",
+      "source" : "debuff",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Strangledome"
+   },
+   {
+      "appliesTo" : [
+         "exalted"
+      ],
+      "changes" : [
+         "base -> mult (Whipclaw page: 'multiplicative to base damage (e.g. Pressure Point, Arcane Fury)')"
+      ],
+      "conditional" : false,
+      "description" : "Hitting at least 3 enemies in one Whipclaw adds a stacking +35% (rank 3) damage bonus to subsequent Whipclaws (one stack per cast, 10 stacks = 350% cap, decays 2.5% per second after 10 s). Not affected by mods. Ability Strength and Accumulating Whipclaw 'are additive with each other and multiplicative to base damage (e.g. Pressure Point)', so it is a separate multiplier.",
+      "effects" : [
+         {
+            "stat" : "mult",
+            "value" : 0.35
+         }
+      ],
+      "group" : "Khora",
+      "helminth" : false,
+      "id" : "augment-khora-accumulating-whipclaw",
+      "maxStacks" : 10,
+      "name" : "Accumulating Whipclaw",
+      "notModelled" : [
+         "The bonus is additive with Ability Strength (damage factor = strength + bonus), not fully independent; a plain multiplier is exact only at 100% strength."
+      ],
+      "replaces" : [
+         "augment-khora-accumulating-whipclaw"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "Whipclaw casts hitting 3+ enemies (35% each; cap 350%; decays 2.5%/s)",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Accumulating_Whipclaw"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "forcedProc:Random 1 -> info (no status type, count or chance on the wiki)"
+      ],
+      "condition" : "One equipped weapon for 60 s every 60 s",
+      "conditional" : true,
+      "description" : "Every 60 s, fate selects one of Koumei's equipped weapons (primary, secondary or melee, possibly one she does not have equipped) to impart randomized Status Effects when dealing damage for 60 s. Has no effect on Multishot.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Koumei",
+      "helminth" : false,
+      "id" : "passive-koumei-passive-five-fates-random-statuses",
+      "name" : "Passive: Five Fates (Random Statuses)",
+      "notModelled" : [
+         "Which statuses, how many per hit and the chance are not given on the wiki; 'forcedProc:Random' is not a valid type, so the effect is info only.",
+         "The dice roll (1-30) only affects her abilities."
+      ],
+      "replaces" : [
+         "passive-koumei-passive-five-fates-random-statuses"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Koumei/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): Threads 25 x dice roll IPS; 1 random element forced. Gives no buff itself.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Koumei",
+      "helminth" : false,
+      "id" : "ability-koumei-kumihimo-receives-universal-buffs",
+      "name" : "Kumihimo (receives universal buffs)",
+      "notModelled" : [
+         "Ability damage target of buffs; not a buff source."
+      ],
+      "replaces" : [
+         "ability-koumei-kumihimo-receives-universal-buffs"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Kumihimo"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added: missing ability"
+      ],
+      "conditional" : false,
+      "description" : "Koumei earns a random Decree for the rest of the mission after a challenge (5% / 8% / 11% / 15% chance of a rare one); triple sixes grant one instantly. Unlucky rolls add a penalty. The Decree itself is modelled under the decree source.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Koumei",
+      "helminth" : false,
+      "id" : "ability-koumei-omikuji",
+      "name" : "Omikuji",
+      "notModelled" : [
+         "Random Decree not modelled here."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Omikuji"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added: missing ability"
+      ],
+      "conditional" : false,
+      "description" : "Binds enemies in a 170 degree cone for 5 / 10 / 15 / 20 s and applies randomized Physical and Elemental status stacks (1 to 30 total, set by the dice roll; triple sixes give 30). Status decay is paused for up to 30 s. Status types are random.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Koumei",
+      "helminth" : false,
+      "id" : "ability-koumei-bunraku",
+      "name" : "Bunraku",
+      "notModelled" : [
+         "Random status types and stack counts; no fixed effect to model."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Bunraku"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "All melee weapons equipped by Kullervo gain +75% Heavy Attack Efficiency and +100% Heavy Attack Wind Up Speed. Kullervo's melee combo counter is also increased by Recompense dagger hits, Collective Curse spread hits and Storm of Ukko ticks.",
+      "effects" : [
+         {
+            "stat" : "heavyEfficiency",
+            "value" : 0.75
+         }
+      ],
+      "group" : "Kullervo",
+      "helminth" : false,
+      "id" : "passive-kullervo-passive-heavy-attack-efficiency",
+      "name" : "Passive: Heavy Attack Efficiency",
+      "replaces" : [
+         "passive-kullervo-passive-heavy-attack-efficiency"
+      ],
+      "scaling" : "none",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Kullervo/Abilities/Passive"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "changes" : [
+         "merged ability-kullervo-wrathful-advance-helminth into this entry via a version choice (2 Warframe, 1 Helminth)"
+      ],
+      "choices" : [
+         {
+            "default" : "Warframe",
+            "key" : "version",
+            "label" : "Version",
+            "options" : [
+               "Warframe",
+               "Helminth"
+            ]
+         }
+      ],
+      "condition" : "After casting; 7 / 8 / 9 / 10 s (refreshed on recast)",
+      "conditional" : true,
+      "description" : "The teleport heavy attack and subsequent melee attacks gain +50% / 100% / 150% / 200% final critical chance for 7 / 8 / 9 / 10 s. 'A flat value applied after mods' (a melee weapon with 25% crit chance becomes 225% at rank 3). Helminth version: +25% / 50% / 75% / 100% and shorter range.",
+      "effects" : [
+         {
+            "stat" : "ccAbs",
+            "value" : 2,
+            "when" : {
+               "version" : "Warframe"
+            }
+         },
+         {
+            "stat" : "ccAbs",
+            "value" : 1,
+            "when" : {
+               "version" : "Helminth"
+            }
+         }
+      ],
+      "group" : "Kullervo",
+      "helminth" : false,
+      "id" : "ability-kullervo-wrathful-advance",
+      "name" : "Wrathful Advance",
+      "notModelled" : [
+         "Teleport range and refreshed maneuvers not modelled."
+      ],
+      "replaces" : [
+         "ability-kullervo-wrathful-advance",
+         "ability-kullervo-wrathful-advance-helminth"
+      ],
+      "scaling" : "strength",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Wrathful_Advance"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Successful dagger hits add 1 melee combo per dagger (Melee Combo page).",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Kullervo",
+      "helminth" : false,
+      "id" : "ability-kullervo-recompense",
+      "name" : "Recompense",
+      "notModelled" : [
+         "Combo gain source."
+      ],
+      "replaces" : [
+         "ability-kullervo-recompense"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Recompense"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "added: missing ability"
+      ],
+      "conditional" : false,
+      "description" : "Curses enemies in a 65 degree cone for 10 / 15 / 20 / 25 s. When a cursed enemy takes damage from Kullervo, every other cursed enemy takes 20% / 30% / 40% / 50% of it as True (or shield drain) damage (cap 100% at 200% strength); it ignores armor. Each spread hit also adds +1 melee combo. Damage to Overguard and statuses are not spread.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Kullervo",
+      "helminth" : false,
+      "id" : "ability-kullervo-collective-curse",
+      "name" : "Collective Curse",
+      "notModelled" : [
+         "Damage spread to other enemies (True damage) is not a per-hit damage change; not modelled.",
+         "+1 melee combo per spread hit not modelled."
+      ],
+      "replaces" : [],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "enemy",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Collective_Curse"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Direct damage adds 1 melee combo per tick; can spread status (Status Effect page).",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Kullervo",
+      "helminth" : false,
+      "id" : "ability-kullervo-storm-of-ukko",
+      "name" : "Storm of Ukko",
+      "notModelled" : [
+         "Combo gain / status spread source."
+      ],
+      "replaces" : [
+         "ability-kullervo-storm-of-ukko"
+      ],
+      "scaling" : "none",
+      "source" : "ability",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Storm_of_Ukko"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "Heat placeholder -> element choice with all 10 elements (4 primary imbued by the ability keys + 6 combined)",
+         "stat elementAdd:Heat -> elementAdd:{element}, forcedProc:Heat -> forcedProc:{element}"
+      ],
+      "choices" : [
+         {
+            "default" : "Heat",
+            "key" : "element",
+            "label" : "Imbued element",
+            "options" : [
+               "Toxin",
+               "Cold",
+               "Electricity",
+               "Heat",
+               "Blast",
+               "Corrosive",
+               "Gas",
+               "Magnetic",
+               "Radiation",
+               "Viral"
+            ]
+         }
+      ],
+      "condition" : "After casting an ability imbued with an element; 20 s",
+      "conditional" : true,
+      "description" : "Casting an ability imbued with an element grants Lavos's weapons a +50% / 100% / 150% / 200% (rank 3: 200%) bonus of that element for 20 s with a guaranteed status. Elements: Toxin (ability 1), Cold (2), Electricity (3), Heat (4) and the secondary elements from holding two ability keys: Blast (2+4), Corrosive (1+3), Gas (1+4), Magnetic (2+3), Radiation (3+4), Viral (1+2). 'Added parallel to the weapon's Elemental Damage, meaning it will NOT combine with elements on the weapon'; additive to elemental damage bonuses. Only one element at a time (a new imbued cast replaces it). Not granted by Helminth abilities or by casts with no imbued element. Universal Weapon Bonus.",
+      "effects" : [
+         {
+            "stat" : "elementAdd:{element}",
+            "value" : 2
+         },
+         {
+            "stat" : "forcedProc:{element}",
+            "value" : 1
+         }
+      ],
+      "group" : "Lavos",
+      "helminth" : false,
+      "id" : "augment-lavos-valence-formation",
+      "name" : "Valence Formation",
+      "notModelled" : [
+         "Heat, Electricity, Toxin and Gas: the bonus also adds +200% to the DoT damage of matching procs (additive to elemental bonuses, multiplicative to faction and status damage mods); not representable with statusDamage (additive).",
+         "Blast proc damage does not scale with elemental damage.",
+         "Status chance weighting changes are not modelled."
+      ],
+      "replaces" : [
+         "augment-lavos-valence-formation"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Valence_Formation"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Lavos' Ability Duration also affects his Status Duration stat (Universal Weapon Bonuses: Lavos passive Ability Duration 100%), which lengthens all status effects created by his weapons and abilities. Additive with other status duration sources. Source for the value: Universal Weapon Bonuses.",
+      "effects" : [
+         {
+            "stat" : "statusDuration",
+            "value" : 1
+         }
+      ],
+      "group" : "Lavos",
+      "helminth" : false,
+      "id" : "passive-lavos-passive-valence-block-status-duration",
+      "name" : "Passive: Valence Block (Status Duration)",
+      "replaces" : [
+         "passive-lavos-passive-valence-block-status-duration"
+      ],
+      "scaling" : "duration",
+      "source" : "passive",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Lavos/Abilities/Passive"
+   },
+   {
+      "alsoScalesWith" : "strength",
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [
+         "bucket confirmed as base (page: 'The damage buff is additive to mods like Serration and Hornet Strike')",
+         "added alsoScalesWith strength (page: 'Damage bonus is affected by Ability Strength')"
+      ],
+      "condition" : "While Limbo is in the Rift Plane; per enemy affected by Rift Surge",
+      "conditional" : true,
+      "description" : "Rift Surge augment: while in the Rift Plane, Limbo deals +15% / 20% / 25% / 30% (rank 3) extra damage for each enemy affected by Rift Surge (also counts enemies in the material plane; squad Limbos stack). 'The damage buff is additive to mods like Serration and Hornet Strike.' Value is per affected enemy. Wiki formula: bonus x (1 + Ability Strength) x enemies.",
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 0.3
+         }
+      ],
+      "group" : "Limbo",
+      "helminth" : false,
+      "id" : "augment-limbo-rift-surge-rift-torrent",
+      "name" : "Rift Surge (Rift Torrent)",
+      "notModelled" : [
+         "Value is per enemy with no hard cap on the wiki.",
+         "Also scales with Ability Strength ('Damage bonus is affected by Ability Strength'), but one entry has a single scaling; the calculator should multiply a stacks entry by strength when alsoScalesWith is 'strength'."
+      ],
+      "replaces" : [
+         "augment-limbo-rift-surge-rift-torrent"
+      ],
+      "scaling" : "stacks",
+      "source" : "augment",
+      "stackLabel" : "enemies affected by Rift Surge",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Rift_Torrent"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "changes" : [],
+      "conditional" : false,
+      "description" : "Named in the Status Effect / Critical Hit galleries. Utility or status-immunity/cleanse augment; no weapon damage buff.",
+      "effects" : [
+         {
+            "stat" : "info",
+            "value" : null
+         }
+      ],
+      "group" : "Loki",
+      "helminth" : false,
+      "id" : "augment-loki-safeguard-switch",
+      "name" : "Safeguard Switch",
+      "notModelled" : [
+         "No weapon effect."
+      ],
+      "replaces" : [
+         "augment-loki-safeguard-switch"
+      ],
+      "scaling" : "none",
+      "source" : "augment",
+      "target" : "self",
+      "variable" : false,
+      "wiki" : "https://wiki.warframe.com/w/Safeguard_Switch"
+   }
+]

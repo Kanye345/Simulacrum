@@ -1,0 +1,69 @@
+[
+  {
+    "ability" : "Sonic Boom",
+    "evidence" : [
+      {
+        "quote" : "Sonic Boom now reduces 70% of Armor, scaling with Ability Strength up to 100%.",
+        "update" : "44.0"
+      },
+      {
+        "quote" : "Increased Impact damage from 50 to 250.",
+        "update" : "44.0"
+      }
+    ],
+    "frame" : "Banshee",
+    "id" : "debuff-banshee-sonic-boom",
+    "module" : "no armor line; Damage 50",
+    "note" : "The module predates the Banshee rework (Update 44); the armor strip used to belong to the Sonic Fracture augment and is now base kit.",
+    "page" : "70% of Armor removed (strength line, permanent)",
+    "status" : "resolved",
+    "used" : "70%, scaling with Ability Strength, capped at 100%",
+    "what" : "armor reduction (module also lists Impact damage 50 against the page 250)"
+  },
+  {
+    "ability" : "Sonar",
+    "evidence" : [],
+    "frame" : "Banshee",
+    "id" : "debuff-banshee-sonar",
+    "module" : "Damage: 5x [AVATAR_ABILITY_STRENGTH]",
+    "note" : "The page tags the whole \"2x / 3x / 4x / 5x\" with Ability Strength; by the wiki convention every strength-line value scales as a whole. Not confirmed in game. Earlier note: Neither the page nor any Banshee patch note says how strength combines with a multiplier. Check in the Arsenal: raise Ability Strength (e.g. Intensify) and read the Sonar multiplier shown on the ability; 6.2x at 130% means only the 4 scales, 6.5x means the whole 5x.",
+    "page" : "2x / 3x / 4x / 5x on the strength line (max 5x at 100% strength)",
+    "status" : "resolved",
+    "used" : "5x x Ability Strength (whole multiplier)",
+    "what" : "whether Ability Strength scales the whole 5x multiplier or only the bonus above 1x"
+  },
+  {
+    "ability" : "Elemental Ward",
+    "evidence" : [
+      {
+        "quote" : "Changed Chroma's Toxin Elemental Ward Holster Speed increase to a Damage Buff on weapon swap.",
+        "update" : "32.0.12"
+      }
+    ],
+    "frame" : "Chroma",
+    "id" : "ability-chroma-elemental-ward",
+    "module" : "\"Holster Rate Bonus\" 35% scaled by Ability Duration (label still describes holster speed)",
+    "note" : "The patch replaced the old holster speed bonus with a damage bonus but does not say which stat scales it, and the module line is the old holster speed line. Check in the Arsenal: raise Ability Strength and Ability Duration separately with Toxin Elemental Ward and read the holster damage bonus.",
+    "page" : "15 / 25 / 30 / 35% holster damage on the strength line; Universal Weapon Bonuses also lists it under Ability Strength 35%",
+    "status" : "unresolved",
+    "used" : "Ability Strength (page), reload speed 35% on Ability Duration (page and module agree)",
+    "what" : "Toxin holster damage bonus: scaling stat (Ability Strength or Ability Duration)"
+  },
+  {
+    "ability" : "Passive",
+    "evidence" : [
+      {
+        "quote" : "Casting abilities applies maximum Puncture Status on foes within 10m.",
+        "update" : "44.0"
+      }
+    ],
+    "frame" : "Banshee",
+    "id" : "passive-banshee-passive-puncture-on-cast",
+    "module" : "20 m (passive text)",
+    "note" : "The Update 44 patch note says 10 m, but the wiki history marks it undocumented: tooltips and in-game effect use 20 m. Page and module agree on 20 m.",
+    "page" : "20 m",
+    "status" : "resolved",
+    "used" : "20 m",
+    "what" : "radius of the Puncture application"
+  }
+]

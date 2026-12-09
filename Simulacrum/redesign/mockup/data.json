@@ -1,0 +1,1097 @@
+{
+ "incarnon": {
+  "title": "Braton Incarnon evolutions",
+  "form": [
+   {
+    "name": "Incarnon Form",
+    "on": false,
+    "sum": "Not modelled: Incarnon Form unlock. The Incarnon Form attack is already in weapons.json as an attack. Wiki: Weakpoint hits charge Incarnon Transmutation; Alt Fire transmutes. Switching back will expend any remaining charge. Gain Radial Heat damage. | Wiki notes: Incarnon Form has a 3 meter area of effect that deals pure Heat damage, with much higher Critical Chance, Critical Multiplier, and Status Chance. However, the Fire Rate is reduced, and the explosion possesses Damage Falloff from 100% to 90% from central impact. When modded for Punch Through, the Incarnon Form's radial effect occurs at the first object struck, and only the main bullet punches through.",
+    "notes": [
+     "Incarnon Form attacks only"
+    ],
+    "notmod": null,
+    "ctl": []
+   }
+  ],
+  "evos": [
+   {
+    "legend": "Evolution II",
+    "rows": [
+     {
+      "name": "Daring Reverie",
+      "on": false,
+      "sum": "Base damage (flat) +4; Base damage (flat) +38; Ammo efficiency +50%",
+      "notes": [
+       "When: With Channeled Ability active"
+      ],
+      "notmod": null,
+      "ctl": []
+     },
+     {
+      "name": "Munitions Grit",
+      "on": true,
+      "sum": "Base damage (flat) +2; Damage of extra multishot shots +54%; Multishot +20%",
+      "notes": [],
+      "notmod": "Not modelled: Multishot consumes ammo directly from Capacity instead of the reserve pool",
+      "ctl": [
+       "L:Value override (number):",
+       "I:number= ph 2"
+      ]
+     }
+    ]
+   },
+   {
+    "legend": "Evolution III",
+    "rows": [
+     {
+      "name": "Gunsmoke Pick Up",
+      "on": false,
+      "sum": "Not modelled: On Punch Through Hit: 20% chance for 10% Ammo restored. | Wiki notes: The bonus does not apply to the Incarnon form.",
+      "notes": [
+       "Normal attacks only"
+      ],
+      "notmod": null,
+      "ctl": []
+     },
+     {
+      "name": "Mercenary Chamber",
+      "on": false,
+      "sum": "Not modelled: Increase Base Ammo Capacity to X. | Wiki notes: The bonus does not apply to the Incarnon form.",
+      "notes": [
+       "Normal attacks only"
+      ],
+      "notmod": null,
+      "ctl": []
+     },
+     {
+      "name": "Void's Guidance",
+      "on": false,
+      "sum": "Not modelled: +60% Accuracy -60% Recoil",
+      "notes": [],
+      "notmod": null,
+      "ctl": []
+     }
+    ]
+   },
+   {
+    "legend": "Evolution IV",
+    "rows": [
+     {
+      "name": "Critical Parallel",
+      "on": true,
+      "sum": "Base critical chance +18%; Base critical damage +0.2",
+      "notes": [],
+      "notmod": null,
+      "ctl": [
+       "L:Value override (%):",
+       "I:number= ph 18"
+      ]
+     },
+     {
+      "name": "Prelude of Might",
+      "on": false,
+      "sum": "Base critical damage +3",
+      "notes": [
+       "When: With Critical Chance Below 50%"
+      ],
+      "notmod": null,
+      "ctl": []
+     },
+     {
+      "name": "Survivor's Edge",
+      "on": false,
+      "sum": "Base critical chance +10%; Base status chance +14%",
+      "notes": [],
+      "notmod": null,
+      "ctl": []
+     }
+    ]
+   }
+  ]
+ },
+ "head": {
+  "shot": "57,058",
+  "burst": "437,290",
+  "sust": "374,072",
+  "ttk": "2.21 s",
+  "shots": "48"
+ },
+ "who": "Braton Prime, Normal Attack vs Heavy Gunner level 250 Eximus, Grineer, body",
+ "legend": [
+  [
+   "Impact 2.6%",
+   "1,488"
+  ],
+  [
+   "Puncture 9.6%",
+   "5,458"
+  ],
+  [
+   "Slash 16.5%",
+   "9,427"
+  ],
+  [
+   "Viral 71.3%",
+   "40,685"
+  ]
+ ],
+ "active": [
+  "Primary Merciless",
+  "Roar (Warframe)",
+  "Eclipse (Solar Eclipse (hold), Warframe)",
+  "Munitions Grit",
+  "Critical Parallel"
+ ],
+ "weaponChips": [
+  "Impact 1.75",
+  "Puncture 12.25",
+  "Slash 21"
+ ],
+ "weaponStats": [
+  [
+   "Total damage",
+   "35"
+  ],
+  [
+   "Critical chance",
+   "12%"
+  ],
+  [
+   "Critical multiplier",
+   "x2"
+  ],
+  [
+   "Status chance",
+   "26%"
+  ],
+  [
+   "Fire rate",
+   "9.58"
+  ],
+  [
+   "Multishot",
+   "1"
+  ],
+  [
+   "Magazine",
+   "75"
+  ],
+  [
+   "Reload",
+   "2.15 s"
+  ],
+  [
+   "Trigger",
+   "Auto"
+  ],
+  [
+   "Class",
+   "Rifle"
+  ],
+  [
+   "Disposition",
+   "1.2"
+  ]
+ ],
+ "attacks": [
+  "Normal Attack",
+  "Incarnon Form",
+  "Incarnon Form AoE"
+ ],
+ "crit": [
+  [
+   "Tier",
+   "Chance",
+   "Body x",
+   "Body dmg",
+   "Head x",
+   "Head dmg"
+  ],
+  [
+   "Tier 1",
+   "85%",
+   "4.84",
+   "50,989",
+   "29.04",
+   "305,937"
+  ],
+  [
+   "Tier 2",
+   "15%",
+   "8.68",
+   "91,444",
+   "55.08",
+   "580,269"
+  ]
+ ],
+ "critNote": "Crit chance 115%, crit damage x4.84. Average multiplier x5.416 body, x32.946 head (head multiplier 3). Damage columns are per shot against the selected pools’ health.",
+ "arsenal": [
+  [
+   "Total damage (no faction)",
+   "823.828"
+  ],
+  [
+   "Critical chance",
+   "90%"
+  ],
+  [
+   "Critical damage",
+   "x4.84"
+  ],
+  [
+   "Status chance",
+   "26%"
+  ],
+  [
+   "Multishot",
+   "x3.5"
+  ],
+  [
+   "Fire rate",
+   "7.664"
+  ],
+  [
+   "Effective rate",
+   "7.664/s"
+  ],
+  [
+   "Magazine",
+   "75"
+  ],
+  [
+   "Reload",
+   "1.65 s"
+  ],
+  [
+   "Damage shot factor",
+   "x4.85"
+  ]
+ ],
+ "types": [
+  [
+   "Type",
+   "Base",
+   "Modded",
+   "x Faction",
+   "x Type",
+   "Health",
+   "Shield",
+   "Overguard"
+  ],
+  [
+   "Impact",
+   "1.85",
+   "14.453",
+   "29.629",
+   "x1.5",
+   "18.888",
+   "44.443",
+   "29.629"
+  ],
+  [
+   "Puncture",
+   "12.95",
+   "79.492",
+   "162.959",
+   "x1",
+   "69.258",
+   "162.959",
+   "162.959"
+  ],
+  [
+   "Slash",
+   "22.2",
+   "137.305",
+   "281.475",
+   "x1",
+   "119.627",
+   "281.475",
+   "281.475"
+  ],
+  [
+   "Viral (Toxin + Cold)",
+   "0",
+   "592.578",
+   "1214.785",
+   "x1",
+   "516.284",
+   "1214.785",
+   "1214.785"
+  ]
+ ],
+ "status": [
+  [
+   "Type",
+   "Share",
+   "Procs/s",
+   "Lasts",
+   "Stacks",
+   "DoT tick",
+   "DoT DPS"
+  ],
+  [
+   "Impact",
+   "1.8%",
+   "0.105",
+   "1 s",
+   "0.1",
+   "-",
+   "-"
+  ],
+  [
+   "Puncture",
+   "9.6%",
+   "0.576",
+   "10 s",
+   "5 / 5",
+   "-",
+   "-"
+  ],
+  [
+   "Slash",
+   "16.7%",
+   "7.878",
+   "6 s",
+   "47.3",
+   "23491.07",
+   "1110397.81"
+  ],
+  [
+   "Viral",
+   "71.9%",
+   "4.291",
+   "6 s",
+   "10 / 10",
+   "-",
+   "-"
+  ]
+ ],
+ "statusNote": "Status chance 26% per projectile. Stacks are steady-state at sustained fire. Slash, Heat, Toxin and Electricity DoTs have no practical cap. Total DoT DPS on health 1110397.8.",
+ "trace": [
+  "Selected buffs by pool: Base damage = Serration +165%, Primary Merciless +360%; Flat base damage = Munitions Grit +2; Faction damage = Primed Bane of Grineer +55%, Roar +50%; Base critical chance = Critical Parallel +18%; Critical chance = Critical Delay +200%; Base critical damage = Critical Parallel +0.2; Critical damage = Vital Sense +120%; Multishot = Galvanized Chamber +80%, Galvanized Chamber +150%, Munitions Grit +20%; Extra-shot damage = Munitions Grit +54%; Fire rate = Critical Delay -20%; Reload speed = Primary Merciless +30%; Element mods (in slot order) = Infected Clip Toxin +90%, Primed Cryo Rounds Cold +165%; Separate multipliers = Eclipse x3.",
+  "Base damage B = 1.75 Impact + 12.25 Puncture + 21 Slash = 35; flat base damage +2 is added first, so the damage split is kept: B′ = 37.",
+  "Base multiplier = 1 + base mods 525% = x6.25. Total modded base S = B′ x multiplier = 231.3.",
+  "Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last): Toxin + Cold = Viral. Elemental bonuses use the full modded base: each point of bonus adds S = 231.3.",
+  "Quantization on: each type x = value / S, Q(x) = floor(|x| x 32 + 0.5) / 32. Impact 11.5625 to 14.4531; Puncture 80.9375 to 79.4922; Slash 138.75 to 137.3047; Viral 589.6875 to 592.5781. Arsenal total (no faction) = 823.8281.",
+  "Faction bonuses (additive: Bane, Primed Bane, Roar, blessings) = 105% so x2.05 on every type. Arsenal numbers exclude it.",
+  "Separate multipliers: Eclipse x3 = x3.",
+  "Attack-kind multipliers (only on that kind of attack): none active.",
+  "Crit chance = (weapon 12% + base bonuses 18%) x (1 + 200%) + flat 25% = 115%. Crit damage = (2.2 x (1 + 120%)) + 0 (flat) + 0 (Cold stacks) = x4.84.",
+  "Average crit multiplier = 1 + (CC + p x min(1, CC)) x (CD - 1) = x5.416 on the body. Head multiplier = 3 + weak point bonus 0 = 3; headshot crit tiers use HS x (1 + tier x (2 CD - 1)), average x32.946. Using the body.",
+  "Multishot = 1 x (1 + 250%) = 3.5 projectiles per shot (fraction = chance of one more). Extra shots deal +54%: damage factor = 1 + (MS - 1) x (1 + 0.54) = 4.85.",
+  "Enemy: level 250 (Steel Path +100, x2.5 health and shields, Eximus, column Grineer). Health 2518057, shield 0, armor 2700, Overguard 447450. Net armor = (2700 - 0) x (1 - 0% strip) x (1 - 0% corrosive) x (1 - 0% heat) = 2700; damage reduction 90% (DM = 0.1). Viral x4.25 on health, Magnetic x1 on shields and Overguard. Vulnerability = product of multiplicative sources x (1 + additive sources 0%) = x1 on every type.",
+  "Per projectile to health = 724.0564; x separate 3 x crit/head 5.416 x shots 4.85 = 57057.671 per shot.",
+  "Fire rate = 9.58 x (1 + -20%) = 7.664/s; mode auto, effective 7.664 shots/s. Magazine 75 / ammo per shot 1 = 75 shots, reload 1.65s, uptime 85.5%.",
+  "Burst DPS = per shot x fire rate = 57057.671 x 7.664 = 437289.99; sustained = burst x uptime = 374071.52.",
+  "Status chance per projectile = (weapon 26% + base bonuses 0%) x (1 + 0%) + flat 0% (flat bonuses, Tau stacks, target status vulnerability) = 26%; above 100% the whole part always procs. Procs per shot = projectiles x SC + forced + slash on crit 1.05 = 1.96. Type weights = quantized damage share; enemy weaknesses do not change weights.",
+  "DoT seed = S x average crit multiplier x separate multipliers (assumed; headshot excluded) = 231.25 x 5.416 x 3 = 3757.35. Tick = (seed x (1 + faction) + 1) x C x M x (1 + faction), C = 0.35 Slash, 0.5 otherwise; M = (1 + that element's bonus from mods and added elements (Heat, Electricity, Toxin and Gas only)) x (1 + status damage 0%) x (1 + status damage for that type). Slash ignores armor; other DoT is reduced by armor; Viral amplifies health damage; vulnerability applies to ticks. Total DoT DPS on health = 1110397.81.",
+  "Kill estimate: Overguard 447450 -> shield 0 -> health 2518057, depleted in that order using sustained shots/s = 6.556. DoT DPS is added to the health pool only. Time to kill = 2.21s, shots to kill = 48 (approximation: average damage, no overkill or travel time)."
+ ],
+ "enemyScaled": "Effective level 250: health 2,518,057, shield 0, armor 2700 (net 2700, 90% reduction), Overguard 447,450.",
+ "strength": "100% (base 100% + 0% from selected bonuses, x1 multipliers)",
+ "autoChips": [
+  "Viral 10",
+  "Puncture 5",
+  "Status types 3"
+ ],
+ "arcWarn": "",
+ "without": [
+  {
+   "name": "Serration",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Galvanized Chamber",
+   "shot": "12,942",
+   "burst": "99,191",
+   "sust": "84,851",
+   "ttk": "8.34 s",
+   "shots": "209"
+  },
+  {
+   "name": "Critical Delay",
+   "shot": "32,785",
+   "burst": "314,080",
+   "sust": "259,302",
+   "ttk": "4.21 s",
+   "shots": "83"
+  },
+  {
+   "name": "Vital Sense",
+   "shot": "25,073",
+   "burst": "192,162",
+   "sust": "164,382",
+   "ttk": "5.03 s",
+   "shots": "109"
+  },
+  {
+   "name": "Infected Clip",
+   "shot": "12,172",
+   "burst": "93,283",
+   "sust": "79,797",
+   "ttk": "6.71 s",
+   "shots": "211"
+  },
+  {
+   "name": "Primed Cryo Rounds",
+   "shot": "7,238",
+   "burst": "55,472",
+   "sust": "47,453",
+   "ttk": "7.9 s",
+   "shots": "355"
+  },
+  {
+   "name": "Hunter Munitions",
+   "shot": "57,058",
+   "burst": "437,290",
+   "sust": "374,072",
+   "ttk": "5.41 s",
+   "shots": "48"
+  },
+  {
+   "name": "Primed Bane of Grineer",
+   "shot": "41,750",
+   "burst": "319,968",
+   "sust": "273,711",
+   "ttk": "3.6 s",
+   "shots": "65"
+  }
+ ],
+ "afterWithout": {
+  "shot": "57,058",
+  "burst": "437,290",
+  "sust": "374,072",
+  "ttk": "2.21 s",
+  "shots": "48"
+ },
+ "modCount": 88,
+ "afterCandidates": {
+  "shot": "57,058",
+  "burst": "437,290",
+  "sust": "374,072",
+  "ttk": "2.21 s",
+  "shots": "48"
+ },
+ "cand": [
+  {
+   "name": "Aerial Ace",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Aero Periphery",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Amalgam Serration",
+   "shot": "56,145",
+   "burst": "430,293",
+   "sust": "368,086",
+   "ttk": "2.25 s",
+   "shots": "49"
+  },
+  {
+   "name": "Ammo Drum",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Argon Scope",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Bane of Corpus",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Bane of Grineer",
+   "refused": "Bane of Grineer conflicts with Primed Bane of Grineer."
+  },
+  {
+   "name": "Bane of Infested",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Bane of Orokin",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Bane of The Murmur",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Bladed Rounds",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Catalyzer Link",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Cautious Shot",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Combustion Beam",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Continuous Misery",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "2.02 s",
+   "shots": "65"
+  },
+  {
+   "name": "Crash Course",
+   "shot": "43,090",
+   "burst": "330,241",
+   "sust": "282,499",
+   "ttk": "2.98 s",
+   "shots": "63"
+  },
+  {
+   "name": "Cryo Rounds",
+   "refused": "Cryo Rounds conflicts with Primed Cryo Rounds."
+  },
+  {
+   "name": "Eagle Eye",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Fanged Fusillade",
+   "shot": "50,393",
+   "burst": "386,215",
+   "sust": "330,380",
+   "ttk": "2.62 s",
+   "shots": "54"
+  },
+  {
+   "name": "Fast Hands",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "282,987",
+   "ttk": "2.92 s",
+   "shots": "65"
+  },
+  {
+   "name": "Firestorm",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Galvanized Aptitude",
+   "shot": "52,357",
+   "burst": "401,267",
+   "sust": "343,256",
+   "ttk": "2.28 s",
+   "shots": "52"
+  },
+  {
+   "name": "Galvanized Scope",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Guided Ordnance",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Hammer Shot",
+   "shot": "53,765",
+   "burst": "412,052",
+   "sust": "352,483",
+   "ttk": "2.22 s",
+   "shots": "51"
+  },
+  {
+   "name": "Heavy Caliber",
+   "shot": "57,058",
+   "burst": "437,290",
+   "sust": "374,072",
+   "ttk": "2.21 s",
+   "shots": "48"
+  },
+  {
+   "name": "Hellfire",
+   "shot": "15,000",
+   "burst": "114,960",
+   "sust": "98,340",
+   "ttk": "7.96 s",
+   "shots": "171"
+  },
+  {
+   "name": "High Voltage",
+   "shot": "98,339",
+   "burst": "753,674",
+   "sust": "644,716",
+   "ttk": "3.33 s",
+   "shots": "29"
+  },
+  {
+   "name": "Hunter Track",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "2.07 s",
+   "shots": "65"
+  },
+  {
+   "name": "Hush",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Internal Bleeding",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Magazine Warp",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "284,986",
+   "ttk": "2.9 s",
+   "shots": "65"
+  },
+  {
+   "name": "Magnetic Capacity",
+   "shot": "48,933",
+   "burst": "375,020",
+   "sust": "334,626",
+   "ttk": "2.34 s",
+   "shots": "53"
+  },
+  {
+   "name": "Malignant Force",
+   "shot": "48,933",
+   "burst": "375,020",
+   "sust": "320,804",
+   "ttk": "2.74 s",
+   "shots": "56"
+  },
+  {
+   "name": "Mending Shot",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Metal Auger",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Piercing Caliber",
+   "shot": "47,107",
+   "burst": "361,027",
+   "sust": "308,833",
+   "ttk": "2.88 s",
+   "shots": "58"
+  },
+  {
+   "name": "Piercing Hit",
+   "shot": "45,646",
+   "burst": "349,832",
+   "sust": "299,257",
+   "ttk": "2.91 s",
+   "shots": "60"
+  },
+  {
+   "name": "Point Strike",
+   "refused": "Point Strike conflicts with Critical Delay."
+  },
+  {
+   "name": "Primary Acuity",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Bane of Corpus",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Bane of Infested",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Bane of Orokin",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Bane of The Murmur",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Fast Hands",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "287,681",
+   "ttk": "2.87 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Firestorm",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Magazine Warp",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "290,142",
+   "ttk": "2.85 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Rifle Ammo Mutation",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Shred",
+   "shot": "41,994",
+   "burst": "543,114",
+   "sust": "422,595",
+   "ttk": "1.96 s",
+   "shots": "65"
+  },
+  {
+   "name": "Primed Stabilizer",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Proton Jet",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Radiated Reload",
+   "shot": "48,933",
+   "burst": "375,020",
+   "sust": "332,101",
+   "ttk": "2.74 s",
+   "shots": "56"
+  },
+  {
+   "name": "Rifle Ammo Mutation",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Rifle Aptitude",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "2.82 s",
+   "shots": "65"
+  },
+  {
+   "name": "Rifle Elementalist",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "2.07 s",
+   "shots": "65"
+  },
+  {
+   "name": "Rime Rounds",
+   "shot": "48,933",
+   "burst": "375,020",
+   "sust": "320,804",
+   "ttk": "2.74 s",
+   "shots": "56"
+  },
+  {
+   "name": "Rupture",
+   "shot": "42,542",
+   "burst": "326,043",
+   "sust": "278,908",
+   "ttk": "2.99 s",
+   "shots": "64"
+  },
+  {
+   "name": "Sawtooth Clip",
+   "shot": "48,202",
+   "burst": "369,423",
+   "sust": "316,016",
+   "ttk": "2.7 s",
+   "shots": "57"
+  },
+  {
+   "name": "Semi-Rifle Cannonade",
+   "shot": "63,905",
+   "burst": "489,765",
+   "sust": "418,960",
+   "ttk": "1.97 s",
+   "shots": "43"
+  },
+  {
+   "name": "Sensate Rounds",
+   "shot": "52,584",
+   "burst": "403,006",
+   "sust": "344,744",
+   "ttk": "2.28 s",
+   "shots": "52"
+  },
+  {
+   "name": "Shivering Contagion",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Shred",
+   "shot": "41,994",
+   "burst": "442,537",
+   "sust": "359,093",
+   "ttk": "2.3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Sinister Reach",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Spectral Serration",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Speed Trigger",
+   "shot": "41,994",
+   "burst": "563,230",
+   "sust": "434,674",
+   "ttk": "1.9 s",
+   "shots": "65"
+  },
+  {
+   "name": "Split Chamber",
+   "refused": "Split Chamber conflicts with Galvanized Chamber."
+  },
+  {
+   "name": "Spring-Loaded Chamber",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Stabilizer",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Stormbringer",
+   "shot": "107,676",
+   "burst": "825,225",
+   "sust": "705,923",
+   "ttk": "3.16 s",
+   "shots": "27"
+  },
+  {
+   "name": "Tainted Mag",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "283,340",
+   "ttk": "2.92 s",
+   "shots": "65"
+  },
+  {
+   "name": "Terminal Velocity",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Thermite Rounds",
+   "shot": "13,958",
+   "burst": "106,976",
+   "sust": "91,511",
+   "ttk": "7.68 s",
+   "shots": "184"
+  },
+  {
+   "name": "Vigilante Armaments",
+   "shot": "49,995",
+   "burst": "383,162",
+   "sust": "327,769",
+   "ttk": "2.54 s",
+   "shots": "55"
+  },
+  {
+   "name": "Vigilante Fervor",
+   "shot": "41,994",
+   "burst": "502,883",
+   "sust": "397,831",
+   "ttk": "2.08 s",
+   "shots": "65"
+  },
+  {
+   "name": "Vigilante Offense",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Vigilante Supplies",
+   "shot": "41,994",
+   "burst": "321,845",
+   "sust": "275,317",
+   "ttk": "3 s",
+   "shots": "65"
+  },
+  {
+   "name": "Vile Acceleration",
+   "shot": "40,625",
+   "burst": "661,620",
+   "sust": "486,798",
+   "ttk": "1.7 s",
+   "shots": "67"
+  },
+  {
+   "name": "Vile Precision",
+   "shot": "39,017",
+   "burst": "164,464",
+   "sust": "150,477",
+   "ttk": "5.49 s",
+   "shots": "70"
+  },
+  {
+   "name": "Wildfire",
+   "shot": "13,958",
+   "burst": "106,976",
+   "sust": "93,770",
+   "ttk": "7.94 s",
+   "shots": "184"
+  }
+ ]
+}

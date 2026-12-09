@@ -1,0 +1,399 @@
+/* What a view picks from: lists, buff and perk plates, tiles, the help on a value, the search picker. */
+
+@layer components {
+  /* ---- Lists you pick from ---------------------------------------------- */
+
+  .nav {
+    display: grid;
+    align-content: start;
+    gap: var(--gap-hair);
+  }
+
+  .nav__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    height: var(--control-h);
+    padding-inline: var(--space-3);
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    text-align: start;
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+
+  /* Between 1360 and 1440 px the list keeps its names on one line in less width (views.css, .browser). */
+  @container shell (1360px <= width < 1440px) {
+    .nav__item {
+      padding-inline: var(--space-2);
+    }
+  }
+
+  .nav__item:hover {
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    color: var(--text);
+  }
+
+  .nav__item[aria-current="true"] {
+    border-inline-start-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent-bright);
+    font-weight: var(--weight-strong);
+  }
+
+  .nav__count {
+    color: var(--energy);
+    font: var(--weight-strong) var(--text-label) var(--font-display);
+    white-space: nowrap;
+  }
+
+  .nav__gap {
+    height: var(--space-3);
+  }
+
+  /* Below 1180 px the list stands above its content (.browser) and flows into columns of its usual width. */
+  @media (width < 1180px) {
+    .nav {
+      display: block;
+      columns: auto var(--col-source);
+      column-gap: var(--space-5);
+    }
+
+    .nav__item {
+      width: 100%;
+      margin-block-end: var(--gap-hair);
+      break-inside: avoid;
+    }
+
+    .nav__gap {
+      display: block;
+    }
+  }
+
+  /* ---- A buff: a plate that lights up when it is switched on ------------ */
+
+  .ability {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .ability::before,
+  .ability::after {
+    border-color: var(--border-strong);
+  }
+
+  .ability__name {
+    color: var(--text-muted);
+    font: var(--weight-strong) var(--text-heading) var(--font-display);
+    letter-spacing: var(--track-title);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  .ability__value {
+    color: var(--text-dim);
+    font: var(--weight-strong) var(--text-title) / 1 var(--font-display);
+  }
+
+  .ability__body {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-3);
+    color: var(--text-muted);
+  }
+
+  .ability__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .ability[data-on="true"] {
+    border-color: var(--accent-dim);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background:
+      radial-gradient(ellipse 70% 130% at 100% 0%, var(--accent-wash), transparent),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg-raised) 78%, transparent), color-mix(in srgb, var(--bg-surface) 66%, transparent));
+  }
+
+  .ability[data-on="true"]::before,
+  .ability[data-on="true"]::after {
+    border-color: var(--accent);
+  }
+
+  .ability[data-on="true"] .ability__name {
+    color: var(--text);
+  }
+
+  .ability[data-on="true"] .ability__value {
+    color: var(--accent-bright);
+    text-shadow: var(--glow-text);
+  }
+
+  .ability[data-on="true"] .ability__body {
+    color: var(--text);
+  }
+
+  /* ---- A cut plate: Incarnon perk, factor of the damage chain ----------- */
+
+  .plate {
+    --edge: var(--border);
+    --edge-w: 1px;
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    --fill: linear-gradient(180deg, var(--bg-raised), var(--bg-surface));
+    --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    background: var(--edge);
+    clip-path: var(--shape);
+    color: var(--text-muted);
+    text-align: start;
+  }
+
+  .plate::before {
+    content: "";
+    position: absolute;
+    inset: var(--edge-w);
+    z-index: -1;
+    background: var(--fill);
+    clip-path: var(--shape);
+  }
+
+  .plate:focus-visible {
+    outline-offset: var(--focus-inset);
+  }
+
+  .plate--lit,
+  .perk[aria-checked="true"] {
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    --edge: linear-gradient(150deg, var(--accent-bright), var(--accent) 40%, var(--accent-dim));
+    --edge-w: 2px;
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    --fill:
+      radial-gradient(ellipse 90% 140% at 0% 0%, var(--accent-wash), transparent),
+      linear-gradient(180deg, var(--bg-overlay), var(--bg-surface));
+  }
+
+  /* The perk's own graphic and its name share the first line; the text runs under both. */
+  .perk {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+    min-height: var(--perk-h);
+  }
+
+  .perk__icon {
+    width: var(--perk-icon);
+    height: var(--perk-icon);
+    opacity: 0.7;
+  }
+
+  .perk__icon--lit,
+  .perk[aria-checked="true"] .perk__icon {
+    opacity: 1;
+  }
+
+  .perk__name {
+    color: var(--text);
+    font-weight: var(--weight-strong);
+  }
+
+  .perk[aria-checked="true"] .perk__name {
+    color: var(--accent-bright);
+  }
+
+  .perk__text {
+    grid-column: 1 / -1;
+    font-size: var(--text-label);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+    counter-reset: step;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 3ch minmax(0, 1fr);
+    gap: var(--space-3);
+    color: var(--text-muted);
+    counter-increment: step;
+  }
+
+  .step::before {
+    content: counter(step);
+    color: var(--accent);
+    font-family: var(--font-display);
+    text-align: end;
+  }
+
+  .fold {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font: var(--weight-strong) var(--text-body) var(--font-display);
+    letter-spacing: var(--track-label);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  /* ---- A tile of a grid you pick from: the thing's picture and its name -- */
+
+  /*
+    Every tile is a cell of its own: a framed plate for the picture and, under a
+    line, a band for the name. The bands of one row are equally high, so the
+    cells of a row end on one line whatever the length of the names.
+  */
+  .tile {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 0;
+    border: 1px solid var(--border);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, var(--bg-raised), var(--bg-surface));
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+
+  .tile:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .tile[aria-expanded="true"] {
+    border-color: var(--accent);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, var(--bg-overlay), var(--bg-raised));
+    color: var(--accent-bright);
+    font-weight: var(--weight-strong);
+  }
+
+  .tile__picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: var(--space-2);
+    object-fit: contain;
+  }
+
+  /* The wiki keeps some emblems as black line drawings. */
+  .tile__picture--invert {
+    filter: invert(1);
+  }
+
+  /* A photo fills its cell; a cut-out figure keeps its margin. */
+  .tile__picture--cover {
+    padding: 0;
+    object-fit: cover;
+  }
+
+  .tile__name {
+    display: grid;
+    place-items: center;
+    min-height: var(--control-h-sm);
+    padding: var(--space-1);
+    border-top: 1px solid;
+    border-top-color: inherit;
+    background: var(--bg-well);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .tile__count {
+    position: absolute;
+    inset: 0 0 auto auto;
+    padding: var(--gap-hair) var(--space-2);
+    background: var(--bg-well);
+    color: var(--energy);
+    font: var(--weight-strong) var(--text-label) var(--font-display);
+  }
+
+  /* ---- Help on a value: a "?" that opens the detail in its row ---------- */
+
+  .hint {
+    display: inline-grid;
+    place-items: center;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-dim);
+    vertical-align: middle;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .hint:hover,
+  .hint[aria-expanded="true"] {
+    color: var(--accent-bright);
+  }
+}
+
+@layer components {
+  /* ---- Search picker: the list under the weapon and enemy title --------- */
+
+  .picker__list {
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: var(--z-popover);
+    max-height: var(--list-h);
+    overflow-y: auto;
+    padding-block: var(--space-1);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-overlay);
+    filter: var(--lift);
+  }
+
+  .picker__group {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--accent);
+    font: var(--weight-strong) var(--text-label) var(--font-display);
+    letter-spacing: var(--track-label);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  .picker__option {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    cursor: pointer;
+  }
+
+  .picker__option:hover,
+  .picker__option[aria-selected="true"] {
+    background: var(--energy-wash);
+    color: var(--energy-bright);
+  }
+
+  .picker__meta {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    white-space: nowrap;
+  }
+
+  .picker__none {
+    padding: var(--space-1) var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-label);
+  }
+}

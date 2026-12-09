@@ -1,0 +1,174 @@
+/* Tokens of the second draft. Dark only, like the Arsenal it is modelled on.
+   Names follow the design-suite vocabulary where one exists; the groups below
+   it (metal, energy, crit, pool, damage type) are the game's own colours. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: the deep blue of the Orbiter's Arsenal screen */
+  --bg-base: #050b12;
+  --bg-surface: #0b1a28;
+  --bg-raised: #11273a;
+  --bg-overlay: #18344b;
+  --bg-glow: #14344e;
+  --bg-well: #060f18;
+  --lit: #ffffff;
+  --shade: #000000;
+
+  --text: #eaf1f6;
+  --text-muted: #9bb0c0;
+  --text-dim: #7b93a5;
+  --border: #1d3a51;
+  --border-strong: #5f819b;
+
+  /* Orokin gold leads; Tenno energy answers (rank, selection, focus) */
+  --accent: #e3c47c;
+  --accent-bright: #f8e8b6;
+  --accent-dim: #8d7641;
+  --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  --text-on-accent: #121820;
+  --energy: #74d2ff;
+  --energy-bright: #d6f2ff;
+  --energy-wash: color-mix(in srgb, var(--energy) 14%, transparent);
+
+  --success: #5fdc97;
+  --success-text: #7be6aa;
+  --warning: #f2b84b;
+  --warning-text: #f6c96e;
+  --danger: #ff6a5c;
+  --danger-text: #ff8b80;
+
+
+  /* Damage numbers as the game pops them */
+  --crit-none: #ffffff;
+  --crit-yellow: #ffe14d;
+  --crit-orange: #ff9d2e;
+  --crit-red: #ff4b3a;
+
+  /* Enemy bars */
+  --pool-health: #dc4640;
+  --pool-armored: #e6bf42;
+  --pool-shield: #4fa9f0;
+  --pool-overguard: #cbd9e6;
+
+  /* Damage types, carried over from the current calculator */
+  --dt-impact: #9aa5b1;
+  --dt-puncture: #c9a961;
+  --dt-slash: #d9534f;
+  --dt-heat: #f08a3c;
+  --dt-cold: #7ec8e3;
+  --dt-electricity: #b28dff;
+  --dt-toxin: #6fbf5a;
+  --dt-blast: #e0b84b;
+  --dt-corrosive: #a4c639;
+  --dt-gas: #4fb8a6;
+  --dt-magnetic: #5b8def;
+  --dt-radiation: #e3d34a;
+  --dt-viral: #d1578c;
+  --dt-void: #8fd3d0;
+  --dt-tau: #d7c5a3;
+
+  /* Type */
+  --font-sans: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  /* names the card of Cinxia asks for */
+  --font-mono: var(--font-display);
+  --text-primary: var(--text);
+  --radius-xs: 2px;
+  --font-display: "Chakra Petch", "Noto Sans", "Segoe UI", sans-serif;
+  --text-hero: 4.5rem;
+  --text-title: 1.75rem;
+  --text-heading: 1.25rem;
+  --text-number: 1.125rem;
+  --text-body: 0.875rem;
+  --text-label: 0.75rem;
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --track-label: 0.14em;
+  --track-title: 0.04em;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --gap-hair: 2px;
+
+  /* Sizes */
+  --appbar-h: 60px;
+  --winbutton-w: 46px;
+  --rail-w: 320px;
+  --loadout-min: 200px;
+  --rig-w: 816px;
+  --mod-col: 204px;
+  /* The card column between 1360 and 1440 px (shell.css): the 184 px card with 12 px between cards. */
+  --mod-col-tight: 196px;
+  --picture: 168px;
+  --picture-sm: 64px;
+  --icon-lg: 28px;
+  --open-h: 300px;
+  --control-h: 34px;
+  --control-h-sm: 28px;
+  --control-h-lg: 52px;
+  --field-num-w: 76px;
+  --switch-w: 40px;
+  --switch-h: 20px;
+  /* The knob's distance to the track on every side: a 12 px knob in the 20 px track. */
+  --switch-gap: 3px;
+  --icon: 16px;
+  --swatch: 8px;
+  --pip: 6px;
+  --bar-h: 16px;
+  --bar-h-sm: 10px;
+  --rim: 2px;
+  --cut: 9px;
+  --cut-lg: 16px;
+  --slant: 14px;
+  --bracket: 14px;
+  --scene-w: 1100px;
+  --scene-h: 640px;
+  --scene-fade: 1100px;
+  --search-w: 268px;
+  --col-source: 216px;
+  --col-factor: 148px;
+  --col-result: 232px;
+  --node: 44px;
+  --perk-min: 208px;
+  --perk-h: 84px;
+  --perk-icon: 52px;
+  --ability-min: 300px;
+  --tile-name-h: 40px;
+  --notch: 9px;
+  --field-level-w: 124px;
+  --measure: 96ch;
+
+  /* Shape */
+  --radius-control: 2px;
+  --radius-surface: 0px;
+  --radius-pill: 999px;
+
+  /* Depth: two soft layers, only under things that lie on top of the scene */
+  --lift: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)) drop-shadow(0 10px 16px rgb(0 0 0 / 0.32));
+  --halo-energy: drop-shadow(0 0 2px var(--energy-bright)) drop-shadow(0 0 14px color-mix(in srgb, var(--energy) 70%, transparent));
+  --glow-text: 0 0 18px color-mix(in srgb, currentColor 45%, transparent);
+
+  /* Motion */
+  /* The one focus ring: outside the element, or inside where a clip-path shape would cut it off,
+     far enough in that the cut corners (--cut, --space-2) miss it. The game's cards draw it in
+     --accent (gamecard.css), everything else in --energy. */
+  --focus-w: 2px;
+  --focus-offset: 2px;
+  --focus-inset: -7px;
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --list-h: 360px;
+
+  --z-rail: 10;
+  --z-appbar: 20;
+  --z-popover: 30;
+}

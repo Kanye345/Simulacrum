@@ -1,0 +1,146 @@
+'use strict';
+// The Breakdown view: how the numbers came about. Two ledgers (one shot, then from shot to
+// kill) whose rows come from insightShot and insightKill, the engine's own text on request,
+// and the tables of critical tiers, damage types and statuses. No number is calculated here.
+{
+  const OPEN_KEY = 'breakdown.open';
+  const TRACE_KEY = 'breakdown.trace';
+
+  const fixed = (x, digits) => (x == null || !isFinite(x) ? '–' : Number(x).toLocaleString('en-US', { maximumFractionDigits: digits }));
+  /* A sentence of the engine with its typewriter signs set properly (the mockup's prose()). */
+  const prose = (text) => times(text).replace(/ x (?!=)/g, ' × ').replace(/->/g, '→');
+  /* Only <code>..</code> of the engine's own trace strings becomes markup; everything else is text. */
+  function traceLine(line) {
+    return String(line)
+      .split(/(<code>.*?<\/code>)/g)
+      .map((part) => {
+        const code = /^<code>(.*)<\/code>$/.exec(part);
+        return code ? `<code>${esc(prose(code[1]))}</code>` : esc(prose(part));
+      })
+      .join('');
+  }
+
+  /* The running total of a row: whole numbers from 100 on; the exact figure stands in the detail behind the "?". */
+  const afterOf = (entry) => (entry.after == null || !isFinite(entry.after) ? entry.afterText : fixed(entry.after, Math.abs(entry.after) >= 100 ? 0 : 2));
+
+  /* One step of a ledger. The name leads; the "?" at the end of the row opens the detail under what is in it, in place. */
+  function ledgerRow(entry, opened) {
+    const open = entry.key === opened;
+    const id = 'detail-' + entry.key;
+    const tone = entry.trend === 'loss' ? 'loss' : 'factor';
+    return `<tr data-key="${esc(entry.key)}">
+            <th class="ledger__cell ledger__name" scope="row">${esc(entry.name)}</th>
+            <td class="ledger__cell ledger__parts">${esc(entry.parts)}<div class="ledger__detail" id="${esc(id)}"${open ? '' : ' hidden'}>${entry.detail.map((line) => `<p>${esc(prose(line))}</p>`).join('')}</div></td>
+            <td class="ledger__cell ledger__num ledger__num--${tone}">${esc(entry.factorText)}</td>
+            <td class="ledger__cell ledger__num">${entry.unit ? `<span class="ledger__unit">${esc(entry.unit)}</span>` : ''}${esc(afterOf(entry))}</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="${open}" aria-controls="${esc(id)}" aria-label="How ${esc(entry.name)} is calculated" data-action="ui" data-ui="${OPEN_KEY}" data-value="${open ? '' : esc(entry.key)}">${icon('help')}</button></td>
+          </tr>`;
+  }
+
+  function ledger(title, lastColumn, rows, result, opened) {
+    return `<table class="ledger">
+        <caption class="subhead ledger__title">${esc(title)}</caption>
+        <colgroup><col class="ledger__col--name"><col><col class="ledger__col--factor"><col class="ledger__col--after"><col class="ledger__col--aside"></colgroup>
+        <thead><tr><th class="ledger__label" scope="col">Step</th><th class="ledger__label" scope="col">What is in it</th><th class="ledger__label ledger__label--num" scope="col">Multiplier</th><th class="ledger__label ledger__label--num" scope="col">${esc(lastColumn)}</th><td></td></tr></thead>
+        <tbody>
+          ${rows.map((entry) => ledgerRow(entry, opened)).join('\n          ')}
+        </tbody>
+        <tfoot><tr>
+          <th class="ledger__cell ledger__cell--result ledger__name ledger__name--result" scope="row">${esc(result.name)}</th>
+          <td class="ledger__cell ledger__cell--result ledger__parts">${esc(result.parts)}</td>
+          <td class="ledger__cell ledger__cell--result"></td>
+          <td class="ledger__cell ledger__cell--result ledger__num ledger__num--result">${esc(result.valueText)}</td>
+          <td class="ledger__cell ledger__cell--result"></td>
+        </tr></tfoot>
+      </table>`;
+  }
+
+  function calculation(r, m) {
+    const shot = insightShot(r, m);
+    const kill = insightKill(r, m);
+    const opened = S.ui[OPEN_KEY] || '';
+    const traceOpen = S.ui[TRACE_KEY] === 'open';
+    const killResult = Object.assign({}, kill.result, { parts: kill.result.parts + (kill.note ? ', ' + kill.note : '') });
+    return `<section class="section">
+      ${heading('How this was calculated')}
+      ${ledger('One shot', 'Damage', shot.rows, shot.result, opened)}
+      ${ledger('From shot to kill', 'Result', kill.rows, killResult, opened)}
+      <div class="detail">
+        <button class="btn" type="button" aria-expanded="${traceOpen}" aria-controls="calculation-detail" data-action="ui" data-ui="${TRACE_KEY}" data-value="${traceOpen ? '' : 'open'}">Detailed calculation info${icon(traceOpen ? 'chevron-up' : 'chevron')}</button>
+        ${traceOpen ? `<ol class="steps" id="calculation-detail">${r.trace.map((line) => `<li class="step"><span>${traceLine(line)}</span></li>`).join('')}</ol>` : ''}
+      </div>
+    </section>`;
+  }
+
+  /* A table from a head row and body rows of ready cells; the first `plain` columns stay left, the rest are numbers. */
+  function table(head, rows, plain) {
+    const cls = (i) => (i >= plain ? ' class="table__num"' : '');
+    return `<table class="table">
+        <thead><tr>${head.map((cell, i) => `<th scope="col"${cls(i)}>${esc(cell)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map((row) => `<tr>${row.map((cell, i) => `<td${cls(i)}>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>`;
+  }
+
+  function critSection(r) {
+    const mult = r.perShotHp / (r.hpPerProj * r.hitAvg || 1);
+    const rows = r.tiers.map((x) => {
+      const tier = Math.max(0, Math.min(3, x.tier));
+      const name = x.tier <= 0 ? 'No crit' : 'Tier ' + x.tier + (x.tier >= 4 ? '!' : '');
+      return [esc(name), esc(fixed(x.prob * 100, 2) + '%'), esc(fixed(x.body, 3)), `<span class="crit" data-tier="${tier}">${esc(fmtBig(r.hpPerProj * x.body * mult))}</span>`, esc(fixed(x.head, 3)), `<span class="crit" data-tier="${tier}">${esc(fmtBig(r.hpPerProj * x.head * mult))}</span>`];
+    });
+    const note = `Crit chance ${fmtNum(r.CC * 100, 2)}%, crit damage x${fmtNum(r.CD, 3)}. Average multiplier x${fmtNum(r.bodyAvg, 3)} body, x${fmtNum(r.headAvg, 3)} head (head multiplier ${fmtNum(r.HS, 2)}).${r.B.critTierUp ? ` Tier-up chance ${fmtNum(r.B.critTierUp * 100)}% is included in the tiers above.` : ''} Damage columns are per shot against the selected pools’ health.`;
+    return `<section class="section">
+      ${heading('Critical tiers')}
+      ${table(['Tier', 'Chance', 'Body ×', 'Body damage', 'Head ×', 'Head damage'], rows, 1)}
+      <p class="note">${esc(prose(note))}</p>
+    </section>`;
+  }
+
+  function typeSection(r) {
+    const rows = r.rows.map((x) => {
+      const label = x.label || (x.parts && x.parts.length === 2 ? x.type + ' (' + x.parts.join(' + ') + ')' : x.type);
+      return [typeMark(x.type, undefined, label), ...[fixed(x.base || 0, 3), fixed(x.q, 3), fixed(x.afterF, 3), '×' + fixed(x.mod, 2), fixed(x.health, 3), fixed(x.shield, 3), fixed(x.og, 3)].map(esc)];
+    });
+    return `<section class="section">
+      ${heading('Per damage type')}
+      ${table(['Type', 'Base', 'Modded', '× Faction', '× Type', 'Health', 'Shield', 'Overguard'], rows, 1)}
+    </section>`;
+  }
+
+  /* The cap of a status type's stacks, or null where there is none. */
+  const stackCap = (type, r) => (STATUS_MAX[type] ? STATUS_MAX[type] + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : 0) : null);
+
+  function statusSection(r, m) {
+    const manual = S.enemy.dmode === 'manual';
+    /* Manual shows the stacks as entered (raised to a buff's minimum); Auto the steady-state estimate. */
+    const stacksOf = (s) => (manual ? appliedStacks(m, r, s.type) : s.stacks);
+    const rows = r.status.map((s) => [
+      typeMark(s.type),
+      ...[fixed(r.SC * s.weight * 100, 1) + '%', fixed(s.weight * 100, 1) + '%', fixed(s.perSec, 3), fixed(s.duration, 1) + ' s', fixed(stacksOf(s), manual ? 0 : 1) + (s.max ? ' / ' + s.max : ''), s.tick != null ? fixed(s.tick, 2) : '–', s.dotDps != null ? fixed(s.dotDps, 2) : '–'].map(esc)
+    ]);
+    for (const f of r.forcedRows || []) rows.push([esc('Forced: ' + f.name), ...[fixed(f.count, 2) + ' per hit', '–', fixed(f.perSec, 3), '–', '–', '–', '–'].map(esc)]);
+    if (manual) {
+      /* Stacks the user entered for a type the weapon does not apply still stand on the enemy. */
+      for (const [type] of STACK_TYPES) {
+        if (r.status.some((s) => s.type === type)) continue;
+        const n = appliedStacks(m, r, type);
+        if (n > 0) rows.push([typeMark(type), ...['–', '–', '–', '–', fixed(n, 0) + (stackCap(type, r) ? ' / ' + stackCap(type, r) : ''), '–', '–'].map(esc)]);
+      }
+    }
+    const stackNote = manual ? 'Stacks: as you entered them (Manual).' : 'Stacks are steady-state at sustained fire (Auto); the time to kill builds them up shot by shot.';
+    const note = `${stackNote} Chance per hit is the status chance times the type’s share. Slash, Heat, Toxin and Electricity DoTs have no practical cap. The DoT seed is assumed (separate multipliers count, headshot and heavy-attack multipliers do not). Blast: an expiring stack deals 0.3 x its hit, 10 live stacks detonate for 3 x their sum; the table shows the expected mix. Total DoT DPS on health ${fixed(r.dotDps, 1)}.${r.immune.length ? ` Immune: ${r.immune.join(', ')}.` : ''}`;
+    return `<section class="section">
+      ${heading('Status')}
+      <p class="note">${esc(`Status chance ${fmtNum(r.SC * 100, 1)}% per hit`)}</p>
+      ${rows.length ? table(['Type', 'Chance per hit', 'Share', 'Procs/s', 'Lasts', 'Stacks', 'DoT tick', 'DoT DPS'], rows, 1) : ''}
+      <p class="note">${esc(rows.length ? note : 'This attack puts no status on the enemy. ' + note)}</p>
+    </section>`;
+  }
+
+  function renderBreakdown() {
+    if (!last || !lastModel || calcError) return `<p class="note note--danger">${esc('No result to show: ' + (calcError || 'the calculation has not run'))}</p>`;
+    return calculation(last, lastModel) + critSection(last) + typeSection(last) + statusSection(last, lastModel);
+  }
+
+  registerView('breakdown', { render: renderBreakdown });
+}

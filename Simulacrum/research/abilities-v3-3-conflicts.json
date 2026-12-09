@@ -1,0 +1,103 @@
+[
+  {
+    "ability" : "Avalanche",
+    "evidence" : [
+      {
+        "quote" : "Increased Frost's Avalanche armor reduction from 40% to 60%",
+        "update" : "32"
+      }
+    ],
+    "frame" : "Frost",
+    "id" : "debuff-frost-avalanche",
+    "module" : "40%",
+    "note" : "Module is the pre-Update 32 value; the same note made the reduction permanent.",
+    "page" : "60% (fully removed at 167%)",
+    "status" : "resolved",
+    "used" : "60%",
+    "what" : "armor reduction"
+  },
+  {
+    "ability" : "Nourish",
+    "evidence" : [
+      {
+        "quote" : "Grendel and allies are granted Viral damage to their weapons.",
+        "update" : "32.2"
+      },
+      {
+        "quote" : "Base Viral Damage Buff has been reduced from 75% to 45%.",
+        "update" : "35.5"
+      }
+    ],
+    "frame" : "Grendel",
+    "id" : "ability-grendel-nourish",
+    "module" : "Nourished Strike Toxin multiplier 1.5x",
+    "note" : "Module lines predate the Update 32.2 Nourish rework.",
+    "page" : "+75% Viral damage to weapons (Helminth 45%)",
+    "status" : "resolved",
+    "used" : "75% Viral (Warframe), 45% Viral (Helminth)",
+    "what" : "weapon buff (module: Toxin strike x1.5, energy x1.25; page: Viral damage)"
+  },
+  {
+    "ability" : "Feast",
+    "evidence" : [
+      {
+        "quote" : "Replaced the Armor Reduction with 2% of their total Shields and Health overtime",
+        "update" : "32.2"
+      }
+    ],
+    "frame" : "Grendel",
+    "id" : "ability-grendel-feast",
+    "module" : "Armor Removal 5%/s",
+    "note" : "Module line is stale.",
+    "page" : "no armor strip",
+    "status" : "resolved",
+    "used" : "no armor strip (info only)",
+    "what" : "armor removal on swallowed enemies"
+  },
+  {
+    "ability" : "Pulverize",
+    "evidence" : [
+      {
+        "quote" : "Added a 50% Armor Reduction (at max rank) to enemies struck by Pulverize",
+        "update" : "32.2"
+      }
+    ],
+    "frame" : "Grendel",
+    "id" : "debuff-grendel-pulverize",
+    "module" : "no armor line",
+    "note" : "Module lacks the line the update added.",
+    "page" : "50% at rank 3 (fully removed at 200%)",
+    "status" : "resolved",
+    "used" : "50%",
+    "what" : "armor strip"
+  },
+  {
+    "ability" : "Regurgitate",
+    "evidence" : [
+      {
+        "quote" : "Added 75% Armor Reduction on Regurgitated enemies",
+        "update" : "32.2"
+      }
+    ],
+    "frame" : "Grendel",
+    "id" : "debuff-grendel-regurgitate",
+    "module" : "no armor line",
+    "note" : "Module lacks the line the update added.",
+    "page" : "75% (fully removed at 134%)",
+    "status" : "resolved",
+    "used" : "75%",
+    "what" : "armor strip"
+  },
+  {
+    "ability" : "Cathode Grace",
+    "evidence" : [],
+    "frame" : "Gyre",
+    "id" : "ability-gyre-cathode-grace",
+    "module" : "not available (Gyre is missing from the stats module)",
+    "note" : "The infobox \"x\" marks a bonus relative to base crit chance (like mods) against \"+\" for ability crit percentage points; the notes say \"additive to the bonus from mods such as Point Strike\". Earlier note: The page's own infobox and notes disagree; Gyre's patch history has no value change. Check in the Arsenal / in game whether the bonus multiplies or adds to modded crit chance.",
+    "page" : "infobox 'x 25/30/40/50% (weapon crit chance)' (multiplicative sign) vs notes 'additive to the bonus from mods such as Point Strike'",
+    "status" : "resolved",
+    "used" : "+50% additive with mods (cc)",
+    "what" : "weapon critical chance bonus"
+  }
+]

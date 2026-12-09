@@ -1,0 +1,44 @@
+[
+  {
+    "ability" : "Absorb",
+    "evidence" : [
+      {
+        "quote" : "Absorb is now a duration-based ability",
+        "update" : "38"
+      },
+      {
+        "quote" : "Added +400% Damage cap to Nyx Absorb Damage buff.",
+        "update" : "older (before 38)"
+      }
+    ],
+    "frame" : "Nyx",
+    "id" : "ability-nyx-absorb",
+    "module" : "Taken Damage Converted 0.03% (also module still shows old channeled values: cost 25, drain 7)",
+    "note" : "Patch history never states the conversion rate (0.025% vs 0.03%) nor the 75 energy cost. Page is internally consistent (formula, 64,000 cap, example); check in-game Arsenal. It only matters below the cap.",
+    "page" : "0.025% of absorbed damage (sqrt formula, cap 400%)",
+    "status" : "unresolved",
+    "used" : "0.025%, cap 400%",
+    "what" : "portion of absorbed damage converted to weapon damage bonus"
+  },
+  {
+    "ability" : "Reckoning",
+    "evidence" : [
+      {
+        "quote" : "Increase Oberon's Reckoning armor reduction from 30% to 50%.",
+        "update" : "32"
+      },
+      {
+        "quote" : "Surviving enemies have 50% of their armor permanently removed.",
+        "update" : "40"
+      }
+    ],
+    "frame" : "Oberon",
+    "id" : "debuff-oberon-reckoning",
+    "module" : "30%",
+    "note" : "User decision 2026-12-09: the newest patch note wins (Update 40: 50%). Earlier note: Game data (30%) is stale: Update 32 raised it to 50%. Update 40 (Oberon rework) still says 50%, but the page shows 60% with a consistent 167% full-strip figure; no patch note mentions 60%. Verify in the Arsenal at max rank, 100% strength: 50% or 60%.",
+    "page" : "60% (strength line 10/20/30/60; full strip at 167% strength)",
+    "status" : "resolved",
+    "used" : "50%",
+    "what" : "permanent armor reduction at max rank"
+  }
+]

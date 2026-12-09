@@ -1,0 +1,606 @@
+/* Everything smaller than a view and bigger than a token. */
+
+@layer components {
+  /* ---- App bar and tabs -------------------------------------------------- */
+
+  .appbar {
+    position: relative;
+    z-index: var(--z-appbar);
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-6);
+    height: var(--appbar-h);
+    padding-inline: var(--space-6);
+    border-bottom: 1px solid var(--accent-dim);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, var(--bg-raised), var(--bg-surface));
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--text);
+    font: var(--weight-strong) var(--text-body) var(--font-display);
+    letter-spacing: var(--track-label);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand__mark {
+    width: var(--space-5);
+    height: var(--space-5);
+    color: var(--accent);
+  }
+
+  /* Slanted tabs, the shape of the game's own menu tabs. */
+  .tabs {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .tab {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-inline-start: calc(var(--gap-hair) - var(--slant));
+    padding-inline: calc(var(--space-5) + var(--slant));
+    border: 0;
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    color: var(--text-muted);
+    font: var(--weight-strong) var(--text-body) var(--font-display);
+    letter-spacing: var(--track-label);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+
+  .tab:hover {
+    background: color-mix(in srgb, var(--text) 9%, transparent);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .tab[aria-current="page"] {
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+    color: var(--text-on-accent);
+  }
+
+  /* The slanted sides would cut an outline: the ring is a rectangle inside the slants. */
+  .tab:focus-visible {
+    outline: 0; /* design-ok: the ring is drawn by .tab:focus-visible::after */
+  }
+
+  .tab:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: var(--space-2) calc(var(--slant) + var(--focus-w));
+    outline: var(--focus-w) solid var(--energy);
+  }
+
+  .appbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+  }
+
+  /* The window buttons of the desktop program, which has no title bar: the app bar is the handle of the window. */
+  [data-host] .appbar {
+    padding-inline-end: 0;
+    user-select: none;
+    app-region: drag;
+  }
+
+  [data-host] .appbar :is(.tabs, .appbar__actions, .winbar) {
+    app-region: no-drag;
+  }
+
+  .winbar {
+    display: flex;
+    align-items: stretch;
+    margin-inline-start: calc(var(--space-2) - var(--space-6));
+  }
+
+  .winbar[hidden] {
+    display: none;
+  }
+
+  .winbar__button {
+    display: grid;
+    place-items: center;
+    width: var(--winbutton-w);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+
+  .winbar__button:hover {
+    background: var(--accent-wash);
+    color: var(--text);
+  }
+
+  .winbar__button--close:hover {
+    background: var(--danger);
+    color: var(--text-on-accent);
+  }
+
+  /* The ring sits inside: the buttons touch the window's edge. */
+  .winbar__button:focus-visible {
+    outline-offset: calc(0px - var(--focus-w));
+  }
+
+  /* Below 1180 px brand, tabs and actions no longer fit in one row: the tabs take a row of their own. */
+  @media (width < 1180px) {
+    .appbar {
+      flex-wrap: wrap;
+      row-gap: 0;
+      height: auto;
+    }
+
+    .brand,
+    .appbar__actions,
+    .winbar {
+      height: var(--appbar-h);
+    }
+
+    .tabs {
+      order: 1;
+      flex-basis: 100%;
+      height: var(--appbar-h);
+    }
+  }
+
+  /* ---- Buttons ----------------------------------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--control-h);
+    padding-inline: var(--space-4);
+    border: 0;
+    background: var(--bg-overlay);
+    clip-path: polygon(var(--space-2) 0, 100% 0, 100% calc(100% - var(--space-2)), calc(100% - var(--space-2)) 100%, 0 100%, 0 var(--space-2));
+    color: var(--text);
+    font: var(--weight-strong) var(--text-label) var(--font-display);
+    letter-spacing: var(--track-label);
+    text-decoration: none;
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+
+  .btn:hover {
+    background: var(--border-strong);
+    text-decoration: none;
+  }
+
+  .btn:focus-visible {
+    outline-offset: var(--focus-inset);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .btn--ghost:hover {
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
+  }
+
+  .btn--sm {
+    height: var(--control-h-sm);
+    padding-inline: var(--space-3);
+  }
+
+  .btn--icon {
+    width: var(--control-h-sm);
+    padding: 0;
+  }
+
+  .icon {
+    flex: none;
+    width: var(--icon);
+    height: var(--icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  /* ---- Fields ------------------------------------------------------------ */
+
+  .field {
+    width: 100%;
+    height: var(--control-h);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--bg-well);
+    color: var(--text);
+  }
+
+  .field::placeholder {
+    color: var(--text-dim);
+  }
+
+  .field:hover {
+    border-color: var(--border-strong);
+  }
+
+  .field--num {
+    width: var(--field-num-w);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .field--auto {
+    width: auto;
+  }
+
+  .combo {
+    position: relative;
+    display: grid;
+  }
+
+  .combo__icon {
+    position: absolute;
+    inset-block: 0;
+    margin-block: auto;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .combo__icon--start {
+    inset-inline-start: var(--space-3);
+  }
+
+  .combo__icon--end {
+    inset-inline-end: var(--space-3);
+  }
+
+  .combo__input--start {
+    padding-inline-start: calc(var(--space-3) * 2 + var(--icon));
+  }
+
+  .combo__input--end {
+    padding-inline-end: calc(var(--space-3) * 2 + var(--icon));
+  }
+
+  /* The weapon and the enemy are chosen in a field that reads like a title. */
+  .field--title {
+    height: var(--control-h-lg);
+    border-color: transparent;
+    border-bottom-color: var(--accent-dim);
+    background: transparent;
+    padding-inline-start: 0;
+    font: var(--weight-strong) var(--text-title) var(--font-display);
+    letter-spacing: var(--track-title);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  .control {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+
+  .control__label {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+  }
+
+  .control__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* ---- Headings and panels ---------------------------------------------- */
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--accent);
+    font: var(--weight-strong) var(--text-body) var(--font-display);
+    letter-spacing: var(--track-label);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  .heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(90deg, var(--accent-dim), transparent);
+  }
+
+  .heading__aside {
+    order: 1;
+    color: var(--text-muted);
+    font: var(--weight-regular) var(--text-label) var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* A plate with two gold corner brackets, for what belongs together. */
+  .panel {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-raised) 78%, transparent), color-mix(in srgb, var(--bg-surface) 66%, transparent));
+  }
+
+  .panel::before,
+  .panel::after {
+    content: "";
+    position: absolute;
+    width: var(--bracket);
+    height: var(--bracket);
+    border: 0 solid var(--accent);
+  }
+
+  .panel::before {
+    inset: -1px auto auto -1px;
+    border-width: 2px 0 0 2px;
+  }
+
+  .panel::after {
+    inset: auto -1px -1px auto;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* ---- Choices ----------------------------------------------------------- */
+
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-hair);
+  }
+
+  .seg--stack {
+    display: grid;
+  }
+
+  .seg__opt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-h);
+    padding-inline: var(--space-3);
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    background: color-mix(in srgb, var(--bg-well) 70%, transparent);
+    color: var(--text-muted);
+    text-align: start;
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+
+  .seg__opt:hover {
+    color: var(--text);
+  }
+
+  .seg__opt[aria-pressed="true"] {
+    border-inline-start-color: var(--energy);
+    background: var(--energy-wash);
+    color: var(--energy-bright);
+    font-weight: var(--weight-strong);
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .filter__opt {
+    height: var(--control-h-sm);
+    padding-inline: var(--space-2);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font: var(--weight-strong) var(--text-label) var(--font-display);
+    letter-spacing: var(--track-label);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  .filter__opt:hover {
+    color: var(--text);
+  }
+
+  .filter__opt[aria-pressed="true"] {
+    border-bottom-color: var(--accent);
+    color: var(--accent-bright);
+  }
+
+  .switch {
+    position: relative;
+    flex: none;
+    width: var(--switch-w);
+    height: var(--switch-h);
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--bg-well);
+    appearance: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset: var(--switch-gap) auto var(--switch-gap) var(--switch-gap);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: translate var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+
+  .switch:checked {
+    border-color: var(--energy);
+    background: var(--energy-wash);
+  }
+
+  .switch:checked::before {
+    background: var(--energy);
+    /* design-ok: glow ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    box-shadow: 0 0 8px var(--energy);
+    translate: calc(var(--switch-w) - var(--switch-h)) 0;
+  }
+
+  .setting,
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .stepper__value {
+    min-width: 4ch;
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  /* ---- Marks, bars, figures --------------------------------------------- */
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+  }
+
+  .mark__value {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--weight-strong);
+  }
+
+  /* Slanted ends and a lit upper half, like the bar over an enemy's head. */
+  .bar {
+    display: flex;
+    gap: var(--gap-hair);
+    height: var(--bar-h);
+    background: var(--bg-well);
+    clip-path: polygon(var(--space-2) 0, 100% 0, calc(100% - var(--space-2)) 100%, 0 100%);
+  }
+
+  .bar--sm {
+    height: var(--bar-h-sm);
+  }
+
+  .bar__seg {
+    flex: var(--share) 1 0;
+    min-width: var(--gap-hair);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 62%, var(--lit)) 0%, var(--hue) 46%, color-mix(in srgb, var(--hue) 74%, var(--shade)) 100%);
+  }
+
+  .figure {
+    display: grid;
+    gap: var(--gap-hair);
+  }
+
+  .figure__value {
+    font: var(--weight-strong) var(--text-heading) / 1.1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .figure__name {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+  }
+
+  .crit[data-tier="0"] {
+    color: var(--crit-none);
+  }
+
+  .crit[data-tier="1"] {
+    color: var(--crit-yellow);
+  }
+
+  .crit[data-tier="2"] {
+    color: var(--crit-orange);
+  }
+
+  .crit[data-tier="3"] {
+    color: var(--crit-red);
+  }
+
+  /* ---- Tables and lists -------------------------------------------------- */
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table th {
+    padding: 0 0 var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    font-weight: var(--weight-regular);
+    text-align: start;
+  }
+
+  .table td {
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .table .table__num {
+    padding-inline-start: var(--space-4);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .chips {
+    display: grid;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--gap-hair);
+  }
+
+  .note {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+  }
+
+  .note--danger {
+    color: var(--danger-text);
+  }
+}

@@ -1,0 +1,155 @@
+[
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "augments" : [],
+      "changes" : [
+         "slot/subsumable added; Helminth values now listed on the page (Helminth page and Brightbonnet page), recorded in description/notModelled only",
+         "Helminth version choice added: strength 0.3 -> 0.2 (cap 1.5 -> 1), Invigorated 0.6 -> 0.4 (cap 3 -> 2); Warframe values unchanged"
+      ],
+      "choices" : [
+         {
+            "default" : "Warframe",
+            "key" : "version",
+            "label" : "Version",
+            "options" : [
+               "Warframe",
+               "Helminth"
+            ]
+         },
+         {
+            "default" : "No",
+            "key" : "invigorated",
+            "label" : "Invigorated",
+            "options" : [
+               "No",
+               "Yes (hit by Sporespring or Arbucep)"
+            ]
+         }
+      ],
+      "condition" : "For 5 s after each mushroom pulse (every 3 s, 1.5 s when Invigorated)",
+      "conditional" : true,
+      "description" : "Pulse gives Nokko and allies +15% / 20% / 25% / 30% Ability Strength for 5 s (strength line), capped at +150% (+300% when Invigorated, where the buff is doubled). Players keep only the strongest Brightbonnet buff. The bonus does not raise Brightbonnet's own bonus, only its energy restore. Subsumed (Helminth) version (Version choice): strength bonus 10% / 13% / 17% / 20%, cap 100% (200% when Invigorated by Arbucep); energy restore 6.67 to 10.",
+      "effects" : [
+         {
+            "cap" : 1.5,
+            "stat" : "strength",
+            "value" : 0.3,
+            "when" : {
+               "invigorated" : "No",
+               "version" : "Warframe"
+            }
+         },
+         {
+            "cap" : 3,
+            "stat" : "strength",
+            "value" : 0.6,
+            "when" : {
+               "invigorated" : "Yes (hit by Sporespring or Arbucep)",
+               "version" : "Warframe"
+            }
+         },
+         {
+            "cap" : 1,
+            "stat" : "strength",
+            "value" : 0.2,
+            "when" : {
+               "invigorated" : "No",
+               "version" : "Helminth"
+            }
+         },
+         {
+            "cap" : 2,
+            "stat" : "strength",
+            "value" : 0.4,
+            "when" : {
+               "invigorated" : "Yes (hit by Sporespring or Arbucep)",
+               "version" : "Helminth"
+            }
+         }
+      ],
+      "group" : "Nokko",
+      "helminth" : false,
+      "id" : "ability-nokko-brightbonnet",
+      "maxStacks" : null,
+      "name" : "Brightbonnet",
+      "notModelled" : [
+         "Energy restore (10 / 12 / 13 / 15).",
+         "Helminth Invigorated: the wiki says the doubling still applies when Invigorated by Arbucep (Sporespring belongs to Nokko)."
+      ],
+      "replaces" : [
+         "ability-nokko-brightbonnet"
+      ],
+      "scaling" : "strength",
+      "slot" : 2,
+      "source" : "ability",
+      "stackLabel" : null,
+      "subsumable" : true,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Brightbonnet"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "augments" : [],
+      "changes" : [
+         "Helminth version choice added: subsumed version cannot activate the passive, so heavyEfficiency applies only for Warframe; subsumable fixed from \"T\" to true"
+      ],
+      "choices" : [
+         {
+            "default" : "Warframe",
+            "key" : "version",
+            "label" : "Version",
+            "options" : [
+               "Warframe",
+               "Helminth"
+            ]
+         }
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Hold the Lycath's Hunt ability key to select Lycath as Voruna's active wolf passive: her melee weapon gets a permanent additive +100% Heavy Attack Efficiency for no energy cost. Only one wolf passive can be active at a time. Subsumed (Helminth) Lycath's Hunt cannot activate this passive, so the Helminth version gives no weapon effect.",
+      "effects" : [
+         {
+            "stat" : "heavyEfficiency",
+            "value" : 1,
+            "when" : {
+               "version" : "Warframe"
+            }
+         },
+         {
+            "stat" : "info",
+            "value" : null,
+            "when" : {
+               "version" : "Helminth"
+            }
+         }
+      ],
+      "group" : "Voruna",
+      "helminth" : false,
+      "id" : "ability-voruna-lycaths-hunt-passive",
+      "maxStacks" : null,
+      "name" : "Lycath's Hunt (wolf passive)",
+      "notModelled" : [
+         "Heavy attack efficiency is hard-capped at 90%, the extra 10% only matters with a Riven that penalizes it.",
+         "Only one wolf passive can be selected at a time (the others: Dynar +50% Parkour Velocity, Raksh status resistance, Ulfrun death prevention).",
+         "Helminth version: no passive (orb drop chance also drops to 50%, not a weapon effect)."
+      ],
+      "replaces" : [
+         "ability-voruna-lycaths-hunt-passive"
+      ],
+      "scaling" : "none",
+      "slot" : 3,
+      "source" : "passive",
+      "stackLabel" : null,
+      "subsumable" : true,
+      "target" : "self",
+      "variable" : false,
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Lycaths_Hunt"
+   }
+]

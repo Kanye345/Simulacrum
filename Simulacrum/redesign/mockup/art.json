@@ -1,0 +1,2247 @@
+{
+  "mods": {
+    "Serration": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/RifleDamageAmountMod.jpg!00_LB-rq5f9lY6XmLf0UNvZUg",
+      "polarity": "AP_ATTACK",
+      "rarity": "UNCOMMON",
+      "baseDrain": 4,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 2
+    },
+    "Galvanized Chamber": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsSPMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/Galvanized/WeaponFireIterationsSPMod.jpg!00_SPJDpUKjOxInk8FgZRqJLw",
+      "polarity": "AP_ATTACK",
+      "rarity": "RARE",
+      "baseDrain": 6,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Critical Delay": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedCritRateFireRateRifle",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/CorruptedCriticalRateForFireRateMod.jpg!00_5H0C57DQilPdpFUxK9p7Yg",
+      "polarity": "AP_TACTIC",
+      "rarity": "RARE",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Vital Sense": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponCritDamageMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/RifleCritDamageMod.jpg!00_zAbjNEEOfnMw2xyqKfdPQA",
+      "polarity": "AP_ATTACK",
+      "rarity": "RARE",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 2
+    },
+    "Infected Clip": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponToxinDamageMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/PoisonDamageRifleMod.jpg!00_c7twqwTIWsWWBEybwhYljg",
+      "polarity": "AP_TACTIC",
+      "rarity": "UNCOMMON",
+      "baseDrain": 6,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 2
+    },
+    "Primed Cryo Rounds": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponFreezeDamageModExpert",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/RifleFreezeDamageMod.jpg!00_nrOgIU-JHIZJlJL79Ny-kA",
+      "polarity": "AP_DEFENSE",
+      "rarity": "LEGENDARY",
+      "baseDrain": 6,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Hunter Munitions": {
+      "id": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterMunitionsMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Hunter/HunterMunitions.jpg!00_k8sRbu-ZSThNrHKpDmGO4A",
+      "polarity": "AP_ATTACK",
+      "rarity": "UNCOMMON",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "PRIMARY",
+      "hits": 1
+    },
+    "Primed Bane of Grineer": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/Expert/PrimedWeaponFactionDamageGrineer",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/RifleDamageGrineer.jpg!00_t82vNcbjse8Xe6GnQ6185Q",
+      "polarity": "AP_ATTACK",
+      "rarity": "LEGENDARY",
+      "baseDrain": 4,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Vile Acceleration": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedFireRateDamageRifle",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/CorruptedFireRateDamageRifleMod.jpg!00_sCHiwjzprjUegVPlbjoBnQ",
+      "polarity": "AP_TACTIC",
+      "rarity": "RARE",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Speed Trigger": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponFireRateMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/RifleFireRateMod.jpg!00_gIslUCFuuMeJrS0709zKsw",
+      "polarity": "AP_ATTACK",
+      "rarity": "UNCOMMON",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 2
+    },
+    "Primed Shred": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/PrimedShredMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/Shred.jpg!00_zVLR1cFGyOTmAhQ+K-OAmQ",
+      "polarity": "AP_ATTACK",
+      "rarity": "LEGENDARY",
+      "baseDrain": 6,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Continuous Misery": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponProcTimeMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/WeaponProcTimeRifleMod.jpg!00_fyeTdDGIMVC2ccNSHsgN5Q",
+      "polarity": "AP_ATTACK",
+      "rarity": "COMMON",
+      "baseDrain": 4,
+      "fusionLimit": 3,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Hunter Track": {
+      "id": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterTrackMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Hunter/HunterTrack.jpg!00_vZf1Tn-4L9ph5-x4GV3QmQ",
+      "polarity": "AP_ATTACK",
+      "rarity": "RARE",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "PRIMARY",
+      "hits": 1
+    },
+    "Rifle Elementalist": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/RifleStatusDamageDuoMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/DoubleMods/RifleStatusDamageDuoMod.jpg!00_eClBwaaSpPGRS89UzP7UCQ",
+      "polarity": "AP_DEFENSE",
+      "rarity": "UNCOMMON",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Vigilante Fervor": {
+      "id": "/Lotus/Upgrades/Mods/Sets/Vigilante/PrimaryVigilanteFervorMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Vigilante/VigilanteFervor.jpg!00_rc+hsT53CdX0+zhmr8WJcg",
+      "polarity": "AP_ATTACK",
+      "rarity": "UNCOMMON",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "PRIMARY",
+      "hits": 1
+    },
+    "Heavy Caliber": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedDamageRecoilRifle",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/CorruptedDmgForRecoilRifleMod.jpg!00_SxVwHd70HgBRSGJBvVzAKA",
+      "polarity": "AP_ATTACK",
+      "rarity": "RARE",
+      "baseDrain": 6,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Hammer Shot": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/HammerShotMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/DoubleMods/RifleHammerSHotMod.jpg!00_VKLay5k9E5v5ytIlm7vS2Q",
+      "polarity": "AP_DEFENSE",
+      "rarity": "RARE",
+      "baseDrain": 6,
+      "fusionLimit": 3,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Amalgam Serration": {
+      "id": "/Lotus/Upgrades/Mods/DualSource/Rifle/SerratedRushMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/DualSource/SerratedRush.jpg!00_VWLRrbGMamf6yPdSFAVT8Q",
+      "polarity": "AP_ATTACK",
+      "rarity": "RARE",
+      "baseDrain": 6,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Sensate Rounds": null,
+    "Galvanized Aptitude": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponStatusChanceSPMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/Galvanized/WeaponStatusChanceSPMod.jpg!00_F5pweg8gm+RR03zRXuDixQ",
+      "polarity": "AP_DEFENSE",
+      "rarity": "RARE",
+      "baseDrain": 2,
+      "fusionLimit": 10,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Shred": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/ShredMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/Shred.jpg!00_zVLR1cFGyOTmAhQ+K-OAmQ",
+      "polarity": "AP_ATTACK",
+      "rarity": "RARE",
+      "baseDrain": 6,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 1
+    },
+    "Point Strike": {
+      "id": "/Lotus/Upgrades/Mods/Rifle/WeaponCritChanceMod",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Rifle/RifleCritChanceMod.jpg!00_NuvH1sB7tW-jDJNW73Ksxg",
+      "polarity": "AP_ATTACK",
+      "rarity": "COMMON",
+      "baseDrain": 4,
+      "fusionLimit": 5,
+      "compat": "Rifle",
+      "hits": 2
+    },
+    "Total Eclipse": {
+      "id": "/Lotus/Powersuits/Harlequin/LightAugmentCard",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AbilityAugments/MirageEclipseAugment.jpg!00_SkFh-omDxUxSb8ybD+AlpA",
+      "polarity": "AP_POWER",
+      "rarity": "RARE",
+      "baseDrain": 6,
+      "fusionLimit": 3,
+      "compat": "Mirage",
+      "hits": 1
+    }
+  },
+  "misc": {
+    "Primary Merciless": {
+      "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesB.png!00_GF5MHuW9EvuC9o6rMdNvfw",
+      "rarity": "RARE",
+      "keys": [
+        "name",
+        "icon",
+        "codexSecret",
+        "rarity",
+        "levelStats",
+        "fusionLimit",
+        "distillPointValue"
+      ]
+    },
+    "Braton Prime": {
+      "id": "/Lotus/Weapons/Tenno/Rifle/BratonPrime",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Weapons/PrimaryWeapons/Weapons/BratonPrime.png!00_PCAHas9fsU8PVac+9N1lRg",
+      "keys": [
+        "name",
+        "parentName",
+        "icon",
+        "codexSecret",
+        "damagePerShot",
+        "totalDamage",
+        "description",
+        "criticalChance",
+        "criticalMultiplier",
+        "procChance",
+        "fireRate",
+        "masteryReq",
+        "productCategory",
+        "holsterCategory"
+      ]
+    },
+    "Mirage": {
+      "id": "/Lotus/Powersuits/Harlequin/Harlequin",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mirage.png!00_Q++JHeT3JpPq1xrO97yTzw",
+      "keys": [
+        "name",
+        "parentName",
+        "description",
+        "icon",
+        "health",
+        "shield",
+        "armor",
+        "stamina",
+        "power",
+        "codexSecret",
+        "masteryReq",
+        "sprintSpeed",
+        "passiveDescription",
+        "abilities"
+      ]
+    },
+    "Rhino": {
+      "id": "/Lotus/Powersuits/Rhino/Rhino",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Rhino.png!00_fUgJNigwzECHlEI-h9bWLg",
+      "keys": [
+        "name",
+        "parentName",
+        "description",
+        "icon",
+        "health",
+        "shield",
+        "armor",
+        "stamina",
+        "power",
+        "codexSecret",
+        "masteryReq",
+        "sprintSpeed",
+        "passiveDescription",
+        "abilities"
+      ]
+    },
+    "ability:Eclipse": null,
+    "ability:Roar": null,
+    "ability:Hall of Mirrors": null,
+    "ability:Sleight of Hand": null,
+    "ability:Prism": null,
+    "riven": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/OmegaMod.png!00_ruOfTkt9sdkVr+7q0FwRig",
+    "eclipse": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/HarlequinLightDark.png!00_8MBIkTOP74JgeKXl0p35dA",
+    "roar": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RhinoRadialBlast.png!00_1KzZTA503SJ3fMDrav8vOA",
+    "enemy": "https://browse.wf/Lotus/Interface/Icons/Npcs/HeavyFemaleGrineerAvatar.png"
+  },
+  "frames": [
+    {
+      "name": "Ash",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ash.png!00_cSA7QDlPciC88gEa2uhekQ",
+      "abilities": 6
+    },
+    {
+      "name": "Atlas",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Atlas.png!00_Nj7Et1j3wLsXoMfj1Iy3kg",
+      "abilities": 2
+    },
+    {
+      "name": "Baruuk",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Pacifist.png!00_GrZBtcYbzR3D1ves4OqfYQ",
+      "abilities": 3
+    },
+    {
+      "name": "Chroma",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Chroma.png!00_0zqVAyI8G0Pz6AAVSkoDSA",
+      "abilities": 6
+    },
+    {
+      "name": "Citrine",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Citrine.png!00_xzmBPA-+F8fG5ocAKQzb8w",
+      "abilities": 3
+    },
+    {
+      "name": "Cyte-09",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Frumentarius.png!00_Lt-OWCJmlmOI45Nr0MJ3IA",
+      "abilities": 3
+    },
+    {
+      "name": "Dagath",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Dagath.png!00_ahMYHdAn-d7zDKPliKq6AQ",
+      "abilities": 3
+    },
+    {
+      "name": "Ember",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ember.png!00_af6TVvBndMK+16wcN64jxg",
+      "abilities": 4
+    },
+    {
+      "name": "Equinox",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Equinox.png!00_vXyvjpXSy-+Uv2SFhlBFVA",
+      "abilities": 4
+    },
+    {
+      "name": "Excalibur",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Excalibur.png!00_rogoG1Uk9x46s7X-HwTx1A",
+      "abilities": 7
+    },
+    {
+      "name": "Frost",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Frost.png!00_PrBX6XKzMB45xQGYbdLTYw",
+      "abilities": 3
+    },
+    {
+      "name": "Gara",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gara.png!00_zeGHUukANpO8YiJC8DQ1cA",
+      "abilities": 1
+    },
+    {
+      "name": "Garuda",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Garuda.png!00_-rEK8422w08R8O0HCU0ccg",
+      "abilities": 4
+    },
+    {
+      "name": "Gauss",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gauss.png!00_-c2p4CkQ1H4i7RMiGBxX5w",
+      "abilities": 4
+    },
+    {
+      "name": "Grendel",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Grendel.png!00_Hp-EPePTWkLNeAIrUZxs4g",
+      "abilities": 4
+    },
+    {
+      "name": "Gyre",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gyre.png!00_qX6OoqF+qkbI9n8Tu0ZWfw",
+      "abilities": 3
+    },
+    {
+      "name": "Harrow",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Harrow.png!00_ErIAW5misvCmr9a27RCAqA",
+      "abilities": 3
+    },
+    {
+      "name": "Hydroid",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Hydroid.png!00_Qy6Uw38gSkyHOL0-g0lF3Q",
+      "abilities": 5
+    },
+    {
+      "name": "Inaros",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Inaros.png!00_saYdrUEL1X-MtlfENJBlCw",
+      "abilities": 2
+    },
+    {
+      "name": "Ivara",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ivara.png!00_N33ft6QQh5IH4NGEAsJ38g",
+      "abilities": 6
+    },
+    {
+      "name": "Jade",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Jade.png!00_wVqsFXwhLYkBZ2qEBMy3Lg",
+      "abilities": 1
+    },
+    {
+      "name": "Khora",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Khora.png!00_+mABK7VMNIbOt6Q9+Sg5Xw",
+      "abilities": 4
+    },
+    {
+      "name": "Koumei",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Koumei.png!00_-NDjFdEA7ztzYkdGe0ws8A",
+      "abilities": 3
+    },
+    {
+      "name": "Kullervo",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/PaxDuviricus.png!00_ul-L1Z-Qq-Vp9vIV12yA7A",
+      "abilities": 4
+    },
+    {
+      "name": "Mag",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mag.png!00_FHYuEBaKGBmvlcXoL3q0Rg",
+      "abilities": 2
+    },
+    {
+      "name": "Mesa",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mesa.png!00_1joZeE-z65hzxA+TDAO2wg",
+      "abilities": 3
+    },
+    {
+      "name": "Mirage",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mirage.png!00_Q++JHeT3JpPq1xrO97yTzw",
+      "abilities": 2
+    },
+    {
+      "name": "Narin",
+      "url": "https://wiki.warframe.com/images/Narin_Thumb.png",
+      "abilities": 1
+    },
+    {
+      "name": "Nekros",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nekros.png!00_U73NVhyEiKegTN2zwbxwHw",
+      "abilities": 2
+    },
+    {
+      "name": "Nezha",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nezha.png!00_7TVcGOlnC8itqIAsAXwG+Q",
+      "abilities": 2
+    },
+    {
+      "name": "Nidus",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nidus.png!00_b-8eMNT9a+s0o7cgFVsDyg",
+      "abilities": 3
+    },
+    {
+      "name": "Nokko",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nokko.png!00_c01urp2Lr2AfbFsAezY7hQ",
+      "abilities": 3
+    },
+    {
+      "name": "Nova",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nova.png!00_5wi+1lIJLVkGnt8AZutijw",
+      "abilities": 2
+    },
+    {
+      "name": "Nyx",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nyx.png!00_SUoMwFYrxmCuZ8BBe2ml4Q",
+      "abilities": 2
+    },
+    {
+      "name": "Oberon",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Oberon.png!00_JjbFtOx3xeQYOLzcIiRzTA",
+      "abilities": 2
+    },
+    {
+      "name": "Octavia",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Octavia.png!00_fAUTEhyM+ICMmYqVNadvpw",
+      "abilities": 3
+    },
+    {
+      "name": "Oraxia",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Oraxia.png!00_PzJf4P5fC+-qQBN--wG1oQ",
+      "abilities": 2
+    },
+    {
+      "name": "Orion",
+      "url": "https://wiki.warframe.com/images/SiriusOrion.png",
+      "abilities": 1
+    },
+    {
+      "name": "Sirius",
+      "url": "https://wiki.warframe.com/images/SiriusOrion.png",
+      "abilities": 1
+    },
+    {
+      "name": "Protea",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Odalisk.png!00_+yG0BMQX81K5tkQ66lHabg",
+      "abilities": 4
+    },
+    {
+      "name": "Revenant",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Revenant.png!00_z1m8G4HXZsdUhDm2Gn-aYQ",
+      "abilities": 2
+    },
+    {
+      "name": "Rhino",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Rhino.png!00_fUgJNigwzECHlEI-h9bWLg",
+      "abilities": 2
+    },
+    {
+      "name": "Saryn",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Saryn.png!00_aTUW4RQGey5JEhUVrvRRQQ",
+      "abilities": 3
+    },
+    {
+      "name": "Styanax",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Styanax.png!00_5uud8jd1-B8kPxm7AD8dTw",
+      "abilities": 4
+    },
+    {
+      "name": "Temple",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Temple.png!00_u7OaI4+y2l2MSzLqaORcpg",
+      "abilities": 3
+    },
+    {
+      "name": "Titania",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Titania.png!00_zkJT1q2bgvS1S+AZNZUKLA",
+      "abilities": 4
+    },
+    {
+      "name": "Trinity",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Trinity.png!00_c2te8APgKgtbKTgZdiFiOg",
+      "abilities": 3
+    },
+    {
+      "name": "Valkyr",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Valkyr.png!00_ATEsw2Va6suN12ximV0gbw",
+      "abilities": 2
+    },
+    {
+      "name": "Vauban",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Vauban.png!00_x0Lfyaf1+i2h6XaWJXxumQ",
+      "abilities": 3
+    },
+    {
+      "name": "Volt",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Volt.png!00_NFbM6393XHXjHpCIDm0Qyw",
+      "abilities": 3
+    },
+    {
+      "name": "Voruna",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Voruna.png!00_D2I-EQ4Za6HwugMUtb4tww",
+      "abilities": 4
+    },
+    {
+      "name": "Wisp",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wisp.png!00_SAJh+LA4ecYoKGZ1Jw8nVQ",
+      "abilities": 5
+    },
+    {
+      "name": "Wukong",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wukong.png!00_93YwaNREDt0yT6HMtyvYow",
+      "abilities": 2
+    },
+    {
+      "name": "Xaku",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/BrokenFrame.png!00_FqwcoYz5PuvfDjkFRLff8A",
+      "abilities": 2
+    },
+    {
+      "name": "Zephyr",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Zephyr.png!00_rjNAK4-rth0kgak8s6Pbig",
+      "abilities": 3
+    },
+    {
+      "name": "Bonewidow",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Mech/ThanoMech.png!00_eBxsyoYSs1f7qOgZyJz77A",
+      "abilities": 1
+    },
+    {
+      "name": "Voidrig",
+      "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Mech/NechroMech.png!00_BInoW9HWgnijaZRLF08mew",
+      "abilities": 1
+    },
+    {
+      "name": "Odonata",
+      "url": "https://wiki.warframe.com/images/Odonata.png",
+      "abilities": 2
+    }
+  ],
+  "incarnon": {
+    "Incarnon Form": "https://wiki.warframe.com/images/IncarnonFormAOEonHit%28xWhite%29.png",
+    "Daring Reverie": "https://wiki.warframe.com/images/DamageAmmoEfficiencyDuringActiveChannelledAbility%28xWhite%29.png",
+    "Munitions Grit": "https://wiki.warframe.com/images/MultishotCostsAmmoTakenFromPoolNotClip%28xWhite%29.png",
+    "Mercenary Chamber": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+    "Void's Guidance": "https://wiki.warframe.com/images/EvolutionVoid%27sGuidance%28xWhite%29.png",
+    "Gunsmoke Pick Up": "https://wiki.warframe.com/images/RestoreAmmoPickUpAmountToCapacity%28xWhite%29.png",
+    "Critical Parallel": "https://wiki.warframe.com/images/IncarnonCritChanceCritDamage%28xWhite%29.png",
+    "Prelude of Might": "https://wiki.warframe.com/images/CritDamageWhenCritChanceIsBelowX%28xWhite%29.png",
+    "Survivor's Edge": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png"
+  },
+  "buffs": {
+    "frames": {
+      "Ash": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ash.png!00_cSA7QDlPciC88gEa2uhekQ",
+      "Atlas": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Atlas.png!00_Nj7Et1j3wLsXoMfj1Iy3kg",
+      "Banshee": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Banshee.png!00_sV1lVQHM-vI699vTXgvY8A",
+      "Baruuk": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Pacifist.png!00_GrZBtcYbzR3D1ves4OqfYQ",
+      "Caliban": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Caliban.png!00_ijJ0vkmagmyRpo+fEiE6Mg",
+      "Chroma": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Chroma.png!00_0zqVAyI8G0Pz6AAVSkoDSA",
+      "Citrine": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Citrine.png!00_xzmBPA-+F8fG5ocAKQzb8w",
+      "Cyte-09": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Frumentarius.png!00_Lt-OWCJmlmOI45Nr0MJ3IA",
+      "Dagath": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Dagath.png!00_ahMYHdAn-d7zDKPliKq6AQ",
+      "Dante": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Pagemaster.png!00_+SgCVDwtSMQQAOfY70xvKg",
+      "Ember": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ember.png!00_af6TVvBndMK+16wcN64jxg",
+      "Equinox": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Equinox.png!00_vXyvjpXSy-+Uv2SFhlBFVA",
+      "Excalibur": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Excalibur.png!00_rogoG1Uk9x46s7X-HwTx1A",
+      "Excalibur Umbra": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Cosmetics/WarframeSkins/ExcaliburUmbra.png!00_HGjat70AxEIKAeY1OSsnRw",
+      "Follie": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Inkblot.png!00_0Psior+TV9gETyP5V6eBoQ",
+      "Frost": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Frost.png!00_PrBX6XKzMB45xQGYbdLTYw",
+      "Gara": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gara.png!00_zeGHUukANpO8YiJC8DQ1cA",
+      "Garuda": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Garuda.png!00_-rEK8422w08R8O0HCU0ccg",
+      "Gauss": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gauss.png!00_-c2p4CkQ1H4i7RMiGBxX5w",
+      "Grendel": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Grendel.png!00_Hp-EPePTWkLNeAIrUZxs4g",
+      "Gyre": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gyre.png!00_qX6OoqF+qkbI9n8Tu0ZWfw",
+      "Harrow": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Harrow.png!00_ErIAW5misvCmr9a27RCAqA",
+      "Hildryn": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/IronFrame.png!00_gS2SPZ5ZPj01BmO0pH8u0Q",
+      "Hydroid": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Hydroid.png!00_Qy6Uw38gSkyHOL0-g0lF3Q",
+      "Inaros": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Inaros.png!00_saYdrUEL1X-MtlfENJBlCw",
+      "Ivara": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ivara.png!00_N33ft6QQh5IH4NGEAsJ38g",
+      "Jade": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Jade.png!00_wVqsFXwhLYkBZ2qEBMy3Lg",
+      "Khora": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Khora.png!00_+mABK7VMNIbOt6Q9+Sg5Xw",
+      "Koumei": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Koumei.png!00_-NDjFdEA7ztzYkdGe0ws8A",
+      "Kullervo": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/PaxDuviricus.png!00_ul-L1Z-Qq-Vp9vIV12yA7A",
+      "Lavos": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Lavos.png!00_xdi6ETM1MD1S61AXK0HlcA",
+      "Limbo": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Limbo.png!00_ldjRG0Ztj8YNe79v5OU-0A",
+      "Loki": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Loki.png!00_mBp7Nt-4YHYyiXJWXUg1yQ",
+      "Mag": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mag.png!00_FHYuEBaKGBmvlcXoL3q0Rg",
+      "Mesa": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mesa.png!00_1joZeE-z65hzxA+TDAO2wg",
+      "Mirage": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mirage.png!00_Q++JHeT3JpPq1xrO97yTzw",
+      "Narin": "https://wiki.warframe.com/images/Narin_Thumb.png",
+      "Nekros": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nekros.png!00_U73NVhyEiKegTN2zwbxwHw",
+      "Nezha": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nezha.png!00_7TVcGOlnC8itqIAsAXwG+Q",
+      "Nidus": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nidus.png!00_b-8eMNT9a+s0o7cgFVsDyg",
+      "Nokko": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nokko.png!00_c01urp2Lr2AfbFsAezY7hQ",
+      "Nova": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nova.png!00_5wi+1lIJLVkGnt8AZutijw",
+      "Nyx": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nyx.png!00_SUoMwFYrxmCuZ8BBe2ml4Q",
+      "Oberon": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Oberon.png!00_JjbFtOx3xeQYOLzcIiRzTA",
+      "Octavia": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Octavia.png!00_fAUTEhyM+ICMmYqVNadvpw",
+      "Oraxia": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Oraxia.png!00_PzJf4P5fC+-qQBN--wG1oQ",
+      "Orion": "https://wiki.warframe.com/images/SiriusOrion.png",
+      "Sirius": "https://wiki.warframe.com/images/SiriusOrion.png",
+      "Protea": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Odalisk.png!00_+yG0BMQX81K5tkQ66lHabg",
+      "Qorvex": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Qorvex.png!00_HeSSFekitoiroKhvNuL4rQ",
+      "Revenant": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Revenant.png!00_z1m8G4HXZsdUhDm2Gn-aYQ",
+      "Rhino": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Rhino.png!00_fUgJNigwzECHlEI-h9bWLg",
+      "Saryn": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Saryn.png!00_aTUW4RQGey5JEhUVrvRRQQ",
+      "Sevagoth": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wraith.png!00_-vYyR1+V9OnAKNj2Jz8YNA",
+      "Styanax": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Styanax.png!00_5uud8jd1-B8kPxm7AD8dTw",
+      "Temple": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Temple.png!00_u7OaI4+y2l2MSzLqaORcpg",
+      "Titania": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Titania.png!00_zkJT1q2bgvS1S+AZNZUKLA",
+      "Trinity": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Trinity.png!00_c2te8APgKgtbKTgZdiFiOg",
+      "Uriel": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Demonframe.png!00_1rhtV8kTK6reVF4dbQTSHw",
+      "Valkyr": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Valkyr.png!00_ATEsw2Va6suN12ximV0gbw",
+      "Vauban": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Vauban.png!00_x0Lfyaf1+i2h6XaWJXxumQ",
+      "Volt": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Volt.png!00_NFbM6393XHXjHpCIDm0Qyw",
+      "Voruna": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Voruna.png!00_D2I-EQ4Za6HwugMUtb4tww",
+      "Wisp": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wisp.png!00_SAJh+LA4ecYoKGZ1Jw8nVQ",
+      "Wukong": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wukong.png!00_93YwaNREDt0yT6HMtyvYow",
+      "Xaku": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/BrokenFrame.png!00_FqwcoYz5PuvfDjkFRLff8A",
+      "Yareli": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Yareli.png!00_o6-JmG+yzO2kNVvbfqaK-Q",
+      "Zephyr": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Zephyr.png!00_rjNAK4-rth0kgak8s6Pbig",
+      "Bonewidow": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Mech/ThanoMech.png!00_eBxsyoYSs1f7qOgZyJz77A",
+      "Voidrig": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Mech/NechroMech.png!00_BInoW9HWgnijaZRLF08mew",
+      "Odonata": "https://wiki.warframe.com/images/Odonata.png",
+      "Stalker": "https://wiki.warframe.com/images/Stalker_cdx.png",
+      "Atomicycle": "https://wiki.warframe.com/images/Atomicycle-promo-shot.png"
+    },
+    "arcanes": {
+      "Akimbo Slip Shot": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCT.png!00_NJG8lKgnRfWF73hJho4WJQ",
+        "rarity": "rare"
+      },
+      "Arcane Acceleration": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAM.png!00_vBdQvU9Kzxmy2aMzwTkW3A",
+        "rarity": "uncommon"
+      },
+      "Arcane Aegis": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBA.png!00_2ICqW5OsLEuFxZ20m+0VWw",
+        "rarity": "rare"
+      },
+      "Arcane Agility": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAG.png!00_gIsyK8c-xHKAtNXMucbP2Q",
+        "rarity": "uncommon"
+      },
+      "Arcane Arachne": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneEnergise.png!00_Rq180X+K7xeLzlHptKlpgA",
+        "rarity": "rare"
+      },
+      "Arcane Avenger": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAB.png!00_kMbtHp8jN9L5elV75xyF8g",
+        "rarity": "rare"
+      },
+      "Arcane Awakening": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAS.png!00_rSueacnzZiqIlrjGwmT7YA",
+        "rarity": "uncommon"
+      },
+      "Arcane Barrier": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAE.png!00_I7FkgrO-VGlPQu4nA0FKeQ",
+        "rarity": "legendary"
+      },
+      "Arcane Battery": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDF.png!00_FDVLAGxNA2mcuGn0jQpwZQ",
+        "rarity": "rare"
+      },
+      "Arcane Bellicose": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDI.png!00_yd7VHJvRwxEGdeslHUDVTw",
+        "rarity": "rare"
+      },
+      "Arcane Blade Charger": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionMeleeDmgOnRifleKill.png!00_TdXA96eRjIOqRisghADHWA",
+        "rarity": "rare"
+      },
+      "Arcane Blessing": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCA.png!00_c35myQ8wLXMxkziyIDcjJw",
+        "rarity": "rare"
+      },
+      "Arcane Bodyguard": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionHealCompanionOnSixMeleeKills.png!00_FHGhoXKOYEyf6MyPJ61lrA",
+        "rarity": "rare"
+      },
+      "Arcane Camisado": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDP.png!00_HGREMoMGzfTTZqK1Mo3fHA",
+        "rarity": "rare"
+      },
+      "Arcane Circumvent": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDY.png!00_7bm-+YxcfeK2xGX0d5Fdiw",
+        "rarity": "rare"
+      },
+      "Arcane Concentration": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAO.png!00_hfI70d7GKjAFSTYZ4TZtPA",
+        "rarity": "rare"
+      },
+      "Arcane Consequence": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBH.png!00_IpqhbV9l7vOTnkQlGa7yBQ",
+        "rarity": "common"
+      },
+      "Arcane Crepuscular": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDQ.png!00_+rYZgryTvNHdBdWTQ7KHZg",
+        "rarity": "rare"
+      },
+      "Arcane Deflection": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSlash.png!00_uEr6occ93j0SoHmwp0O6KA",
+        "rarity": "uncommon"
+      },
+      "Arcane Double Back": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCE.png!00_oLxTRRIieLSSQ77HLmUVzA",
+        "rarity": "rare"
+      },
+      "Arcane Energize": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBI.png!00_39ozLhUaVME4yh3DzMTFCg",
+        "rarity": "legendary"
+      },
+      "Arcane Eruption": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAU.png!00_Q8rHkv-IfDtmvzuURXoTvA",
+        "rarity": "uncommon"
+      },
+      "Arcane Escapist": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDR.png!00_2VXD5GcTFH7AiGmMppCc4g",
+        "rarity": "legendary"
+      },
+      "Arcane Expertise": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEB.png!00_M7rS1wa9-nQDTVqLwAAtjg",
+        "rarity": "rare"
+      },
+      "Arcane Fury": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBC.png!00_Klg+PtSL5fyolO4kxMaE3g",
+        "rarity": "rare"
+      },
+      "Arcane Grace": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAC.png!00_hVtsbdKgfa93BQSV2m4K2w",
+        "rarity": "legendary"
+      },
+      "Arcane Guardian": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAA.png!00_0hk2ijDVwUSzCGeZPq69Yg",
+        "rarity": "uncommon"
+      },
+      "Arcane Healing": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionRadiation.png!00_EmQfYPNrOznaawARH+Vsqw",
+        "rarity": "uncommon"
+      },
+      "Arcane Hot Shot": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDS.png!00_2yBQvMJKFcXLYA1cdptzzw",
+        "rarity": "legendary"
+      },
+      "Arcane Ice": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionHeat.png!00_aEdc4mLZAZ4HKJVgInJxAw",
+        "rarity": "common"
+      },
+      "Arcane Ice Storm": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDD.png!00_biCCWQ3CW8P-93EXhfwerQ",
+        "rarity": "rare"
+      },
+      "Arcane Impetus": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDO.png!00_3D+2S6TtmKQyP8-qCqoGuQ",
+        "rarity": "rare"
+      },
+      "Arcane Intention": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCJ.png!00_QWz1oi+cDXLFIZm4pni-xA",
+        "rarity": "uncommon"
+      },
+      "Arcane Momentum": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBG.png!00_9tweSKv8yPCQsUVHj0U-+A",
+        "rarity": "common"
+      },
+      "Arcane Nullifier": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionMagnetic.png!00_jd65dxpCS2frcIRt5R4mSg",
+        "rarity": "common"
+      },
+      "Arcane Persistence": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEC.png!00_xRbOi8oXGeSz8Hr-YQ8Eqw",
+        "rarity": "rare"
+      },
+      "Arcane Phantasm": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAH.png!00_LhIbmkC8wxbFDkiMYyqRnQ",
+        "rarity": "uncommon"
+      },
+      "Arcane Pistoleer": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAmmoEfficiencyOnPistolHeadshot.png!00_AszqUSCGyGr9qg21GX2dSA",
+        "rarity": "rare"
+      },
+      "Arcane Power Ramp": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCR.png!00_4Kge6dfIUXft5e-JJsCGqA",
+        "rarity": "rare"
+      },
+      "Arcane Precision": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBD.png!00_0sbORclE3dSTKckA11Lffw",
+        "rarity": "rare"
+      },
+      "Arcane Primary Charger": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionPrimaryDmgOnMeleeKill.png!00_V07IKisYupmH+CagLdFFXw",
+        "rarity": "rare"
+      },
+      "Arcane Pulse": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAT.png!00_0dgh5IMLNiblPNX1c8RubQ",
+        "rarity": "rare"
+      },
+      "Arcane Rage": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAL.png!00_pfJANH8fjCmZgDOUDvJAyg",
+        "rarity": "rare"
+      },
+      "Arcane Reaper": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCK.png!00_IPhhjC4xXLzPKI9AQ0VIQg",
+        "rarity": "legendary"
+      },
+      "Arcane Resistance": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionPoison.png!00_eCNZwMNI0m9XZfkzJg6l-A",
+        "rarity": "uncommon"
+      },
+      "Arcane Rise": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCB.png!00_ZmRZoxcUMRWNjLvWwko1GQ",
+        "rarity": "rare"
+      },
+      "Arcane Steadfast": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCF.png!00_ST3nqH-ARkuqarl8Ybhlfw",
+        "rarity": "rare"
+      },
+      "Arcane Sculptor": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/WarframeObjectCreation.png!00_YjapviO1fAoIWr1UxEbcRg",
+        "rarity": "rare"
+      },
+      "Arcane Strike": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAN.png!00_ALqZyO-Faa98eD2uSYmPYQ",
+        "rarity": "uncommon"
+      },
+      "Arcane Tanker": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionArmorOnHeavyGunEquipped.png!00_a6WCuMAVTfU9uOfhMGcKlg",
+        "rarity": "rare"
+      },
+      "Arcane Tempo": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBF.png!00_JNPWmCXQ3VlZjEV36BWivQ",
+        "rarity": "common"
+      },
+      "Arcane Trickery": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAQ.png!00_P06Vhqmo53I3BWi0v3K-fw",
+        "rarity": "uncommon"
+      },
+      "Arcane Truculence": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDN.png!00_60v+gjJRJyOtelgHsvP3VA",
+        "rarity": "rare"
+      },
+      "Arcane Ultimatum": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBB.png!00_kx0iS+mAEw+b6J8wM2X8KQ",
+        "rarity": "rare"
+      },
+      "Arcane Universal Fallout": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDT.png!00_GMG6jPv1DWLU-r4Ozr4ESA",
+        "rarity": "legendary"
+      },
+      "Arcane Velocity": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBE.png!00_06zCFRAYe8iC4FbIKPeDKQ",
+        "rarity": "uncommon"
+      },
+      "Arcane Victory": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAJ.png!00_fCED+7UUBw8TXepQuo9CzA",
+        "rarity": "uncommon"
+      },
+      "Arcane Warmth": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCold.png!00_hOb3tvyDbNo0aSgl0Bg3+w",
+        "rarity": "common"
+      },
+      "Cascadia Accuracy": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBU.png!00_m84SHzgBsK52QlBA4---DA",
+        "rarity": "rare"
+      },
+      "Cascadia Empowered": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBT.png!00_OVXnr7TDKKnHVo0PMXYGCA",
+        "rarity": "rare"
+      },
+      "Cascadia Flare": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBY.png!00_TuV0tinjdoP80hUN6DquzA",
+        "rarity": "rare"
+      },
+      "Cascadia Overcharge": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBL.png!00_umSgsdDrchvN6LZ8U0kC+w",
+        "rarity": "rare"
+      },
+      "Conjunction Voltage": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCD.png!00_7d05yzmZqjDBgfE32hX+YA",
+        "rarity": "rare"
+      },
+      "Eternal Onslaught": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBV.png!00_OnrnKYEKFswIgEnCh4Y4rQ",
+        "rarity": "rare"
+      },
+      "Exodia Brave": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneA.png!00_5EscfvKZE0V4vDRcWw5SqA",
+        "rarity": "rare"
+      },
+      "Exodia Contagion": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneProjectileOnJump.png!00_bzB06MZVXv28x3RV0bhoEw",
+        "rarity": "legendary"
+      },
+      "Exodia Epidemic": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneShockwaveOnJump.png!00_3fVlzEzZ9IzxKoVz2wDijA",
+        "rarity": "legendary"
+      },
+      "Exodia Force": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneF.png!00_nKcbNOai8iuk1cCPQO5L-w",
+        "rarity": "rare"
+      },
+      "Exodia Hunt": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneE.png!00_6bcore9ww1odrgLGurSEqQ",
+        "rarity": "rare"
+      },
+      "Exodia Might": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneC.png!00_yXtbuMXD8rYNT+26tsZM0g",
+        "rarity": "rare"
+      },
+      "Exodia Triumph": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneD.png!00_Fu0Akz5CHQ8-Z7xlZlI1Rg",
+        "rarity": "uncommon"
+      },
+      "Exodia Valor": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneB.png!00_AkOTSwQwHTC5npOQk6wgOg",
+        "rarity": "uncommon"
+      },
+      "Fractalized Reset": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBO.png!00_bFhqwz+tEfo3ZN2HtzFauA",
+        "rarity": "rare"
+      },
+      "Longbow Sharpshot": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCL.png!00_2i-QJpxbyBwSWPkjDInaVQ",
+        "rarity": "legendary"
+      },
+      "Magus Accelerant": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisMagusAccelerant.png!00_4EzGk-zXLVn3qAyKMFwTYQ",
+        "rarity": "common"
+      },
+      "Magus Aggress": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCQ.png!00_FKBtY2E0cYqcO0WQMqb-qg",
+        "rarity": "uncommon"
+      },
+      "Magus Destruct": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisMagusDestruct.png!00_1jIaEoKNSrCFQepWHnYaRw",
+        "rarity": "rare"
+      },
+      "Melee Afflictions": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDH.png!00_oMK3CXCDLuNiGuahSSC3xg",
+        "rarity": "rare"
+      },
+      "Melee Animosity": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCV.png!00_E7aLi-jDRokL+wXVhLP3mA",
+        "rarity": "rare"
+      },
+      "Melee Assimilation": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneShieldBreakMeleeUp.png!00_cn1w3JMvwlCjiXecfK554Q",
+        "rarity": "rare"
+      },
+      "Melee Careen": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDX.png!00_CeqsWyIdPalVFhYxXz0rew",
+        "rarity": "rare"
+      },
+      "Melee Crescendo": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDB.png!00_+9cfcx7vh+eGMB0ttzDuIA",
+        "rarity": "legendary"
+      },
+      "Melee Doughty": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDM.png!00_W6KnK2OVzmX54w78Tv0nVA",
+        "rarity": "rare"
+      },
+      "Melee Duplicate": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCW.png!00_LEstytWWDh+PhmOqxXQoyw",
+        "rarity": "legendary"
+      },
+      "Melee Exposure": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCY.png!00_w9iyvSA5BmZ7vAqKXh6ngw",
+        "rarity": "rare"
+      },
+      "Melee Fortification": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDA.png!00_LcJk-7YvlxsTElHoJNH4JQ",
+        "rarity": "uncommon"
+      },
+      "Melee Influence": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCZ.png!00_dsyghPT1glDDUAzmHlS4SA",
+        "rarity": "rare"
+      },
+      "Melee Retaliation": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCX.png!00_iX+SXZw+GCO4wQkcdz4fog",
+        "rarity": "uncommon"
+      },
+      "Melee Vortex": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDC.png!00_OzXYyp4fYLlVkGqd+LkmnA",
+        "rarity": "rare"
+      },
+      "Molt Augmented": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBX.png!00_MP+R6dr4fV0TpAcNlCKU-w",
+        "rarity": "rare"
+      },
+      "Molt Efficiency": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBN.png!00_K7vvsZlKxof2IhjW9cysAA",
+        "rarity": "rare"
+      },
+      "Molt Reconstruct": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBZ.png!00_QadUTW2uThD9OGdOi5Ol0A",
+        "rarity": "rare"
+      },
+      "Molt Vigor": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBM.png!00_bdpLvbHOVdEJbBGLQfWPmg",
+        "rarity": "rare"
+      },
+      "Pax Bolt": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisEnergyEfficiency.png!00_o5yXSo5kPmA4wXkIHbDKfA",
+        "rarity": "rare"
+      },
+      "Pax Charge": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisBulletToBattery.png!00_OJfdm4WtWfE42gnYoKR5Qw",
+        "rarity": "rare"
+      },
+      "Pax Seeker": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisSeekerProjOnHeadshotKill.png!00_UkFOAWtaBELVvHxXBgPFDw",
+        "rarity": "rare"
+      },
+      "Pax Soar": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisEyeInTheSky.png!00_Cf5wZz0TypoOf39UNCum4A",
+        "rarity": "rare"
+      },
+      "Primary Blight": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCS.png!00_x2neUkt4aj0GJ0AUy50wxw",
+        "rarity": "rare"
+      },
+      "Primary Bulwark": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDU.png!00_+AFobvwMninc4nCKLdRiMA",
+        "rarity": "rare"
+      },
+      "Primary Compression": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/PrimaryRadialAttack.png!00_me7URJNJ2cgpumyAXHWkGQ",
+        "rarity": "rare"
+      },
+      "Primary Crux": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDK.png!00_pxFHR1YEKqu9gQEUsKH88A",
+        "rarity": "rare"
+      },
+      "Primary Deadhead": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathPrecisionHeadshotB.png!00_gRTh3hanyLSOoZPxgOwlDQ",
+        "rarity": "rare"
+      },
+      "Primary Debilitate": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDW.png!00_tdnStNuIpYGZQy44BP-LPg",
+        "rarity": "rare"
+      },
+      "Primary Dexterity": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathMeleeToolsB.png!00_ir-UC1k7eJ6HdPoC+fo7EA",
+        "rarity": "rare"
+      },
+      "Primary Exhilarate": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCN.png!00_VV9cz2XAiJzoj4MooqflUg",
+        "rarity": "rare"
+      },
+      "Primary Frostbite": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCC.png!00_pfyV5cWWOKznfPlAnDLVFQ",
+        "rarity": "rare"
+      },
+      "Primary Merciless": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesB.png!00_GF5MHuW9EvuC9o6rMdNvfw",
+        "rarity": "rare"
+      },
+      "Primary Obstruct": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCM.png!00_NC+Z88RSh7AGCCiP4Q4aCA",
+        "rarity": "rare"
+      },
+      "Primary Overcharge": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEA.png!00_Pg-p0AgfQ3SAoDGrY2QIFw",
+        "rarity": "rare"
+      },
+      "Primary Plated Round": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCH.png!00_iIUidwuSlzEln12SNh7HCQ",
+        "rarity": "rare"
+      },
+      "Residual Boils": {
+        "url": "https://wiki.warframe.com/images/ResidualBoils.png",
+        "rarity": "rare"
+      },
+      "Residual Malodor": {
+        "url": "https://wiki.warframe.com/images/ResidualMalodor.png",
+        "rarity": "rare"
+      },
+      "Residual Shock": {
+        "url": "https://wiki.warframe.com/images/ResidualShock.png",
+        "rarity": "rare"
+      },
+      "Residual Viremia": {
+        "url": "https://wiki.warframe.com/images/ResidualViremia.png",
+        "rarity": "rare"
+      },
+      "Secondary Cryogenic": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SecondaryCritStrikeColdPunct.png!00_ce6H9-FzZpXgm8tRNNaq1Q",
+        "rarity": "rare"
+      },
+      "Secondary Deadhead": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathPrecisionHeadshotA.png!00_lQfjfrRQ3HzMQrZrwwNkBw",
+        "rarity": "rare"
+      },
+      "Secondary Dexterity": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathMeleeToolsA.png!00_DzUia8yKj8UW+wi6iIvrUA",
+        "rarity": "rare"
+      },
+      "Secondary Encumber": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCG.png!00_3vECDRIeMpsRITfAXi9JSA",
+        "rarity": "rare"
+      },
+      "Secondary Enervate": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDL.png!00_B2Oek7joCNZv97DCqhF09w",
+        "rarity": "rare"
+      },
+      "Secondary Fortifier": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDG.png!00_DfQSe4cpOE-AfDgNEDOrbg",
+        "rarity": "rare"
+      },
+      "Secondary Irradiate": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDV.png!00_yVdXXkzbsqtsIjPgeJO2zA",
+        "rarity": "rare"
+      },
+      "Secondary Kinship": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCI.png!00_sNS0ir2BBnw8GRS6mHo0hw",
+        "rarity": "rare"
+      },
+      "Secondary Merciless": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesA.png!00_jUgf2NWeaFIelCnTLp64fQ",
+        "rarity": "rare"
+      },
+      "Secondary Outburst": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCU.png!00_QUqHYyAsHABPWkLS-b0YMw",
+        "rarity": "rare"
+      },
+      "Secondary Shiver": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCP.png!00_F2mZRCVd-NCc9vYebe4bkQ",
+        "rarity": "legendary"
+      },
+      "Secondary Surge": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDE.png!00_O+fSEem9EzsRZpdMe9f-Ig",
+        "rarity": "rare"
+      },
+      "Shotgun Vendetta": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCO.png!00_ld3sZ9ZUPUr5u5DJ+jJzdg",
+        "rarity": "rare"
+      },
+      "Theorem Contagion (Heat)": {
+        "url": "https://wiki.warframe.com/images/TheoremContagion.png",
+        "rarity": "rare"
+      },
+      "Theorem Contagion (Cold)": {
+        "url": "https://wiki.warframe.com/images/TheoremContagion.png",
+        "rarity": "rare"
+      },
+      "Theorem Contagion (Electricity)": {
+        "url": "https://wiki.warframe.com/images/TheoremContagion.png",
+        "rarity": "rare"
+      },
+      "Theorem Contagion (Toxin)": {
+        "url": "https://wiki.warframe.com/images/TheoremContagion.png",
+        "rarity": "rare"
+      },
+      "Theorem Demulcent (Heat)": {
+        "url": "https://wiki.warframe.com/images/TheoremDemulcent.png",
+        "rarity": "rare"
+      },
+      "Theorem Demulcent (Cold)": {
+        "url": "https://wiki.warframe.com/images/TheoremDemulcent.png",
+        "rarity": "rare"
+      },
+      "Theorem Demulcent (Electricity)": {
+        "url": "https://wiki.warframe.com/images/TheoremDemulcent.png",
+        "rarity": "rare"
+      },
+      "Theorem Demulcent (Toxin)": {
+        "url": "https://wiki.warframe.com/images/TheoremDemulcent.png",
+        "rarity": "rare"
+      },
+      "Theorem Infection (Heat)": {
+        "url": "https://wiki.warframe.com/images/TheoremInfection.png",
+        "rarity": "rare"
+      },
+      "Theorem Infection (Cold)": {
+        "url": "https://wiki.warframe.com/images/TheoremInfection.png",
+        "rarity": "rare"
+      },
+      "Theorem Infection (Electricity)": {
+        "url": "https://wiki.warframe.com/images/TheoremInfection.png",
+        "rarity": "rare"
+      },
+      "Theorem Infection (Toxin)": {
+        "url": "https://wiki.warframe.com/images/TheoremInfection.png",
+        "rarity": "rare"
+      },
+      "Virtuos Shadow": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/CriticalChanceOnHeadshot.png!00_7ekzu6JOozX850bAph+FAA",
+        "rarity": "rare"
+      },
+      "Virtuos Strike": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/IncreasedCriticalDamageOnCriticalStrike.png!00_6B8Jg7BxVdTsGT0u0DL66A",
+        "rarity": "uncommon"
+      },
+      "Virtuos Tempo": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/AttackSpeedOnKill.png!00_UHph8aj7LPZSM0ZpM5z8cQ",
+        "rarity": "common"
+      },
+      "Zid-An Asheir": {
+        "url": "https://wiki.warframe.com/images/Zid-AnAsheir.png",
+        "rarity": "common"
+      },
+      "Zid-An Haras": {
+        "url": "https://wiki.warframe.com/images/Zid-AnHaras.png",
+        "rarity": "common"
+      },
+      "Zid-An Uskos": {
+        "url": "https://wiki.warframe.com/images/Zid-AnUskos.png",
+        "rarity": "common"
+      }
+    },
+    "mods": {
+      "Steel Charge": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerMeleeBuff.jpg!00_uqQ5EO2NHTy2DJKCd3OPlA",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -4,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Rifle Amp": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerRifleDamageBuff.jpg!00_GBVYnUV8IDAnC0GekGUv9Q",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Pistol Amp": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerPistolDamageBuff.jpg!00_lB24hPrDjbhB4atbn+GZKw",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Shotgun Amp": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerShellDamageBuff.jpg!00_VNqbnBCemnIsGKbuU6JQdA",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Dead Eye": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerSniperDamageBuff.jpg!00_8HALPyCjlapvYy9LQQp0FA",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Corrosive Projection": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/EnemyArmorReductionBuff.jpg!00_mjCUkuBBQm9idvVOP-GHaQ",
+        "polarity": "Naramon",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Shield Disruption": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/EnemyShieldReductionBuff.jpg!00_fg+z32yrKSa7PaLpkqvs3w",
+        "polarity": "Naramon",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Worthy Comradery": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/PlayerWeakpointCriticalChanceAuraMod.jpg!00_LMBmLAHjDy0HX890tW7B0w",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Holster Amp": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerWeaponSwitchSpeedBuff.jpg!00_LhCndK47a7qTK9u768ODtw",
+        "polarity": "Naramon",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Growing Power": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/FairyQuestCritToAbilityAura.jpg!00_QIBCZigcyE44Ufjb+U+8TQ",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Empowered Blades": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/FairyQuestShieldsToCritAura.jpg!00_wArw048EeORd2NBkaSV1-Q",
+        "polarity": "Naramon",
+        "rarity": "Rare",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Mecha Empowered": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Mecha/AuraMechaEmpowerMod.jpg!00_3Plg7FtHyn4jX-Av9h+xAQ",
+        "polarity": "Naramon",
+        "rarity": "Rare",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Summoner's Wrath": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/PlayerCompanionSummonDamageAuraMod.jpg!00_W-towRtFNC2aSPxSaxULyw",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Swift Momentum": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/WarframeAuraWickedStrikesMod.jpg!00_xKN1tcTdDwxguGZ7MsoSQw",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Ready Steel": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/PlayerMeleeStartingComboAuraMod.jpg!00_y0g6CFeN0gZqZ3v9Wbx9xw",
+        "polarity": "Vazarin",
+        "rarity": "Uncommon",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Melee Guidance": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/WarframeAuraBladedRestraintMod.jpg!00_k-N1FqstWp4-BpfHMi9yLg",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": -2,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Power Donation": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/AvatarAuraPowerMaxMod.jpg!00_iJuOo+UBdJnN2ilQpyt3Ig",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": -4,
+        "maxRank": 5,
+        "type": "AURA"
+      },
+      "Coaction Drift": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/OrokinMoonChallenges/OrokinChallengeModCollaboration.jpg!00_fpJA3ig9qQXbCHYE2UOGQg",
+        "polarity": "Naramon",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Charm": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kavat/CatbrowLuckPrecept.jpg!00_ijVenzlbdpOMapUEBNHkBw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Smeeta Kavat"
+      },
+      "Cat's Eye": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kavat/CatbrowCatsEyePrecept.jpg!00_CVioPvP93JVctEB5RFiQHA",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Adarza Kavat"
+      },
+      "Tenacious Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelTenaciousPartner.jpg!00_e1uyxASwk5CHgx925Va9Pw",
+        "polarity": "Vazarin",
+        "rarity": "Rare",
+        "drain": 2,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Vicious Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelBoneSplitter.jpg!00_MUTCAYrvu1Efe61W8Q9ROQ",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Sharpened Claws": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kavat/CatbrowShredPrecept.jpg!00_q9RtkjOiukPmh3wdQ7CkvA",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": 2,
+        "maxRank": 3,
+        "type": "Kavat"
+      },
+      "Fear Sense": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kavat/CatbrowTremorSensePrecept.jpg!00_haeMWLPo07omTAw-Klt-Bg",
+        "polarity": "Penjaga",
+        "rarity": "Uncommon",
+        "drain": 2,
+        "maxRank": 3,
+        "type": "Kavat"
+      },
+      "Unleashed": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kubrow/KubrowVIPChase.jpg!00_QC1RQ8KcyLQ87KD-SqTUWA",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Sunika Kubrow"
+      },
+      "Tandem Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelTandemTactics.jpg!00_tIJaiRtzD-3tyssgZEErQA",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 2,
+        "maxRank": 5,
+        "type": "BEAST"
+      },
+      "Reinforced Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelAlacrityField.jpg!00_HGWHIVUx6Cf5MdVu7bsZxA",
+        "polarity": "Naramon",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Anabolic Pollination": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedPredatorBuffSporesPrecept.jpg!00_2hSWpJNZvBqJnR-WuPfyRw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Pharaoh Predasite"
+      },
+      "Astral Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelVoidVinculum.jpg!00_j4V9itOoLetLCKZQMH13OQ",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 2,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Momentous Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelEximusHunter.jpg!00_x0k74Sa5lSgldxHa-5CIqA",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Contagious Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelProliferation.jpg!00_lKeURZdm8YHv-q+1v5pqqg",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Fired Up": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelFiredUpMod.jpg!00_vGrpGPfGvSsyxnGAGk429w",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 5,
+        "type": "Sentinel"
+      },
+      "Seismic Bond": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelBondedExaltation.jpg!00_eGEyGxEKk0NqhvC1Y0Vf7w",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "COMPANION"
+      },
+      "Null Audit": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetStealEximus.jpg!00_cVmqoUt1w05TXLRzp6iIwA",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Infectious Bite": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedPredatorInfectiousBitePrecept.jpg!00_RVQAoeY3T05IELJkVA1DWw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Medjay Predasite"
+      },
+      "Paralytic Spores": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedPredatorFinisherSporesPrecept.jpg!00_eVTXNWym2JsvXEvy4C8ohA",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Medjay Predasite"
+      },
+      "Acidic Spittle": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedPredatorSpitAcidPrecept.jpg!00_-HT3284zaFVuZs+t-5wSDw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Vizier Predasite"
+      },
+      "Viral Quills": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedKavtViralQuillsPrecept.jpg!00_s4TvdVdFfIy9I0CyrsVlww",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Panzer Vulpaphyla"
+      },
+      "Panzer Devolution": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/ArmoredInfestedCatbrowRespawn.jpg!00_oQCt48Udu7pQATeV2lgbEw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Panzer Vulpaphyla"
+      },
+      "Crescent Charge": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedKavtGoreTossPrecept.jpg!00_q-CKq1B2MgeAPBH3M3wqeQ",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Crescent Vulpaphyla"
+      },
+      "Crescent Devolution": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/CrescentInfestedCatbrowRespawn.jpg!00_qeop8N6zLsGoIKikI-YfRw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Crescent Vulpaphyla"
+      },
+      "Trample": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kubrow/HelminthHunt.jpg!00_mjcQ+JTbKyeERLbuveOLfQ",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Helminth Charger"
+      },
+      "Proboscis": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kubrow/HelminthGrab.jpg!00_utw7VAIevtFo6NxeQxrcRA",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Helminth Charger"
+      },
+      "Volatile Parasite": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedPredatorSummonMaggotPrecept.jpg!00_hjLrP+U-H+HXZGxbjR1N-g",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "PREDASITE"
+      },
+      "Endoparasitic Vector": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/Deimos/InfestedPredatorSpitParasitePrecept.jpg!00_yzneMh0nnQ3EDddgI8Hvxg",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Pharaoh Predasite"
+      },
+      "Reflect": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kavat/CatbrowReflectPrecept.jpg!00_B7VAmj+8hQ6uBJZYwoSMyw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 3,
+        "type": "Adarza Kavat"
+      },
+      "Pounce": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kavat/CatbrowPouncePrecept.jpg!00_svezVf7rs98mle-dJLsnOA",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": 2,
+        "maxRank": 3,
+        "type": "Kavat"
+      },
+      "Savagery": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kubrow/KubrowFinisher.jpg!00_KFUpogS-w3Z4u+TJtrV4xw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Sunika Kubrow"
+      },
+      "Hunt": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kubrow/KubrowCharge.jpg!00_SNKHsw5dIBLBlBmaiuEC9A",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Huras Kubrow"
+      },
+      "Aerial Prospectus": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetPhotonStrikePrecept.jpg!00_xfAv2mIAHiN2ObdWxOxwVQ",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Focused Prospectus": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetMegaLaserPrecept.jpg!00_HZaDEnyvXQDLT2LfZyZn9w",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Synergized Prospectus": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetTeslaShotPrecept.jpg!00_RbaO+9PfI4Dl1n6sniS0Zg",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Equilibrium Audit": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetAntiMeleePrecept.jpg!00_DhYnZfAiR2rx-nOjkG1mKA",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Reflex Denial": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetMagneticRepulsePrecept.jpg!00_cFqQZPalXrXHcMn-73s7Uw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Diversified Denial": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Zanukas/ZanukaPetClonePrecept.jpg!00_sJO3BzwjOohRne5tE-O5Sw",
+        "polarity": "Penjaga",
+        "rarity": "Rare",
+        "drain": 0,
+        "maxRank": 5,
+        "type": "Hound"
+      },
+      "Vaporize": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelSwiftDethMod.jpg!00_tWNIZxd0QxQ98RzfnyeV4g",
+        "polarity": "Penjaga",
+        "rarity": "Common",
+        "drain": 2,
+        "maxRank": 5,
+        "type": "Dethcube"
+      },
+      "Provoked": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/AvatarProvokedMod.jpg!00_fAvBanGFSxUrNOi2bA9Lug",
+        "polarity": "Madurai",
+        "rarity": "Uncommon",
+        "drain": 4,
+        "maxRank": 10,
+        "type": "WARFRAME"
+      },
+      "Vigorous Swap": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/AvatarHolsterDamageMod.jpg!00_-7nYIEo9a3uhfXSIcSK3pg",
+        "polarity": "Naramon",
+        "rarity": "Rare",
+        "drain": 2,
+        "maxRank": 10,
+        "type": "WARFRAME"
+      },
+      "Intensify": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/AbilityStrengthMod.jpg!00_15fxIiyrHkJG566ZMuzHJA",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Flawed Intensify": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/AbilityStrengthMod.jpg!00_15fxIiyrHkJG566ZMuzHJA",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Power Drift": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/OrokinMoonChallenges/OrokinChallengeModPower.jpg!00_dQNIaX42McFOXotKxEqbnw",
+        "polarity": "Zenurik",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Transient Fortitude": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/CorruptedPowerStrengthPowerDurationWarframeMod.jpg!00_rrIBJN33idfE41SBhsZyFg",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 10,
+        "type": "WARFRAME"
+      },
+      "Blind Rage": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/CorruptedPowerForEfficiencyMod.jpg!00_pQWqKTkvQUg8PRQKvRfx5Q",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 10,
+        "type": "WARFRAME"
+      },
+      "Augur Secrets": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Augur/AugurSecrets.jpg!00_vyTkmJraPw1Lu1OAX-grzQ",
+        "polarity": "Naramon",
+        "rarity": "Rare",
+        "drain": 2,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Amar's Hatred": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Amar/AmarWarframeMod.jpg!00_ubZM7Pp2Qk2g6i6WrGBXdQ",
+        "polarity": "Vazarin",
+        "rarity": "Uncommon",
+        "drain": 4,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Archon Intensify": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kahl/KahlAvatarAbilityStrengthMod.jpg!00_CFBFYmWwXCBUVRbIUnc60Q",
+        "polarity": "Madurai",
+        "rarity": "Legendary",
+        "drain": 6,
+        "maxRank": 10,
+        "type": "WARFRAME"
+      },
+      "Archon Intensify (healing buff)": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Kahl/KahlAvatarAbilityStrengthMod.jpg!00_CFBFYmWwXCBUVRbIUnc60Q",
+        "polarity": "Madurai",
+        "rarity": "Legendary",
+        "drain": 6,
+        "maxRank": 10,
+        "type": "WARFRAME"
+      },
+      "Precision Intensify": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/AvatarAbilityFourStrengthMod.jpg!00_JNuwYccJKIB32yQlHT2dVg",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Final Act": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/PvP/Warframe/IncreasedEfficiencyOnLowHealth.jpg!00_vd8H9+jJhkg7ao4PF+DiEw",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 10,
+        "maxRank": 3,
+        "type": "WARFRAME"
+      },
+      "Energy Conversion": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Simaris/EnergyPickupGivesStrengthMod.jpg!00_T1pGX3W-Oq2dstIgmHrFxw",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 10,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Overextended": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/AvatarMods/CorruptedRangeForPowerMod.jpg!00_SLsf6CkDLRTLnHO6TF-Tvw",
+        "polarity": "Vazarin",
+        "rarity": "Rare",
+        "drain": 6,
+        "maxRank": 5,
+        "type": "WARFRAME"
+      },
+      "Power Drain": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/DataSpike/OnExecutionDrainPowerMod.jpg!00_lnON8-+CW2TwrAsPPAUerw",
+        "polarity": null,
+        "rarity": "Uncommon",
+        "drain": 0,
+        "maxRank": 0,
+        "type": "Parazon"
+      },
+      "Vome Invocation": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/ImmortalRunes/ImmortalRuneOrder.png!00_POMzovyVnRfeqcWkZWTyfQ",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 10,
+        "maxRank": 3,
+        "type": "Tome"
+      },
+      "Lohk Canticle": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/ImmortalRunes/ImmortalRuneVoid.png!00_4so7-TixBkZCxfR-6GUWVQ",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 3,
+        "type": "Tome"
+      },
+      "Jahu Canticle": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/ImmortalRunes/ImmortalRuneForm.png!00_FcczEUDmqkyzGGICXwFBGw",
+        "polarity": "Madurai",
+        "rarity": "Rare",
+        "drain": 4,
+        "maxRank": 3,
+        "type": "Tome"
+      }
+    },
+    "companions": {
+      "Smeeta Kavat": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kavat/Breeds/KavatBreedSmeeta.png!00_RUtHEwCYZCcNh3AAvOw17g",
+      "Adarza Kavat": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kavat/Breeds/KavatBreedAdarza.png!00_1E7Bwm4Or2WR5SGLmxy24A",
+      "Sunika Kubrow": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kubrow/Breed/KubrowBreedSunika.png!00_L61h8JZTOArz1SnzJa6OiA",
+      "Pharaoh Predasite": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kubrow/Breed/KubrowBreedPredasitePharaoh.png!00_fARgBsPrnG-XZuRE5VvPcg",
+      "Hound": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Zanukas/ZanukaPetHeadA.png!00_JU2HRHqZgsNPV8ixiYtgaA",
+      "Medjay Predasite": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kubrow/Breed/KubrowBreedPredasiteMedjay.png!00_p1INAUeZcPPdcdR7rI6BYg",
+      "Vizier Predasite": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kubrow/Breed/KubrowBreedPredasiteVizier.png!00_5AhvWlJ7qv17Lc1Og5CylQ",
+      "Panzer Vulpaphyla": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kavat/Breeds/KavatBreedPanzerVulpaphyla.png!00_hL6yaTkXdcKvxyUZTV4h3A",
+      "Crescent Vulpaphyla": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kavat/Breeds/KavatBreedCrescentVulpaphyla.png!00_APgiXY4-KuCGU8JnsEzCVQ",
+      "Helminth Charger": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kubrow/Breed/KubrowBreedHelminthCharger.png!00_DI5UFGXebUNSZTBkvGln4w",
+      "Huras Kubrow": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Pets/Kubrow/Breed/KubrowBreedHuras.png!00_FQtP2OfXyfpuInEBdcRARA",
+      "Dethcube": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Companions/Sentinels/Types/Dethcube.png!00_IPDgXbB+NwjG7i7diM0IxQ",
+      "Companion": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Pets/SentinelTenaciousPartner.jpg!00_e1uyxASwk5CHgx925Va9Pw",
+      "Kavat": "https://wiki.warframe.com/images/SmeetaKavat.png",
+      "Beast": "https://wiki.warframe.com/images/Kubrow.png",
+      "Sentinel": "https://wiki.warframe.com/images/Taxon.png",
+      "Predasite": "https://wiki.warframe.com/images/VizierPredasite.png"
+    },
+    "sets": {
+      "Vigilante Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Vigilante/VigilanteArmaments.jpg!00_NZx65y5fdVN3xrcKpZ83ZA",
+        "of": "vigilante armaments"
+      },
+      "Gladiator Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Gladiator/GladiatorAegis.jpg!00_mfxsSd6MxepPEg8auZyFSQ",
+        "of": "gladiator aegis"
+      },
+      "Hunter Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Hunter/HunterAdrenaline.jpg!00_sVL5MUErLZhz-NeGwN7+1w",
+        "of": "hunter adrenaline"
+      },
+      "Mecha Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Mecha/AuraMechaEmpowerMod.jpg!00_3Plg7FtHyn4jX-Av9h+xAQ",
+        "of": "mecha empowered"
+      },
+      "Tek Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Tek/KavatTekAssaultMod.jpg!00_XqIidP+DLVnJZC2eHNP0Ug",
+        "of": "tek assault"
+      },
+      "Synth Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Synth/PystolSynthChargeMod.jpg!00_+l2lzu-DmmFxFT0T4KOUtA",
+        "of": "synth charge"
+      },
+      "Nira's Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Nira/NiraExilusMod.jpg!00_P0MW96it9fxz4ouwSFzQnQ",
+        "of": "nira's anguish"
+      },
+      "Saxum Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Femur/FemurCarapace.jpg!00_tQxY8M8WuK0v22EY+Sm-jA",
+        "of": "saxum carapace"
+      },
+      "Jugulus Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Boneblade/BonebladeBarbs.jpg!00_vFAVEEl5vjzw8WdyrUTC+g",
+        "of": "jugulus barbs"
+      },
+      "Strain Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Strain/WarframeStrainConsumeMod.jpg!00_9xhb26rAAE9QXRisohPbJg",
+        "of": "strain consume"
+      },
+      "Sacrificial Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Sacrifice/MeleeSacrificeModA.jpg!00_4GcvT4b3U8r2ITpKwPV01A",
+        "of": "sacrificial pressure"
+      },
+      "Umbral Set": {
+        "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Umbra/WarframeUmbraModB.jpg!00_GU+YzC0IvPonLtFrZWiiXg",
+        "of": "umbral fiber"
+      }
+    },
+    "focusNodes": {
+      "Lethal Levitation": "https://wiki.warframe.com/images/FocusLethalLevitation(xBlack).png",
+      "Opening Slam": "https://wiki.warframe.com/images/FocusOpeningSlam(xBlack).png",
+      "Power Spike": "https://wiki.warframe.com/images/FocusPowerSpike(xBlack).png",
+      "Vexoric Tauron Strike": "https://wiki.warframe.com/images/FocusVexoricTauronStrike(xBlack).png",
+      "Sling Stun": "https://wiki.warframe.com/images/FocusSlingStun(xBlack).png",
+      "Amp Spike": "https://wiki.warframe.com/images/FocusAmpSpike(xBlack).png",
+      "Spectral Blades": "https://wiki.warframe.com/images/FocusSpectralBlades(xBlack).png",
+      "Hungering Blades": "https://wiki.warframe.com/images/FocusHungeringBlades(xBlack).png",
+      "Void Strike": "https://wiki.warframe.com/images/FocusVoidStrike(xBlack).png",
+      "Void Fuel": "https://wiki.warframe.com/images/FocusVoidFuel(xBlack).png",
+      "Phoenix Talons": "https://wiki.warframe.com/images/FocusPhoenixTalons(xBlack).png",
+      "Power Transfer": "https://wiki.warframe.com/images/FocusPowerTransfer(xBlack).png",
+      "Contamination Wave": "https://wiki.warframe.com/images/FocusContaminationWave(xBlack).png",
+      "Distilled Contamination": "https://wiki.warframe.com/images/FocusDistilledContamination(xBlack).png",
+      "Sling Strength": "https://wiki.warframe.com/images/FocusSlingStrength(xBlack).png",
+      "Overwhelming Power": "https://wiki.warframe.com/images/FocusOverwhelmingPower(xBlack).png",
+      "Rain of Arrows": "https://wiki.warframe.com/images/FocusRainOfArrows(xBlack).png",
+      "Caustic Strike": "https://wiki.warframe.com/images/FocusCausticStrike(xBlack).png",
+      "Unairu Wisp": "https://wiki.warframe.com/images/FocusUnairuWisp(xBlack).png",
+      "Vengeance": "https://wiki.warframe.com/images/FocusVengeance(xBlack).png",
+      "Eroding Rapids": "https://wiki.warframe.com/images/FocusErodingRapids(xBlack).png",
+      "Rift Waters": "https://wiki.warframe.com/images/FocusRiftWaters(xBlack).png",
+      "Nidri Tauron Strike": "https://wiki.warframe.com/images/FocusNidriTauronStrike(xBlack).png",
+      "Temporal Shot": "https://wiki.warframe.com/images/FocusTemporalShot(xBlack).png",
+      "Spectral Pages": "https://wiki.warframe.com/images/FocusSpectralPages(xBlack).png",
+      "Boundless Energy": "https://wiki.warframe.com/images/FocusBoundlessEnergy(xBlack).png",
+      "Hardened Wellspring": "https://wiki.warframe.com/images/FocusHardenedWellspring(xBlack).png",
+      "Killer's Rush": "https://wiki.warframe.com/images/FocusKiller'sRush(xBlack).png"
+    },
+    "abilities": {
+      "Shuriken (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NinjaStar.png!00_-YYwg3NozhfG1qign3+IjQ",
+      "Blade Storm": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NinjaStorm.png!00_ClAL77Tn2BR+nBYg5OzOiw",
+      "Teleport (Finisher)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NinjaTeleport.png!00_dSE0NNIS9khku7nVHTk1Bg",
+      "Petrify": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/AtlasStoneGaze.png!00_mot2unYSWtOe-oWhAKpuOQ",
+      "Landslide": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/AtlasRockPunch.png!00_QKq2w3onsGeKtRzn8ccNlw",
+      "Sonar": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BansheeSonar.png!00_MJ-bZCPQey+sN9cimV94GA",
+      "Sonic Boom": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BansheeSonicBoom.png!00_A26Z1MFiyBPTjpZpuWig0w",
+      "Lull": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BaruukCalmingWave.png!00_qlP1PWJaRMU8MrZiOeKBZQ",
+      "Desolate Hands (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BaruukOrbitalDisarm.png!00_91C-LmqDrQZ-X-wcFYlYxw",
+      "Sentient Wrath": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/CalibanShockwave.png!00_lMoTTUL2+mzYlm9FLODnnA",
+      "Fusion Strike": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/CalibanTriLaser.png!00_W8JfxuQHgdE9qzb2aizduw",
+      "Razor Gyre (Tau status)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/CalibanWhirlwind.png!00_fFbHGMBqgVClohLKguT2oA",
+      "Vex Armor (Fury)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DragonDragonScales.png!00_0+1hGB1uMUSKjUxorDt7fQ",
+      "Elemental Ward": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DragonLuckyDragon.png!00_5fSXI+YV93K5FjAkqJOocw",
+      "Spectral Scream (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DragonElementalAttack.png!00_2JQGer76DtYz5YkvEI0vMg",
+      "Effigy (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DragonSentient.png!00_WpVIS7QgWdHmtW65wDVHtg",
+      "Prismatic Gem (Status Chance)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/CitrineChromaticGeode.png!00_aRi+fLwvATrhFF-faYZb9g",
+      "Prismatic Gem (Status Duration)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/CitrineChromaticGeode.png!00_aRi+fLwvATrhFF-faYZb9g",
+      "Crystallize (crystal growth hit)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/CitrineCrystalGrowths.png!00_xiIj2O+g+jKKUZFimME4TQ",
+      "Seek": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FrumentariusSeek.png!00_LXLSMARaMjuy3AqpvMbU5w",
+      "Resupply": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FrumentariusResupply.png!00_CMV2p-LEbq6C5gnNzNV+Bw",
+      "Neutralize (Neutralizer damage multiplier)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FrumentariusNeutralize.png!00_v4uK3NOTQPyX-XUGwHxb4w",
+      "Grave Spirit": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DagathApparition.png!00_zag79VE-FYBnt32m+h18sg",
+      "Doom (Phantom Wrath)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DagathUnhallowed.png!00_A+WVQfDLVF+MoweM-upTGA",
+      "Rakhali's Cavalry": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DagathUndyingGallop.png!00_M1qcOTIbj+k+ylfQetLs6Q",
+      "Final Verse (Pageflight)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/DanteResolution.png!00_vFqYwT77nlnmXnZBbhCMBw",
+      "Fire Blast": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/EmberFireBlast.png!00_jq29QTqOl9Q9B+Ocpchz9A",
+      "Fireball (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/EmberFireBall.png!00_mq47RR8tnqAF4zssffmRMg",
+      "Immolation": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/EmberImmolation.png!00_NZvwHT7NKZq5SeL-AhswcA",
+      "Metamorphosis (Day-Form)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/YinYangSwitch.png!00_ydbZ+IX7DCjIoV5DE24bXQ",
+      "Pacify & Provoke (Provoke)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/YinYangAuraEnemyDamage.png!00_WP1FWpzhUp1YhNBSdyNTDw",
+      "Rest & Rage (Rage)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/YinYangTargetCalm.png!00_r3Fbc35cO3+6MvRGNI73ag",
+      "Slash Dash": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Power04.png!00_7E1AGYuHqPTPYXHOxxv4iA",
+      "Radial Javelin": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Power03.png!00_QhLnbPsfoTyek02Mawp7ZQ",
+      "Plein Air": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/InkblotBalloon.png!00_xPMIWrWnt1uH6wPdKsjNXw",
+      "Avalanche": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FrostAvalanche.png!00_m2qtFm3FaPc1a1fLZ-RniQ",
+      "Ice Wave": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FrostIceWave.png!00_qIhI0B1rnul7w+cv9AJ8iQ",
+      "Mass Vitrify": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GlassRing.png!00_xqMjzWmhFcIye9KmzS-qAA",
+      "Splinter Storm": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GlassShatteredAura.png!00_CW4QGDAA2ew5TTwLCoW5Gg",
+      "Shattered Lash": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GlassShank.png!00_doH2cRgJF4ZuAp9v1ixOUQ",
+      "Dread Mirror (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GarudaMeatShield.png!00_6otLnJwDm0P7bS56G3r63g",
+      "Seeking Talons": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GarudaBoneZone.png!00_iSirrNJsIFt5uDF+4kUcQA",
+      "Redline": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RunnerRedline.png!00_6LfkxOvAzdhNBwBli62dFA",
+      "Redline (melee attack speed)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RunnerRedline.png!00_6LfkxOvAzdhNBwBli62dFA",
+      "Kinetic Plating (melee damage with Redline)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RunnerKineticPlating.png!00_imqu0I0iGz-5xj2x+xlzqA",
+      "Thermal Sunder (Blast zone with Redline)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RunnerEnergyTransfer.png!00_ClY3K1rZZmuj3S08ZATuVg",
+      "Nourish": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GrendelConsume.png!00_i0nqg9sHxqHkOiwm6I-dww",
+      "Pulverize": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GrendelBellyBowling.png!00_VtWUvcoM5RcBtBR9mtI7MQ",
+      "Regurgitate": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GrendelRegurgitate.png!00_1m7FyPgKaiOo8tqwU1N6og",
+      "Feast": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GrendelDevour.png!00_vsDdMO1xJghmwzCj1I-AaQ",
+      "Cathode Grace": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GyreEnergised.png!00_VDegCoBUnNgUw5ZE9oUwzg",
+      "Rotorswell": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GyreOvercharged.png!00_WR2M3VgjizwHRonNWC0gOw",
+      "Covenant": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PriestPact.png!00_qff9LuxLpbFl2TU794yWvA",
+      "Penance": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PriestPenance.png!00_dpQedtvhiPUdSNuwfd8D5w",
+      "Thurible": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PriestRavage.png!00_3YFtj9IsGi5qIOL0v8c9iQ",
+      "Pillage": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/HildrynShieldPillage.png!00_x8mtTVX1X6+nDUfHq1+OiQ",
+      "Plunder (Corrosive Bonus)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PiratePlunderArmor.png!00_V-rCNUPCAVGV0l9RBKbATQ",
+      "Plunder (Armor Removal)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PiratePlunderArmor.png!00_V-rCNUPCAVGV0l9RBKbATQ",
+      "Tempest Barrage": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PirateCannonBarage.png!00_h+IOQc7JDEpsVN1dGnNZyw",
+      "Tidal Surge": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PirateTidalWave.png!00_4ZGhF9MLS9dgpIF7tFgmWw",
+      "Tentacle Swarm": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PirateKraken.png!00_nR8Imy3IAgxC6jjMH221gQ",
+      "Sandstorm (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/SandmanStorm.png!00_Kv20fof59SYxCZ1F--8MrA",
+      "Scarab Swarm (Corrosive stacks)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/SandmanScarabArmor.png!00_aVs-qqMMoGQ-71+sOWxfOg",
+      "Navigator": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RangerAfterTouch.png!00_j4uxm2QoC6MhiOGFiGaHZQ",
+      "Prowl (Headshot Bonus)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RangerSteal.png!00_YCvKh1ivexxr6a6-HvO+gA",
+      "Quiver": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RangerVersatileQuiver.png!00_vI2+onK3lMovMLkoe1CdzA",
+      "Symphony of Mercy": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/ChoirChorus.png!00_0wtqrAvRTndURkLYNAXh1Q",
+      "Ophanim Eyes": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/ChoirEyesOfLight.png!00_BBLWFuANNio1DGgfD08M2g",
+      "Venari": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KhoraSummon.png!00_zXtStC+BfpfOo4ytLvzIGw",
+      "Whipclaw": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KhoraCrack.png!00_+3B95hyghUp1C7QnLFWTIA",
+      "Ensnare": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KhoraAllTiedUp.png!00_4hBa5oKmHptC6TLhXVMxgA",
+      "Strangledome": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KhoraStrangleDome.png!00_zpQGUSNgWREFEXTJ0MhrKw",
+      "Kumihimo (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KoumeiKumihimo.png!00_SUnSmEkJwA+5cIuRT0UMyg",
+      "Omikuji": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KoumeiOmikuji.png!00_lbqYCW4F7s4wOCO8dKaznQ",
+      "Bunraku": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KoumeiBunraku.png!00_yZQSRDshwcU94m5FcBCf-A",
+      "Wrathful Advance": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KullervoExecute.png!00_5QK3N4mhY-9oqCiU3VuwQw",
+      "Recompense": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KullervoBackstab.png!00_hZcKM6dZ-ALIMsNB5xwJ0g",
+      "Collective Curse": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KullervoSharedFate.png!00_3FsPRdCCBeM4IQv1v7v0ww",
+      "Storm of Ukko": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/KullervoRisingBlades.png!00_qr-xO2e6mm0J5YG3euKwtg",
+      "Magnetize": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/MagMagnetize.png!00_WjOjMs80HmBWS02+IZDXSQ",
+      "Polarize": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/MagShieldRenew.png!00_OQ9FzcAurmjN+cj9V1FkMQ",
+      "Crush": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/MagCrush.png!00_YNlsHN4SoHtSbgY6DsNf0Q",
+      "Shooting Gallery": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GunslingerRussianRoulette.png!00_5mYmnTvnzQkocTqNROTCWw",
+      "Ballistic Battery": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/GunslingerBallisticBattery.png!00_Rhv0DdJ4AEeS7QPf0pFRCg",
+      "Eclipse": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/HarlequinLightDark.png!00_8MBIkTOP74JgeKXl0p35dA",
+      "Terrify": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NecroTerrorTotem.png!00_pTekncggDFvFX+DSKLT8BQ",
+      "Soul Punch (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NecroSoulPunch.png!00_74Kg2qRyNgR83N3nSRDDkA",
+      "Blazing Chakram": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NezhaRing.png!00_MFItGfYzMPnS+HX+Ogk3tw",
+      "Warding Halo (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NezhaSash.png!00_IytH-82Y+j7BFXsDBit6Sw",
+      "Parasitic Link": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/InfestedSymboticLink.png!00_clh7HdTlq7M1mIeW1JXGhw",
+      "Brightbonnet": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NokkoPower.png!00_Tk+DSjhOzjxk7t-BOBQFjQ",
+      "Stinkbrain (Finisher vulnerability)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NokkoToxic.png!00_9rEugJtqCy5GYGoS3sn-5A",
+      "Stinkbrain (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NokkoToxic.png!00_9rEugJtqCy5GYGoS3sn-5A",
+      "Sporespring": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NokkoLaunch.png!00_HOihOhQ4FhbO2tZlGMbjNg",
+      "Molecular Prime": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NovaMolecularPrime.png!00_luYL9Cvpa+faVvP2G-5Yew",
+      "Null Star (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NovaNullStar.png!00_cKRgLMiNEDp32PGw0BBv-w",
+      "Absorb": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NyxAbsorb.png!00_9OF1YZ8GK29SyNA6k0FANA",
+      "Mind Control": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NyxMindControl.png!00_P3lywqnKPsnPY3Nav+YiPQ",
+      "Psychic Bolts": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/NyxPsychicBolts.png!00_1iGxfs0AlNfo++AyRoeT1g",
+      "Smite": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PaladinSmite.png!00_a+a0iJupqp7iGaIEF4hQxw",
+      "Reckoning": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PaladinReckoning.png!00_vlfABa4GnFVL8OZdy6nm1g",
+      "Hallowed Ground": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/PaladinHallowedGround.png!00_lDTDXSMxwzVhmC8UioGDEQ",
+      "Metronome (Opera)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BardPumpJam.png!00_8l8gpLxZMs4h7ocQ7kZaug",
+      "Metronome (Forte)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BardPumpJam.png!00_8l8gpLxZMs4h7ocQ7kZaug",
+      "Amp": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BardAmplifier.png!00_od3M4untq6lFBlmh-aCdKw",
+      "Webbed Embrace": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/OraxiaWebTangle.png!00_PQCHEJYZFpP9sBgRpGkM0A",
+      "Silken Stride": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/OraxiaWallCling.png!00_hnUY7ovkC7PzlyscZocxDA",
+      "Widow's Brood (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/OraxiaSpiderlingBrood.png!00_Io27L9JqZAy6VWekogm2vA",
+      "Event Horizon (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/OrionVortex.png!00_HFfsDLWFoyS+jpPQBhMUbQ",
+      "Gravitic Slash": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/OrionGraviticSlash.png!00_nWxAkEpVcK1sxlM0Y405sw",
+      "Jade Stars (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/SiriusStarEater.png!00_C9a7Nnxyf671lC7MDOjOUg",
+      "Grenade Fan": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/ProteaGrenadeFan.png!00_TUdpLhcEuycqGBvy-yKyYg",
+      "Blaze Artillery": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/ProteaBFG.png!00_7zoi3agZaHxQ-Os2jiPWoA",
+      "Temporal Anchor": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/ProteaTemporalAnchor.png!00_2KcffOtITk0Wl8hOhzDIDQ",
+      "Containment Wall": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/QorvexContainmentWall.png!00_Rvvo7GHXPkWhSbDnzq4v4w",
+      "Enthrall (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RevenantEnthrall.png!00_SaqeiXxBErI64Ax5qEZWUg",
+      "Roar": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/RhinoRadialBlast.png!00_1KzZTA503SJ3fMDrav8vOA",
+      "Toxic Lash (Guns)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/SarynContagion.png!00_IQC4QbB+rspMhLzZpkgdxQ",
+      "Toxic Lash (Melee)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/SarynContagion.png!00_IQC4QbB+rspMhLzZpkgdxQ",
+      "Reap (Death's Harvest debuff)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WraithReap.png!00_rpRKCMzMue0Ib-UlS66cwA",
+      "Tharros Strike": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/StyanaxShieldBash.png!00_PvKq59ncaLqljqHlFJi79g",
+      "Axios Javelin (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/StyanaxImpale.png!00_AW24FqmTtN+N0+no2YXcWw",
+      "Final Stand (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/StyanaxOneManArmy.png!00_ysdw+CtCHYhjMK6jiWFjTA",
+      "Ripper's Wail": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TempleSolo.png!00_xv8nUCjYGrB1flPo3U5Rig",
+      "Ripper's Wail (Backbeat stacks)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TempleSolo.png!00_xv8nUCjYGrB1flPo3U5Rig",
+      "Overdrive (Crit Vulnerability)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TempleSpeakers.png!00_l+ZliuE1lygxxzDdMTnRcg",
+      "Pyrotechnics (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TempleShred.png!00_FCjYa7YlPS-oTCdNDaMegQ",
+      "Razorwing (Razorfly Vulnerability)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FaerieShrink.png!00_LlJ1cnSkqd-8uNNWwlWewA",
+      "Tribute (Full Moon)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/FaerieSoul.png!00_grlBQT27QOd3+nwuaTTYvA",
+      "Link": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TrinityLink.png!00_uymL1OqzA9v676v23ithhg",
+      "Demonium": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/UrielDemonium.png!00_g8+CQ-FvRO-lQ5CtBlDUWQ",
+      "Warcry": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BerserkerScream.png!00_FPGdJ9FEb6r0X9qDZhUEbg",
+      "Paralysis": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BerserkerShieldBash.png!00_tNMlKWCNyj-KAV3NZm2HEA",
+      "Minelayer (Overdriver)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/VaubanMinelayer.png!00_+bjNNlWeYNycEX42doIbGg",
+      "Bastille": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/VaubanBastille.png!00_+EWRqxpAQfBQpOjB9dIYxg",
+      "Minelayer (Tether-Flechette Orb) (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/VaubanMinelayer.png!00_+bjNNlWeYNycEX42doIbGg",
+      "Bastille (Vortex) (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/VaubanBastille.png!00_+EWRqxpAQfBQpOjB9dIYxg",
+      "Speed": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/VoltSuperSpeed.png!00_LGhZgoy5hBvrVs1mc1hPjw",
+      "Electric Shield": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/VoltShield.png!00_q7oUfDcxvz4Sto4f+BAL0g",
+      "Shroud of Dynar (Melee Buff)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WerewolfShroud.png!00_0joyYh4DMdq42qLVikruxQ",
+      "Ulfrun's Descent": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WerewolfHowl.png!00_0qlXIAPIm3q6bi1MBgsYZw",
+      "Fangs of Raksh": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WerewolfBite.png!00_DBleTw6zbGqX+V0UvK9mzQ",
+      "Reservoirs": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WispReservoir.png!00_nRmbTEcRqDc7uQwHP9zRqA",
+      "Breach Surge (Surge Sparks)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WispHarnessTheLight.png!00_6xL2bg2X+JE6V8SWcwtorA",
+      "Sol Gate (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WispSolGate.png!00_NWqMZCOJ6V+DrvxQKfC7lQ",
+      "Celestial Twin": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/WukongHairOfTheKing.png!00_ye-AXdwtjPB-eKGQrMYj-Q",
+      "Xata's Whisper": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BrokenFrameVoidRot.png!00_SwIoEGUuuRgmObW-pqBTGA",
+      "The Vast Untime": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BrokenFrameSelfDestruct.png!00_EqSKWtZv599oEH9RDkUTsA",
+      "The Lost (Gaze)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/BrokenFrameEmbraceTheFallen.png!00_TJRTK7zA5IvbNUKGWGG44Q",
+      "Sea Snares": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/YareliWaterTomb.png!00_OSFuNrHgWNHD4Ni6muPWfw",
+      "Tornado": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TenguTornado.png!00_ruIMgMYGmT84e3G4KWy0zA",
+      "Airburst (receives universal buffs)": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/TenguAirBurst.png!00_ZyY9G-JfQJsGlBdjNp0cfQ",
+      "Atomi-Barrage": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Misc/MotorcycleMarkAbility.png",
+      "Firing Line": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Mech/ThanomechRepulse.png!00_Wmfmkhsum9rw1su5-yPFKA",
+      "Meathook": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Mech/ThanomechGrab.png!00_BNNYv3dIQQAp-Y8rFXPF4g",
+      "Gravemines": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Mech/NechramechMine.png!00_w3OCjWVK20kV5LrwfcTORg",
+      "Energy Shell": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/Abilities/Archwing/ArchwingOneShield.png!00_KfExHtT9lFxbuqkqnrZPyg"
+    },
+    "decrees": {
+      "Majestic Strike": "https://wiki.warframe.com/images/DecreeMajesticStrike.png",
+      "Sweeping Blow": "https://wiki.warframe.com/images/DecreeSweepingBlow.png",
+      "Venomous Touch": "https://wiki.warframe.com/images/DecreeVenomousTouch.png",
+      "Shattering Frost": "https://wiki.warframe.com/images/DecreeShatteringFrost.png",
+      "Luscinia's Suffering": "https://wiki.warframe.com/images/DecreeLuscinia'sSuffering.png",
+      "Lodun's Rage": "https://wiki.warframe.com/images/DecreeLodun'sRage.png",
+      "Deadly Momentum": "https://wiki.warframe.com/images/DecreeDeadlyMomentum.png",
+      "Duelist's Advantage": "https://wiki.warframe.com/images/DecreeDuelist'sAdvantage.png",
+      "Persistent Attrition": "https://wiki.warframe.com/images/DecreePersistentAttrition.png",
+      "Irresistible Bombardment": "https://wiki.warframe.com/images/DecreeIrresistibleBombardment.png",
+      "Hammer of Retribution": "https://wiki.warframe.com/images/DecreeHammerOfRetribution.png",
+      "Royal Wrath": "https://wiki.warframe.com/images/DecreeRoyalWrath.png",
+      "Smoldering Strike": "https://wiki.warframe.com/images/DecreeSmolderingStrike.png",
+      "Rising Agony": "https://wiki.warframe.com/images/DecreeRisingAgony.png",
+      "Twofold Torment": "https://wiki.warframe.com/images/DecreeTwofoldTorment.png",
+      "Dueler's Outburst": "https://wiki.warframe.com/images/DecreeDueler'sOutburst.png",
+      "Fearsome Bonanza": "https://wiki.warframe.com/images/DecreeFearsomeBonanza.png",
+      "Critical Roll": "https://wiki.warframe.com/images/DecreeCriticalRoll.png",
+      "Between the Eyes": "https://wiki.warframe.com/images/DecreeBetweenTheEyes.png",
+      "Critical Frost": "https://wiki.warframe.com/images/DecreeCriticalFrost.png",
+      "Vicious Barb": "https://wiki.warframe.com/images/DecreeViciousBarb.png",
+      "Bombastine's Malice": "https://wiki.warframe.com/images/DecreeBombastine'sMalice.png",
+      "Blazing Bombardment": "https://wiki.warframe.com/images/DecreeBlazingBombardment.png",
+      "Wyrmling's Aid": "https://wiki.warframe.com/images/DecreeWyrmling'sAid.png",
+      "Salted Wound": "https://wiki.warframe.com/images/DecreeSaltedWound.png",
+      "Fault Finder": "https://wiki.warframe.com/images/DecreeFaultFinder.png",
+      "Storm Caller": "https://wiki.warframe.com/images/DecreeStormCaller.png",
+      "Sythel's Outburst": "https://wiki.warframe.com/images/DecreeSythel's_Outburst.png",
+      "Kexat's Pounce": "https://wiki.warframe.com/images/DecreeKexat'sPounce.png",
+      "Baneful Harmony": "https://wiki.warframe.com/images/DecreeBanefulHarmony.png",
+      "Nimble Gunner": "https://wiki.warframe.com/images/DecreeNimbleGunner.png",
+      "Brimon's Nerve": "https://wiki.warframe.com/images/DecreeBrimon'sNerve.png",
+      "Fortified Will": "https://wiki.warframe.com/images/DecreeFortifiedWill.png",
+      "Molten Mettle": "https://wiki.warframe.com/images/DecreeMoltenMettle.png",
+      "Serpent's Path": "https://wiki.warframe.com/images/DecreeSerpent'sPath.png",
+      "Toxic Approach": "https://wiki.warframe.com/images/DecreeToxicApproach.png",
+      "Scornful Cast": "https://wiki.warframe.com/images/DecreeScornfulCast.png",
+      "Tumbling Frost": "https://wiki.warframe.com/images/DecreeTumblingFrost.png",
+      "Evasive Tremors": "https://wiki.warframe.com/images/DecreeEvasiveTremors.png",
+      "Swooping Miasma": "https://wiki.warframe.com/images/DecreeSwoopingMiasma.png",
+      "Close Contagion": "https://wiki.warframe.com/images/DecreeCloseContagion.png",
+      "Dominus Temper": "https://wiki.warframe.com/images/DecreeDominusTemper.png",
+      "Mercurial Bent": "https://wiki.warframe.com/images/DecreeMercurialBent.png",
+      "Fragile Vanity": "https://wiki.warframe.com/images/DecreeFragileVanity.png",
+      "Churlish Chatter": "https://wiki.warframe.com/images/DecreeChurlishChatter.png",
+      "Inner Absorption": "https://wiki.warframe.com/images/DecreeInnerAbsorption.png",
+      "Good Governance": "https://wiki.warframe.com/images/DecreeGoodGovernance.png",
+      "Cloak and Dagger": "https://wiki.warframe.com/images/DecreeCloakandDagger.png",
+      "Consuming Rage": "https://wiki.warframe.com/images/DecreeConsumingRage.png",
+      "Deadly Decrees": "https://wiki.warframe.com/images/DrifterIntrinsicCombat(xWhite).png",
+      "Weaponmaster": "https://wiki.warframe.com/images/DrifterIntrinsicCombat(xWhite).png",
+      "Muscle Mass": "https://wiki.warframe.com/images/DrifterIntrinsicCombat(xWhite).png",
+      "Overpowering Abilities": "https://wiki.warframe.com/images/DrifterIntrinsicCombat(xWhite).png",
+      "Neural Pulse": "https://wiki.warframe.com/images/DrifterIntrinsicCombat(xWhite).png"
+    },
+    "shards": {
+      "Crimson": {
+        "url": "https://wiki.warframe.com/images/CrimsonArchonShard.png",
+        "tauforged": "https://wiki.warframe.com/images/TauforgedCrimsonArchonShard.png"
+      },
+      "Emerald": {
+        "url": "https://wiki.warframe.com/images/EmeraldArchonShard.png",
+        "tauforged": "https://wiki.warframe.com/images/TauforgedEmeraldArchonShard.png"
+      },
+      "Topaz": {
+        "url": "https://wiki.warframe.com/images/TopazArchonShard.png",
+        "tauforged": "https://wiki.warframe.com/images/TauforgedTopazArchonShard.png"
+      },
+      "Violet": {
+        "url": "https://wiki.warframe.com/images/VioletArchonShard.png",
+        "tauforged": "https://wiki.warframe.com/images/TauforgedVioletArchonShard.png"
+      }
+    },
+    "focus": {
+      "Naramon": "https://wiki.warframe.com/images/FocusLensNaramon(xBlack).png",
+      "Madurai": "https://wiki.warframe.com/images/FocusLensMadurai(xBlack).png",
+      "Unairu": "https://wiki.warframe.com/images/FocusLensUnairu(xBlack).png",
+      "Vazarin": "https://wiki.warframe.com/images/FocusLensVazarin(xBlack).png",
+      "Zenurik": "https://wiki.warframe.com/images/FocusLensZenurik(xBlack).png"
+    },
+    "setIcons": {
+      "Vigilante Set": "https://wiki.warframe.com/images/VigilanteSetIcon.png",
+      "Gladiator Set": "https://wiki.warframe.com/images/GladiatorSetIcon.png",
+      "Hunter Set": "https://wiki.warframe.com/images/HunterSetIcon.png",
+      "Mecha Set": "https://wiki.warframe.com/images/MechaSetIcon.png",
+      "Tek Set": "https://wiki.warframe.com/images/TekSetIcon.png",
+      "Synth Set": "https://wiki.warframe.com/images/SynthSetIcon.png",
+      "Nira's Set": "https://wiki.warframe.com/images/Nira'sSetIcon.png",
+      "Saxum Set": "https://wiki.warframe.com/images/SaxumSetIcon.png",
+      "Jugulus Set": "https://wiki.warframe.com/images/JugulusSetIcon.png",
+      "Strain Set": "https://wiki.warframe.com/images/StrainSetIcon.png",
+      "Sacrificial Set": null,
+      "Umbral Set": "https://wiki.warframe.com/images/UmbralSetIcon.png"
+    },
+    "missions": {
+      "True Master's Font": "https://wiki.warframe.com/images/BlessingIcon(xWhite).png",
+      "Perita Rebellion": "https://wiki.warframe.com/images/ThePeritaRebellionInitiativeFragment.png",
+      "Alchemy": "https://wiki.warframe.com/images/Alchemy_mission.jpg",
+      "Deep/Temporal Archimedea loadout": "https://wiki.warframe.com/images/Deep_Archimedea_Loadout.jpg",
+      "Temporal Archimedea Peely Pix": "https://wiki.warframe.com/images/PixChip.png",
+      "Archimedea Risk Variable": "https://wiki.warframe.com/images/Deep_Archimedea_Modifiers.jpg",
+      "Arbitrations": "https://wiki.warframe.com/images/Arbitrations.png",
+      "Sortie": "https://wiki.warframe.com/images/Sortie(xBlack).png",
+      "The Steel Path": "https://wiki.warframe.com/images/SteelEssence.png",
+      "Syndicate Radial Effects": "https://wiki.warframe.com/images/AugmentGauge.png",
+      "Kuva/Tenet/Coda": "https://wiki.warframe.com/images/KuvaKohm.png"
+    },
+    "pix": {
+      "Doktor's Orders": "https://wiki.warframe.com/images/Sticker02.png",
+      "Only Knives": "https://wiki.warframe.com/images/Sticker10.png",
+      "Resolutions": "https://wiki.warframe.com/images/Sticker18.png",
+      "Through My Heart": "https://wiki.warframe.com/images/Sticker22.png",
+      "XL Frosty": "https://wiki.warframe.com/images/Sticker12.png"
+    }
+  }
+}

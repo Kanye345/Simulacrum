@@ -1,0 +1,20 @@
+/* What the Enemy view needs beyond the mockup (views.css): a resisted type reads as a loss. */
+
+@layer views {
+  .weak__value--loss {
+    color: var(--danger-text);
+  }
+
+  /* A base-level input with the value at the current level under it. */
+  .field-note {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+  }
+
+  .field-note__line {
+    color: var(--text-dim);
+    font: var(--text-label) var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,303 @@
+/* The shell and the target rail: the enemy, and what the build does to it. */
+
+@layer views {
+  /* ---- Shell ------------------------------------------------------------- */
+
+  /* What scrolls under the app bar. What the keyboard reaches needs no clearance: the bar is outside. */
+  .page {
+    overflow: hidden auto;
+  }
+
+  .shell {
+    container: shell / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rail-w);
+    min-height: 100%;
+  }
+
+  .view {
+    display: grid;
+    align-content: start;
+    gap: var(--space-7);
+    overflow: clip;
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+
+  /* Below 900 px a view may be wider than the window: it scrolls sideways instead of being cut. */
+  @media (width < 900px) {
+    .view {
+      overflow-x: auto;
+    }
+  }
+
+  /* ---- Target rail: the enemy, and what the build does to it ------------- */
+
+  .target {
+    z-index: var(--z-rail);
+    border-inline-start: 1px solid var(--border);
+    /* design-ok: gradient ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    background: linear-gradient(180deg, var(--bg-raised) 0, var(--bg-surface) var(--scene-h), var(--bg-base) var(--scene-fade));
+  }
+
+  .target__body {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-5) var(--space-7);
+  }
+
+  /*
+    Narrow windows, measured on the shell (a container query) so that a scroll
+    bar does not tip the layout. The desktop app opens a window 1400 px wide,
+    which leaves about 1367 px inside: the rail stays beside the view down to
+    1360 px. Between 1360 and 1440 px the view gives way (rule below); the
+    game's cards keep their size. Below 1360 px the rail stands under the view
+    and its parts flow into columns of the rail's own width.
+  */
+  @container shell (width < 1360px) {
+    .view,
+    .target {
+      grid-column: 1 / -1;
+    }
+
+    .target {
+      border-block-start: 1px solid var(--border);
+      border-inline-start: 0;
+    }
+
+    .target__body {
+      position: static;
+      display: block;
+      columns: auto var(--rail-w);
+      column-gap: var(--space-7);
+      padding: var(--space-6);
+    }
+
+    .target__body > * {
+      margin-block: 0 var(--space-5);
+      break-inside: avoid;
+    }
+  }
+
+  /*
+    Between 1360 and 1440 px the view gives way. Its outer padding shrinks first,
+    from --space-6 to --space-4, by as much as the content of 1440 px (left
+    column, gap, four slots) no longer fits (100cqw is the shell's width). The
+    cards stand closer, 12 px apart instead of 20, and keep their 184 px
+    (mod.css). views.css narrows the gaps in Weapon and lets the left columns give way.
+  */
+  @container shell (1360px <= width < 1440px) {
+    .view {
+      --mod-col: var(--mod-col-tight);
+      padding-inline: clamp(var(--space-4), (100cqw - var(--rail-w) - var(--col-source) - var(--space-5) - var(--rig-w)) / 2, var(--space-6));
+    }
+  }
+
+  .target__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-3);
+  }
+
+  .target__name {
+    font: var(--weight-strong) var(--text-heading) / 1.1 var(--font-display);
+    letter-spacing: var(--track-title);
+    /* design-ok: uppercase with tracking ordered by the user (DESIGN.md, exceptions, 2026-12-06) */
+    text-transform: uppercase;
+  }
+
+  .target__sub {
+    grid-column: 2 / -1;
+    color: var(--text-muted);
+  }
+
+  .target__vitals {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .target__pools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .target__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  /* The one number the page is for. */
+  .kill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 var(--space-4);
+    padding-block: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kill__value {
+    color: var(--accent-bright);
+    font: var(--weight-strong) var(--text-hero) / 0.95 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-shadow: var(--glow-text);
+  }
+
+  .kill__unit {
+    margin-inline-start: var(--space-2);
+    color: var(--accent);
+    font-size: var(--text-title);
+  }
+
+  .kill__name {
+    grid-row: 2;
+    color: var(--text-muted);
+  }
+
+  .kill__shots {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    display: grid;
+    justify-items: end;
+    color: var(--text-muted);
+  }
+
+  .kill__count {
+    color: var(--text);
+    font: var(--weight-strong) var(--text-title) / 1.1 var(--font-display);
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  /* The rail keeps to its column: a long number (rail.js shortens them) wraps inside it instead of widening the
+     rail past the window's edge. */
+  .target {
+    min-width: 0;
+  }
+
+  .target__body > *,
+  .figure,
+  .hits > *,
+  .types > * {
+    min-width: 0;
+  }
+
+  .figure__value,
+  .hits__damage,
+  .types__amount,
+  .kill__count {
+    overflow-wrap: anywhere;
+  }
+
+  .target__section {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  /* Critical tiers as the numbers that fly off the enemy. */
+  .hits {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .hits__head,
+  .scaled__head {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    text-align: end;
+  }
+
+  .hits__chance {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hits__damage {
+    font: var(--weight-strong) var(--text-heading) / 1.2 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    text-shadow: var(--glow-text);
+  }
+
+  .types {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .types__share {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .types__amount {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .target__picture {
+    width: var(--picture-sm);
+    height: var(--picture-sm);
+    object-fit: contain;
+  }
+
+  /* ---- Parts of the shell the mockup did not draw ------------------------ */
+
+  /* Without the enemy's picture the name takes the first column. */
+  .target__head:not(:has(> .target__picture)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .target__head:not(:has(> .target__picture)) .target__sub {
+    grid-column: 1 / -1;
+  }
+
+  /* A heading with its one action at the end of the line. */
+  .target__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .target__heading > .heading {
+    flex: 1;
+  }
+
+  .loader {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    color: var(--text-muted);
+  }
+
+  .loader__bar {
+    width: var(--search-w);
+    accent-color: var(--accent);
+  }
+
+  .credit {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-6) var(--space-6);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: var(--text-label);
+  }
+}

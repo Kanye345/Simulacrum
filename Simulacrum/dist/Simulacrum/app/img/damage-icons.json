@@ -1,0 +1,72 @@
+{
+ "_source": "Read 30.10.2026 on public pages of overframe.gg (build 872961 Acceltra Prime; items arsenal 920 amprex, 910 ogris, 1030 gammacor, 992 nukor, 907 torid, 931 ferrox, 5559 tenet-envoy); font https://overframe.gg/static/fonts/WarframeIcons.woff",
+ "_note": "Overframe draws the damage-type signs in the stat rows (dt.wfic) and mod descriptions (p, font stack WarframeIcons, Roboto) as TEXT characters, not as image files: six from the glyphs of WarframeIcons (private use area), the rest as plain Unicode characters that the system font draws. There are no icon files.",
+ "impact": {
+  "codepoint": "U+EA11",
+  "via": "WarframeIcons glyph"
+ },
+ "puncture": {
+  "codepoint": "U+EA14",
+  "via": "WarframeIcons glyph"
+ },
+ "slash": {
+  "codepoint": "U+EA18",
+  "via": "WarframeIcons glyph"
+ },
+ "viral": {
+  "codepoint": "U+EA19",
+  "via": "WarframeIcons glyph",
+  "seen_on_overframe": "stat row VIRAL (cold + toxin), build 872961"
+ },
+ "gas": {
+  "codepoint": "U+EA10",
+  "via": "WarframeIcons glyph",
+  "seen_on_overframe": false
+ },
+ "corrosive": {
+  "codepoint": "U+EA0B",
+  "via": "WarframeIcons glyph",
+  "seen_on_overframe": false
+ },
+ "heat": {
+  "codepoint": "U+1F525",
+  "char": "fire",
+  "via": "Unicode, system font"
+ },
+ "cold": {
+  "codepoint": "U+2744",
+  "char": "snowflake",
+  "via": "Unicode, system font"
+ },
+ "toxin": {
+  "codepoint": "U+1F571",
+  "char": "skull and crossbones",
+  "via": "Unicode, system font"
+ },
+ "electricity": {
+  "codepoint": "U+26A1",
+  "char": "high voltage",
+  "via": "Unicode, system font"
+ },
+ "blast": {
+  "codepoint": "U+1F4A5",
+  "char": "collision",
+  "via": "Unicode, system font",
+  "parts": "heat + cold"
+ },
+ "magnetic": {
+  "codepoint": "U+1F9F2",
+  "char": "magnet",
+  "via": "Unicode, system font",
+  "parts": "cold + electricity"
+ },
+ "radiation": {
+  "codepoint": "U+2622",
+  "char": "radioactive",
+  "via": "Unicode, system font",
+  "parts": "heat + electricity"
+ },
+ "true_void": {
+  "gap": "not seen: no page with this type was opened"
+ }
+}

@@ -1,0 +1,1731 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "One equipped weapon for 60 s every 60 s",
+    "conditional" : true,
+    "description" : "Every 60 s, fate selects one of Koumei's equipped weapons (primary, secondary or melee, possibly one she does not have equipped) to impart randomized Status Effects when dealing damage for 60 s. Has no effect on Multishot. The dice roll (1 to 30) scales her abilities.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Koumei",
+    "helminth" : false,
+    "id" : "passive-koumei-passive-five-fates-random-statuses",
+    "maxStacks" : null,
+    "name" : "Passive: Five Fates (Random Statuses)",
+    "notModelled" : [
+      "Which statuses, how many per hit and the chance are not given on the wiki; no valid status type exists for a random status, so the effect is info only.",
+      "The dice roll (1-30) only affects her abilities."
+    ],
+    "replaces" : [
+      "passive-koumei-passive-five-fates-random-statuses"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Koumei/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "After 6 kills (12 / 10 / 8 / 6 by rank) with weapons affected by Koumei's passive she gains a loaded die that always rolls 6; hold the ability to cast an empowered Kumihimo that consumes all dice. Caps at 5 dice.",
+        "key" : "kumihimo-loading",
+        "name" : "Kumihimo Loading",
+        "notModelled" : [
+          "Loaded die from kills; empowers Kumihimo only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Kumihimo_Loading"
+      }
+    ],
+    "changes" : [
+      "description updated to current page text"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Guides a Weaver Star that bounces for 10 / 15 / 20 / 25 x dice roll damage with random elemental status, weaving threads that deal the same damage (split Impact/Puncture/Slash) and apply one random elemental status on contact. Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields); it gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Koumei",
+    "helminth" : false,
+    "id" : "ability-koumei-kumihimo-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Kumihimo (receives universal buffs)",
+    "notModelled" : [
+      "No weapon effect.",
+      "Ability damage target of buffs; not a buff source.",
+      "Triple sixes: bounce damage ~2750 x dice roll split over all 10 elements and silver threads with all 10 statuses."
+    ],
+    "replaces" : [
+      "ability-koumei-kumihimo-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Kumihimo"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Killing an enemy with the weapon affected by Koumei's passive reduces Omikuji's cooldown by 4 s at max rank.",
+        "key" : "omikuji-s-fortune",
+        "name" : "Omikuji's Fortune",
+        "notModelled" : [
+          "Cooldown reduction only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Omikuji's_Fortune"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Opens a sacred envelope with a side-objective challenge; completing it earns a random Decree for the rest of the mission (5% / 8% / 11% / 15% chance of a rare one). Triple sixes grant one instantly; a low dice roll (12 or less) adds a random penalty. The Decree itself is modelled under the decree source.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Koumei",
+    "helminth" : false,
+    "id" : "ability-koumei-omikuji",
+    "maxStacks" : null,
+    "name" : "Omikuji",
+    "notModelled" : [
+      "No weapon effect.",
+      "Random Decree not modelled here."
+    ],
+    "replaces" : [
+      "ability-koumei-omikuji"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Omikuji"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Surrounds Koumei with charms equal to her dice roll. Each hit has a 50% chance to be negated; a negated hit consumes a charm and heals her for 0.5 / 0.65 / 0.8 / 1 x the hit's damage (3 s cooldown on the heal). Triple sixes make her invulnerable until the charms are used. Subsumed: 10 to 20 charms, no invulnerability.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Koumei",
+    "helminth" : false,
+    "id" : "ability-koumei-omamori",
+    "maxStacks" : null,
+    "name" : "Omamori",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-koumei-omamori"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Omamori"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Binds enemies in a 170 degree cone for 5 / 10 / 15 / 20 s, dealing 200 / 300 / 400 / 500 Puncture damage and applying randomized Physical and Elemental status stacks (1 to 30 total, set by the dice roll; triple sixes give 30). Status decay is paused for up to 30 s.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Koumei",
+    "helminth" : false,
+    "id" : "ability-koumei-bunraku",
+    "maxStacks" : null,
+    "name" : "Bunraku",
+    "notModelled" : [
+      "No weapon effect.",
+      "Random status types and stack counts; no fixed effect to model."
+    ],
+    "replaces" : [
+      "ability-koumei-bunraku"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Bunraku"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added windUpSpeed +1 (passive text: +100% Heavy Attack Wind Up Speed)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "All melee weapons equipped by Kullervo gain +75% Heavy Attack Efficiency and +100% Heavy Attack Wind Up Speed. His melee combo counter is also raised by Recompense dagger hits, Collective Curse spread hits and Storm of Ukko ticks.",
+    "effects" : [
+      {
+        "stat" : "heavyEfficiency",
+        "value" : 0.75
+      },
+      {
+        "stat" : "windUpSpeed",
+        "value" : 1
+      }
+    ],
+    "group" : "Kullervo",
+    "helminth" : false,
+    "id" : "passive-kullervo-passive-heavy-attack-efficiency",
+    "maxStacks" : null,
+    "name" : "Passive: Heavy Attack Efficiency",
+    "notModelled" : [
+      "Combo gain from his abilities is not modelled."
+    ],
+    "replaces" : [
+      "passive-kullervo-passive-heavy-attack-efficiency"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Kullervo/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      }
+    ],
+    "condition" : "After casting; 7 / 8 / 9 / 10 s (refreshed on recast)",
+    "conditional" : true,
+    "description" : "The teleport heavy attack and subsequent melee attacks gain +50% / 100% / 150% / 200% final critical chance for 7 / 8 / 9 / 10 s. 'A flat value applied after mods' (a melee weapon with 25% crit chance becomes 225% at rank 3). Helminth version: +25% / 50% / 75% / 100% and shorter targeting range; it also applies to Exalted Weapons.",
+    "effects" : [
+      {
+        "stat" : "ccAbs",
+        "value" : 2,
+        "when" : {
+          "version" : "Warframe"
+        }
+      },
+      {
+        "stat" : "ccAbs",
+        "value" : 1,
+        "when" : {
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Kullervo",
+    "helminth" : false,
+    "id" : "ability-kullervo-wrathful-advance",
+    "maxStacks" : null,
+    "name" : "Wrathful Advance",
+    "notModelled" : [
+      "Teleport range, invulnerability during wind up and refreshed maneuvers not modelled.",
+      "The wiki says the Helminth version also applies to Exalted Weapons (Landslide, Slash Dash, Shattered Lash, Whipclaw); appliesTo stays melee."
+    ],
+    "replaces" : [
+      "ability-kullervo-wrathful-advance",
+      "ability-kullervo-wrathful-advance-helminth"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Wrathful_Advance"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The daggers rotate around Kullervo for 10 / 15 / 20 / 25 s, slashing nearby foes for 1,000 Blast damage with guaranteed Blast status per hit, and are not consumed; each hit keeps generating Overguard and melee combo.",
+        "key" : "volatile-recompense",
+        "name" : "Volatile Recompense",
+        "notModelled" : [
+          "Blast damage from the daggers is ability damage; Overguard and combo gain not modelled."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Volatile_Recompense"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Unsheathes 10 daggers in a 5 / 6 / 7 / 8 m orbit for 5 s; each dagger hit (max 3 per enemy) deals 200 / 300 / 400 / 500 Slash with guaranteed Slash and Stagger, heals 250 / 275 / 300 / 325 HP or grants that much Overguard, and adds +1 melee combo. Unused daggers hurt him when they return.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Kullervo",
+    "helminth" : false,
+    "id" : "ability-kullervo-recompense",
+    "maxStacks" : null,
+    "name" : "Recompense",
+    "notModelled" : [
+      "No weapon effect.",
+      "+1 melee combo per dagger hit is a combo source, not modelled."
+    ],
+    "replaces" : [
+      "ability-kullervo-recompense"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Recompense"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Curses enemies in a 65 degree cone for 10 / 15 / 20 / 25 s. When a cursed enemy takes damage from Kullervo, every other cursed enemy takes 20% / 30% / 40% / 50% of it as True (or shield drain) damage (cap 100% at 200% strength); it ignores armor. Damage to Overguard and statuses are not spread.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Kullervo",
+    "helminth" : false,
+    "id" : "ability-kullervo-collective-curse",
+    "maxStacks" : null,
+    "name" : "Collective Curse",
+    "notModelled" : [
+      "No weapon effect.",
+      "Damage spread to other enemies (True damage) is not a per-hit damage change; not modelled.",
+      "+1 melee combo per spread hit not modelled."
+    ],
+    "replaces" : [
+      "ability-kullervo-collective-curse"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Collective_Curse"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Wrathful Advance moves an active Storm of Ukko to the teleport location and adds 3 / 4 / 5 / 6 s of duration (not above its starting value).",
+        "key" : "wrath-of-ukko",
+        "name" : "Wrath of Ukko",
+        "notModelled" : [
+          "Storm repositioning and duration refresh only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Wrath_of_Ukko"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons a Void storm of falling knives (radius 7 / 8 / 9 / 10 m, 10 / 12 / 13 / 15 s) dealing 1,000 / 1,500 / 2,000 / 2,500 Slash per second with guaranteed Slash status and a stagger chance. Each knife hit adds +1 melee combo. One storm at a time.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Kullervo",
+    "helminth" : false,
+    "id" : "ability-kullervo-storm-of-ukko",
+    "maxStacks" : null,
+    "name" : "Storm of Ukko",
+    "notModelled" : [
+      "No weapon effect.",
+      "Combo gain and status spread source not modelled."
+    ],
+    "replaces" : [
+      "ability-kullervo-storm-of-ukko"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Storm_of_Ukko"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Passive augment: casting an ability imbued with extra Elemental Damage applies that element as a 200% bonus to Lavos's weapons with guaranteed status for 20 s.",
+        "key" : "valence-formation",
+        "name" : "Valence Formation",
+        "notModelled" : [
+          "Heat, Electricity, Toxin and Gas: the bonus also adds +200% to the DoT damage of matching procs (additive to elemental bonuses, multiplicative to faction and status damage mods); not representable with statusDamage (additive).",
+          "Blast proc damage does not scale with elemental damage.",
+          "Not granted by Helminth abilities or by casts with no imbued element; only one element at a time."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Valence_Formation"
+      }
+    ],
+    "changes" : [
+      "merged augment-lavos-valence-formation into this entry as the Valence Formation augment toggle (it is a passive augment: Module_Mods_data IsAbilityAugment, no ability lists it)",
+      "imbued element choice now only shown while the augment is on",
+      "augment effects now have their own scaling none and condition (20 s after an imbued cast)"
+    ],
+    "choices" : [
+      {
+        "aug" : "valence-formation",
+        "default" : "Heat",
+        "key" : "element",
+        "label" : "Imbued element",
+        "options" : [
+          "Toxin",
+          "Cold",
+          "Electricity",
+          "Heat",
+          "Blast",
+          "Corrosive",
+          "Gas",
+          "Magnetic",
+          "Radiation",
+          "Viral"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Lavos' Ability Duration also acts as his Status Duration (Universal Weapon Bonuses: Lavos passive 100%), lengthening all status effects from his weapons and abilities. Energy and Universal Orbs give him status immunity for 10 s; holding any ability key imbues the next cast with an extra element (and its status). Imbued elements: Toxin (ability 1), Cold (2), Electricity (3), Heat (4), and secondaries from two held keys: Blast (2+4), Corrosive (1+3), Gas (1+4), Magnetic (2+3), Radiation (3+4), Viral (1+2).",
+    "effects" : [
+      {
+        "stat" : "statusDuration",
+        "value" : 1
+      },
+      {
+        "aug" : "valence-formation",
+        "condition" : "After casting an ability imbued with an element; 20 s",
+        "scaling" : "none",
+        "stat" : "elementAdd:{element}",
+        "value" : 2
+      },
+      {
+        "aug" : "valence-formation",
+        "condition" : "After casting an ability imbued with an element; 20 s",
+        "scaling" : "none",
+        "stat" : "forcedProc:{element}",
+        "value" : 1
+      }
+    ],
+    "group" : "Lavos",
+    "helminth" : false,
+    "id" : "passive-lavos-passive-valence-block-status-duration",
+    "maxStacks" : null,
+    "name" : "Passive: Valence Block (Status Duration)",
+    "notModelled" : [
+      "Status immunity from orbs and the ability imbue itself (ability damage) are not weapon effects.",
+      "Value for statusDuration is the passive 100% from Universal Weapon Bonuses."
+    ],
+    "replaces" : [
+      "passive-lavos-passive-valence-block-status-duration",
+      "augment-lavos-valence-formation"
+    ],
+    "scaling" : "duration",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lavos/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Ophidian Bite gains +30% ability range, and hitting at least 4 enemies reduces all of Lavos' ability cooldowns by 4 s at max rank.",
+        "key" : "swift-bite",
+        "name" : "Swift Bite",
+        "notModelled" : [
+          "Range and cooldown reduction only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Swift_Bite"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Serpents lash a 100 degree, 10 m cone for 500 / 650 / 800 / 1,000 Toxin plus the same amount of imbued elemental damage with guaranteed status, healing Lavos for 7.5% / 10% / 12% / 15% of damage dealt and opening enemies to melee finishers. 8 s cooldown. Hold the key to imbue Toxin into the next cast.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Lavos",
+    "helminth" : false,
+    "id" : "ability-lavos-ophidian-bite",
+    "maxStacks" : null,
+    "name" : "Ophidian Bite",
+    "notModelled" : [
+      "No weapon effect.",
+      "The 'melee Finisher vulnerability 100%' only opens enemies to finisher prompts; it is not a damage multiplier."
+    ],
+    "replaces" : [
+      "ability-lavos-ophidian-bite"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Ophidian_Bite"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Lavos slides forward up to 30 m throwing 14 / 17 / 20 / 24 vials that leave Cold residue pools (4 / 6 / 7 / 8 s) dealing 100 / 150 / 200 / 250 Cold plus the same imbued element per second with status (3 Cold stacks per proc), then ends in an icy explosion. 5 s cooldown. Subsumed: 0 energy cost and no hold-to-imbue.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Lavos",
+    "helminth" : false,
+    "id" : "ability-lavos-vial-rush",
+    "maxStacks" : null,
+    "name" : "Vial Rush",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-lavos-vial-rush"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Vial_Rush"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The probe returns to the cast position after max range and stays for 6 / 9 / 12 / 15 s (recall by recasting); the lingering probe reduces cooldowns every time it deals damage.",
+        "key" : "lingering-transmutation",
+        "name" : "Lingering Transmutation",
+        "notModelled" : [
+          "Probe duration and cooldown reduction only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Lingering_Transmutation"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Launches a probe (3 s, 3 / 4 / 5 / 6 m field) dealing 100 / 150 / 200 / 250 Electricity plus the same imbued element per second with status; each enemy shocked removes 1.5 s from Lavos' other ability cooldowns. Transmutes pickups into Universal Orbs (25 health and energy) and Universal Ammo. 10 s cooldown after it expires.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Lavos",
+    "helminth" : false,
+    "id" : "ability-lavos-transmutation-probe",
+    "maxStacks" : null,
+    "name" : "Transmutation Probe",
+    "notModelled" : [
+      "No weapon effect.",
+      "Universal Orbs and Universal Ammo are pickups, not a weapon stat."
+    ],
+    "replaces" : [
+      "ability-lavos-transmutation-probe"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Transmutation_Probe"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Releases 9 Catalyst Probes (15 / 18 / 20 / 25 m) coating enemies in gel for 1,000 / 1,500 / 1,750 / 2,000 Heat plus the same imbued element with guaranteed status; damage doubles for each unique elemental status already on the enemy. 30 s cooldown.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Lavos",
+    "helminth" : false,
+    "id" : "ability-lavos-catalyze",
+    "maxStacks" : null,
+    "name" : "Catalyze",
+    "notModelled" : [
+      "No weapon effect.",
+      "The x2 per unique status applies to Catalyze damage only."
+    ],
+    "replaces" : [
+      "ability-lavos-catalyze"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Catalyze"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: passive was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dodge to enter and exit the Rift. Entering leaves a small Rift portal lasting 5 s. Energy slowly recharges in the Rift, and each enemy killed there gives 10 Energy.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Limbo",
+    "helminth" : false,
+    "id" : "passive-limbo-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Rift Plane",
+    "notModelled" : [
+      "No weapon effect.",
+      "Weapon attacks only work when attacker and target share a plane; not a stat.",
+      "The old passive bonus (+50% holster and reload speed in the Rift) is not in the current passive text."
+    ],
+    "replaces" : [
+      "passive-limbo-passive"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Limbo/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies banished to the Rift recover 10% / 15% / 20% / 25% of their maximum health every second (scales with Ability Strength).",
+        "key" : "rift-haven",
+        "name" : "Rift Haven",
+        "notModelled" : [
+          "Ally healing only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Rift_Haven"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Casts a wave (20 / 25 / 30 / 35 m) that knocks down enemies and deals 150 / 200 / 225 / 250 Impact damage while sending enemies or allies into or out of the Rift for 10 / 15 / 20 / 25 s. Hold to remove all targets from the Rift at no cost. Subsumed keeps the hold-cast.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Limbo",
+    "helminth" : false,
+    "id" : "ability-limbo-banish",
+    "maxStacks" : null,
+    "name" : "Banish",
+    "notModelled" : [
+      "No weapon effect.",
+      "Rift Plane rules for weapons are not a stat."
+    ],
+    "replaces" : [
+      "ability-limbo-banish"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Banish"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Freezes all enemies in the Rift for 8 / 10 / 12 / 15 s and suspends enemy projectiles (up to 300; exceeding the limit ends it early).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Limbo",
+    "helminth" : false,
+    "id" : "ability-limbo-stasis",
+    "maxStacks" : null,
+    "name" : "Stasis",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-limbo-stasis"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Stasis"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "While in the Rift Plane, Limbo deals +15% / 20% / 25% / 30% extra damage for each enemy affected by Rift Surge (also counts enemies in the material plane; squad Limbos stack). 'The damage buff is additive to mods like Serration and Hornet Strike.' Bonus x (1 + Ability Strength) x enemies.",
+        "key" : "rift-torrent",
+        "name" : "Rift Torrent",
+        "notModelled" : [
+          "Value is per affected enemy with no hard cap on the wiki; the user types the enemy count (perUnit stack).",
+          "Several Limbos in a squad share and stack each other's bonus; not modelled.",
+          "Applies twice to some effects (Glaive explosions with Exodia Contagion, Breach Surge sparks); not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Rift_Torrent"
+      }
+    ],
+    "changes" : [
+      "merged augment-limbo-rift-surge-rift-torrent into this entry as the Rift Torrent augment toggle",
+      "augment effect: scaling strength (page: bonus x (1 + Ability Strength)) with a per-enemy stack input (perUnit), replacing scaling stacks + alsoScalesWith"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Applies Rift Surge to all Rift-bound enemies within 10 / 15 / 20 / 25 m for 10 / 15 / 20 / 25 s. Surged enemies that leave the Rift radially banish others (3 / 4 / 4 / 5 m, 6 / 10 / 14 / 18 s); killing one in the Rift transfers the status to a nearby enemy in the material plane.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "rift-torrent",
+        "condition" : "While Limbo is in the Rift Plane",
+        "perUnit" : "enemies affected by Rift Surge",
+        "scaling" : "strength",
+        "stat" : "base",
+        "value" : 0.3
+      }
+    ],
+    "group" : "Limbo",
+    "helminth" : false,
+    "id" : "ability-limbo-rift-surge",
+    "maxStacks" : null,
+    "name" : "Rift Surge",
+    "notModelled" : [
+      "No weapon effect.",
+      "Banish and transfer mechanics are not a stat."
+    ],
+    "replaces" : [
+      "ability-limbo-rift-surge",
+      "augment-limbo-rift-surge-rift-torrent"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rift_Surge"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each enemy killed inside Cataclysm restores 0.25 / 0.5 / 0.7 / 1 s of its duration (not above its maximum).",
+        "key" : "cataclysmic-continuum",
+        "name" : "Cataclysmic Continuum",
+        "notModelled" : [
+          "Duration refresh only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Cataclysmic_Continuum"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Tears open a sphere of Rift (radius 10 / 12 / 14 / 16 m shrinking to 2 / 3 / 4 / 5 m over 15 / 20 / 25 / 30 s) that pulls enemies into the Rift. Formation and collapse each deal 200 / 300 / 400 / 500 Blast and stagger; collapse adds bonus damage from the enemies' average health and shields.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Limbo",
+    "helminth" : false,
+    "id" : "ability-limbo-cataclysm",
+    "maxStacks" : null,
+    "name" : "Cataclysm",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-limbo-cataclysm"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Cataclysm"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: passive was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Able to hang from walls 10x longer than normal.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Loki",
+    "helminth" : false,
+    "id" : "passive-loki-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Wall Hang",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "passive-loki-passive"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Loki/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Decoy can be cast on an enemy: it turns hostile to everything, former allies attack it, and damage it takes is reflected and increased by 200% / 250% / 300% / 350% (scales with strength) with 5 random status effects.",
+        "key" : "damage-decoy",
+        "name" : "Damage Decoy",
+        "notModelled" : [
+          "Reflected damage is enemy-versus-enemy damage. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Damage_Decoy"
+      },
+      {
+        "description" : "20% / 30% / 45% / 50% of damage Loki takes is transferred to Decoy and vice versa (all of it at 200% strength).",
+        "key" : "deceptive-bond",
+        "name" : "Deceptive Bond",
+        "notModelled" : [
+          "Damage sharing. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Deceptive_Bond"
+      },
+      {
+        "description" : "If Loki takes fatal damage, Decoy absorbs it and swaps places with him (3 s invulnerability, 60 s cooldown); also +20% / 25% / 35% / 50% Decoy casting speed.",
+        "key" : "savior-decoy",
+        "name" : "Savior Decoy",
+        "notModelled" : [
+          "Survival and casting speed. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Savior_Decoy"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Deploys a hologram (200 health, 400 shields, 7 / 15 / 20 / 25 s) that draws enemy fire and absorbs 15% of nearby enemies' health and shields (scales with strength, 15 m). One decoy at a time. Subsumed keeps its stats.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Loki",
+    "helminth" : false,
+    "id" : "ability-loki-decoy",
+    "maxStacks" : null,
+    "name" : "Decoy",
+    "notModelled" : [
+      "No weapon effect.",
+      "The wiki duration line reads '7 / 15 / 20 / 25 s' (rank 0 looks like a typo); rank 3 is 25 s in both page and game data."
+    ],
+    "replaces" : [
+      "ability-loki-decoy"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Decoy"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "While invisible, the noise level of Loki's weapons is reduced by 50% / 65% / 80% / 100%.",
+        "key" : "hushed-invisibility",
+        "name" : "Hushed Invisibility",
+        "notModelled" : [
+          "Weapon noise only. No damage effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Hushed_Invisibility"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Loki and his companion turn invisible to enemies for 5 / 7 / 9 / 12 s.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Loki",
+    "helminth" : false,
+    "id" : "ability-loki-invisibility",
+    "maxStacks" : null,
+    "name" : "Invisibility",
+    "notModelled" : [
+      "No weapon effect.",
+      "Stealth multipliers are not a stat here."
+    ],
+    "replaces" : [
+      "ability-loki-invisibility"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Invisibility"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Switching with an enemy gives Loki 1.5 / 2 / 2.5 / 3 s invulnerability; switching with an ally gives the ally 3 / 4 / 5 / 6 s invulnerability; both also cleanse negative statuses.",
+        "key" : "safeguard-switch",
+        "name" : "Safeguard Switch",
+        "notModelled" : [
+          "Invulnerability and status cleanse. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Safeguard_Switch"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Swaps places with a target (ally or enemy, 25 / 40 / 60 / 75 m) and gains a 30% / 35% / 40% / 50% movement speed bonus for 3.5 / 4 / 4.5 / 5 s. A swapped enemy is confused and taunts its former allies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Loki",
+    "helminth" : false,
+    "id" : "ability-loki-switch-teleport",
+    "maxStacks" : null,
+    "name" : "Switch Teleport",
+    "notModelled" : [
+      "No weapon effect.",
+      "Movement speed bonus is not a weapon stat."
+    ],
+    "replaces" : [
+      "ability-loki-switch-teleport",
+      "augment-loki-safeguard-switch"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Switch_Teleport"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies hit also receive the Confusion status for 4 / 5 / 7 / 9 s and attack each other (not Overguard).",
+        "key" : "irradiating-disarm",
+        "name" : "Irradiating Disarm",
+        "notModelled" : [
+          "The in-game mod text says 'Radiation Status'; the wiki page says Confusion, not Radiation procs. No weapon effect either way."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Irradiating_Disarm"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Releases a pulse (10 / 13 / 17 / 20 m) that stuns and permanently disarms enemies, forcing them into melee; Infested, some robotics and bosses take 200 / 200 / 350 / 500 Impact damage. Does not affect Overguard.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Loki",
+    "helminth" : false,
+    "id" : "ability-loki-radial-disarm",
+    "maxStacks" : null,
+    "name" : "Radial Disarm",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-loki-radial-disarm"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Radial_Disarm"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: passive was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Nearby items gravitate towards Mag for easy collection.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mag",
+    "helminth" : false,
+    "id" : "passive-mag-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Magnetic Pull",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "passive-mag-passive"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mag/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Pull also attracts pickups toward Mag (40% / 60% / 80% / 100% chance per rank; range scales with Ability Range).",
+        "key" : "greedy-pull",
+        "name" : "Greedy Pull",
+        "notModelled" : [
+          "Pickup attraction only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Greedy_Pull"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Creates a magnetic vortex that pulls and ragdolls enemies in a 90 degree cone (15 / 20 / 22 / 25 m) and within 6 m, dealing 100 / 125 / 150 / 300 Magnetic damage. Also pulls Polarize Shards. Subsumed range is 7.5 / 10 / 11 / 12.5 m.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mag",
+    "helminth" : false,
+    "id" : "ability-mag-pull",
+    "maxStacks" : null,
+    "name" : "Pull",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-mag-pull"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Pull"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Recast on a Magnetize bubble to detonate it for free; enemies hit have a 12.5% / 25% / 37.5% / 50% chance (scales with strength) to be disarmed, and Magnetize gets +20% / 25% / 35% / 45% range.",
+        "key" : "magnetized-discharge",
+        "name" : "Magnetized Discharge",
+        "notModelled" : [
+          "Detonation, disarm chance and range only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Magnetized_Discharge"
+      }
+    ],
+    "changes" : [
+      "v3: Magnetized Discharge listed as an augment (no weapon effect)"
+    ],
+    "condition" : "Main target of a tap-cast Magnetize only; 10-15 s",
+    "conditional" : true,
+    "description" : "Tap-cast Magnetize anchors the target, which takes 1.25x / 1.5x / 1.75x / 2x damage (value 1.0 = +100% at rank 3, strength line). Only the main target is affected. Applies to shields and Overguard since update 37. Multiplicative with other vulnerabilities (not in the additive list). The field also pulls enemies in and redirects projectiles; hold-cast Magnetize absorbs enemy fire and releases it as a Blast cone.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 1
+      }
+    ],
+    "group" : "Mag",
+    "helminth" : false,
+    "id" : "debuff-mag-magnetize",
+    "maxStacks" : null,
+    "name" : "Magnetize",
+    "notModelled" : [
+      "The wiki does not say how a x2 multiplier scales with strength; modelled as +100% x strength.",
+      "Hold-cast (protective) form has no weapon effect.",
+      "Field damage, explosion and projectile redirection are ability damage."
+    ],
+    "replaces" : [
+      "debuff-mag-magnetize"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Magnetize"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemy weapons are jammed and robotic enemies disabled for 2 / 2.5 / 3 / 4 s when hit by Polarize (scales with Ability Duration).",
+        "key" : "counter-pulse",
+        "name" : "Counter Pulse",
+        "notModelled" : [
+          "Weapon jam and robotic disable on enemies. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Counter_Pulse"
+      }
+    ],
+    "changes" : [
+      "v3: Counter Pulse listed as an augment (no weapon effect)"
+    ],
+    "condition" : "Only once the enemy's shields are fully drained; permanent",
+    "conditional" : true,
+    "description" : "The pulse permanently drains up to 250 / 300 / 350 / 400 armor points (strength line) and deals True damage equal to the amount removed. Shields must be completely drained by an earlier cast before armor is drained. Drained enemies burst for Magnetic damage and drop Polarize Shards.",
+    "effects" : [
+      {
+        "stat" : "armorStripFlat",
+        "value" : 400
+      }
+    ],
+    "group" : "Mag",
+    "helminth" : false,
+    "id" : "debuff-mag-polarize",
+    "maxStacks" : null,
+    "name" : "Polarize",
+    "notModelled" : [
+      "Shield drain and shield restore for allies.",
+      "Shard damage counts as weapon damage but is ability damage here."
+    ],
+    "replaces" : [
+      "debuff-mag-polarize"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Polarize"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Crush gains +50% casting speed, and survivors permanently lose 30% / 45% / 60% / 75% of their max armor (scales with strength) and cannot move for 4 / 5 / 6 / 7 s.",
+        "key" : "fracturing-crush",
+        "name" : "Fracturing Crush",
+        "notModelled" : [
+          "Root and casting speed are not weapon effects."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Fracturing_Crush"
+      }
+    ],
+    "changes" : [
+      "v3 fixup: augment(s) Fracturing Crush moved in from `debuff-mag-crush` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Crushes enemies within 18 m for 800 / 1,000 / 1,250 / 1,500 Magnetic damage (the same extra on a Magnetized target), restoring 10 / 15 / 20 / 25 shields per hit. Its armor strip comes from the Fracturing Crush augment (see debuff-mag-crush).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "fracturing-crush",
+        "cap" : 1,
+        "scaling" : "strength",
+        "stat" : "armorStrip",
+        "value" : 0.75
+      }
+    ],
+    "group" : "Mag",
+    "helminth" : false,
+    "id" : "ability-mag-crush",
+    "maxStacks" : null,
+    "name" : "Crush",
+    "notModelled" : [
+      "No weapon effect.",
+      "Root and +50% casting speed are not weapon effects."
+    ],
+    "replaces" : [
+      "ability-mag-crush",
+      "augment-mag-fracturing-crush"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Crush"
+  },
+  {
+    "appliesTo" : [
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Dual-wielded sidearms",
+    "conditional" : true,
+    "description" : "+15% fire rate with dual wielded sidearms.",
+    "effects" : [
+      {
+        "stat" : "fr",
+        "value" : 0.15
+      }
+    ],
+    "group" : "Mesa",
+    "helminth" : false,
+    "id" : "passive-mesa-passive-sidearm-proficiency-fire-rate",
+    "maxStacks" : null,
+    "name" : "Passive: Sidearm Proficiency (Fire Rate)",
+    "notModelled" : [],
+    "replaces" : [
+      "passive-mesa-passive-sidearm-proficiency-fire-rate"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mesa/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "One-handed sidearms",
+    "conditional" : true,
+    "description" : "+25% reload speed for one handed sidearms. Also +50 bonus health when no melee weapon is equipped.",
+    "effects" : [
+      {
+        "stat" : "reload",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Mesa",
+    "helminth" : false,
+    "id" : "passive-mesa-passive-sidearm-proficiency-reload",
+    "maxStacks" : null,
+    "name" : "Passive: Sidearm Proficiency (Reload)",
+    "notModelled" : [
+      "+50 health when no melee weapon is equipped."
+    ],
+    "replaces" : [
+      "passive-mesa-passive-sidearm-proficiency-reload"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mesa/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The shot gains a +20% / 30% / 40% / 50% final critical chance bonus based on the amount charged (scales with strength). Applied after mods like Arcane Avenger; applies to all projectiles fired and to melee (with some exceptions such as Exodia Contagion and Tenet Exec waves).",
+        "key" : "ballistic-bullseye",
+        "name" : "Ballistic Bullseye",
+        "notModelled" : [
+          "Value is at full charge; the bonus scales with the charge stored.",
+          "Exact duration of the bonus is not stated."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Ballistic_Bullseye"
+      }
+    ],
+    "changes" : [
+      "merged augment-mesa-ballistic-bullseye into this entry as the Ballistic Bullseye augment toggle (aug effect, own condition, scaling strength)",
+      "v3 fixup: augment effect ccAbs (ballistic-bullseye) follows the Amount slider (variable: true)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Stores 40% / 50% / 60% / 70% of the damage of Mesa's primary and secondary shots (max 20 / 50 / 90 / 140 per instance, 2,000 / 3,000 / 4,000 / 5,000 stored). The stored damage is added to ONE projectile of the next shot with the weapon's own damage composition. It is not affected by base damage mods; modded elements multiply it as if it were base damage; faction mods, crit, headshots and status factor it in. Does not affect melee.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "ballistic-bullseye",
+        "condition" : "Shots fired after Ballistic Battery is released; bonus depends on the amount charged",
+        "scaling" : "strength",
+        "stat" : "ccAbs",
+        "value" : 0.5,
+        "variable" : true
+      }
+    ],
+    "group" : "Mesa",
+    "helminth" : false,
+    "id" : "ability-mesa-ballistic-battery",
+    "maxStacks" : null,
+    "name" : "Ballistic Battery",
+    "notModelled" : [
+      "Needs a flat damage stat added after base mods and before elements/crit/faction, and a stored-damage input; not available in the stat list."
+    ],
+    "replaces" : [
+      "ability-mesa-ballistic-battery",
+      "augment-mesa-ballistic-bullseye"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Ballistic_Battery"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "After 6 kill assists by a player with Shooting Gallery, Mesa's next shot blinds enemies within 12 m for 6 s.",
+        "key" : "muzzle-flash",
+        "name" : "Muzzle Flash",
+        "notModelled" : [
+          "Blind burst only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Muzzle_Flash"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "10% / 15% / 20% / 25% weapon damage for 15-30 s (strength line). Stacks additively with other damage mods (Serration etc.) and affects both melee and ranged weapons. Squad: one instance stays on Mesa, another rotates between allies. Operator Amps are not affected; Peacemaker's Regulators are. Subsumed (Helminth) values: the wiki lists no different value.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Mesa",
+    "helminth" : false,
+    "id" : "ability-mesa-shooting-gallery",
+    "maxStacks" : null,
+    "name" : "Shooting Gallery",
+    "notModelled" : [
+      "Weapon jam / stun on enemies.",
+      "Helminth: the wiki lists no reduced value, same value used."
+    ],
+    "replaces" : [
+      "ability-mesa-shooting-gallery"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shooting_Gallery"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Reflected bullets have a chance to stagger enemies; the base 50% chance increases with Ability Strength.",
+        "key" : "staggering-shield",
+        "name" : "Staggering Shield",
+        "notModelled" : [
+          "Stagger chance on reflected bullets. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Staggering_Shield"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Envelops Mesa in a barrier for 10 / 15 / 20 / 25 s (5 / 7 / 9 / 11 m) that reduces incoming bullet damage by 50% / 60% / 70% / 80% (cap 95%) and reflects it back at enemies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mesa",
+    "helminth" : false,
+    "id" : "ability-mesa-shatter-shield",
+    "maxStacks" : null,
+    "name" : "Shatter Shield",
+    "notModelled" : [
+      "No weapon effect.",
+      "Reflected damage is enemy bullets, not Mesa weapon damage."
+    ],
+    "replaces" : [
+      "ability-mesa-shatter-shield"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shatter_Shield"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Mesa can move at 50% speed and dodge while using Peacemaker.",
+        "key" : "mesa-s-waltz",
+        "name" : "Mesa's Waltz",
+        "notModelled" : [
+          "Movement during Peacemaker only. No weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Mesa's_Waltz"
+      }
+    ],
+    "changes" : [
+      "new entry: ability was missing in v2"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Mesa draws her Regulator pistols and auto-targets enemies in a focus ring (50 m) with 50 base damage that ramps up to +150% at rank 3 (+100% / 115% / 133% / 150% base damage bonus). Regulators are affected by Shooting Gallery and can carry Ballistic Battery damage. Drains 15 energy per second.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Mesa",
+    "helminth" : false,
+    "id" : "ability-mesa-peacemaker",
+    "maxStacks" : null,
+    "name" : "Peacemaker",
+    "notModelled" : [
+      "No weapon effect.",
+      "Regulator damage is ability damage; her own weapons are unavailable while it is active."
+    ],
+    "replaces" : [
+      "ability-mesa-peacemaker"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Peacemaker"
+  }
+]

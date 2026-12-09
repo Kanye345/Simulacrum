@@ -1,0 +1,808 @@
+/* The shell, the target rail and the four views. */
+
+@layer views {
+  /* ---- Shell ------------------------------------------------------------- */
+
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rail-w);
+    min-height: calc(100vh - var(--appbar-h));
+  }
+
+  .view {
+    display: grid;
+    align-content: start;
+    gap: var(--space-7);
+    overflow: clip;
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+
+  /* ---- Target rail: the enemy, and what the build does to it ------------- */
+
+  .target {
+    z-index: var(--z-rail);
+    border-inline-start: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--bg-raised) 0, var(--bg-surface) var(--scene-h), var(--bg-base) var(--scene-fade));
+  }
+
+  .target__body {
+    position: sticky;
+    top: var(--appbar-h);
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-5) var(--space-7);
+  }
+
+  .target__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-3);
+  }
+
+  .target__name {
+    font: var(--weight-strong) var(--text-heading) / 1.1 var(--font-display);
+    letter-spacing: var(--track-title);
+    text-transform: uppercase;
+  }
+
+  .target__sub {
+    grid-column: 2 / -1;
+    color: var(--text-muted);
+  }
+
+  .target__vitals {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .target__pools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .target__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  /* The one number the page is for. */
+  .kill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 var(--space-4);
+    padding-block: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kill__value {
+    color: var(--accent-bright);
+    font: var(--weight-strong) var(--text-hero) / 0.95 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-shadow: var(--glow-text);
+  }
+
+  .kill__unit {
+    margin-inline-start: var(--space-2);
+    color: var(--accent);
+    font-size: var(--text-title);
+  }
+
+  .kill__name {
+    grid-row: 2;
+    color: var(--text-muted);
+  }
+
+  .kill__shots {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    display: grid;
+    justify-items: end;
+    color: var(--text-muted);
+  }
+
+  .kill__count {
+    color: var(--text);
+    font: var(--weight-strong) var(--text-title) / 1.1 var(--font-display);
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .target__section {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  /* Critical tiers as the numbers that fly off the enemy. */
+  .hits {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .hits__head {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    text-align: end;
+  }
+
+  .hits__chance {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hits__damage {
+    font: var(--weight-strong) var(--text-heading) / 1.2 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    text-shadow: var(--glow-text);
+  }
+
+  .types {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .types__share {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .types__amount {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* ---- Weapon ------------------------------------------------------------ */
+
+  .weapon {
+    display: grid;
+    grid-template-columns: minmax(var(--loadout-min), 1fr) var(--rig-w);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .loadout {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .loadout__group {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .stats {
+    display: grid;
+    margin: 0;
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat__name {
+    color: var(--text-muted);
+  }
+
+  .stat__base {
+    margin: 0;
+    color: var(--text-dim);
+    font: var(--weight-regular) var(--text-label) var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat__now {
+    min-width: 6ch;
+    margin: 0;
+    color: var(--text-muted);
+    font: var(--weight-strong) var(--text-number) / 1.2 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .stat[data-trend="better"] .stat__now {
+    color: var(--success-text);
+  }
+
+  .stat[data-trend="worse"] .stat__now {
+    color: var(--danger-text);
+  }
+
+  .marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .rig {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .rig__grid {
+    display: grid;
+    grid-template-columns: repeat(4, var(--mod-col));
+  }
+
+  .inspector {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .inspector__name {
+    font: var(--weight-strong) var(--text-heading) var(--font-display);
+    letter-spacing: var(--track-title);
+    text-transform: uppercase;
+  }
+
+  .inspector__text {
+    grid-column: 1 / -1;
+  }
+
+  .collection {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: var(--search-w) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .toolbar__wide {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar__end {
+    grid-column: 3;
+  }
+
+  .collection__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--mod-col));
+    justify-content: space-between;
+  }
+}
+
+@layer views {
+  .section {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* ---- Buffs ------------------------------------------------------------- */
+
+  .strength {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .strength__end {
+    width: var(--search-w);
+    margin-inline-start: auto;
+  }
+
+  .strength__value {
+    display: flex;
+    align-items: center;
+    height: var(--control-h);
+    color: var(--accent-bright);
+    font: var(--weight-strong) var(--text-heading) var(--font-display);
+  }
+
+  .browser {
+    display: grid;
+    grid-template-columns: var(--col-source) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  /* The Warframes as a grid of their pictures; --cols comes from the markup. */
+  .tiles {
+    --gap: var(--space-2);
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  /* Mods stand in the grid as the game's cards, which bring their own margins. */
+  .tiles--cards {
+    --gap: 0px;
+    grid-template-columns: repeat(var(--cols), var(--mod-col));
+  }
+
+  /*
+    The abilities of the chosen Warframe slide in under its row, as a band
+    between two lines. --at is the column of the chosen tile: the notch on the
+    upper line points at it.
+  */
+  .drawer {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--notch) var(--space-3);
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    border-block: 1px solid var(--accent-dim);
+    background: linear-gradient(180deg, var(--accent-wash), transparent);
+  }
+
+  .drawer::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--notch) * -1) auto auto calc((100% + var(--gap)) * (var(--at) - 0.5) / var(--cols) - var(--gap) / 2 - var(--notch));
+    border: var(--notch) solid transparent;
+    border-top-width: 0;
+    border-bottom-color: var(--accent);
+  }
+
+  .drawer__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .drawer__title {
+    flex: 1;
+  }
+
+  /* The boxes of the abilities stand side by side. */
+  .abilities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--ability-min), 1fr));
+    gap: var(--space-4);
+  }
+
+  /* ---- Incarnon: the evolutions as a line of nodes ---------------------- */
+
+  /*
+    The evolutions hang on one rail. Every tier draws its own two pieces of it:
+    from half the gap above down to its node, and from its node down to half
+    the gap below. So the pieces meet between the tiers whatever their height,
+    stop short of each node, and never run through one.
+  */
+  .evo {
+    --tier-gap: var(--space-4);
+    display: grid;
+    gap: var(--tier-gap);
+  }
+
+  .evo__tier {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--node) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .evo__tier::before,
+  .evo__tier::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--node) / 2 - var(--rim) / 2);
+    width: var(--rim);
+    background: var(--accent-dim);
+  }
+
+  .evo__tier::before {
+    inset-block: calc(var(--tier-gap) / -2) calc(50% + var(--node) / 2 + var(--space-1));
+  }
+
+  .evo__tier::after {
+    inset-block: calc(50% + var(--node) / 2 + var(--space-1)) calc(var(--tier-gap) / -2);
+  }
+
+  .evo__tier:first-child::before,
+  .evo__tier:last-child::after {
+    content: none;
+  }
+
+  .evo__node {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: var(--node);
+    aspect-ratio: 1;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    color: var(--accent-bright);
+    font: var(--weight-strong) var(--text-body) var(--font-display);
+  }
+
+  .evo__node::before {
+    content: "";
+    position: absolute;
+    inset: var(--rim);
+    z-index: -1;
+    background: var(--bg-surface);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .evo__node[data-lit="true"] {
+    color: var(--text-on-accent);
+  }
+
+  .evo__node[data-lit="true"]::before {
+    background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+  }
+
+  .evo__perks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--perk-min), 1fr));
+    gap: var(--space-3);
+  }
+
+  .evo__form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  /* ---- Enemy ------------------------------------------------------------- */
+
+  .enemy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .form__group {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .form__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .form__grow {
+    flex: 1;
+  }
+
+  .field--level {
+    width: var(--field-level-w);
+    height: var(--control-h-lg);
+    font: var(--weight-strong) var(--text-title) var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .stacks {
+    display: grid;
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  /* A status that changes nothing in the damage stands back. */
+  .stacks__quiet {
+    color: var(--text-dim);
+  }
+
+  .scaled {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .scaled__head {
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    text-align: end;
+  }
+
+  .scaled__base {
+    color: var(--text-dim);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .scaled__now {
+    font: var(--weight-strong) var(--text-heading) var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .gauge {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .gauge__value {
+    color: var(--pool-armored);
+    font: var(--weight-strong) var(--text-title) / 1 var(--font-display);
+    text-shadow: var(--glow-text);
+  }
+
+  .gauge__text {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+  }
+
+  .weak {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .weak__value {
+    color: var(--success-text);
+    font: var(--weight-strong) var(--text-number) var(--font-display);
+  }
+
+  /* ---- Breakdown --------------------------------------------------------- */
+
+  /*
+    The calculation as a ledger, read from top to bottom: what happens (the
+    name is the largest thing in the row), what is in it, how much it
+    multiplies, and what the damage is after it. The last row is the result.
+  */
+  .ledger {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  /* Both ledgers share these columns, so names, multipliers and results stand under each other. */
+  .ledger__col--name {
+    width: var(--col-source);
+  }
+
+  .ledger__col--factor {
+    width: var(--col-factor);
+  }
+
+  .ledger__col--after {
+    width: var(--col-result);
+  }
+
+  .ledger__col--aside {
+    width: var(--control-h-lg);
+  }
+
+  .ledger__title {
+    padding-bottom: var(--space-3);
+    text-align: start;
+  }
+
+  .ledger__label {
+    padding: 0 0 var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-label);
+    font-weight: var(--weight-regular);
+    text-align: start;
+  }
+
+  .ledger__label--num {
+    padding-inline-start: var(--space-5);
+    text-align: end;
+  }
+
+  .ledger__cell {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+    vertical-align: baseline;
+  }
+
+  .ledger__name {
+    padding-inline-end: var(--space-5);
+    color: var(--text);
+    font: var(--weight-strong) var(--text-number) var(--font-display);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .ledger__parts {
+    color: var(--text-muted);
+  }
+
+  .ledger__detail {
+    display: grid;
+    gap: var(--space-1);
+    max-width: var(--measure);
+    padding-top: var(--space-2);
+    color: var(--text);
+    font-size: var(--text-label);
+  }
+
+  .ledger__num {
+    padding-inline-start: var(--space-5);
+    font: var(--weight-strong) var(--text-number) var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .ledger__num--factor {
+    color: var(--accent);
+  }
+
+  /* A reduction (the enemy's armor) is the one multiplier that works against you. */
+  .ledger__num--loss {
+    color: var(--danger-text);
+  }
+
+  .ledger__unit {
+    margin-inline-end: var(--space-3);
+    color: var(--text-muted);
+    font: var(--weight-regular) var(--text-label) var(--font-sans);
+  }
+
+  .ledger__aside {
+    padding-inline-start: var(--space-3);
+  }
+
+  .ledger__cell--result {
+    padding-block: var(--space-4);
+    border-top: var(--rim) solid var(--accent-dim);
+  }
+
+  .ledger__name--result {
+    color: var(--accent-bright);
+    font-size: var(--text-heading);
+  }
+
+  .ledger__num--result {
+    color: var(--accent-bright);
+    font-size: var(--text-title);
+    text-shadow: var(--glow-text);
+  }
+
+  .subhead {
+    color: var(--text);
+    font: var(--weight-strong) var(--text-body) var(--font-display);
+    letter-spacing: var(--track-title);
+    text-transform: uppercase;
+  }
+
+  /* The button for the app's full text, and the text under it when it is open. */
+  .detail {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--mod-col) * 2), 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .sheet__cell {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+}
+
+@layer views {
+  /* ---- Third draft: the game's pictures in the layout -------------------- */
+
+  .loadout__picture {
+    width: var(--picture);
+    max-width: 100%;
+    height: auto;
+    justify-self: center;
+  }
+
+  .stats__group {
+    padding-top: var(--space-3);
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
+  }
+
+  .rig__arcane {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-inline: var(--space-3);
+  }
+
+  .target__picture {
+    width: var(--picture-sm);
+    height: var(--picture-sm);
+    object-fit: contain;
+  }
+
+  .enemy__picture {
+    width: var(--picture);
+    height: var(--picture);
+    object-fit: contain;
+  }
+
+  .ability__icon {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+    margin-inline-end: var(--space-3);
+    object-fit: contain;
+    vertical-align: middle;
+  }
+
+  .ability__icon--invert {
+    filter: invert(1);
+  }
+
+  .ability__icon--cover {
+    object-fit: cover;
+  }
+
+  .sheet--row {
+    grid-template-columns: repeat(auto-fill, var(--mod-col));
+  }
+
+  .sheet__pair {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-height: var(--open-h);
+  }
+}
+
+@layer views {
+  /* A title field is as large as its place allows: the loadout column is narrow. */
+  .field--title {
+    font-size: var(--title-size, var(--text-title));
+  }
+
+  .loadout {
+    --title-size: var(--text-heading);
+  }
+}
+
+@layer views {
+  /* The detail of a ledger row stays closed until its "?" opens it. */
+  .ledger__detail[hidden] {
+    display: none;
+  }
+
+  /* Two lines for every name, so every row of a grid is equally high. */
+  .tile__name {
+    min-height: var(--tile-name-h);
+  }
+}

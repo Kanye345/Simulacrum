@@ -1,0 +1,14 @@
+[
+   {
+      "ability" : "Strangledome",
+      "evidence" : [],
+      "frame" : "Khora",
+      "id" : "debuff-khora-strangledome",
+      "module" : "2x (Damage Multiplier, Non-Whipclaw Sources)",
+      "note" : "Khora patch history has no entry that changes the value. The text, the module (2x) and the page tips (\"double damage\") all agree that the total is 2x, so the misc line is total-multiplier notation (200% total = +100%). Not a real value conflict.",
+      "page" : "+100% in the text, \"200%\" in the misc line",
+      "status" : "resolved",
+      "used" : "+100% (total 2x)",
+      "what" : "damage vulnerability on captured enemies"
+   }
+]

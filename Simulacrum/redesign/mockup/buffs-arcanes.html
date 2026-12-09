@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcanes, Warframe Damage Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;600&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="gamecard.css">
+<link rel="stylesheet" href="mod.css">
+<link rel="stylesheet" href="views.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="g-mark" viewBox="0 0 48 48"><path d="M24 3 45 24 24 45 3 24z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14l10 10-10 10-10-10z" fill="currentColor"/></symbol>
+</svg>
+<header class="appbar">
+  <span class="brand"><svg class="brand__mark" aria-hidden="true"><use href="#g-mark"/></svg><span><span class="brand__thin">Warframe</span> Damage Calculator</span></span>
+  <nav class="tabs" aria-label="Views"><a class="tab" href="weapon.html">Weapon</a><a class="tab" href="buffs.html" aria-current="page">Buffs</a><a class="tab" href="enemy.html">Enemy</a><a class="tab" href="breakdown.html">Breakdown</a></nav>
+  <div class="appbar__actions">
+    <button class="btn btn--ghost" type="button">Reset</button>
+    <button class="btn" type="button">Copy build</button>
+  </div>
+</header>
+<div class="shell">
+  <main class="view">
+    <div class="strength">
+      <label class="control"><span class="control__label">Your ability strength</span><span class="control__row"><input class="field field--num" type="number" value="100"><span class="muted">%</span></span></label>
+      <label class="control"><span class="control__label">Default ally strength</span><span class="control__row"><input class="field field--num" type="number" value="100"><span class="muted">%</span></span></label>
+      <div class="control"><span class="control__label">Strength in use</span><span class="strength__value">100%</span></div>
+      <label class="combo strength__end"><span class="sr-only">Search all buffs</span><svg class="icon combo__icon combo__icon--start" aria-hidden="true"><use href="#i-search"/></svg><input class="field combo__input--start" type="search" placeholder="Search all buffs"></label>
+    </div>
+    <div class="browser">
+      <nav class="nav" aria-label="Buff sources"><button class="nav__item" type="button">Active<span class="nav__count">5 on</span></button><button class="nav__item" type="button">Common</button><span class="nav__gap"></span><button class="nav__item" type="button">Warframe abilities<span class="nav__count">2 on</span></button><button class="nav__item" type="button">Enemy debuffs</button><button class="nav__item" type="button" aria-current="true">Arcanes<span class="nav__count">1 on</span></button><button class="nav__item" type="button">Incarnon<span class="nav__count">2 on</span></button><span class="nav__gap"></span><button class="nav__item" type="button">Archon shards</button><button class="nav__item" type="button">Auras</button><button class="nav__item" type="button">Blessings and mission buffs</button><button class="nav__item" type="button">Companions</button><button class="nav__item" type="button">Decrees</button><button class="nav__item" type="button">Focus</button><button class="nav__item" type="button">Mod sets</button><button class="nav__item" type="button">Warframe and squad mods</button></nav>
+      <div class="section">
+      <h3 class="subhead">Primary</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBO.png!00_bFhqwz+tEfo3ZN2HtzFauA" alt="">
+          <span class="tile__name">Fractalized Reset</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCS.png!00_x2neUkt4aj0GJ0AUy50wxw" alt="">
+          <span class="tile__name">Primary Blight</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDU.png!00_+AFobvwMninc4nCKLdRiMA" alt="">
+          <span class="tile__name">Primary Bulwark</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/PrimaryRadialAttack.png!00_me7URJNJ2cgpumyAXHWkGQ" alt="">
+          <span class="tile__name">Primary Compression</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDK.png!00_pxFHR1YEKqu9gQEUsKH88A" alt="">
+          <span class="tile__name">Primary Crux</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathPrecisionHeadshotB.png!00_gRTh3hanyLSOoZPxgOwlDQ" alt="">
+          <span class="tile__name">Primary Deadhead</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDW.png!00_tdnStNuIpYGZQy44BP-LPg" alt="">
+          <span class="tile__name">Primary Debilitate</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathMeleeToolsB.png!00_ir-UC1k7eJ6HdPoC+fo7EA" alt="">
+          <span class="tile__name">Primary Dexterity</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCN.png!00_VV9cz2XAiJzoj4MooqflUg" alt="">
+          <span class="tile__name">Primary Exhilarate</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCC.png!00_pfyV5cWWOKznfPlAnDLVFQ" alt="">
+          <span class="tile__name">Primary Frostbite</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="true" aria-controls="drawer">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesB.png!00_GF5MHuW9EvuC9o6rMdNvfw" alt="">
+          <span class="tile__name">Primary Merciless</span>
+          <span class="tile__count">1 on</span>
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCM.png!00_NC+Z88RSh7AGCCiP4Q4aCA" alt="">
+          <span class="tile__name">Primary Obstruct</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEA.png!00_Pg-p0AgfQ3SAoDGrY2QIFw" alt="">
+          <span class="tile__name">Primary Overcharge</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCH.png!00_iIUidwuSlzEln12SNh7HCQ" alt="">
+          <span class="tile__name">Primary Plated Round</span>
+          
+        </button>
+        <section class="drawer" id="drawer" style="--at: 3" aria-label="Primary Merciless">
+          <div class="drawer__head">
+            <h2 class="heading drawer__title">Primary Merciless</h2>
+            <button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Close Primary Merciless"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="abilities">
+            <article class="panel ability" data-on="true">
+          <input class="switch" type="checkbox" checked aria-label="Primary Merciless">
+          <h3 class="ability__name"><img class="ability__icon" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesB.png!00_GF5MHuW9EvuC9o6rMdNvfw" alt="">Primary Merciless</h3>
+          <span class="ability__value">+360%</span>
+          <div class="ability__body">
+            <p>On Kill: +30% Damage for 4s. Stacks up to 12x. +30% Reload Speed <a href="https://wiki.warframe.com/w/Primary_Merciless">Wiki</a></p>
+            <div class="ability__controls"><div class="control"><span class="control__label">Rank</span><span class="stepper"><button class="btn btn--sm btn--icon" type="button" aria-label="Lower rank"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="stepper__value">5 / 5</span><button class="btn btn--sm btn--icon" type="button" aria-label="Raise rank"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div><div class="control"><span class="control__label">Kills</span><span class="stepper"><button class="btn btn--sm btn--icon" type="button" aria-label="Lower kills"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="stepper__value">12 / 12</span><button class="btn btn--sm btn--icon" type="button" aria-label="Raise kills"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></div>
+            
+          </div>
+        </article>
+          </div>
+        </section>
+      </div>
+      <h3 class="subhead">Bow</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCL.png!00_2i-QJpxbyBwSWPkjDInaVQ" alt="">
+          <span class="tile__name">Longbow Sharpshot</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Shotgun</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCO.png!00_ld3sZ9ZUPUr5u5DJ+jJzdg" alt="">
+          <span class="tile__name">Shotgun Vendetta</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Secondary</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCT.png!00_NJG8lKgnRfWF73hJho4WJQ" alt="">
+          <span class="tile__name">Akimbo Slip Shot</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBU.png!00_m84SHzgBsK52QlBA4---DA" alt="">
+          <span class="tile__name">Cascadia Accuracy</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBT.png!00_OVXnr7TDKKnHVo0PMXYGCA" alt="">
+          <span class="tile__name">Cascadia Empowered</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBY.png!00_TuV0tinjdoP80hUN6DquzA" alt="">
+          <span class="tile__name">Cascadia Flare</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBL.png!00_umSgsdDrchvN6LZ8U0kC+w" alt="">
+          <span class="tile__name">Cascadia Overcharge</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCD.png!00_7d05yzmZqjDBgfE32hX+YA" alt="">
+          <span class="tile__name">Conjunction Voltage</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SecondaryCritStrikeColdPunct.png!00_ce6H9-FzZpXgm8tRNNaq1Q" alt="">
+          <span class="tile__name">Secondary Cryogenic</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathPrecisionHeadshotA.png!00_lQfjfrRQ3HzMQrZrwwNkBw" alt="">
+          <span class="tile__name">Secondary Deadhead</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathMeleeToolsA.png!00_DzUia8yKj8UW+wi6iIvrUA" alt="">
+          <span class="tile__name">Secondary Dexterity</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCG.png!00_3vECDRIeMpsRITfAXi9JSA" alt="">
+          <span class="tile__name">Secondary Encumber</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDL.png!00_B2Oek7joCNZv97DCqhF09w" alt="">
+          <span class="tile__name">Secondary Enervate</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDG.png!00_DfQSe4cpOE-AfDgNEDOrbg" alt="">
+          <span class="tile__name">Secondary Fortifier</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDV.png!00_yVdXXkzbsqtsIjPgeJO2zA" alt="">
+          <span class="tile__name">Secondary Irradiate</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCI.png!00_sNS0ir2BBnw8GRS6mHo0hw" alt="">
+          <span class="tile__name">Secondary Kinship</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesA.png!00_jUgf2NWeaFIelCnTLp64fQ" alt="">
+          <span class="tile__name">Secondary Merciless</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCU.png!00_QUqHYyAsHABPWkLS-b0YMw" alt="">
+          <span class="tile__name">Secondary Outburst</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCP.png!00_F2mZRCVd-NCc9vYebe4bkQ" alt="">
+          <span class="tile__name">Secondary Shiver</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDE.png!00_O+fSEem9EzsRZpdMe9f-Ig" alt="">
+          <span class="tile__name">Secondary Surge</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Kitgun</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisEnergyEfficiency.png!00_o5yXSo5kPmA4wXkIHbDKfA" alt="">
+          <span class="tile__name">Pax Bolt</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisBulletToBattery.png!00_OJfdm4WtWfE42gnYoKR5Qw" alt="">
+          <span class="tile__name">Pax Charge</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisSeekerProjOnHeadshotKill.png!00_UkFOAWtaBELVvHxXBgPFDw" alt="">
+          <span class="tile__name">Pax Seeker</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisEyeInTheSky.png!00_Cf5wZz0TypoOf39UNCum4A" alt="">
+          <span class="tile__name">Pax Soar</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/ResidualBoils.png" alt="">
+          <span class="tile__name">Residual Boils</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/ResidualMalodor.png" alt="">
+          <span class="tile__name">Residual Malodor</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/ResidualShock.png" alt="">
+          <span class="tile__name">Residual Shock</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/ResidualViremia.png" alt="">
+          <span class="tile__name">Residual Viremia</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Melee</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDH.png!00_oMK3CXCDLuNiGuahSSC3xg" alt="">
+          <span class="tile__name">Melee Afflictions</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCV.png!00_E7aLi-jDRokL+wXVhLP3mA" alt="">
+          <span class="tile__name">Melee Animosity</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneShieldBreakMeleeUp.png!00_cn1w3JMvwlCjiXecfK554Q" alt="">
+          <span class="tile__name">Melee Assimilation</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDX.png!00_CeqsWyIdPalVFhYxXz0rew" alt="">
+          <span class="tile__name">Melee Careen</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDB.png!00_+9cfcx7vh+eGMB0ttzDuIA" alt="">
+          <span class="tile__name">Melee Crescendo</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDM.png!00_W6KnK2OVzmX54w78Tv0nVA" alt="">
+          <span class="tile__name">Melee Doughty</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCW.png!00_LEstytWWDh+PhmOqxXQoyw" alt="">
+          <span class="tile__name">Melee Duplicate</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCY.png!00_w9iyvSA5BmZ7vAqKXh6ngw" alt="">
+          <span class="tile__name">Melee Exposure</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDA.png!00_LcJk-7YvlxsTElHoJNH4JQ" alt="">
+          <span class="tile__name">Melee Fortification</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCZ.png!00_dsyghPT1glDDUAzmHlS4SA" alt="">
+          <span class="tile__name">Melee Influence</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCX.png!00_iX+SXZw+GCO4wQkcdz4fog" alt="">
+          <span class="tile__name">Melee Retaliation</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDC.png!00_OzXYyp4fYLlVkGqd+LkmnA" alt="">
+          <span class="tile__name">Melee Vortex</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Zaw</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneA.png!00_5EscfvKZE0V4vDRcWw5SqA" alt="">
+          <span class="tile__name">Exodia Brave</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneProjectileOnJump.png!00_bzB06MZVXv28x3RV0bhoEw" alt="">
+          <span class="tile__name">Exodia Contagion</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneShockwaveOnJump.png!00_3fVlzEzZ9IzxKoVz2wDijA" alt="">
+          <span class="tile__name">Exodia Epidemic</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneF.png!00_nKcbNOai8iuk1cCPQO5L-w" alt="">
+          <span class="tile__name">Exodia Force</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneE.png!00_6bcore9ww1odrgLGurSEqQ" alt="">
+          <span class="tile__name">Exodia Hunt</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneC.png!00_yXtbuMXD8rYNT+26tsZM0g" alt="">
+          <span class="tile__name">Exodia Might</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneD.png!00_Fu0Akz5CHQ8-Z7xlZlI1Rg" alt="">
+          <span class="tile__name">Exodia Triumph</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneB.png!00_AkOTSwQwHTC5npOQk6wgOg" alt="">
+          <span class="tile__name">Exodia Valor</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Warframe</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAM.png!00_vBdQvU9Kzxmy2aMzwTkW3A" alt="">
+          <span class="tile__name">Arcane Acceleration</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBA.png!00_2ICqW5OsLEuFxZ20m+0VWw" alt="">
+          <span class="tile__name">Arcane Aegis</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAG.png!00_gIsyK8c-xHKAtNXMucbP2Q" alt="">
+          <span class="tile__name">Arcane Agility</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneEnergise.png!00_Rq180X+K7xeLzlHptKlpgA" alt="">
+          <span class="tile__name">Arcane Arachne</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAB.png!00_kMbtHp8jN9L5elV75xyF8g" alt="">
+          <span class="tile__name">Arcane Avenger</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAS.png!00_rSueacnzZiqIlrjGwmT7YA" alt="">
+          <span class="tile__name">Arcane Awakening</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAE.png!00_I7FkgrO-VGlPQu4nA0FKeQ" alt="">
+          <span class="tile__name">Arcane Barrier</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDF.png!00_FDVLAGxNA2mcuGn0jQpwZQ" alt="">
+          <span class="tile__name">Arcane Battery</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDI.png!00_yd7VHJvRwxEGdeslHUDVTw" alt="">
+          <span class="tile__name">Arcane Bellicose</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionMeleeDmgOnRifleKill.png!00_TdXA96eRjIOqRisghADHWA" alt="">
+          <span class="tile__name">Arcane Blade Charger</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCA.png!00_c35myQ8wLXMxkziyIDcjJw" alt="">
+          <span class="tile__name">Arcane Blessing</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionHealCompanionOnSixMeleeKills.png!00_FHGhoXKOYEyf6MyPJ61lrA" alt="">
+          <span class="tile__name">Arcane Bodyguard</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDP.png!00_HGREMoMGzfTTZqK1Mo3fHA" alt="">
+          <span class="tile__name">Arcane Camisado</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDY.png!00_7bm-+YxcfeK2xGX0d5Fdiw" alt="">
+          <span class="tile__name">Arcane Circumvent</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAO.png!00_hfI70d7GKjAFSTYZ4TZtPA" alt="">
+          <span class="tile__name">Arcane Concentration</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBH.png!00_IpqhbV9l7vOTnkQlGa7yBQ" alt="">
+          <span class="tile__name">Arcane Consequence</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDQ.png!00_+rYZgryTvNHdBdWTQ7KHZg" alt="">
+          <span class="tile__name">Arcane Crepuscular</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSlash.png!00_uEr6occ93j0SoHmwp0O6KA" alt="">
+          <span class="tile__name">Arcane Deflection</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCE.png!00_oLxTRRIieLSSQ77HLmUVzA" alt="">
+          <span class="tile__name">Arcane Double Back</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBI.png!00_39ozLhUaVME4yh3DzMTFCg" alt="">
+          <span class="tile__name">Arcane Energize</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAU.png!00_Q8rHkv-IfDtmvzuURXoTvA" alt="">
+          <span class="tile__name">Arcane Eruption</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDR.png!00_2VXD5GcTFH7AiGmMppCc4g" alt="">
+          <span class="tile__name">Arcane Escapist</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEB.png!00_M7rS1wa9-nQDTVqLwAAtjg" alt="">
+          <span class="tile__name">Arcane Expertise</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBC.png!00_Klg+PtSL5fyolO4kxMaE3g" alt="">
+          <span class="tile__name">Arcane Fury</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAC.png!00_hVtsbdKgfa93BQSV2m4K2w" alt="">
+          <span class="tile__name">Arcane Grace</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAA.png!00_0hk2ijDVwUSzCGeZPq69Yg" alt="">
+          <span class="tile__name">Arcane Guardian</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionRadiation.png!00_EmQfYPNrOznaawARH+Vsqw" alt="">
+          <span class="tile__name">Arcane Healing</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDS.png!00_2yBQvMJKFcXLYA1cdptzzw" alt="">
+          <span class="tile__name">Arcane Hot Shot</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionHeat.png!00_aEdc4mLZAZ4HKJVgInJxAw" alt="">
+          <span class="tile__name">Arcane Ice</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDD.png!00_biCCWQ3CW8P-93EXhfwerQ" alt="">
+          <span class="tile__name">Arcane Ice Storm</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDO.png!00_3D+2S6TtmKQyP8-qCqoGuQ" alt="">
+          <span class="tile__name">Arcane Impetus</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCJ.png!00_QWz1oi+cDXLFIZm4pni-xA" alt="">
+          <span class="tile__name">Arcane Intention</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBG.png!00_9tweSKv8yPCQsUVHj0U-+A" alt="">
+          <span class="tile__name">Arcane Momentum</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionMagnetic.png!00_jd65dxpCS2frcIRt5R4mSg" alt="">
+          <span class="tile__name">Arcane Nullifier</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEC.png!00_xRbOi8oXGeSz8Hr-YQ8Eqw" alt="">
+          <span class="tile__name">Arcane Persistence</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAH.png!00_LhIbmkC8wxbFDkiMYyqRnQ" alt="">
+          <span class="tile__name">Arcane Phantasm</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAmmoEfficiencyOnPistolHeadshot.png!00_AszqUSCGyGr9qg21GX2dSA" alt="">
+          <span class="tile__name">Arcane Pistoleer</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCR.png!00_4Kge6dfIUXft5e-JJsCGqA" alt="">
+          <span class="tile__name">Arcane Power Ramp</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBD.png!00_0sbORclE3dSTKckA11Lffw" alt="">
+          <span class="tile__name">Arcane Precision</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionPrimaryDmgOnMeleeKill.png!00_V07IKisYupmH+CagLdFFXw" alt="">
+          <span class="tile__name">Arcane Primary Charger</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAT.png!00_0dgh5IMLNiblPNX1c8RubQ" alt="">
+          <span class="tile__name">Arcane Pulse</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAL.png!00_pfJANH8fjCmZgDOUDvJAyg" alt="">
+          <span class="tile__name">Arcane Rage</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCK.png!00_IPhhjC4xXLzPKI9AQ0VIQg" alt="">
+          <span class="tile__name">Arcane Reaper</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionPoison.png!00_eCNZwMNI0m9XZfkzJg6l-A" alt="">
+          <span class="tile__name">Arcane Resistance</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCB.png!00_ZmRZoxcUMRWNjLvWwko1GQ" alt="">
+          <span class="tile__name">Arcane Rise</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCF.png!00_ST3nqH-ARkuqarl8Ybhlfw" alt="">
+          <span class="tile__name">Arcane Steadfast</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/WarframeObjectCreation.png!00_YjapviO1fAoIWr1UxEbcRg" alt="">
+          <span class="tile__name">Arcane Sculptor</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAN.png!00_ALqZyO-Faa98eD2uSYmPYQ" alt="">
+          <span class="tile__name">Arcane Strike</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionArmorOnHeavyGunEquipped.png!00_a6WCuMAVTfU9uOfhMGcKlg" alt="">
+          <span class="tile__name">Arcane Tanker</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBF.png!00_JNPWmCXQ3VlZjEV36BWivQ" alt="">
+          <span class="tile__name">Arcane Tempo</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAQ.png!00_P06Vhqmo53I3BWi0v3K-fw" alt="">
+          <span class="tile__name">Arcane Trickery</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDN.png!00_60v+gjJRJyOtelgHsvP3VA" alt="">
+          <span class="tile__name">Arcane Truculence</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBB.png!00_kx0iS+mAEw+b6J8wM2X8KQ" alt="">
+          <span class="tile__name">Arcane Ultimatum</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDT.png!00_GMG6jPv1DWLU-r4Ozr4ESA" alt="">
+          <span class="tile__name">Arcane Universal Fallout</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBE.png!00_06zCFRAYe8iC4FbIKPeDKQ" alt="">
+          <span class="tile__name">Arcane Velocity</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionAJ.png!00_fCED+7UUBw8TXepQuo9CzA" alt="">
+          <span class="tile__name">Arcane Victory</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCold.png!00_hOb3tvyDbNo0aSgl0Bg3+w" alt="">
+          <span class="tile__name">Arcane Warmth</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBX.png!00_MP+R6dr4fV0TpAcNlCKU-w" alt="">
+          <span class="tile__name">Molt Augmented</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBN.png!00_K7vvsZlKxof2IhjW9cysAA" alt="">
+          <span class="tile__name">Molt Efficiency</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBZ.png!00_QadUTW2uThD9OGdOi5Ol0A" alt="">
+          <span class="tile__name">Molt Reconstruct</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBM.png!00_bdpLvbHOVdEJbBGLQfWPmg" alt="">
+          <span class="tile__name">Molt Vigor</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremContagion.png" alt="">
+          <span class="tile__name">Theorem Contagion (Heat)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremContagion.png" alt="">
+          <span class="tile__name">Theorem Contagion (Cold)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremContagion.png" alt="">
+          <span class="tile__name">Theorem Contagion (Electricity)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremContagion.png" alt="">
+          <span class="tile__name">Theorem Contagion (Toxin)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremDemulcent.png" alt="">
+          <span class="tile__name">Theorem Demulcent (Heat)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremDemulcent.png" alt="">
+          <span class="tile__name">Theorem Demulcent (Cold)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremDemulcent.png" alt="">
+          <span class="tile__name">Theorem Demulcent (Electricity)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremDemulcent.png" alt="">
+          <span class="tile__name">Theorem Demulcent (Toxin)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremInfection.png" alt="">
+          <span class="tile__name">Theorem Infection (Heat)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremInfection.png" alt="">
+          <span class="tile__name">Theorem Infection (Cold)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremInfection.png" alt="">
+          <span class="tile__name">Theorem Infection (Electricity)</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TheoremInfection.png" alt="">
+          <span class="tile__name">Theorem Infection (Toxin)</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Operator</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisMagusAccelerant.png!00_4EzGk-zXLVn3qAyKMFwTYQ" alt="">
+          <span class="tile__name">Magus Accelerant</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCQ.png!00_FKBtY2E0cYqcO0WQMqb-qg" alt="">
+          <span class="tile__name">Magus Aggress</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SolarisMagusDestruct.png!00_1jIaEoKNSrCFQepWHnYaRw" alt="">
+          <span class="tile__name">Magus Destruct</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Amp</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBV.png!00_OnrnKYEKFswIgEnCh4Y4rQ" alt="">
+          <span class="tile__name">Eternal Onslaught</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/CriticalChanceOnHeadshot.png!00_7ekzu6JOozX850bAph+FAA" alt="">
+          <span class="tile__name">Virtuos Shadow</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/IncreasedCriticalDamageOnCriticalStrike.png!00_6B8Jg7BxVdTsGT0u0DL66A" alt="">
+          <span class="tile__name">Virtuos Strike</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://content.warframe.com/PublicExport/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/AttackSpeedOnKill.png!00_UHph8aj7LPZSM0ZpM5z8cQ" alt="">
+          <span class="tile__name">Virtuos Tempo</span>
+          
+        </button>
+      </div>
+      <h3 class="subhead">Tektolyst Artifacts</h3>
+      <div class="tiles tiles--wrap" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/Zid-AnAsheir.png" alt="">
+          <span class="tile__name">Zid-An Asheir</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/Zid-AnHaras.png" alt="">
+          <span class="tile__name">Zid-An Haras</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/Zid-AnUskos.png" alt="">
+          <span class="tile__name">Zid-An Uskos</span>
+          
+        </button>
+      </div>
+      </div>
+    </div>
+  </main>
+  <aside class="target" aria-label="Result"><div class="target__body">
+    <div class="target__head">
+      <img class="target__picture" src="https://browse.wf/Lotus/Interface/Icons/Npcs/HeavyFemaleGrineerAvatar.png" alt="">
+      <h1 class="target__name">Heavy Gunner</h1>
+      <a class="btn btn--ghost btn--sm" href="enemy.html">Edit</a>
+      <p class="target__sub">Level 250 Eximus, Steel Path, Grineer</p>
+    </div>
+
+    <div class="target__vitals">
+      <div class="bar" role="img" aria-label="Overguard 447,450, Health 2,518,057">
+        <span class="bar__seg" style="--share: 447450; --hue: var(--pool-overguard)"></span><span class="bar__seg" style="--share: 2518057; --hue: var(--pool-armored)"></span>
+      </div>
+      <div class="target__pools">
+        <span class="mark"><span class="swatch" style="--hue: var(--pool-overguard)"></span>Overguard <span class="mark__value">447,450</span></span><span class="mark"><span class="swatch" style="--hue: var(--pool-armored)"></span>Health <span class="mark__value">2,518,057</span></span>
+      </div>
+      <p class="muted">Armor 2,700, 90% damage reduction</p>
+      <div class="target__status"><span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral <span class="mark__value">×10</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash <span class="mark__value">×47</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture <span class="mark__value">×5</span></span></div>
+    </div>
+
+    <div class="kill">
+      <span class="kill__value">2.21<span class="kill__unit">s</span></span>
+      <span class="kill__name">Time to kill</span>
+      <span class="kill__shots"><span class="kill__count">48</span>shots to kill</span>
+    </div>
+
+    <div class="figures">
+      <div class="figure"><span class="figure__value">57,058</span><span class="figure__name">Per shot</span></div>
+      <div class="figure"><span class="figure__value">437,290</span><span class="figure__name">Burst DPS</span></div>
+      <div class="figure"><span class="figure__value">374,072</span><span class="figure__name">Sustained DPS</span></div>
+    </div>
+
+    <section class="target__section">
+      <h2 class="heading">Critical hits</h2>
+      <div class="bar bar--sm" role="img" aria-label="Tier 1 85%, Tier 2 15%">
+        <span class="bar__seg" style="--share: 85; --hue: var(--crit-yellow)"></span><span class="bar__seg" style="--share: 15; --hue: var(--crit-orange)"></span>
+      </div>
+      <div class="hits">
+        <span class="hits__head"></span><span class="hits__head">Body</span><span class="hits__head">Head</span>
+        <span class="hits__chance">85% tier 1</span><span class="hits__damage crit" data-tier="1">50,989</span><span class="hits__damage crit" data-tier="1">305,937</span>
+        <span class="hits__chance">15% tier 2</span><span class="hits__damage crit" data-tier="2">91,444</span><span class="hits__damage crit" data-tier="2">580,269</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Damage by type</h2>
+      <div class="bar bar--sm" role="img" aria-label="Impact 2.6%, Puncture 9.6%, Slash 16.5%, Viral 71.3%">
+        <span class="bar__seg" style="--share: 2.6; --hue: var(--dt-impact)"></span><span class="bar__seg" style="--share: 9.6; --hue: var(--dt-puncture)"></span><span class="bar__seg" style="--share: 16.5; --hue: var(--dt-slash)"></span><span class="bar__seg" style="--share: 71.3; --hue: var(--dt-viral)"></span>
+      </div>
+      <div class="types">
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-impact)"></i>Impact</span><span class="types__share">2.6%</span><span class="types__amount">1,488</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture</span><span class="types__share">9.6%</span><span class="types__amount">5,458</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash</span><span class="types__share">16.5%</span><span class="types__amount">9,427</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral</span><span class="types__share">71.3%</span><span class="types__amount">40,685</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Active buffs</h2>
+      <ul class="chips">
+        <li class="chip"><span>Primary Merciless</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Primary Merciless"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Roar (Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Roar (Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Eclipse (Solar Eclipse (hold), Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Eclipse (Solar Eclipse (hold), Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Munitions Grit</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Munitions Grit"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Critical Parallel</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Critical Parallel"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+      </ul>
+    </section>
+  </div></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,1043 @@
+'use strict';
+// Moved unchanged from the calculator's single page (lines 1752 to 2134): __selfTest. Run it in the console.
+
+/* =====================================================================
+   SELF TEST: runs the real engine against the wiki's own worked examples
+   ===================================================================== */
+function testModel(o) {
+  const base = {
+    weapon: { name: 'Test', slot: 'primary', isMelee: false, isBow: false, magazine: 0, reload: 0 },
+    attack: { name: 'Test', damage: { Impact: 100 }, cc: 0, cd: 1, sc: 0, fr: 1, ms: 1, forced: [], kind: 'normal', trigger: 'Auto' },
+    progenitor: null, effects: [],
+    cond: { quantize: true, hit: 'body', headCrits: true, comboHits: 0, coMode: 'additive', uniqueStatuses: 0 },
+    enemy: { faction: 'Anarchs', baseLevel: 1, health: 1000000, shield: 0, armor: 0, head: 3, column: 'Tenno', level: 1, stacks: {}, procResists: [] }
+  };
+  const m = Object.assign({}, base, o || {});
+  m.attack = Object.assign({}, base.attack, (o && o.attack) || {});
+  m.cond = Object.assign({}, base.cond, (o && o.cond) || {});
+  m.enemy = Object.assign({}, base.enemy, (o && o.enemy) || {});
+  return m;
+}
+/* test helpers: inline entries run through the same expandEntry the page uses */
+function testEntry(o) { return Object.assign({ id: 't', name: 'Test buff', source: 'ability', appliesTo: ['all'], scaling: 'none', effects: [] }, o); }
+function testCtx(o) {
+  return Object.assign({
+    tokens: new Set(['primary', 'rifle']), weaponName: 'Braton Prime', strength: 1, allyStrength: 1, comboMult: 1, uniq: 0, punctureStacks: 0,
+    aim: false, heavy: false, slam: false, slide: false, incarn: false, isMelee: false
+  }, o || {});
+}
+function testExpand(items, ctx) {
+  const out = [];
+  for (const it of items) {
+    const en = Array.isArray(it) ? it[0] : it, s = Array.isArray(it) ? it[1] : {};
+    for (const x of expandEntry(en, s, ctx || testCtx())) out.push(x);
+  }
+  return out;
+}
+function selfTest() {
+  const out = [];
+  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-6 : tol);
+  const add = (name, expected, got, tol) => out.push({ name, expected, got, pass: typeof expected === 'number' ? near(expected, got, tol) : expected === got });
+  const q = calculate(testModel({ attack: { damage: { Impact: 30, Puncture: 30, Slash: 40 } } }));
+  add('Quantization: Impact 30 of 100 base', 31.25, q.raw.find((r) => r.type === 'Impact').q);
+  add('Quantization: Puncture 30 of 100 base', 31.25, q.raw.find((r) => r.type === 'Puncture').q);
+  add('Quantization: Slash 40 of 100 base', 40.625, q.raw.find((r) => r.type === 'Slash').q);
+  const ch = calculate(testModel({ attack: { damage: { Impact: 30, Puncture: 30, Slash: 40 } }, enemy: { column: 'Infested', faction: 'Infested' } }));
+  add('Charger (Infested, Slash +50%) total per shot', 123.4375, ch.perShotHp);
+  add('DoT: Heat seed 40, +60% Heat', 32.8, dotTick({ type: 'Heat', seedBase: 40, faction: 0, elemBonus: 0.6 }), 0.005);
+  add('DoT: Toxin seed 40, +225% Toxin, Primed Bane 55%', 158.68, dotTick({ type: 'Toxin', seedBase: 40, faction: 0.55, elemBonus: 2.25 }), 0.005);
+  add('DoT: Slash seed 40, Primed Bane 55%', 34.18, dotTick({ type: 'Slash', seedBase: 40, faction: 0.55 }), 0.005);
+  const br = calculate(testModel({ attack: { cc: 0.12, cd: 2 }, effects: [{ stat: 'cc', value: 1.5, k: 1 }, { stat: 'cc', value: 1.35, k: 1 }] }));
+  add('Braton crit chance 12% x (1 + 150% + 135%)', 0.462, br.CC);
+  const lk = calculate(testModel({ attack: { cc: 2, cd: 2 }, effects: [{ stat: 'cd', value: 1.2, k: 1 }], cond: { hit: 'head' } }));
+  add('Lanka orange headshot crit, CD 2.0 + 120% = 4.4: 3 x (1 + 2 x (2 x 4.4 - 1))', 49.8, lk.tiers.find((t) => t.tier === 2).head, 1e-9);
+  const eclipse = testEntry({ name: 'Eclipse', scaling: 'strength', effects: [{ stat: 'mult', value: 2.0 }] });
+  const roar = testEntry({ name: 'Roar', scaling: 'strength', effects: [{ stat: 'faction', value: 0.5 }] });
+  const vex = testEntry({ name: 'Vex Armor', scaling: 'strength', effects: [{ stat: 'base', value: 2.75 }] });
+  const ec = calculate(testModel({ attack: { damage: { Impact: 250 } }, effects: [{ stat: 'base', value: 1.65, k: 1 }].concat(testExpand([eclipse], testCtx({ strength: 1.3 }))) }));
+  add('Eclipse: 250 x (1 + 1.65) x (1 + 2.0 x 1.3)', 2385, ec.perShotHp, 1e-6);
+  const ro = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: testExpand([roar], testCtx({ strength: 1.3 })) }));
+  add('Roar: 100 x (1 + 0.5 x 1.3)', 165, ro.perShotHp, 1e-6);
+  const vx = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'base', value: 1.65, k: 1 }].concat(testExpand([vex], testCtx({ strength: 1.3 }))) }));
+  add('Vex Armor: 100 x (1 + 1.65 + 2.75 x 1.3)', 622.5, vx.perShotHp, 1e-6);
+  add('Armor damage reduction at 2700', 0.9, armorReduction(2700));
+  add('Armor damage reduction at 300', 0.3, armorReduction(300));
+  add('Viral at 10 stacks multiplier', 4.25, 1 + viralBonus(10));
+  const el = combineElements([{ type: 'Toxin', amount: 90 }, { type: 'Heat', amount: 90 }, { type: 'Cold', amount: 90 }, { type: 'Toxin', amount: 10 }]);
+  add('Elements: Toxin, Heat, Cold, Toxin = Gas + Cold (second Toxin joins Gas)', 'Gas:190|Cold:90', el.map((s) => s.type + ':' + s.amount).join('|'));
+  const vi = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'element:Toxin', value: 0.9, k: 1 }, { stat: 'element:Cold', value: 0.9, k: 1 }] }));
+  add('Cold + Toxin mods make Viral', 'Viral', (vi.raw.find((r) => r.type === 'Viral') || {}).type);
+
+  /* ---- buff pools (new) ---- */
+  const bane = testEntry({ name: 'Primed Bane of Grineer', source: 'mod', effects: [{ stat: 'faction', value: 0.55 }] });
+  const fa = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: testExpand([roar, bane]) }));
+  add('Roar 50% + Primed Bane 55% are additive: x2.05', 205, fa.perShotHp, 1e-6);
+  const link = testEntry({ name: 'Parasitic Link', scaling: 'strength', effects: [{ stat: 'mult', value: 0.25 }, { stat: 'strengthMult', value: 0.25 }] });
+  /* scenario: Nidus (ally) links you; your strength becomes x1.25, so your self-cast Eclipse is 2.0 x 1.25 and the link multiplier stays x1.25 at the ally's 100% */
+  const linkAlly = [link, { who: 'ally' }];
+  const scen = (items) => { const c0 = testCtx(); const s = strengthFrom(testExpand(items, c0), 1).total; return calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: testExpand(items, testCtx({ strength: s })) })); };
+  add('Eclipse 200% and Parasitic Link 25% are multiplicative: x3 x1.25' + ' (own Eclipse boosted by the link: x3.5 x1.25)', 437.5, scen([eclipse, linkAlly]).perShotHp, 1e-6);
+  add('Eclipse cast by an ally is not boosted by your link: x3 x1.25', 375, scen([[eclipse, { who: 'ally' }], linkAlly]).perShotHp, 1e-6);
+  add('Parasitic Link strengthMult: strength 100% -> 125%', 1.25, strengthFrom(testExpand([link]), 1).total);
+  add('Intensify 30% + Link: (1 + 0.3) x 1.25', 1.625, strengthFrom(testExpand([testEntry({ name: 'Intensify', source: 'mod', effects: [{ stat: 'strength', value: 0.3 }] }), link]), 1).total);
+  add('entryStrengthAdd: a -30% strength entry contributes -0.3', -0.3, entryStrengthAdd(testEntry({ name: 'Penalty', source: 'aura', effects: [{ stat: 'strength', value: -0.3 }] }), {}, testCtx()));
+  const av = calculate(testModel({ attack: { cc: 0.12, cd: 2 }, effects: [{ stat: 'cc', value: 1.5, k: 1 }, { stat: 'ccAbs', value: 0.45, k: 1 }] }));
+  add('Arcane Avenger is flat: 12% x (1 + 150%) + 45% = 75%', 0.75, av.CC);
+  const cr = calculate(testModel({ attack: { cc: 1, cd: 2 }, effects: [{ stat: 'cd', value: 1.2, k: 1 }, { stat: 'cdAbs', value: 3, k: 1 }] }));
+  add('Arcane Crepuscular is flat crit damage: 2.0 x (1 + 1.2) + 3 = 7.4', 7.4, cr.CD);
+  const vu = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'vuln', value: 1, k: 1 }, { stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vulnAdd', value: 0.25, k: 1 }] }));
+  add('Vulnerability: Molecular Prime x2 with Petrify and Jade Judgement additive: x2 x 1.75', 350, vu.perShotHp, 1e-6);
+  const reverie = testEntry({
+    name: 'Daring Reverie', source: 'incarnon', conditional: true, appliesTo: ['primary'],
+    effects: [{ stat: 'flatBase', value: 'X' }, { condition: 'With Channeled Ability active', stat: 'flatBase', value: 'Y' }],
+    variants: { 'Braton Prime': { X: 4, Y: 38 } }
+  });
+  const serr = testEntry({ name: 'Serration', source: 'mod', effects: [{ stat: 'base', value: 1.65 }] });
+  const rv = calculate(testModel({ attack: { damage: { Impact: 35 } }, effects: testExpand([reverie, serr]) }));
+  add('Incarnon Braton Prime Daring Reverie: base 35 + 4 flat, Serration multiplies 39: 39 x 2.65', 103.35, rv.perShotHp, 1e-6);
+  add('Daring Reverie second effect (Y) stays off until its condition is ticked', 1, testExpand([reverie]).length);
+  add('Daring Reverie with the condition on adds both flat bonuses (4 + 38)', 42, testExpand([[reverie, { c: { 'With Channeled Ability active': true } }]]).reduce((a, x) => a + x.value, 0));
+  const galv = testEntry({ name: 'Galvanized Aptitude', source: 'mod', effects: [{ stat: 'coPerStatus', value: 0.8, condition: 'Per unique status type', conditional: true, maxStacks: 2 }] });
+  const ga = calculate(testModel({ attack: { damage: { Impact: 35 } }, cond: { uniqueStatuses: 1 }, effects: testExpand([[testEntry({ name: 'Flat', effects: [{ stat: 'flatBase', value: 4 }] }), {}], galv]) }));
+  add('Galvanized Aptitude with flatBase: per-status bonus uses B = 35, not 39: 39 + 35 x 0.8', 67, ga.perShotHp, 1e-6);
+  add('Corrosion with corrosionMaxStacks 3: 13 stacks = 98% strip', 0.98, corrosiveStrip(13, 3));
+  add('Corrosion without extra stacks stays at 80%', 0.8, corrosiveStrip(13, 0));
+  const vg = calculate(testModel({ attack: { cc: 0.5, cd: 2 }, effects: [{ stat: 'critTierUp', value: 0.25, k: 1 }] }));
+  add('Vigilante critTierUp 0.25 at CC 0.5, CD 2: average 1 + (0.5 + 0.125) x 1', 1.625, vg.bodyAvg, 1e-9);
+  add('Vigilante tier table probabilities add to 1', 1, vg.tiers.reduce((a, t) => a + t.prob, 0), 1e-9);
+  const mg = calculate(testModel({ attack: { ms: 1.2 }, effects: [{ stat: 'multishotShotMult', value: 0.6, k: 1 }] }));
+  add('multishotShotMult 0.6 with MS 1.2: factor 1 + 0.2 x 1.6 = 1.32', 132, mg.perShotHp, 1e-6);
+
+  /* ---- scaling, scope, conditions (new) ---- */
+  const ally = testExpand([[testEntry({ scaling: 'strength', effects: [{ stat: 'base', value: 0.5 }] }), { who: 'ally' }]], testCtx({ strength: 1.3, allyStrength: 2 }));
+  add('Ally caster strength is used when the caster switch says Ally: 0.5 x 2', 1, ally[0].value, 1e-9);
+  const stk = testEntry({ name: 'Strain Infection', source: 'mod', effects: [{ stat: 'cd', value: 0.2, condition: 'Per cyst', conditional: true, maxStacks: 8, stackLabel: 'cysts' }] });
+  add('Stacks default to the maximum: 8 cysts x 20% = 160%', 1.6, testExpand([[stk, { c: { 'Per cyst': true } }]])[0].value, 1e-9);
+  add('Stacks input is clamped to the maximum and used when given', 0.6, testExpand([[stk, { c: { 'Per cyst': true }, s: { 'k:cysts|8': 3 } }]])[0].value, 1e-9);
+  const modal = testEntry({ source: 'incarnon', effects: [{ stat: 'base', value: 1, mode: 'incarnon' }, { stat: 'fr', value: 0.5, mode: 'normal' }, { stat: 'ms', value: 0.1 }] });
+  add('Incarnon mode: normal attack keeps normal and both effects', 'fr,ms', testExpand([modal], testCtx({ incarn: false })).map((x) => x.stat).join(','));
+  add('Incarnon mode: Incarnon Form attack keeps incarnon and both effects', 'base,ms', testExpand([modal], testCtx({ incarn: true })).map((x) => x.stat).join(','));
+  add('Scope: melee entry hidden for a rifle', 'hide', entryFit(testEntry({ appliesTo: ['melee'] }), weaponTokens({ slot: 'primary', class: 'Rifle' })));
+  add('Scope: amp entry greyed', 'grey', entryFit(testEntry({ appliesTo: ['amp'] }), weaponTokens({ slot: 'primary', class: 'Rifle' })));
+  add('Scope: sniper rifle gets rifle, sniper and primary tokens', 'primary,rifle,sniper', Array.from(weaponTokens({ slot: 'primary', class: 'Sniper Rifle' })).sort().join(','));
+  add('Scope: shotguns are excluded by Arcane Acceleration', 'hide', entryFit(testEntry({ appliesTo: ['primary'], excludes: ['shotgun'] }), weaponTokens({ slot: 'primary', class: 'Shotgun' })));
+  const kg = calculate(testModel({ attack: { cc: 0.5, cd: 2 }, effects: [{ stat: 'ccBodyshotMult', value: 0, k: 1 }] }));
+  add('Sicarus King’s Gambit: x0 critical chance on body hits', 0, kg.CC);
+  const kh = calculate(testModel({ attack: { cc: 0.5, cd: 2 }, cond: { hit: 'head' }, effects: [{ stat: 'ccBodyshotMult', value: 0, k: 1 }] }));
+  add('Sicarus King’s Gambit: headshots keep their critical chance', 0.5, kh.CC);
+  const xa = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'extraHit:Void', value: 0.26, k: 1 }] }));
+  add('Extra hit (Xata rule): 100 + 26% as Void = 126', 126, xa.perShotHp, 1e-6);
+  const hm = calculate(testModel({ attack: { damage: { Impact: 100 } }, cond: { hit: 'head' }, effects: [{ stat: 'headshotMult', value: 0.4, k: 1 }] }));
+  add('Headshot damage +40%: 100 x 3 x 1.4', 420, hm.perShotHp, 1e-6);
+  const hv = calculate(testModel({ weapon: { name: 'Test', slot: 'melee', isMelee: true }, attack: { kind: 'heavy', name: 'Heavy Attack' }, effects: [{ stat: 'heavyDamage', value: 1, k: 1 }] }));
+  add('Heavy attack damage +100% only on heavy attacks', 200, hv.perShotHp, 1e-6);
+  const nh = calculate(testModel({ weapon: { name: 'Test', slot: 'melee', isMelee: true }, attack: { kind: 'normal', name: 'Normal Attack' }, effects: [{ stat: 'heavyDamage', value: 1, k: 1 }] }));
+  add('Heavy attack damage is ignored on normal attacks', 100, nh.perShotHp, 1e-6);
+  const ea = calculate(testModel({ weapon: { name: 'Test', slot: 'primary', isMelee: false, magazine: 10, reload: 2 }, effects: [{ stat: 'magFlat', value: 5, k: 1 }, { stat: 'mag', value: 1, k: 1 }] }));
+  add('Magazine: flat rounds are added after the % bonus (10 x 2 + 5)', 25, ea.mag);
+  const ab = calculate(testModel({ attack: { damage: { Impact: 100 }, fr: 2 }, weapon: { name: 'Test', slot: 'primary', isMelee: false, magazine: 10, reload: 2 }, effects: [{ stat: 'ammoEfficiency', value: 0.5, k: 1 }] }));
+  add('Ammo efficiency 50% doubles the shots per magazine', 20, ab.shotsPerMag, 1e-9);
+  const dr = calculate(testModel({ attack: { cc: 1, cd: 2 }, effects: [{ stat: 'baseSC', value: 0.3, derivedFrom: 'critChance', cap: 0.4, k: 1 }] }));
+  add('Derived base status chance: 30% of crit chance (100%), capped at 40%: 0.3', 0.3, dr.SC, 1e-9);
+  const lk2 = testExpand([link], testCtx({ strength: 1.25 })).filter((x) => x.stat === 'mult')[0];
+  add('Parasitic Link self-cast: its own strengthMult does not scale its own multiplier (0.25, not 0.3125)', 0.25, lk2.value, 1e-9);
+  const lk3 = testExpand([[link, { who: 'ally' }]], testCtx({ strength: 1.25, allyStrength: 2 })).filter((x) => x.stat === 'mult')[0];
+  add('Parasitic Link cast by an ally uses the ally strength: 0.25 x 2', 0.5, lk3.value, 1e-9);
+  /* ---- mod rank, slots and the example build (new) ---- */
+  const serrR = testEntry({ name: 'Serration', source: 'mod', maxRank: 10, effects: [{ stat: 'base', value: 1.65 }] });
+  const rk = (r) => testExpand([[serrR, r == null ? {} : { rank: r }]])[0].value;
+  add('Serration at rank 0 is +15%', 0.15, rk(0), 1e-9);
+  add('Serration at rank 5 is +90%', 0.9, rk(5), 1e-9);
+  add('Serration at rank 10 is +165%', 1.65, rk(10), 1e-9);
+  add('No stored rank means max rank and reproduces +165% exactly', 1.65, rk(null), 0);
+  const galvR = testEntry({ name: 'Galvanized Chamber', source: 'mod', maxRank: 10, effects: [{ stat: 'ms', value: 0.8 }, { stat: 'ms', value: 0.3, condition: 'On Kill', conditional: true, maxStacks: 5, stackLabel: 'kills' }] });
+  add('Galvanized maxStacks are unchanged by rank', 5, analyze(galvR).stacks[0].max);
+  const gv0 = testExpand([[galvR, { rank: 0, c: { 'On Kill': true } }]]);
+  add('Rank 0 scales the value, not the stack count: 0.3 x 5 stacks x 1/11', 0.3 * 5 / 11, gv0[1].value, 1e-9);
+  const solveState = (mut) => { const keep = S; S = exampleFixture(); try { if (mut) mut(S); return solve().res; } finally { S = keep; } };
+  const hasType = (r, t) => r.raw.some((x) => x.type === t);
+  const ex = solveState();
+  add('Example build at max rank reproduces 1,165 per shot', 1165, Math.round(ex.perShotHp));
+  add('Example build combines Infected Clip and Cryo Rounds into Viral', true, hasType(ex, 'Viral'));
+  const sw = solveState(() => { const a = S.slots.findIndex((x) => x.mod === 'Infected Clip'), b = S.slots.findIndex((x) => x.mod === 'Cryo Rounds'); swapSlots(a, b); });
+  add('Swapping the Infected Clip and Cryo Rounds slots keeps Viral', true, hasType(sw, 'Viral'));
+  const hf = solveState(() => { S.slots[4] = newSlot('Hellfire'); S.slots[5] = newSlot('Infected Clip'); S.slots[6] = newSlot('Cryo Rounds'); });
+  add('Hellfire before Infected Clip gives Gas + Cold instead of Viral', 'Gas,Cold,noViral', [hasType(hf, 'Gas') ? 'Gas' : '-', hasType(hf, 'Cold') ? 'Cold' : '-', hasType(hf, 'Viral') ? 'Viral' : 'noViral'].join(','));
+  add('Exilus slot rejects a non-Exilus mod', false, slotAccepts(8, { name: 'Serration' }));
+  add('Exilus slot accepts an Exilus mod', true, slotAccepts(8, { name: 'Speed Holster', exilus: true }));
+  add('Exilus slot rejects a riven', false, slotAccepts(8, null));
+  add('Normal slots take any mod', true, slotAccepts(3, { name: 'Serration' }));
+  const keepS = S; S = exampleFixture();
+  let refused = null;
+  try { refused = swapSlots(0, 8); } finally { S = keepS; }
+  add('Swapping a normal mod into the Exilus slot is refused', false, refused);
+  /* ---- empty start and Reset (new) ---- */
+  const d0 = defaultState();
+  add('Initial state has 0 equipped mods (8 slots, Exilus and riven included)', 0, d0.slots.filter((x) => x.mod).length);
+  add('Initial state has no arcane, buff or Incarnon perk selected', 0, Object.keys(d0.sel).filter((k) => d0.sel[k] && d0.sel[k].on).length);
+  add('Initial state has no custom modifier values', 0, d0.custom.filter((r) => Number(r.val)).length);
+  add('Initial weapon is Braton Prime, Normal Attack, debuffs on Auto', 'primary|Braton Prime|0|auto', d0.weapon + '|' + d0.attack + '|' + d0.enemy.dmode);
+  const fxs = exampleFixture();
+  fxs.weapon = Array.from(IDX.weapon.keys()).find((k) => k !== fxs.weapon);
+  fxs.sel['ability-rhino-roar'] = { on: true, c: {}, s: {} };
+  fxs.slots[8] = newSlot('__riven'); fxs.custom[0].val = 5; fxs.enemy.dmode = 'manual'; fxs.enemy.level = 77;
+  const rs = resetState(fxs);
+  add('After Reset: 0 equipped mods and no buffs, custom rows cleared', '0,0,0', [rs.slots.filter((x) => x.mod).length, Object.keys(rs.sel).filter((k) => rs.sel[k] && rs.sel[k].on).length, rs.custom.filter((r) => Number(r.val)).length].join(','));
+  add('After Reset: weapon, enemy level kept and debuffs back to Auto', fxs.weapon + '|77|auto', rs.weapon + '|' + rs.enemy.level + '|' + rs.enemy.dmode);
+  add('After Reset the result is the unmodded weapon (no effects)', 0, (() => { const keep = S; S = rs; try { return buildModel().effects.length; } finally { S = keep; } })());
+  /* ---- mod fitment, Flawed removal and riven stats (new) ---- */
+  const fitsBy = (key, modName) => { const w = IDX.weapon.get(key), m = IDX.mod.get(modName); return !!(w && m && modFits(m, w, weaponInfo(w))); };
+  const bowW = DATA.weapons.find((w) => w.class === 'Bow'), meleeW = DATA.weapons.find((w) => w.slot === 'melee' && w.class === 'Sword');
+  add('Hek (primary shotgun) fits Contagious Spread and Vicious Spread', true, fitsBy('primary|Hek', 'Contagious Spread') && fitsBy('primary|Hek', 'Vicious Spread'));
+  add('Brakk (shotgun sidearm) fits Hornet Strike', true, fitsBy('secondary|Brakk', 'Hornet Strike'));
+  add('Brakk does not fit Contagious Spread or Point Blank', false, fitsBy('secondary|Brakk', 'Contagious Spread') || fitsBy('secondary|Brakk', 'Point Blank'));
+  add('Braton fits Serration and not Hornet Strike', 'true,false', fitsBy('primary|Braton', 'Serration') + ',' + fitsBy('primary|Braton', 'Hornet Strike'));
+  add('A bow fits Serration', true, !!bowW && fitsBy(bowW.slot + '|' + bowW.name, 'Serration'));
+  add('A melee weapon fits Pressure Point', true, !!meleeW && fitsBy(meleeW.slot + '|' + meleeW.name, 'Pressure Point'));
+  add('No Flawed mod exists in the data', 0, DATA.mods.filter((m) => m.class === 'Flawed' || /^Flawed /.test(m.name)).length);
+  const rvTick = (rows) => {
+    const r = calculate(testModel({ attack: { damage: { Slash: 100 }, sc: 1 }, effects: rivenEffects(rows, false) }));
+    return r.status.find((s) => s.type === 'Slash').tick;
+  };
+  add('A riven with Status Damage +90% raises a DoT tick by x1.9', 1.9, rvTick([{ stat: 'statusDamage', val: 90 }]) / rvTick([]), 1e-9);
+  add('Riven faction damage is entered as the multiplier: x1.45 is +45%', 0.45, rivenEffects([{ stat: 'faction:Grineer', val: 1.45 }], false)[0].value, 1e-9);
+  add('Riven values can be negative: -40% critical chance', -0.4, rivenEffects([{ stat: 'cc', val: -40 }], false)[0].value, 1e-9);
+  add('Melee-only riven traits do not apply to a gun, gun-only ones do not apply to melee', '0,0', [rivenEffects([{ stat: 'finisherDamage', val: 50 }], false).length, rivenEffects([{ stat: 'ms', val: 50 }], true).length].join(','));
+  /* ---- ability choices, per-effect scaling, new stats (new) ---- */
+  const entryById = (id, what) => {
+    const en = IDX.entry.get(id);
+    if (!en) add('Data: entry ' + id + ' is missing (needed for: ' + what + ')', true, false);
+    return en || null;
+  };
+  /* state for a real entry: every condition on, chosen options by key (a RegExp picks the first option that matches), stack counts */
+  const stFor = (en, ch, stacks) => {
+    const s = { on: true, c: {}, s: {}, ch: {} };
+    for (const c of analyze(en).conds) s.c[c.text] = true;
+    for (const k of Object.keys(ch || {})) {
+      const want = ch[k], c = (en.choices || []).find((x) => x.key === k);
+      s.ch[k] = want instanceof RegExp ? ((c && c.options.find((o) => want.test(o))) || '?') : want;
+    }
+    if (stacks != null) { const sp = analyze(en).stacks[0]; if (sp) s.s[sp.key] = stacks; }
+    return s;
+  };
+  /* an augment that used to be its own entry: its host entry (through formerIds) and the key of that augment (the old id ends with it) */
+  const augHost = (oldId, what) => {
+    const en = entryById(resolveId(oldId), what);
+    if (!en) return null;
+    const a = (en.augments || []).find((x) => oldId.endsWith('-' + x.key));
+    if (!a) { add('Data: ' + oldId + ' is no augment of ' + en.id + ' (needed for: ' + what + ')', true, false); return null; }
+    return { en, key: a.key };
+  };
+  /* stFor with that augment switched on; stacks go to the augment's own stack input */
+  const stAug = (h, ch, stacks) => {
+    const s = stFor(h.en, ch);
+    s.aug = { [h.key]: true };
+    if (stacks != null) { const sp = analyze(h.en).stacks.find((x) => x.aug === h.key) || analyze(h.en).stacks[0]; if (sp) s.s[sp.key] = stacks; }
+    return s;
+  };
+  const sumStat = (list, stat) => { const m = list.filter((x) => x.stat === stat); return m.length ? m.reduce((a, x) => a + x.value, 0) : null; };
+  const xp = (en, st, strength) => expandEntry(en, st, testCtx({ strength: strength == null ? 1 : strength }));
+  const expandAll2 = (items, ctx) => { const o = []; for (const it of items) for (const x of expandEntry(it[0], it[1], ctx)) o.push(x); return o; };
+  const resup = entryById('ability-cyte-09-resupply', 'Resupply choices');
+  if (resup) {
+    const a = xp(resup, stFor(resup, { element: 'Viral', weapon: /^Other/ }));
+    add('Resupply with Viral: extra hit Viral 0.25 and forced Viral proc 1', '0.25,1', sumStat(a, 'extraHit:Viral') + ',' + sumStat(a, 'forcedProc:Viral'));
+    add('Resupply with Viral: no fixed Heat effect is left', null, sumStat(a, 'extraHit:Heat'));
+    const b = xp(resup, stFor(resup, { element: 'Viral', weapon: /^Sniper/ }));
+    add('Resupply with Viral and a sniper rifle: extra hit 0.5', 0.5, sumStat(b, 'extraHit:Viral'), 1e-9);
+    const c2 = xp(resup, stFor(resup, { element: 'Viral', weapon: /^Other/ }), 2);
+    add('Resupply at 200% strength: extra hit 0.5, forced proc stays 1', '0.5,1', sumStat(c2, 'extraHit:Viral') + ',' + sumStat(c2, 'forcedProc:Viral'));
+    const d2 = xp(resup, stFor(resup, { element: 'Viral', weapon: /^Sniper/ }), 2);
+    add('Resupply sniper option at 200% strength: extra hit 1.0, forced proc stays 1', '1,1', sumStat(d2, 'extraHit:Viral') + ',' + sumStat(d2, 'forcedProc:Viral'));
+    add('Resupply summary lists only the chosen element and weapon option', 'Extra Viral hit +25%', summarize(resup, 'Braton Prime', stFor(resup, { element: 'Viral', weapon: /^Other/ })).split('; ')[0]);
+  }
+  const valence = augHost('augment-lavos-valence-formation', 'Valence Formation choices');
+  if (valence) {
+    const a = xp(valence.en, stAug(valence, { element: 'Gas' }));
+    add('Valence Formation with Gas: added Gas 2 and forced Gas proc 1', '2,1', sumStat(a, 'elementAdd:Gas') + ',' + sumStat(a, 'forcedProc:Gas'));
+  }
+  const eclipse2 = entryById('ability-mirage-eclipse', 'Eclipse choices');
+  if (eclipse2) {
+    add('Eclipse Solar + Helminth: separate multiplier 0.3', 0.3, sumStat(xp(eclipse2, stFor(eclipse2, { mode: /^Solar/, version: 'Helminth' })), 'mult'), 1e-9);
+    add('Eclipse Solar + Warframe: separate multiplier 2', 2, sumStat(xp(eclipse2, stFor(eclipse2, { mode: /^Solar/, version: 'Warframe' })), 'mult'), 1e-9);
+    add('Eclipse Lunar: no separate multiplier', null, sumStat(xp(eclipse2, stFor(eclipse2, { mode: /^Lunar/, version: 'Warframe' })), 'mult'));
+  }
+  const tt = augHost('augment-gauss-thermal-transfer', 'Thermal Transfer choices');
+  if (tt) {
+    const a = xp(tt.en, stAug(tt, { field: /Blast/ }));
+    add('Thermal Transfer "Both = Blast": added Blast 1.5 and nothing else', 'elementAdd:Blast=1.5', a.map((x) => x.stat + '=' + x.value).join(','));
+  }
+  const esh = entryById('ability-volt-electric-shield', 'Electric Shield stacks');
+  if (esh) {
+    const a = xp(esh, stFor(esh, {}, 3));
+    add('Electric Shield with 3 shields: added Electricity 1.5, crit damage multiplier stays x2', '1.5,2', sumStat(a, 'elementAdd:Electricity') + ',' + sumStat(a, 'cdMult'));
+  }
+  const fj = augHost('augment-excalibur-furious-javelin', 'stacks and strength together');
+  if (fj) {
+    const meleeCtx = testCtx({ strength: 2, tokens: new Set(['melee', 'sword']), weaponName: 'Skana', isMelee: true });
+    add('Furious Javelin with 2 stacks at 200% strength on a melee weapon: 0.15 x 2 x 2 = 0.6', 0.6, sumStat(expandEntry(fj.en, stAug(fj, {}, 2), meleeCtx), 'mult'), 1e-9);
+    add('Furious Javelin is off until its augment toggle is on', null, sumStat(expandEntry(fj.en, stFor(fj.en, {}, 2), meleeCtx), 'mult'));
+    add('Furious Javelin does not apply to a primary weapon', null, sumStat(xp(fj.en, stAug(fj, {}, 2), 2), 'mult'));
+  }
+  const capEntry = (scales) => testEntry({ scaling: 'strength', effects: [{ stat: 'base', value: 5, cap: 1, capScales: scales }] });
+  add('Cap that scales with strength: cap 1 at 200% strength is 2', 2, xp(capEntry(true), {}, 2)[0].value, 1e-9);
+  add('Cap that does not scale: cap 1 stays 1 at 200% strength', 1, xp(capEntry(false), {}, 2)[0].value, 1e-9);
+  const mixed = testEntry({ scaling: 'strength', effects: [{ stat: 'base', value: 0.5 }, { stat: 'fr', value: 0.2, scaling: 'none' }, { stat: 'sc', value: 0.3, scaling: 'duration' }] });
+  const mx = xp(mixed, {}, 2);
+  add('Per-effect scaling: own scaling none or duration is not multiplied by strength', '1,0.2,0.3', [sumStat(mx, 'base'), sumStat(mx, 'fr'), sumStat(mx, 'sc')].join(','));
+  const alsoS = testEntry({ scaling: 'none', alsoScalesWith: 'strength', effects: [{ stat: 'base', value: 0.5 }, { stat: 'fr', value: 0.2, scaling: 'none' }] });
+  const al = xp(alsoS, {}, 2);
+  add('alsoScalesWith strength: effects without own scaling scale, own none does not', '1,0.2', sumStat(al, 'base') + ',' + sumStat(al, 'fr'));
+  const sumTxt = summarize(testEntry({ scaling: 'strength', effects: [{ stat: 'extraHit:Viral', value: 0.25 }, { stat: 'fr', value: 0.2, scaling: 'none' }] }), 'Braton Prime', {}, testCtx({ strength: 2.3 }));
+  add('Row summary shows the value at the caster strength and marks fixed parts', 'Extra Viral hit +25% (+57.5% at 230% ability strength); Fire rate / attack speed +20% (fixed)', sumTxt);
+  add('Choice text lists every chosen option, defaults included', ' (Heat, Other weapon)', resup ? choiceText(resup, {}) : ' (Heat, Other weapon)');
+
+  /* ---- per-ally strength, pad stacking, in-game multiplier override (new) ---- */
+  const od = entryById('ability-vauban-minelayer-overdriver', 'Overdriver pads');
+  if (od) {
+    const xo = (extra, ctxo) => sumStat(expandEntry(od, Object.assign(stFor(od, {}), extra), testCtx(ctxo)), 'mult');
+    add('Overdriver cast by me at 100% strength: mult 0.25', 0.25, xo({}, { strength: 1 }), 1e-9);
+    add('Overdriver cast by me at 230% strength: mult 0.575', 0.575, xo({}, { strength: 2.3 }), 1e-9);
+    add('Overdriver cast by an ally with row strength 200 (default 100): 0.5', 0.5, xo({ who: 'ally', as: 200 }, { allyStrength: 1 }), 1e-9);
+    add('Overdriver cast by an ally, row strength empty, default 150: 0.375', 0.375, xo({ who: 'ally', as: null }, { allyStrength: 1.5 }), 1e-9);
+    /* the default ally field is gone: the context always says 100%, even when an old saved state carries another value */
+    const zCtx = (() => { const keep = S; S = exampleFixture(); S.buffs.ally = 250; try { return buildCtx(); } finally { S = keep; } })();
+    add('The real context has an ally strength of 100%, whatever an old saved value says', 1, zCtx.allyStrength, 0);
+    add('Overdriver cast by an ally with the row strength empty counts 100%: 0.25', 0.25, sumStat(expandEntry(od, Object.assign(stFor(od, {}), { who: 'ally', as: null }), Object.assign(testCtx({ strength: 2.3 }), { allyStrength: zCtx.allyStrength })), 'mult'), 1e-9);
+    add('Overdriver 4 stacked pads at 100%: 1.25^4 - 1', 1.44140625, xo({ ps: true, pn: 4 }, { strength: 1 }), 1e-9);
+    add('Overdriver 4 stacked pads cast by an ally at 200%: 1.5^4 - 1', 4.0625, xo({ who: 'ally', as: 200, ps: true, pn: 4 }, {}), 1e-9);
+    add('Overdriver with stacking off ignores the pad counter: 0.25', 0.25, xo({ ps: false, pn: 4 }, { strength: 1 }), 1e-9);
+    add('Overdriver pad counter 9 is clamped to the maximum of 4', 1.44140625, xo({ ps: true, pn: 9 }, { strength: 1 }), 1e-9);
+    add('Overdriver in-game multiplier 1.58 at 230% strength: mult 0.58, no strength on top', 0.58, xo({ ov: 1.58 }, { strength: 2.3 }), 1e-9);
+    add('Overdriver in-game multiplier 1.58 with 4 stacked pads: 1.58^4 - 1', Math.pow(1.58, 4) - 1, xo({ ov: 1.58, ps: true, pn: 4 }, { strength: 2.3 }), 1e-9);
+    const odT = summarize(od, 'Braton Prime', stFor(od, {}), testCtx({ strength: 2.3 }));
+    add('Overdriver summary at 230% shows x1.25 and x1.58', true, odT.indexOf('x1.25') >= 0 && odT.indexOf('x1.58') >= 0);
+    const odS = summarize(od, 'Braton Prime', Object.assign(stFor(od, {}), { ps: true, pn: 4 }), testCtx({ strength: 1 }));
+    add('Overdriver summary with 4 stacked pads says so', true, odS.indexOf('with 4 stacked') >= 0 && odS.indexOf('x2.44') >= 0);
+    add('Overdriver in-game multiplier placeholder at 230% strength is 1.58', '1.58', multPlaceholder(od, stFor(od, {}), testCtx({ strength: 2.3 })));
+  }
+  /* ---- auras: my copy, ally copies and Coaction Drift ---- */
+  const auraX = (en, stat, n, extra, me) => sumStat(expandEntry(en, Object.assign(stFor(en, {}, n), extra), testCtx({ coactionMe: !!me })), stat);
+  const steelC = entryById('aura-aura-steel-charge', 'Coaction Drift on auras');
+  if (steelC) {
+    add('Aura Steel Charge, 1 copy mine, I have Coaction Drift: 0.6 x 1.15 x 1.15', 0.6 * 1.3225, auraX(steelC, 'base', 1, { mine: true }, true), 1e-9);
+    add('Aura Steel Charge, 2 copies, 1 ally with Coaction Drift, none for me: 0.6 x (1 + 1.15)', 0.6 * 2.15, auraX(steelC, 'base', 2, { mine: false, cda: 1 }, false), 1e-9);
+    add('Aura Steel Charge, 1 ally copy with Coaction Drift, I have it too: 0.6 x 1.3225', 0.6 * 1.3225, auraX(steelC, 'base', 1, { mine: false, cda: 1 }, true), 1e-9);
+    add('Aura Steel Charge, allies with Coaction Drift are clamped to the ally copies', 0.6 * 1.15, auraX(steelC, 'base', 1, { mine: false, cda: 5 }, false), 1e-9);
+    add('Aura label says how the value was built', true, /mine/.test(expandEntry(steelC, Object.assign(stFor(steelC, {}, 1), { mine: true }), testCtx())[0].label));
+  }
+  const rifleA = entryById('aura-aura-rifle-amp', 'aura without Coaction Drift');
+  if (rifleA) add('Aura Rifle Amp, 1 copy mine, no Coaction Drift: 0.27 as before', 0.27, auraX(rifleA, 'base', 1, { mine: true }, false), 1e-9);
+  const corrP = entryById('aura-aura-corrosive-projection', 'enemy aura and Coaction Drift');
+  if (corrP) add('Aura Corrosive Projection (enemy): 2 copies, mine and I have it, 1 ally with it: 0.18 x (1.15 + 1.15), no effectiveness', 0.18 * 2.3, auraX(corrP, 'armorStrip', 2, { mine: true, cda: 1 }, true), 1e-9);
+  const powerD = entryById('aura-aura-power-donation', 'Power Donation model');
+  if (powerD) {
+    add('Power Donation, 1 copy mine: -30%', -0.3, auraX(powerD, 'strength', 1, { mine: true }, false), 1e-9);
+    add('Power Donation, 4 copies, mine: -30% + 3 x 30% = +60%', 0.6, auraX(powerD, 'strength', 4, { mine: true }, false), 1e-9);
+    add('Power Donation, 4 copies, mine, I and 3 allies have Coaction Drift: -0.3 + 0.3 x 3 x 1.15 x 1.15', 0.89025, auraX(powerD, 'strength', 4, { mine: true, cda: 3 }, true), 1e-9);
+    add('Power Donation, 2 ally copies, none mine, I have Coaction Drift: 0.3 x 2 x 1.15', 0.69, auraX(powerD, 'strength', 2, { mine: false }, true), 1e-9);
+    const pdStrength = (st) => { const keep = S; S = exampleFixture(); try { S.sel[powerD.id] = Object.assign(newSt(powerD), { on: true, s: {} }, st); S.sel[powerD.id].s[analyze(powerD).stacks[0].key] = st.n; return buildModel().strength.total; } finally { S = keep; } };
+    add('Power Donation, 1 copy mine: base 100% ability strength becomes 70% in the model', 0.7, pdStrength({ mine: true, n: 1 }), 1e-9);
+    add('Power Donation, 4 copies, mine: base 100% ability strength becomes 160% in the model', 1.6, pdStrength({ mine: true, n: 4 }), 1e-9);
+  }
+  const auraB = entryById('aura-aura-rifle-amp', 'one aura is mine'), auraC = entryById('aura-aura-pistol-amp', 'one aura is mine');
+  if (auraB && auraC) {
+    const keep = S; S = exampleFixture();
+    try {
+      setOn(auraB, getSt(auraB), true); setOn(auraC, getSt(auraC), true);
+      add('The first aura switched on is mine, the second is not', 'true,false', getSt(auraB).mine + ',' + getSt(auraC).mine);
+      applyAuraMine(auraC, true);
+      add('Marking a second aura as mine clears the first', 'false,true', getSt(auraB).mine + ',' + getSt(auraC).mine);
+    } finally { S = keep; }
+  }
+  add('The Coaction Drift card is gone from the data and the real context reads the shared tick', '0,true', DATA.buffs.filter((en) => en.id === 'aura-aura-coaction-drift').length + ',' + (() => { const keep = S; S = exampleFixture(); S.buffs.cd = true; try { return buildCtx().coactionMe; } finally { S = keep; } })());
+  const sonar = entryById('debuff-banshee-sonar', 'ally-cast debuff strength');
+  if (sonar) {
+    const sv = (extra, ctxo) => sumStat(expandEntry(sonar, Object.assign(stFor(sonar, {}), extra), testCtx(ctxo)), 'vuln');
+    add('Ally-cast debuff (Sonar) with row strength 150: the ally strength scales the whole x5 to x7.5', (1 + sv({}, { strength: 1 })) * 1.5 - 1, sv({ who: 'ally', as: 150 }, { allyStrength: 1 }), 1e-9);
+  }
+  const roar2 = entryById('ability-rhino-roar', 'two ally rows');
+  const eclipse3 = entryById('ability-mirage-eclipse', 'two ally rows');
+  if (roar2 && eclipse3) {
+    const mixList = expandAll2([
+      [roar2, Object.assign(stFor(roar2, { version: 'Warframe' }), { who: 'ally', as: 200 })],
+      [eclipse3, Object.assign(stFor(eclipse3, { mode: /^Solar/, version: 'Warframe' }), { who: 'ally', as: 150 })]
+    ], testCtx({ allyStrength: 1 }));
+    add('Two ally rows keep their own strength: Roar at 200% faction 1.0, Eclipse at 150% mult 3.0', '1,3', sumStat(mixList, 'faction') + ',' + sumStat(mixList, 'mult'));
+  }
+
+  const base100 = testModel({ attack: { damage: { Impact: 100 } } });
+  const ccSetR = calculate(testModel({ attack: { cc: 0.2, cd: 2 }, effects: [{ stat: 'cc', value: 5, k: 1 }, { stat: 'ccAbs', value: 0.5, k: 1 }, { stat: 'ccSet', value: 3, k: 1 }] }));
+  add('ccSet 3: critical chance is 3 whatever the mods', 3, ccSetR.CC, 1e-9);
+  const fin = (on, eff) => calculate(testModel({ attack: { damage: { Impact: 100 } }, cond: { finisher: on }, effects: eff })).perShotHp;
+  const vf = [{ stat: 'vuln:Finisher', value: 1, k: 1 }];
+  add('vuln:Finisher 1 with the Finisher condition on: damage x2', 200, fin(true, vf), 1e-6);
+  add('vuln:Finisher 1 with the Finisher condition off: unchanged', 100, fin(false, vf), 1e-6);
+  add('vuln:Finisher is not a damage type: it stays out of the per-type vulnerabilities', 0, Object.keys(calculate(testModel({ cond: { finisher: true }, effects: vf })).B.vulnBy).length);
+  const pm = calculate(testModel({ attack: { cc: 0.2, cd: 2 }, effects: [{ stat: 'enemyMinStacks:Puncture', value: 5, k: 1 }] }));
+  const pp = calculate(testModel({ attack: { cc: 0.2, cd: 2 }, enemy: { stacks: { puncture: 5 } } }));
+  add('enemyMinStacks:Puncture 5 gives the crit chance of 5 Puncture stacks in the enemy panel', pp.CC, pm.CC, 1e-9);
+  add('enemyMinStacks:Puncture 5 raises the crit chance by 25%', 0.45, pm.CC, 1e-9);
+  const pm2 = calculate(testModel({ attack: { cc: 0.2, cd: 2 }, enemy: { stacks: { puncture: 3 } }, effects: [{ stat: 'enemyMinStacks:Puncture', value: 5, k: 1 }] }));
+  add('enemyMinStacks uses the larger of the panel and the minimum', 0.45, pm2.CC, 1e-9);
+  const tickOf = (type, eff, extra) => calculate(testModel(Object.assign({ attack: { damage: { Slash: 100 }, sc: 0 }, effects: eff }, extra || {}))).status.find((s) => s.type === type).tick;
+  const heatForced = [{ stat: 'forcedProc:Heat', value: 1, k: 1 }];
+  add('DoT: a Heat tick with added Heat 2 is 3x the tick without it', 3, tickOf('Heat', heatForced.concat([{ stat: 'elementAdd:Heat', value: 2, k: 1 }])) / tickOf('Heat', heatForced), 1e-9);
+  const gasForced = [{ stat: 'forcedProc:Gas', value: 1, k: 1 }];
+  add('DoT: a Gas tick with added Gas 2 is 3x the tick without it', 3, tickOf('Gas', gasForced.concat([{ stat: 'elementAdd:Gas', value: 2, k: 1 }])) / tickOf('Gas', gasForced), 1e-9);
+  add('DoT: Heat mods do not raise Gas ticks', 1, tickOf('Gas', gasForced.concat([{ stat: 'element:Heat', value: 2, k: 1 }])) / tickOf('Gas', gasForced), 1e-9);
+  /* ---- v3 fixups: noDot, strengthSelf, the Amount slider and the value override with augments ---- */
+  const elecForced = [{ stat: 'forcedProc:Electricity', value: 1, k: 1 }];
+  add('DoT: added Electricity with noDot (Electric Shield, Conductive Sphere) leaves the Electricity tick unchanged', 1, tickOf('Electricity', elecForced.concat([{ stat: 'elementAdd:Electricity', value: 2, k: 1, noDot: true }])) / tickOf('Electricity', elecForced), 1e-9);
+  add('DoT: the same added Electricity without noDot triples the tick', 3, tickOf('Electricity', elecForced.concat([{ stat: 'elementAdd:Electricity', value: 2, k: 1 }])) / tickOf('Electricity', elecForced), 1e-9);
+  {
+    const lost = testEntry({ scaling: 'strength', augments: [{ key: 'x', name: 'Relentless' }], effects: [{ stat: 'armorStrip', value: 0.5 }, { stat: 'strengthSelf', value: 0.35, aug: 'x', scaling: 'none', maxStacks: 3, stackLabel: 'casts' }] });
+    const sp = analyze(lost).stacks.find((x) => x.aug === 'x');
+    const st3 = { on: true, c: {}, s: sp ? { [sp.key]: 3 } : {}, ch: {}, aug: { x: true } };
+    add('strengthSelf: 3 stacks of +35% raise this entry\'s own strength-scaled values (0.5 x 2.05)', 1.025, sumStat(xp(lost, st3), 'armorStrip'), 1e-9);
+    add('strengthSelf is not global Ability Strength', 1, strengthFrom(xp(lost, st3), 1).total, 1e-9);
+    add('strengthSelf does nothing with its augment off', 0.5, sumStat(xp(lost, Object.assign({}, st3, { aug: {} })), 'armorStrip'), 1e-9);
+    const slid = testEntry({ variable: true, augments: [{ key: 'a', name: 'A' }, { key: 'b', name: 'B' }], effects: [{ stat: 'base', value: 4 }, { stat: 'cdMult', value: 2, aug: 'a', scaling: 'none' }, { stat: 'cc', value: 1, aug: 'b', scaling: 'none', variable: true }] });
+    const sl = xp(slid, { on: true, c: {}, s: {}, ch: {}, f: 0.5, aug: { a: true, b: true } });
+    add('Amount slider at 50%: base halves, an augment effect stays unless it is variable itself', '2,2,0.5', [sumStat(sl, 'base'), sumStat(sl, 'cdMult'), sumStat(sl, 'cc')].join(','));
+    const ovE = testEntry({ augments: [{ key: 'a', name: 'A' }], effects: [{ stat: 'faction', value: 0.5 }, { stat: 'sc', value: 0.2, aug: 'a', scaling: 'none' }] });
+    const ov = xp(ovE, { on: true, c: {}, s: {}, ch: {}, ov: 100, aug: { a: true } });
+    add('Value override 100% changes the base value only, not the augment\'s', '1,0.2', sumStat(ov, 'faction') + ',' + sumStat(ov, 'sc'));
+    const sonar = entryById('debuff-banshee-sonar', 'Sonar scales as a whole multiplier');
+    if (sonar) {
+      add('Sonar at 100% strength: x5 (vulnerability +4)', 4, sumStat(xp(sonar, stFor(sonar, {})), 'vuln'), 1e-9);
+      add('Sonar at 130% strength: the whole 5x scales, x6.5 (vulnerability +5.5)', 5.5, sumStat(xp(sonar, stFor(sonar, {}), 1.3), 'vuln'), 1e-9);
+    }
+  }
+  const slashF = [{ stat: 'forcedProc:Slash', value: 1, k: 1 }];
+  add('statusDamageMult 0.5: DoT ticks x1.5', 1.5, tickOf('Slash', slashF.concat([{ stat: 'statusDamageMult', value: 0.5, k: 1 }])) / tickOf('Slash', slashF), 1e-9);
+  add('Several statusDamageMult multiply: x1.5 and x2 give x3', 3, tickOf('Slash', slashF.concat([{ stat: 'statusDamageMult', value: 0.5, k: 1 }, { stat: 'statusDamageMult', value: 1, k: 1 }])) / tickOf('Slash', slashF), 1e-9);
+  const cdm = (eff) => calculate(testModel({ attack: { cc: 1, cd: 2 }, effects: eff })).CD;
+  add('cdMult 2 doubles the critical multiplier', 4, cdm([{ stat: 'cdMult', value: 2, k: 1 }]), 1e-9);
+  add('Several cdMult multiply: 2 x 1.5', 6, cdm([{ stat: 'cdMult', value: 2, k: 1 }, { stat: 'cdMult', value: 1.5, k: 1 }]), 1e-9);
+  const cv = calculate(testModel({ attack: { damage: { Impact: 30, Puncture: 30, Slash: 40 } }, effects: [{ stat: 'convert:Cold', value: 1, k: 1 }] }));
+  add('convert:Cold 1 on an all-physical attack: all damage is Cold', 'Cold', cv.raw.map((r) => r.type).join(','));
+  add('convert:Cold 1 keeps the total damage (100)', 100, cv.perShotHp, 1e-6);
+  const cv2 = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'convert:Cold', value: 0.5, k: 1 }, { stat: 'convert:Cold', value: 1, k: 1 }, { stat: 'convert:Cold', value: 1, k: 1 }] }));
+  add('Several conversions apply in order and never convert more than all: 50%, then the rest, then nothing left', 'Cold:100', cv2.raw.map((r) => r.type + ':' + Math.round(r.value)).join(','));
+
+  /* ---- calculation logic fixes (2026-12-09): wiki examples ---- */
+  {
+    const co = (extra) => ({ attack: { damage: { Impact: 100 } }, cond: Object.assign({ uniqueStatuses: 1 }, extra && extra.cond), effects: [{ stat: 'coPerStatus', value: 0.8, co: true, k: 1 }].concat((extra && extra.effects) || []) });
+    add('Condition Overload +80% with 1 status and Parasitic Link x1.5: (100 x 1.5) + (100 x 0.8) = 230 (not 270)', 230, calculate(testModel(co({ effects: [{ stat: 'mult', value: 0.5, k: 1 }] }))).perShotHp, 1e-6);
+    add('Condition Overload in separate mode stays a separate multiplier: 100 x 1.8 x 1.5 = 270', 270, calculate(testModel(co({ cond: { coMode: 'separate' }, effects: [{ stat: 'mult', value: 0.5, k: 1 }] }))).perShotHp, 1e-6);
+    add('Condition Overload without separate multipliers is unchanged: 100 + 80 = 180', 180, calculate(testModel(co())).perShotHp, 1e-6);
+    add('Crit still multiplies the per-status part: CC 100%, CD 2, CO +80%: 180 x 2', 360, calculate(testModel(Object.assign(co(), { attack: { damage: { Impact: 100 }, cc: 1, cd: 2 } }))).perShotHp, 1e-6);
+    const hv = (extra) => calculate(testModel({ attack: { damage: { Heat: 100 } }, effects: extra })).perShotHp;
+    add('Petrify +50% with Magus Accelerant +65% on Heat: additive, x2.15', 215, hv([{ stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vulnAdd:Heat', value: 0.65, k: 1 }]), 1e-6);
+    add('Magus Accelerant (vulnAdd:Heat) leaves other types at the additive group only', 150, calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vulnAdd:Heat', value: 0.65, k: 1 }] })).perShotHp, 1e-6);
+    add('vuln:Heat (Vast Untime style) still multiplies the additive group: 1.5 x 1.65', 247.5, hv([{ stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vuln:Heat', value: 0.65, k: 1 }]), 1e-6);
+    add('vulnAdd:<Type> is a known stat with a label', true, knownStat('vulnAdd:Heat') && statLabel('vulnAdd:Heat') !== 'vulnAdd:Heat');
+    for (const id of ['arcane-operator-magus-accelerant', 'arcane-operator-magus-destruct', 'arcane-warframe-theorem-contagion-heat']) {
+      const en = IDX.entry.get(id);
+      add('Data: ' + id + ' is an additive type vulnerability', true, !!en && en.effects.length > 0 && /^vulnAdd:/.test(en.effects[0].stat));
+    }
+    const aoeA = { shotType: 'AoE', damage: { Impact: 100 }, cc: 0.5, cd: 2 };
+    const aoeHit = (hit, eff, ex) => calculate(testModel({ attack: Object.assign({}, aoeA, ex || {}), cond: { hit }, effects: eff || [] }));
+    const headFx = [{ stat: 'weakPoint', value: 1, k: 1 }, { stat: 'ccWeakPoint', value: 1, k: 1 }, { stat: 'ccAbsHeadshot', value: 0.25, k: 1 }, { stat: 'headshotMult', value: 0.5, k: 1 }];
+    add('AoE attack with Hit location Head is the same as a body hit (no head multiplier, no headshot crit bonus)', aoeHit('body', headFx).perShotHp, aoeHit('head', headFx).perShotHp, 1e-9);
+    add('AoE attack with Hit location Head: head multiplier 1, trace says so', true, aoeHit('head', headFx).trace.some((t) => /area damage cannot headshot/.test(t)) && !aoeHit('head', headFx).head);
+    add('A direct hit with Hit location Head still gets the head multiplier (control)', true, aoeHit('head', headFx, { shotType: 'Hit-scan' }).perShotHp > aoeHit('body', headFx, { shotType: 'Hit-scan' }).perShotHp * 2);
+    const link = testEntry({ name: 'Parasitic Link', scaling: 'strength', effects: [{ stat: 'mult', value: 0.25 }, { stat: 'strengthMult', value: 0.25, scalesWithStrength: true }] });
+    add('Parasitic Link at 145% strength: 1.45 x (1 + 0.25 x 1.45) = 1.976', 1.45 * (1 + 0.25 * 1.45), strengthFrom(testExpand([link]), 1.45).total, 1e-9);
+    add('Parasitic Link without the flag stays a plain multiplier: 1.45 x 1.25', 1.45 * 1.25, strengthFrom(testExpand([testEntry({ scaling: 'strength', effects: [{ stat: 'strengthMult', value: 0.25 }] })]), 1.45).total, 1e-9);
+    add('Parasitic Link self-cast at total strength 1.976: its own damage bonus uses 1.45 (0.25 x 1.45)', 0.25 * 1.45, testExpand([link], testCtx({ strength: 1.45 * (1 + 0.25 * 1.45) })).filter((x) => x.stat === 'mult')[0].value, 1e-9);
+    const realLink = IDX.entry.get('ability-nidus-parasitic-link');
+    if (realLink) add('Data: Parasitic Link strengthMult carries scalesWithStrength', 1.45 * (1 + 0.25 * 1.45), strengthFrom(xp(realLink, stFor(realLink, {}), 1.45), 1.45).total, 1e-9);
+    const aoeS = (stacks, eff) => calculate(testModel({ attack: aoeA, enemy: { stacks }, effects: eff || [] }));
+    add('AoE attack with 5 Puncture stacks: no flat crit chance (0.5 stays 0.5)', 0.5, aoeS({ puncture: 5 }).CC, 1e-9);
+    add('A direct hit with 5 Puncture stacks gets +25% (control)', 0.75, calculate(testModel({ attack: Object.assign({}, aoeA, { shotType: 'Hit-scan' }), enemy: { stacks: { puncture: 5 } } })).CC, 1e-9);
+    add('AoE attack with 10 Cold stacks: no Cold crit damage bonus (CD 2 stays 2)', 2, aoeS({ cold: 10 }).CD, 1e-9);
+    add('A direct hit with 10 Cold stacks: +1.0 (frozen), trace says so', true, (() => { const r = calculate(testModel({ attack: Object.assign({}, aoeA, { shotType: 'Hit-scan' }), enemy: { stacks: { cold: 10 } } })); return r.CD === 3 && r.trace.some((t) => /frozen state/.test(t)); })());
+    const coAoe = (shotType) => calculate(testModel({ attack: { shotType, damage: { Impact: 100 } }, cond: { uniqueStatuses: 3 }, effects: [{ stat: 'coPerStatus', value: 0.8, co: true, k: 1 }, { stat: 'coPerStatus', value: 0.2, k: 1 }] })).perShotHp;
+    add('AoE attack with Condition Overload and a Galvanized-style bonus: no per-status bonus', 100, coAoe('AoE'), 1e-9);
+    add('The same bonuses on a direct hit apply (control): 100 + 100 x 3 x 1.0', 400, coAoe('Hit-scan'), 1e-9);
+    const semi = calculate(testModel({ attack: { damage: { Impact: 100 }, fr: 6, trigger: 'Semi-Auto' }, effects: [{ stat: 'fr', value: 1, k: 1 }] }));
+    add('Semi-automatic weapon with a modded rate of 12/s fires 12/s (no 10/s cap)', 12, semi.effFR, 1e-9);
+    add('Semi-automatic: the trace no longer says capped', false, semi.trace.some((t) => /capped at 10/.test(t)));
+    /* value override: the typed number is the in-game value, already at the caster's strength */
+    const roarO = (ov, strength) => sumStat(xp(roar, { on: true, c: {}, s: {}, ch: {}, ov }, strength), 'faction');
+    add('Override typed 65 on Roar at 130% strength: faction 0.65 (the icon value)', 0.65, roarO(65, 1.3), 1e-9);
+    add('Override typed 50 on Roar at 130% strength: faction 0.5', 0.5, roarO(50, 1.3), 1e-9);
+    add('No override on Roar at 130% strength: 0.5 x 1.3', 0.65, roarO(null, 1.3), 1e-9);
+    add('Override placeholder is the headline at the caster strength: 65', '65', fmtNum(100 * headlineShown(roar, headlineOf(roar, 'Braton Prime', {}), {}, testCtx({ strength: 1.3 }))));
+    const sonarO = IDX.entry.get('debuff-banshee-sonar');
+    if (sonarO) add('Override on a scalesWhole headline (Sonar) at 130% strength: typed vulnerability comes out as typed', 5, sumStat(xp(sonarO, Object.assign(stFor(sonarO, {}), { ov: 500 }), 1.3), 'vuln'), 1e-9);
+    /* Blast: 10 live stacks detonate for 3 x the sum of their damage */
+    const blastRun = (fr, health) => calculate(testModel({ attack: { damage: { Impact: 100 }, fr, sc: 0 }, enemy: { health: health || 1e6 }, effects: [{ stat: 'forcedProc:Blast', value: 1, k: 1 }] }));
+    add('Blast steady state: at a high proc rate every proc is worth 10 expiry hits (3 x H against 0.3 x H)', 10, blastRun(100).status.find((s) => s.type === 'Blast').dotPerProc / blastRun(0.1).status.find((s) => s.type === 'Blast').dotPerProc, 1e-6);
+    add('Blast detonation chance: 100 procs/s for 1.5 s always reaches 10 stacks, 0.1 procs/s almost never', true, blastDetonation(100, 1.5).q > 0.999999 && blastDetonation(0.1, 1.5).q < 1e-9);
+    const bk = blastRun(100, 2000);
+    add('Blast kill: the 10th stack detonates for 3 x 10 x 100 = 3000 on top of 1000 of direct hits: dead on shot 10, not 20', 10, bk.shotsToKill);
+    add('Blast kill: the trace names the detonation and the wiki disagreement', true, bk.trace.some((t) => /detonate/.test(t) && /disagree/.test(t)));
+    /* conditions that say headshot or weak point follow Hit location */
+    add('condKind: headshot and weak point texts are the head kind, kills of other kinds are not', 'head,head,head,head,null,null', ['On Headshot', 'On Weak Point Hit', 'On Headshot Kill', 'On Weakpoint kill', 'On Kill', 'Non-weak point hits'].map((t) => condKind(t) || 'null').join(','));
+    const hsBuff = testEntry({ conditional: true, condition: 'On Headshot', effects: [{ stat: 'base', value: 0.5 }] });
+    add('An "On Headshot" buff is on with Hit location Head and off with Body', '1,0', testExpand([hsBuff], testCtx({ head: true })).length + ',' + testExpand([hsBuff], testCtx({ head: false })).length);
+    add('The manual toggle still works for a headshot buff', 1, testExpand([[hsBuff, { c: { 'On Headshot': true } }]], testCtx({ head: false })).length);
+    add('The real context follows Hit location: head', 'true,false', (() => { const keep = S; S = exampleFixture(); try { S.enemy.hit = 'head'; const a = buildCtx().head; S.enemy.hit = 'body'; return a + ',' + buildCtx().head; } finally { S = keep; } })());
+    add('The toggle label says it is also automatic with Hit location Head', 'Hit location Head', AUTO_LABEL.head);
+  }
+
+  /* forced procs of an extra hit are seeded from the extra hit */
+  const heatTest = (eff) => calculate(testModel({ attack: { damage: { Impact: 100 }, sc: 0 }, effects: eff }));
+  const seedOf = (r) => r.S * r.bodyAvg * r.sepMult;
+  const perProc = (seed) => dotTick({ type: 'Heat', seedBase: seed, faction: 0, elemBonus: 0 }) * 6;
+  const eh = testExpand([testEntry({ effects: [{ stat: 'extraHit:Heat', value: 0.25 }, { stat: 'forcedProc:Heat', value: 1 }] })]);
+  const rX = heatTest(eh), rP = heatTest([{ stat: 'forcedProc:Heat', value: 1, k: 1 }]);
+  add('Forced Heat proc with a 0.25 extra hit: DoT per proc is the formula with seed x 0.25', perProc(seedOf(rX) * 0.25), rX.status.find((s) => s.type === 'Heat').dotPerProc, 1e-9);
+  add('Plain forced Heat proc is unchanged (full-hit seed)', perProc(seedOf(rP)), rP.status.find((s) => s.type === 'Heat').dotPerProc, 1e-9);
+  const rN = calculate(testModel({ attack: { damage: { Heat: 100 }, sc: 1 }, effects: eh }));
+  const hN = rN.status.find((s) => s.type === 'Heat');
+  add('Natural Heat procs plus an extra-hit forced proc: DoT DPS is the sum of both parts', hN.perSec / 2 * (perProc(seedOf(rN)) + perProc(seedOf(rN) * 0.25)), hN.dotDps, 1e-6);
+  add('Electric Shield summary shows the crit multiplier as a factor', true, esh ? summarize(esh, 'Braton Prime', stFor(esh, {}, 3)).indexOf('Critical damage x2') >= 0 : true);
+
+  /* ---- a physical type below -100% is removed ---- */
+  const zRm = calculate(testModel({ attack: { damage: { Slash: 100, Impact: 100 }, sc: 1 }, effects: [{ stat: 'physical:Slash', value: -1.2, k: 1 }] }));
+  const zW = (t) => (zRm.status.find((s) => s.type === t) || { weight: 0 }).weight;
+  add('Riven Slash -120%: Slash is gone from the damage, no negative row', 'Impact', zRm.rows.map((r) => r.type).join(','));
+  add('Riven Slash -120%: only the Impact 100 is left', 100, zRm.perShotHp, 1e-6);
+  add('Riven Slash -120%: Slash status weight 0, Impact weight 1', '0,1', zW('Slash') + ',' + zW('Impact'));
+  add('Riven Slash -120%: the trace says why', true, zRm.trace.some((t) => t.indexOf('Slash is removed by -120% (below -100%)') >= 0));
+  const zRm2 = calculate(testModel({ attack: { damage: { Slash: 100, Impact: 100 } }, effects: [{ stat: 'physical:Slash', value: -0.5, k: 1 }] }));
+  add('Riven Slash -50% still halves Slash', true, zRm2.rows.some((r) => r.type === 'Slash' && r.value > 0));
+
+  /* ---- Favorites: a broken or missing store gives the default list, unknown ids are dropped ---- */
+  const zFav = defaultFavorites();
+  add('Favorites: the default list holds the common buffs that exist', true, zFav.length > 0 && zFav.every((id) => IDX.entry.has(id)));
+  add('Favorites: a broken stored text gives the default list', zFav.join(','), parseFavorites('{not json').join(','));
+  add('Favorites: a text that is not a list gives the default list', zFav.join(','), parseFavorites('{"a":1}').join(','));
+  add('Favorites: nothing stored gives the default list', zFav.join(','), parseFavorites(null).join(','));
+  add('Favorites: ids that no longer exist are dropped, the others stay in order', zFav.slice(0, 2).join(','), parseFavorites(JSON.stringify([zFav[0], 'gone-buff-id', zFav[1], zFav[0]])).join(','));
+  add('Favorites: a saved empty list stays empty', 0, parseFavorites('[]').length);
+  add('Favorites: the star adds an id at the end and takes it out again', 'a,b|b', toggledFavorites(['a'], 'b').join(',') + '|' + toggledFavorites(['a', 'b'], 'a').join(','));
+
+  /* ---- Favorites: the star's own function changes the stored list (the user's list is put back afterwards) ---- */
+  {
+    const keepFav = favCache, keepBooted = booted;
+    let keepRaw = null;
+    try { keepRaw = localStorage.getItem(FAV_KEY); } catch (e) { keepRaw = null; }
+    const stored = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY)); } catch (e) { return null; } };
+    let afterAdd = null, afterRemove = null, listAdd = false, listRemove = true;
+    try {
+      booted = false;
+      favCache = [];
+      toggleFavorite(zFav[0]);
+      listAdd = isFavorite(zFav[0]); afterAdd = stored();
+      toggleFavorite(zFav[0]);
+      listRemove = isFavorite(zFav[0]); afterRemove = stored();
+    } finally {
+      booted = keepBooted; favCache = keepFav;
+      try { if (keepRaw == null) localStorage.removeItem(FAV_KEY); else localStorage.setItem(FAV_KEY, keepRaw); } catch (e) { /* storage unavailable */ }
+    }
+    add('Favorites: the star handler adds the buff to the list and to the stored list', true, listAdd && (afterAdd === null || afterAdd.indexOf(zFav[0]) >= 0));
+    add('Favorites: the star handler takes it out again', false, listRemove || (afterRemove !== null && afterRemove.indexOf(zFav[0]) >= 0));
+  }
+
+  /* ---- Right-click on a slot removes its mod as the Remove button does; an empty slot stays empty ---- */
+  {
+    const keepS = S, keepBooted = booted;
+    let removed = null, emptyAfter = null, again = null, others = null;
+    try {
+      S = exampleFixture(); booted = false;
+      removed = unequipSlot(0);
+      emptyAfter = S.slots[0].mod;
+      again = unequipSlot(0);
+      others = S.slots[1].mod;
+    } finally { S = keepS; booted = keepBooted; }
+    add('Right-click: a slot with a mod is emptied', true, removed === true && !emptyAfter);
+    add('Right-click: an empty slot stays empty and nothing else changes', 'false|Split Chamber', again + '|' + others);
+  }
+
+  /* ---- Card numbers follow the rank: factor (rank + 1) / (maxRank + 1) ---- */
+  const zHeavy = '+165% Damage\r\n-55% Accuracy';
+  add('Rank text: Heavy Caliber at rank 1 shows +30% Damage and -10% Accuracy', '+30% Damage\r\n-10% Accuracy', scaleRankText(zHeavy, 1, 10, [1.65]));
+  add('Rank text: Heavy Caliber at rank 10 is the original text', zHeavy, scaleRankText(zHeavy, 10, 10, [1.65]));
+  add('Rank text: no rank given is the original text', zHeavy, scaleRankText(zHeavy, null, 10, [1.65]));
+  add('Rank text: Serration at rank 5 shows +90%', '+90% Damage', scaleRankText('+165% Damage', 5, 10, [1.65]));
+  add('Rank text: durations and stack limits stay at rank 0, the percents scale', '+7.3% Multishot\r\nOn Kill:\r\n+2.7% Multishot for 20s. Stacks up to 5x.', scaleRankText('+80% Multishot\r\nOn Kill:\r\n+30% Multishot for 20s. Stacks up to 5x.', 0, 10, [0.8]));
+  add('Rank text: a flat number that is an effect value scales, one that is not stays', '+0.2 Punch Through, 10m, 3 targets', scaleRankText('+1.2 Punch Through, 10m, 3 targets', 0, 5, [1.2]));
+  add('Rank text: a signed multiplier scales, "up to 2x" does not', '+0.1x Damage, up to 2x', scaleRankText('+0.6x Damage, up to 2x', 0, 5, []));
+  const zHeavyMod = IDX.mod.get('Heavy Caliber');
+  if (zHeavyMod) {
+    add('Rank text: the card of Heavy Caliber at rank 1 shows +30%', true, effectLines(zHeavyMod.desc, 1, zHeavyMod.maxRank, modFlatValues(zHeavyMod)).join(' ').includes('+30%'));
+    add('Rank text: the card of Heavy Caliber at its top rank shows +165%', true, effectLines(zHeavyMod.desc, zHeavyMod.maxRank, zHeavyMod.maxRank, modFlatValues(zHeavyMod)).join(' ').includes('+165%'));
+  }
+
+  /* ---- Manual stacks: the model, the breakdown and the status types count use what was typed ---- */
+  const zManual = (mut) => {
+    const keep = S; S = exampleFixture();
+    try { S.enemy.dmode = 'manual'; mut(S); const r = solve(); return { model: r.model, res: r.res, uniq: S.cond.uniq }; } finally { S = keep; }
+  };
+  const zM = zManual((s) => { Object.assign(s.enemy.stacks, { viral: 4, corr: 3, slash: 2, toxin: 1 }); });
+  const zAt = (t) => appliedStacks(zM.model, zM.res, t);
+  add('Manual: the model carries the typed stacks', '4,3,2,1', [zM.model.enemy.stacks.viral, zM.model.enemy.stacks.corrosive, zM.model.enemy.stacks.slash, zM.model.enemy.stacks.toxin].join(','));
+  add('Manual: the breakdown shows the typed stacks', '4,3,2,1', [zAt('Viral'), zAt('Corrosive'), zAt('Slash'), zAt('Toxin')].join(','));
+  add('Manual: the damage uses exactly the typed Viral stacks', viralBonus(4), zM.res.viral, 1e-9);
+  add('Manual: Status types on target counts the types with a stack (4 here)', 4, zM.uniq);
+  add('Manual: a number typed into Status types on target is kept', 7, zManual((s) => { s.enemy.stacks.viral = 4; s.cond.uniq = 7; s.cond.uniqUser = true; }).uniq);
+  const zM0 = zManual(() => {});
+  add('Manual: with no stacks typed nothing of the weapon’s Auto estimate is used', '0,0', zM0.res.viral + ',' + zM0.uniq);
+  add('Manual: the new status types count from 1 stack on', '2,0', zManual((s) => { s.enemy.stacks.slash = 1; s.enemy.stacks.impact = 5; s.enemy.stacks.gas = 0; }).uniq + ',' + zM0.uniq);
+  const zMinModel = testModel({ enemy: { stacks: {} }, effects: [{ stat: 'enemyMinStacks:Puncture', value: 5, k: 1 }] });
+  add('Manual: the minimum a buff sets counts as a stack', 1, manualStatusTypes(zMinModel, calculate(zMinModel)));
+
+  /* ---- every status type has a stack field ---- */
+  const zD = defaultState();
+  add('Stacks: all 15 status types are in the default state and in FIELDS', true, STACK_TYPES.length === 15 && STACK_TYPES.every((t) => zD.enemy.stacks[t[1]] === 0 && FIELDS['enemy.stacks.' + t[1]] === 'num'));
+  add('Stacks: the model holds all 15 keys', 15, Object.keys(zM.model.enemy.stacks).length);
+  add('Stacks: Reset brings all 15 back to 0', 15, Object.keys(rs.enemy.stacks).filter((k) => rs.enemy.stacks[k] === 0).length);
+  add('Stacks: the new types are Slash, Impact, Electricity, Toxin, Gas, Blast, Radiation, Void', 'impact,slash,electricity,toxin,gas,blast,radiation,void', ['impact', 'slash', 'electricity', 'toxin', 'gas', 'blast', 'radiation', 'void'].filter((k) => k in zD.enemy.stacks).join(','));
+
+  /* ---- status chance per hit = status chance x the type's share ---- */
+  const zSc = calculate(testModel({ attack: { damage: { Impact: 4.49, Puncture: 4.49, Gas: 91.02 }, sc: 2.494 }, cond: { quantize: false } }));
+  const zChance = (t) => zSc.SC * zSc.status.find((s) => s.type === t).weight * 100;
+  add('Status chance per hit: total 249.4%, Impact 11.2%', 11.2, zChance('Impact'), 0.05);
+  add('Status chance per hit: Puncture 11.2%', 11.2, zChance('Puncture'), 0.05);
+  add('Status chance per hit: Gas 227.0%', 227, zChance('Gas'), 0.05);
+  add('Status chance per hit: the chances add up to the total', 249.4, zChance('Impact') + zChance('Puncture') + zChance('Gas'), 1e-6);
+
+  /* data check: choices and when */
+  const bad = [], badStat = [];
+  for (const en of ALL_ENTRIES) {
+    if (!en.choices) continue;
+    const keys = {};
+    for (const c of en.choices) {
+      keys[c.key] = c.options;
+      if (!c.options || c.options.indexOf(c.default) < 0) bad.push(en.id + ': default of ' + c.key);
+    }
+    for (const e of en.effects || []) {
+      if (e.when) for (const k of Object.keys(e.when)) {
+        if (!keys[k]) { bad.push(en.id + ': when key ' + k); continue; }
+        for (const o of [].concat(e.when[k])) if (keys[k].indexOf(o) < 0) bad.push(en.id + ': when option ' + o);
+      }
+      let list = [e.stat];
+      for (const m of String(e.stat).match(/\{\w+\}/g) || []) {
+        const k = m.slice(1, -1);
+        if (!keys[k]) { bad.push(en.id + ': placeholder ' + m); list = []; break; }
+        list = [].concat.apply([], list.map((s) => keys[k].map((o) => s.split(m).join(o))));
+      }
+      for (const s of list) if (!knownStat(s)) badStat.push(en.id + ': ' + s);
+    }
+  }
+  add('Data: every choice default is an option and every when key and option exists', '', bad.slice(0, 5).join('; '));
+  add('Data: every effect stat of an entry with choices (with each option substituted) is known to the engine', '', badStat.slice(0, 5).join('; '));
+  const fixedHeat = ['ability-cyte-09-resupply', 'augment-lavos-valence-formation'].map((id) => IDX.entry.get(resolveId(id))).filter(Boolean)
+    .some((en) => en.effects.some((e) => /:Heat$/.test(e.stat)));
+  add('Data: Resupply and Valence Formation have no fixed Heat stat left', false, fixedHeat);
+  /* ---- engagement: falloff, range, spread, shot-by-shot kill, reloads, riven ranges ---- */
+  {
+    const run = (o) => calculate(testModel(o));
+    const fo = { startRange: 10, endRange: 20, reduction: 0.8 };
+    const hekAttack = { damage: { Impact: 100 }, falloff: fo, shotType: 'Hit-Scan' };
+    add('Falloff Hek-like at 15 m: f = 0.6', 0.6, run({ attack: hekAttack, engage: { dist: 15 } }).falloff, 1e-9);
+    add('Falloff Hek-like at 25 m: f = 0.2', 0.2, run({ attack: hekAttack, engage: { dist: 25 } }).falloff, 1e-9);
+    add('Falloff Hek-like at 5 m: f = 1', 1, run({ attack: hekAttack, engage: { dist: 5 } }).falloff, 1e-9);
+    add('Falloff acts on the damage: 100 x 0.6 per shot at 15 m', 60, run({ attack: hekAttack, engage: { dist: 15 } }).perShotHp, 1e-6);
+    add('Falloff with +50% projectile speed at 15 m: start 15, end 30, f = 1', 1, run({ attack: hekAttack, engage: { dist: 15 }, effects: [{ stat: 'projSpeed', value: 0.5, k: 1 }] }).falloff, 1e-9);
+    const hekW = IDX.weapon.get('primary|Hek'), hekA = hekW ? attackModels(hekW)[0] : null;
+    add('Data: the Hek attack carries its falloff (10 to 20 m, 80%)', true, !!(hekA && hekA.falloff && hekA.falloff.startRange === 10 && hekA.falloff.endRange === 20 && hekA.falloff.reduction === 0.8));
+    const brW = IDX.weapon.get('primary|Kuva Bramma'), brA = brW ? attackModels(brW).find((a) => a.name === 'Radial Attack') : null;
+    add('Data: the Kuva Bramma Radial Attack is an AoE with falloff 0 to 8.3 m, 90%', true, !!(brA && brA.shotType === 'AoE' && brA.falloff && brA.falloff.endRange === 8.3 && brA.falloff.reduction === 0.9));
+    if (brA) {
+      const aoe = (dist, eff) => run({ weapon: { name: 'Kuva Bramma', slot: 'primary', class: 'Bow', isBow: true, magazine: 0, reload: 0 }, attack: Object.assign({}, brA, { damage: { Impact: 100 } }), engage: { blastDist: dist, dist: 99 }, effects: eff || [] });
+      add('AoE falloff at blast distance 4.15 (0 to 8.3 m, 90%): f = 0.55', 0.55, aoe(4.15).falloff, 1e-9);
+      add('AoE: +24% blast radius stretches the end to 10.292 m', 10.292, aoe(4.15, [{ stat: 'blastRadius', value: 0.24, k: 1 }]).engage.falloff.end, 1e-9);
+      add('AoE: the distance to the target does not matter, only the blast distance', 0.55, aoe(4.15).falloff, 1e-9);
+      add('AoE: every projectile lands (p = 1)', 1, aoe(4.15).engage.p, 1e-12);
+    }
+    const apW = IDX.weapon.get('primary|Arca Plasmor'), apA = apW ? attackModels(apW)[0] : null;
+    if (apA) {
+      const ap = (dist) => run({ weapon: { name: 'Arca Plasmor', slot: 'primary', class: 'Shotgun', magazine: 0, reload: 0 }, attack: Object.assign({}, apA, { damage: { Impact: 100 } }), engage: { dist } });
+      add('Range cut-off: Arca Plasmor at 35 m does no damage (range 30)', 0, ap(35).perShotHp, 1e-12);
+      add('Range cut-off: Arca Plasmor at 20 m still hits', true, ap(20).perShotHp > 0);
+      add('Arca Plasmor (wave pattern): p = 1 inside its range', 1, ap(20).engage.p, 1e-12);
+    }
+    /* cone */
+    const cone = { damage: { Impact: 100 }, shotType: 'Hit-Scan', minSpread: 6, maxSpread: 16, ms: 7 };
+    const shot = { name: 'Hek-like', slot: 'primary', class: 'Shotgun', magazine: 0, reload: 0 };
+    const c0 = run({ weapon: shot, attack: cone, engage: { dist: 10, size: 0.5, pellets: 'even' } });
+    add('Cone: theta 16, d 10, r 0.5 gives c = 2.8675', 2.8675, c0.engage.c, 1e-3);
+    add('Cone: p = (r / c)^2 = 0.03040 (4 significant figures)', 0.03040, c0.engage.p, 1e-5);
+    add('Cone: 7 pellets, one always on the reticle: hits = 1 + 6 x p', 1 + 6 * c0.engage.p, c0.hitsExp, 1e-9);
+    add('Cone: per shot damage = 100 x expected hits', 100 * c0.hitsExp, c0.perShotHp, 1e-6);
+    add('Cone at distance 0: every pellet lands', 7, run({ weapon: shot, attack: cone, engage: { dist: 0 } }).hitsExp, 1e-9);
+    add('Spread states: aimed first shot uses the min deviation (6 deg)', 6, run({ weapon: shot, attack: cone, engage: { dist: 10, spread: 'min' } }).engage.theta, 1e-12);
+    add('Spread states: average is (6 + 16) / 2 = 11 deg', 11, run({ weapon: shot, attack: cone, engage: { dist: 10, spread: 'avg' } }).engage.theta, 1e-12);
+    const acc = (v) => run({ weapon: shot, attack: cone, engage: { dist: 10 }, effects: [{ stat: 'accuracy', value: v, k: 1 }] });
+    add('Accuracy +100%: theta′ = 0 and p = 1', 1, acc(1).engage.p, 1e-12);
+    add('Accuracy -55%: theta x 1.55 = 24.8 deg', 24.8, acc(-0.55).engage.thetaP, 1e-9);
+    add('Accuracy +40%: theta x 0.6 = 9.6 deg', 9.6, acc(0.4).engage.thetaP, 1e-9);
+    add('Weapons with no spread data but an Accuracy value: spread = 100 / Accuracy', 10, run({ weapon: Object.assign({ accuracy: 10 }, shot), attack: { damage: { Impact: 100 }, ms: 1 }, engage: { dist: 10 } }).engage.theta, 1e-9);
+    /* patterns */
+    const lineP = run({ weapon: { name: 'Veldt', slot: 'primary', class: 'Rifle', magazine: 0, reload: 0 }, attack: Object.assign({}, cone, { ms: 1 }), engage: { dist: 10, size: 0.5 } });
+    add('Line pattern (Veldt): p = r / c', 0.5 / lineP.engage.c, lineP.engage.p, 1e-9);
+    add('Weapon variants share the pattern: Prisma Angstrum is geometric, Kuva Kohm is kohm, Tenora Prime is inverse', 'geometric|kohm|inverse', [spreadPattern({ name: 'Prisma Angstrum' }, {}), spreadPattern({ name: 'Kuva Kohm' }, {}), spreadPattern({ name: 'Tenora Prime' }, {})].join('|'));
+    const inv = (state) => run({ weapon: { name: 'Tenora', slot: 'primary', class: 'Rifle', magazine: 0, reload: 0 }, attack: Object.assign({}, cone, { ms: 1 }), engage: { dist: 10, spread: state } }).engage.theta;
+    add('Inverse pattern (Tenora): sustained fire uses the min deviation', 6, inv('max'), 1e-12);
+    add('Inverse pattern (Tenora): aimed first shot uses the max deviation', 16, inv('min'), 1e-12);
+    add('Inverse pattern (Tenora): average is unchanged', 11, inv('avg'), 1e-12);
+    add('Under 1 degree of deviation always lands: p = 1', 1, run({ weapon: shot, attack: Object.assign({}, cone, { minSpread: 0.5, maxSpread: 0.9 }), engage: { dist: 50 } }).engage.p, 1e-12);
+    add('Beam weapons (BEAM tag) have no spread', 1, run({ weapon: { name: 'Some Beam', slot: 'primary', class: 'Rifle', tags: ['BEAM'], magazine: 0, reload: 0 }, attack: cone, engage: { dist: 50 } }).engage.p, 1e-12);
+    add('AoE attacks: p = 1', 1, run({ weapon: shot, attack: Object.assign({}, cone, { shotType: 'AoE' }), engage: { dist: 50, blastDist: 50 } }).engage.p, 1e-12);
+    const geo = (ms) => run({ weapon: { name: 'Angstrum', slot: 'secondary', class: 'Pistol', magazine: 0, reload: 0 }, attack: { damage: { Impact: 100 }, shotType: 'Projectile', minSpread: 5, maxSpread: 15, ms }, engage: { dist: 20, size: 0.5 } });
+    add('Geometric pattern (Angstrum): one rocket is accurate, it hits (expected hits = 1)', 1, geo(1).hitsExp, 1e-12);
+    add('Geometric pattern (Angstrum): two rockets on a ring that misses the target, p = 0', 0, geo(2).engage.p, 1e-12);
+    const kohm = (spread) => run({ weapon: { name: 'Kohm', slot: 'primary', class: 'Shotgun', magazine: 0, reload: 0 }, attack: Object.assign({}, cone, { minSpread: 3, maxSpread: 16 }), engage: { dist: 10, spread } });
+    add('Kohm: the first four shots use the min deviation (more pellets land than at sustained fire)', true, kohm('max').engage.kohmFirst > kohm('max').hitsExp);
+    /* pellet distribution, Boar Prime star, on-reticle rule */
+    const cCentre = run({ weapon: shot, attack: cone, engage: { dist: 10, size: 0.5 } });
+    add('Pellets default (engage.pellets missing) is centre: p = r / c = 0.17437', 0.17437, cCentre.engage.p, 1e-5);
+    add('Pellets even: p = (r / c)^2 = 0.03040', 0.03040, run({ weapon: shot, attack: cone, engage: { dist: 10, size: 0.5, pellets: 'even' } }).engage.p, 1e-5);
+    add('Pellets centre: engage object reports it, even does too', 'centre|even', [cCentre.engage.pellets, run({ weapon: shot, attack: cone, engage: { dist: 10, pellets: 'even' } }).engage.pellets].join('|'));
+    add('Centre q: rho 1.5, d 30, r 0.5 gives cr = 0.78557, q = 0.63648', '0.7856|0.6365', (() => { const h = hitChance('cone', 6, 0, 30, 0.5, 7, 1.5, 'centre'); return [(30 * Math.tan(1.5 * Math.PI / 180)).toFixed(4), h.q.toFixed(4)].join('|'); })());
+    add('Even q: rho 1.5, d 30, r 0.5 gives 0.40510', 0.40510, hitChance('cone', 6, 0, 30, 0.5, 7, 1.5, 'even').q, 5e-5);
+    add('Boar Prime is star, Boar is cone', 'star|cone', [spreadPattern({ name: 'Boar Prime' }, {}), spreadPattern({ name: 'Boar' }, {})].join('|'));
+    const starRun = (pel) => run({ weapon: { name: 'Boar Prime', slot: 'primary', class: 'Shotgun', magazine: 0, reload: 0 }, attack: cone, engage: { dist: 10, size: 0.5, pellets: pel } });
+    add('Star pattern: p = r / c with centre and with even selected', '0.17437|0.17437', [starRun('centre').engage.p.toFixed(5), starRun('even').engage.p.toFixed(5)].join('|'));
+    add('Star pattern trace mentions the 8-pointed star', true, /8-pointed star/.test(starRun('even').trace.join('\n')));
+    const orr = (w, ms, shotType) => run({ weapon: Object.assign({ magazine: 0, reload: 0 }, w), attack: { damage: { Impact: 100 }, shotType, minSpread: 6, maxSpread: 16, ms }, engage: { dist: 10, size: 0.5, pellets: 'even' } });
+    const pBase = c0.engage.p;
+    add('On-reticle: Hek (hitscan shotgun) with 7 pellets: 1 + 6 x p', 1 + 6 * pBase, orr({ name: 'Hek', slot: 'primary', class: 'Shotgun' }, 7, 'Hit-Scan').hitsExp, 1e-9);
+    add('On-reticle: Braton Prime (hitscan) with modded multishot 2: 1 + p', 1 + pBase, orr({ name: 'Braton Prime', slot: 'primary', class: 'Rifle' }, 2, 'Hit-Scan').hitsExp, 1e-9);
+    add('On-reticle: hitscan rifle with multishot 1: p', pBase, orr({ name: 'Braton Prime', slot: 'primary', class: 'Rifle' }, 1, 'Hit-Scan').hitsExp, 1e-9);
+    add('On-reticle: projectile rifle with multishot 2: 2 x p', 2 * pBase, orr({ name: 'Some Rifle', slot: 'primary', class: 'Rifle' }, 2, 'Projectile').hitsExp, 1e-9);
+    add('On-reticle: Detron (projectile shotgun) with 7 pellets: 1 + 6 x p', 1 + 6 * pBase, orr({ name: 'Detron', slot: 'secondary', class: 'Shotgun Sidearm' }, 7, 'Projectile').hitsExp, 1e-9);
+    /* shot by shot kill */
+    const tw = (o) => run(Object.assign({ weapon: { name: 'Test', slot: 'primary', isMelee: false, isBow: false, magazine: 2, reload: 2 }, attack: { damage: { Impact: 100 }, fr: 1, ms: 1, trigger: 'Auto' }, enemy: { health: 250, shield: 0, armor: 0, faction: 'Anarchs', column: 'Tenno', level: 1, baseLevel: 1, stacks: {}, procResists: [], head: 3 } }, o));
+    add('Shot by shot: 100 damage, 250 HP, fire rate 1, magazine 2, reload 2: shots at 0, 1 and 1 + 1 + 2 = 4, so TTK 4', 4, tw().ttk, 1e-9);
+    add('Shot by shot: that kill takes 3 shots', 3, tw().shotsToKill);
+    add('Shot by shot: Count reloads off gives TTK 2', 2, tw({ engage: { reloads: false } }).ttk, 1e-9);
+    add('Shot by shot: a charge attack fires its first shot after the charge time (0.5 s)', 0.5, tw({ attack: { damage: { Impact: 100 }, fr: 1, ms: 1, trigger: 'Charge', chargeTime: 0.5 }, enemy: { health: 100, shield: 0, armor: 0, faction: 'Anarchs', column: 'Tenno', level: 1, baseLevel: 1, stacks: {}, procResists: [], head: 3 } }).ttk, 1e-9);
+    const trav = (eff) => tw({ attack: { damage: { Impact: 100 }, fr: 1, ms: 1, trigger: 'Auto', shotType: 'Projectile', shotSpeed: 50 }, enemy: { health: 100, shield: 0, armor: 0, faction: 'Anarchs', column: 'Tenno', level: 1, baseLevel: 1, stacks: {}, procResists: [], head: 3 }, engage: { dist: 100 }, effects: eff || [] });
+    add('Travel time adds d / speed once: 100 m at 50 m/s = 2 s', 2, trav().ttk, 1e-9);
+    add('Travel time with +100% projectile speed: 1 s', 1, trav([{ stat: 'projSpeed', value: 1, k: 1 }]).ttk, 1e-9);
+    add('Sustained DPS = burst DPS x uptime (magazine 2 at 1 shot/s, gap 3 s: uptime 2 / (2 + 2))', 50, tw().sustDPS, 1e-9);
+    add('Ammo efficiency rounds the magazine up: 10 rounds at 0.75 efficiency = 40 shots', 40, tw({ weapon: { name: 'Test', slot: 'primary', magazine: 10, reload: 2 }, effects: [{ stat: 'ammoEfficiency', value: 0.75, k: 1 }] }).magShots);
+    add('Magazine of 1: the reload delay is 0, the gap is the reload time (2 s)', 2, tw({ weapon: { name: 'Test', slot: 'primary', magazine: 1, reload: 2 } }).reloadGap, 1e-9);
+    add('Shield then health with Toxin skipping shields: 100 shield + 100 health, 100 damage shots take 2 shots', 2, tw({ enemy: { health: 100, shield: 100, armor: 0, faction: 'Corpus', column: 'Tenno', level: 1, baseLevel: 1, stacks: {}, procResists: [], head: 3 } }).shotsToKill);
+    add('A fight needing more than the shot limit is n/a', null, tw({ attack: { damage: { Impact: 0.0001 }, fr: 1, ms: 1, trigger: 'Auto' } }).ttk);
+    add('Reload styles: a regular reload is Reload / (1 + reload speed)', 1, tw({ effects: [{ stat: 'reload', value: 1, k: 1 }] }).reloadTime, 1e-9);
+    const regen = (eff) => tw({ weapon: { name: 'Test', slot: 'primary', magazine: 40, reload: 1.4, reloadStyle: 'Regenerate', reloadDelay: 0.2, reloadDelayEmpty: 2, reloadRate: 42 }, effects: eff || [] });
+    add('Regenerate reload = max(0.5, delay) + magazine / rate = 2 + 40 / 42', 2 + 40 / 42, regen().reloadTime, 1e-9);
+    add('Regenerate reload with +100% reload speed: 1 + 40 / 42', 1 + 40 / 42, regen([{ stat: 'reload', value: 1, k: 1 }]).reloadTime, 1e-9);
+    add('Regenerate: the recharge delay is at least 0.5 s after reload speed', 0.5 + 40 / 42, regen([{ stat: 'reload', value: 9, k: 1 }]).reloadTime, 1e-9);
+    add('ByRound reload uses the full reload time of the data: 2.3 / (1 + 0.5)', 2.3 / 1.5, tw({ weapon: { name: 'Test', slot: 'primary', magazine: 5, reload: 2.3, reloadStyle: 'ByRound' }, effects: [{ stat: 'reload', value: 0.5, k: 1 }] }).reloadTime, 1e-9);
+    add('Data: reload fields of the Regenerate weapon Flux Rifle (rate 40, delay 1)', true, (() => { const w = IDX.weapon.get('primary|Flux Rifle'); return !!(w && w.reloadStyle === 'Regenerate' && w.reloadRate === 40 && w.reloadDelay === 1); })());
+    add('Data: every weapon has disposition 1.2', true, DATA.weapons.every((w) => w.disposition === 1.2));
+    /* settings */
+    const dS = defaultState();
+    add('Engagement defaults: distance 0, blast distance 0, target radius 0.5, sustained fire, reloads counted', '0|0|0.5|max|true', [dS.eng.dist, dS.eng.blast, dS.eng.size, dS.eng.spread, dS.eng.reloads].join('|'));
+    add('Engagement settings are in FIELDS', true, ['eng.dist', 'eng.blast', 'eng.size', 'eng.spread', 'eng.reloads'].every((k) => FIELDS[k]));
+    add('Settings: pellets default centre, in FIELDS', 'centre|true', [dS.eng.pellets, !!FIELDS['eng.pellets']].join('|'));
+    /* mods */
+    const modEff = (name, stat) => { const m = IDX.mod.get(name); return m ? (m.effects || []).filter((e) => e.stat === stat).map((e) => e.value) : []; };
+    add('Data: Heavy Caliber has -55% accuracy', '-0.55', modEff('Heavy Caliber', 'accuracy').join());
+    add('Data: Terminal Velocity +60% projectile speed, Firestorm +24% blast radius, Primed Firestorm +44%', '0.6|0.24|0.44', [modEff('Terminal Velocity', 'projSpeed'), modEff('Firestorm', 'blastRadius'), modEff('Primed Firestorm', 'blastRadius')].join('|'));
+    add('Data: Directed Convergence and Focused Acceleration are conditional on Aiming', true, ['Directed Convergence', 'Focused Acceleration'].every((n) => { const m = IDX.mod.get(n); return !!m && m.effects.length === 1 && m.effects[0].condKey === 'aim' && m.effects[0].conditional === true; }));
+    add('Data: Split Flights loses 180% accuracy per hit (4 stacks)', '-1.8', modEff('Split Flights', 'accuracy').join());
+    add('Aiming applies Directed Convergence (+100% accuracy)', 1, (() => { const m = IDX.mod.get('Directed Convergence'); return m ? expandEntry(m, { c: {} }, testCtx({ aim: true, weaponName: 'Supra' })).filter((e) => e.stat === 'accuracy').reduce((a, e) => a + e.value * e.k, 0) : -1; })(), 1e-9);
+    add('Riven options offer Projectile Speed for guns', true, rivenOptions(false).some((o) => o.id === 'projSpeed') && !rivenOptions(true).some((o) => o.id === 'projSpeed'));
+    add('Riven: no Murmur faction trait; Projectile Speed is not offered on an Archgun', 'false|false|true', [rivenOptions(false).some((o) => o.id === 'faction:The Murmur'), rivenOptionsFor(false, 'Archgun').some((o) => o.id === 'projSpeed'), rivenOptionsFor(false, 'Rifle').some((o) => o.id === 'projSpeed')].join('|'));
+    add('Riven: counts come from the rows (non-zero; negative = curse)', '3|1', (() => { const c = rivenCounts([{ stat: 'cc', val: 100 }, { stat: 'cd', val: 90 }, { stat: 'base', val: 120 }, { stat: 'sc', val: -50 }], false); return c.buffs + '|' + c.curses; })());
+    add('Riven: a value is used as typed, however large (+200% critical chance)', 2, rivenEffects([{ stat: 'cc', val: 200 }], false)[0].value, 1e-12);
+    add('Riven layout: an old four-row slot reads as 3 positive, 1 negative; a new slot starts there', '3|1|3|1', [rivenLayoutOf({ riven: [{}, {}, {}, {}] }), rivenLayoutOf(newSlot('__riven'))].join('|'));
+    add('Riven layout: rows follow the layout, the negative row stays last, dropped rows come back', 'cc,cd,-40 | cc,cd,base | cc,cd,base,-40', (() => {
+      const keepS = S, keepBooted = booted;
+      const show = () => S.slots[0].riven.map((r) => (r.val < 0 ? r.val : r.stat)).join(',');
+      try {
+        S = exampleFixture(); booted = false;
+        S.slots[0] = Object.assign(newSlot('__riven'), { riven: [{ stat: 'cc', val: 100 }, { stat: 'cd', val: 90 }, { stat: 'base', val: 80 }, { stat: 'sc', val: -40 }] });
+        const out = [];
+        setRivenLayout(0, '2|1'); out.push(show());
+        setRivenLayout(0, '3|0'); out.push(show());
+        setRivenLayout(0, '3|1'); out.push(show());
+        return out.join(' | ');
+      } finally { S = keepS; booted = keepBooted; }
+    })());
+    /* recoil drift, DoT ramp-up, Angstrum rockets */
+    const rbOf = (id) => { const w = IDX.weapon.get(id); return w ? recoilBase(w, attackModels(w)[0]) : null; };
+    add('Recoil tiers: Braton Prime 0.5, Hek 1.5, Lex 1.5, Seer 2, Tiberon 0.25, Miter 0, Vulkar 0.5, Lanka 1.5 (sniper default), Latron Prime 1, Ignis Wraith (beam) 0', '0.5|1.5|1.5|2|0.25|0|0.5|1.5|1|0', ['primary|Braton Prime', 'primary|Hek', 'secondary|Lex', 'secondary|Seer', 'primary|Tiberon', 'primary|Miter', 'primary|Vulkar', 'primary|Lanka', 'primary|Latron Prime', 'primary|Ignis Wraith'].map(rbOf).join('|'));
+    add('Recoil class defaults: melee 0, archgun 1, companion rifle 0.5, shotgun sidearm 1.5', '0|1|0.5|1.5', [recoilBase({ slot: 'melee', class: 'Sword' }, {}), recoilBase({ slot: 'archgun', class: 'Rifle' }, {}), recoilBase({ slot: 'companion', class: 'Rifle' }, {}), recoilBase({ slot: 'secondary', class: 'Shotgun Sidearm' }, {})].join('|'));
+    add('Recoil tiers: Latron Incarnon Form attack 0, Lato Incarnon Form high 1.5, Dual Toxocyst Incarnon Form low 0.5', '0|1.5|0.5', [['primary|Latron', 'Incarnon Form'], ['secondary|Lato', 'Incarnon Form'], ['secondary|Dual Toxocyst', 'Incarnon Form']].map((x) => { const w = IDX.weapon.get(x[0]); const a = w ? attackModels(w).filter((m) => m.name === x[1])[0] : null; return w && a ? recoilBase(w, a) : 'missing'; }).join('|'));
+    add('Recoil tiers: Lato Prime, Lato Vandal and Vasto Prime Incarnon Form 1.5; normal attack keeps the Pistol default 1', '1.5|1|1.5|1|1.5|1', ['secondary|Lato Prime', 'secondary|Lato Vandal', 'secondary|Vasto Prime'].map((id) => { const w = IDX.weapon.get(id); const ms = w ? attackModels(w) : []; const inc = ms.filter((m) => m.name === 'Incarnon Form')[0], nrm = ms.filter((m) => !/Incarnon/.test(m.name || ''))[0]; return w && inc && nrm ? recoilBase(w, inc) + '|' + recoilBase(w, nrm) : 'missing'; }).join('|'));
+    add('Recoil trace names the wiki tier', true, /wiki: high recoil, Recoil page/.test(run({ weapon: { name: 'Hek', slot: 'primary', class: 'Shotgun', magazine: 0, reload: 0 }, attack: cone, engage: { dist: 10, recoil: true } }).trace.join('\n')));
+    const hekShot = { name: 'Hek', slot: 'primary', class: 'Shotgun', magazine: 0, reload: 0 };
+    const rhoRun = (eg, eff, atk) => run({ weapon: hekShot, attack: Object.assign({}, cone, atk || {}), engage: Object.assign({ dist: 10, recoil: true, pellets: 'even' }, eg), effects: eff || [] });
+    const rec = (v) => ({ stat: 'recoil', value: v, k: 1 });
+    add('Recoil: Hek with Primed Stabilizer -85%: rho = 1.5 x 0.15 = 0.225', 0.225, rhoRun({}, [rec(-0.85)]).engage.rho, 1e-12);
+    add('Recoil: Stabilizer + Vile Precision (-150%): rho = 0', 0, rhoRun({}, [rec(-0.6), rec(-0.9)]).engage.rho, 1e-12);
+    add('Recoil: a typed drift replaces the class default', 3 * 0.4, rhoRun({ drift: 3 }, [rec(-0.6)]).engage.rho, 1e-12);
+    add('Recoil off (engine default and false): rho = 0', '0|0', [run({ weapon: hekShot, attack: cone, engage: { dist: 10 } }).engage.rho, run({ weapon: hekShot, attack: cone, engage: { dist: 10, recoil: false } }).engage.rho].join('|'));
+    add('Recoil: melee and area attacks have none', '0|0', [run({ weapon: { name: 'Sword', slot: 'melee', class: 'Sword', isMelee: true }, attack: cone, engage: { dist: 10, recoil: true } }).engage.rho, rhoRun({ blastDist: 5 }, [], { shotType: 'AoE' }).engage.rho].join('|'));
+    const hcR = hitChance('cone', 6, 0, 10, 0.5, 7, 1.5, 'even');
+    add('Recoil cone: theta′ 6 + rho 1.5 at 10 m, r 0.5: c = 10 x tan(7.5 deg) = 1.3165', 1.3165, hcR.c, 1e-3);
+    add('Recoil cone: p = (0.5 / 1.3165)^2 = 0.1442', 0.1442, hcR.p, 1e-4);
+    add('Recoil: reticle on target q = 1 at 10 m (10 x tan 1.5 deg = 0.262 m <= r)', 1, hcR.q, 1e-12);
+    add('Recoil: at 30 m q = (0.5 / (30 x tan 1.5 deg))^2 = 0.4050', 0.4050, hitChance('cone', 6, 0, 30, 0.5, 7, 1.5, 'even').q, 5e-4);
+    add('Recoil: theta′ under 1 degree counts as 0 and the drift still acts', Math.pow(0.5 / (30 * Math.tan(1.5 * Math.PI / 180)), 2), hitChance('cone', 0.5, 0, 30, 0.5, 1, 1.5, 'even').p, 1e-9);
+    const rEng = rhoRun({ drift: 1.5, spread: 'min' });
+    add('Recoil in the engine: hits = min(n, 1) x q + (n - 1) x p with p = 0.1442', 1 + 6 * 0.1442, rEng.hitsExp, 1e-3);
+    add('Recoil exposes rho and q in the engage object', '1.5|1', [rEng.engage.rho, rEng.engage.q].join('|'));
+    add('Recoil off gives exactly the previous expected hits', run({ weapon: hekShot, attack: cone, engage: { dist: 10, spread: 'min', pellets: 'even' } }).hitsExp, rhoRun({ drift: 1.5, spread: 'min', recoil: false }).hitsExp, 1e-12);
+    add('Recoil on with a drift of 0 changes nothing', run({ weapon: hekShot, attack: cone, engage: { dist: 10, pellets: 'even' } }).hitsExp, rhoRun({ drift: 0 }).hitsExp, 1e-12);
+    add('Recoil: line pattern multiplies by q (drift 3, 30 m)', 1, (() => { const a = hitChance('line', 6, 0, 30, 0.5, 1, 3), b = hitChance('line', 6, 0, 30, 0.5, 1, 0); return a.p / (b.p * a.q); })(), 1e-9);
+    add('Recoil: beams (pattern none): p = q', true, (() => { const h = hitChance('none', 0, 0, 30, 0.5, 1, 3); return h.q < 1 && h.p === h.q; })());
+    add('Recoil: wave and AoE are unaffected', '1|1', [hitChance('wave', 5, 0, 30, 0.5, 1, 3).p, hitChance('aoe', 5, 0, 30, 0.5, 1, 3).p].join('|'));
+    add('Recoil trace explains the drift', true, /Recoil drift rho = base 1\.5 deg \(wiki: high recoil/.test(rhoRun({}, [rec(-0.5)]).trace.join('\n')));
+    add('Data: Stabilizer, Steady Hands, Counterbalance -60%; the Primed ones -85%; Vile Precision -90% (and still -36% fire rate)', '-0.6|-0.6|-0.6|-0.85|-0.85|-0.85|-0.9|-0.36', [modEff('Stabilizer', 'recoil'), modEff('Steady Hands', 'recoil'), modEff('Counterbalance', 'recoil'), modEff('Primed Stabilizer', 'recoil'), modEff('Primed Steady Hands', 'recoil'), modEff('Primed Counterbalance', 'recoil'), modEff('Vile Precision', 'recoil'), modEff('Vile Precision', 'fr')].join('|'));
+    add('Data: recoil is a known stat with a label', true, knownStat('recoil') && statLabel('recoil') !== 'recoil');
+    const perkRec = (id) => { const en = IDX.entry.get(id); return en ? (en.effects || []).filter((e) => e.stat === 'recoil').map((e) => e.value + (e.condition ? '@' + e.condition : '')).join() : 'missing'; };
+    add('Data: Soma Kinetic Battle -50%, Braton Void\'s Guidance -60%, Phenmor Void\'s Guidance -50% while Aiming', '-0.5|-0.6|-0.5@While Aiming', [perkRec('incarnon-soma-evo3-kinetic-battle'), perkRec('incarnon-braton-evo3-voids-guidance'), perkRec('incarnon-phenmor-evo2-voids-guidance')].join('|'));
+    add('Data: Primary Deadhead and Pax Soar carry -50% recoil', '-0.5|-0.5', [perkRec('arcane-primary-primary-deadhead'), perkRec('arcane-kitgun-pax-soar')].join('|'));
+    /* riven Weapon Recoil: negative is the buff, positive the curse */
+    add('Riven Weapon Recoil: -100 counts as a buff, +60 as a curse', '1|0|0|1', (() => { const a = rivenCounts([{ stat: 'recoil', val: -100 }], false), b = rivenCounts([{ stat: 'recoil', val: 60 }], false); return [a.buffs, a.curses, b.buffs, b.curses].join('|'); })());
+    add('Riven Weapon Recoil: the effect keeps the sign (-100% recoil)', -1, rivenEffects([{ stat: 'recoil', val: -100 }], false)[0].value, 1e-12);
+    add('Riven Weapon Recoil: no melee trait, guns only', true, rivenOptions(false).some((o) => o.id === 'recoil') && !rivenOptions(true).some((o) => o.id === 'recoil'));
+    /* DoT ramp-up in the shot by shot kill */
+    const dotEnemy = (h) => ({ health: h, shield: 0, armor: 0, faction: 'Anarchs', column: 'Tenno', level: 1, baseLevel: 1, stacks: {}, procResists: [], head: 3 });
+    const dotRun = (h) => tw({ weapon: { name: 'Test', slot: 'primary', magazine: 0, reload: 0 }, attack: { damage: { Heat: 1 }, sc: 1, fr: 10, ms: 1, trigger: 'Auto' }, enemy: dotEnemy(h), effects: [{ stat: 'statusDamage', value: 1000, k: 1 }] });
+    const dotBase = dotRun(1e9), dotDd = dotBase.dotDps;
+    const dotShort = dotRun(dotDd * 2);
+    add('DoT ramp-up: a DoT-driven kill within one status duration is slower than the old steady-state rule (2 s)', true, dotShort.ttk > 2.5 && dotShort.ttk < 6);
+    const dotLongH = (dotBase.sustDPS + dotDd) * 2000, dotLong = dotRun(dotLongH);
+    add('DoT ramp-up: a long fight approaches steady state (within 1% of health / (direct + DoT DPS))', true, Math.abs(dotLong.ttk / (dotLongH / (dotBase.sustDPS + dotDd)) - 1) < 0.01);
+    /* status caps (wiki): Impact and Puncture 5, Gas damage instances 10 */
+    add('Status caps: Impact 5, Puncture 5, Gas 10, Viral 10; Slash, Heat, Toxin and Electricity uncapped', '5|5|10|10|0|0|0|0', [STATUS_MAX.Impact, STATUS_MAX.Puncture, STATUS_MAX.Gas, STATUS_MAX.Viral, STATUS_MAX.Slash || 0, STATUS_MAX.Heat || 0, STATUS_MAX.Toxin || 0, STATUS_MAX.Electricity || 0].join('|'));
+    const gasRun = (fr, h) => tw({ weapon: { name: 'Test', slot: 'primary', magazine: 0, reload: 0 }, attack: { damage: { Gas: 1 }, sc: 1, fr, ms: 1, trigger: 'Auto' }, enemy: dotEnemy(h || 1e12), effects: [{ stat: 'statusDamage', value: 1000, k: 1 }] });
+    const gas1 = gasRun(1), gas10 = gasRun(10), gasS = (r) => r.status.find((s) => s.type === 'Gas');
+    add('Gas: 1 proc per second keeps 6 instances alive, under the cap: DoT DPS = damage per proc x procs per second', gasS(gas1).dotPerProc * gasS(gas1).perSec, gas1.dotDps, 1e-9);
+    add('Gas: 10 procs per second would keep 60 alive; only 10 tick, so DoT DPS = 10 / 60 of the uncapped rate', gasS(gas10).dotPerProc * gasS(gas10).perSec * 10 / 60, gas10.dotDps, 1e-9);
+    add('Gas: the stacks shown stop at 10', 10, gasS(gas10).stacks, 1e-9);
+    add('Heat is not capped: 10 procs per second give 10 x the DoT DPS of 1', 10, dotRun(1e12).dotDps / tw({ weapon: { name: 'Test', slot: 'primary', magazine: 0, reload: 0 }, attack: { damage: { Heat: 1 }, sc: 1, fr: 1, ms: 1, trigger: 'Auto' }, enemy: dotEnemy(1e12), effects: [{ stat: 'statusDamage', value: 1000, k: 1 }] }).dotDps, 1e-9);
+    const gasLongH = (gasRun(10).sustDPS + gas10.dotDps) * 2000, gasLong = gasRun(10, gasLongH);
+    add('Gas in the kill: a long fight approaches the capped steady state (within 1%)', true, Math.abs(gasLong.ttk / (gasLongH / (gas10.sustDPS + gas10.dotDps)) - 1) < 0.01);
+    /* debuff build-up in the kill simulation (Auto mode: model.enemy.auto = true; the stacks given are the steady state the page feeds back) */
+    const rEn = (extra) => Object.assign({ health: 1e9, shield: 0, armor: 0, faction: 'Anarchs', column: 'Tenno', level: 1, baseLevel: 1, stacks: {}, procResists: [], head: 3 }, extra);
+    const rAtk = (o) => Object.assign({ damage: { Viral: 50, Impact: 50 }, sc: 0.3, fr: 10, ms: 1, trigger: 'Auto' }, o);
+    const rW = { name: 'Test', slot: 'primary', isMelee: false, isBow: false, magazine: 0, reload: 0 };
+    const rCalc = (o, opt) => calculate(testModel(Object.assign({ weapon: rW }, o)), opt);
+    const rSteady = rCalc({ attack: rAtk(), enemy: rEn({ stacks: { viral: 9 } }) });
+    const rNone = rCalc({ attack: rAtk(), enemy: rEn({ stacks: {} }) });
+    const rRamp = rCalc({ attack: rAtk(), enemy: rEn({ auto: true, health: 2e5, stacks: { viral: 9 } }) }, { sampleAt: [0, 7] });
+    add('Build-up: shot 1 does health damage without any Viral bonus', rNone.perShotHp, rRamp.ramp.samples[0].hp, 1e-9);
+    add('Build-up: after 6 s the per-shot health damage is within 1% of the steady-state value', true, Math.abs(rRamp.ramp.samples[1].hp / rSteady.perShotHp - 1) < 0.01);
+    add('Build-up: the steady state of the ramp is the steady-state per-shot damage', rSteady.perShotHp, rRamp.ramp.steady.hp, 1e-6);
+    add('Build-up: damage per shot and DPS stay steady-state (Auto and Manual give the same)', rSteady.perShotHp + '|' + rSteady.burstDPS, rCalc({ attack: rAtk(), enemy: rEn({ auto: true, stacks: { viral: 9 } }) }).perShotHp + '|' + rCalc({ attack: rAtk(), enemy: rEn({ auto: true, stacks: { viral: 9 } }) }).burstDPS);
+    add('Build-up: the trace says which numbers are steady-state and that the kill builds debuffs up shot by shot', true, /steady-state/.test(rRamp.trace.join('\n')) && /Debuff build-up/.test(rRamp.trace.join('\n')));
+    const rMan = rCalc({ attack: rAtk(), enemy: rEn({ health: 400, stacks: { viral: 10 } }) });
+    add('Build-up: Manual with 10 Viral stacks typed has x4.25 from shot 1 (a 100-damage hit kills 400 health in 1 shot)', '1|null', rMan.shotsToKill + '|' + rMan.ramp);
+    add('Build-up: a fraction of a stack is a fraction of the bonus (0.5 Viral = half of x2; 2.5 Corrosive = halfway 2 and 3 stacks)', '0.50|0.35', lerpStacks(viralBonus, 0.5).toFixed(2) + '|' + lerpStacks((k) => corrosiveStrip(k, 0), 2.5).toFixed(2));
+    const heatSam = (sd, fr, times) => rCalc({ attack: { damage: { Impact: 100 }, sc: 0, fr, ms: 1, trigger: 'Auto' }, enemy: rEn({ auto: true, armor: 2700, health: 1e4 }), effects: [{ stat: 'forcedProc:Heat', value: 1, k: 1 }].concat(sd ? [{ stat: 'statusDuration', value: sd, k: 1 }] : []) }, { sampleAt: times }).ramp.samples.map((x) => (x.heatStrip * 100).toFixed(1)).join('|');
+    add('Heat armor strip ramp: forced Heat every shot, armor 2700: 0, 0.5, 1, 1.5, 2 s after the first proc = 0 / 15.9 / 29.3 / 40.5 / 50%', '0.0|15.9|29.3|40.5|50.0', heatSam(0, 2, [0, 0.5, 1, 1.5, 2]));
+    add('Heat armor strip ramp with +100% status duration: the same steps one second apart, 50% at 4 s', '0.0|15.9|29.3|40.5|50.0', heatSam(1, 1, [0, 1, 2, 3, 4]));
+    add('Heat ramp function: 0 before the first proc, 50% for ever after 2 s', '0|50.0', [heatRampStrip(-1, 0), (heatRampStrip(9, 0) * 100).toFixed(1)].join('|'));
+    const rPunc = rCalc({ attack: rAtk({ damage: { Impact: 100 }, cc: 0.2, cd: 2, sc: 1, fr: 5 }), enemy: rEn({ auto: true, health: 1e5 }), effects: [{ stat: 'enemyMinStacks:Puncture', value: 5, k: 1 }] });
+    add('Build-up: enemyMinStacks Puncture 5 is on the enemy from shot 1 (crit chance 20% + 25%)', 0.45, rPunc.ramp.samples[0].cc, 1e-9);
+    const rKill = (auto, opt) => rCalc({ attack: rAtk(), enemy: rEn({ auto, health: 3000, stacks: { viral: 9 } }) }, opt).ttk;
+    add('Build-up: the kill with the ramp is never shorter than the steady-state kill', true, rKill(true) >= rKill(true, { noRamp: true }) - 1e-9 && rKill(true) > rKill(true, { noRamp: true }));
+    const rPlain = (opt) => rCalc({ attack: { damage: { Impact: 100 }, sc: 0, fr: 10, ms: 1, trigger: 'Auto' }, enemy: rEn({ auto: true, health: 3000 }) }, opt).ttk;
+    add('Build-up: a build that applies no statuses kills in the same time with or without the ramp', rPlain({ noRamp: true }), rPlain(), 1e-12);
+    const perfT0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const rPerf = rCalc({ weapon: { name: 'Test', slot: 'primary', isMelee: false, isBow: false, magazine: 30, reload: 2 }, attack: rAtk(), enemy: rEn({ auto: true, health: 3.5e5, stacks: { viral: 9 } }) });
+    const perfMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - perfT0;
+    add('Build-up performance: a kill of about 1,000 shots takes under 200 ms', true, rPerf.shotsToKill > 500 && perfMs < 200);
+    /* Angstrum: the first rocket is accurate, extra rockets sit on the ring */
+    const geoR = (ms, eg) => run({ weapon: { name: 'Angstrum', slot: 'secondary', class: 'Pistol', magazine: 0, reload: 0 }, attack: { damage: { Impact: 100 }, shotType: 'Projectile', minSpread: 5, maxSpread: 15, ms: 1 }, engage: Object.assign({ dist: 20, size: 0.5 }, eg), effects: [{ stat: 'ms', value: ms - 1, k: 1 }] });
+    add('Angstrum with modded multishot 2.2 and the ring off the target: hits = 1 (the accurate rocket), not 0', 1, geoR(2.2).hitsExp, 1e-9);
+    add('Angstrum with recoil: hits = 1 x q', geoR(2.2, { recoil: true, drift: 3 }).engage.q, geoR(2.2, { recoil: true, drift: 3 }).hitsExp, 1e-9);
+    add('Angstrum with recoil: q is below 1 for a drift of 3 degrees at 20 m', true, geoR(2.2, { recoil: true, drift: 3 }).engage.q < 1);
+    add('Angstrum: when the ring is on the target the extra rockets hit too (hits = n)', 2.2, geoR(2.2, { dist: 1 }).hitsExp, 1e-9);
+    const dR = defaultState();
+    add('Recoil settings: on by default, drift empty, both in FIELDS', 'true|true|true', [dR.eng.recoil, dR.eng.drift === null, !!(FIELDS['eng.recoil'] && FIELDS['eng.drift'])].join('|'));
+    /* Range and accuracy rows of the Weapon view, Beam Range, Incarnon Projectile Speed / Accuracy perks */
+    {
+      const gun = (o) => Object.assign({ name: 'Test', slot: 'primary', class: 'Rifle', isMelee: false, isBow: false, magazine: 0, reload: 0 }, o || {});
+      const stats = (o, eff, eg) => { const m = testModel(Object.assign({ weapon: gun(), engage: eg || {}, effects: eff || [] }, o)); const res = calculate(m); return { res, rows: insightStats(res, m).rows }; };
+      const rowOf = (s, key) => s.rows.find((r) => r.key === key);
+      const kw = IDX.weapon.get('primary|Kohm');
+      const kohmModel = (eff, eg) => stats({ weapon: gun({ name: 'Kohm', class: 'Shotgun', accuracy: kw ? kw.accuracy : 0, tags: kw ? kw.tags || [] : [] }), attack: kw ? attackModels(kw)[0] : {} }, eff, eg);
+      const k0 = kohmModel([], { recoil: true });
+      add('Kohm Single Pellet: shot type Hitscan, accuracy 8, range 300 m, punch through 1.5 m', 'Hitscan|8|300 m|1.5 m', ['shotType', 'accuracy', 'range', 'punchThrough'].map((k) => { const r = rowOf(k0, k); return k === 'shotType' || k === 'range' || k === 'punchThrough' ? r.nowText : r.baseText; }).join('|'));
+      add('Kohm Single Pellet: spread 5° to 20° (with its pattern named), falloff 15 to 25 m with min 53%', '5°–20° (tight first 4 shots)|15–25 m, min 53%', [rowOf(k0, 'spread').baseText, rowOf(k0, 'falloff').baseText].join('|'));
+      add('Kohm Single Pellet: recoil 1.5° (class default: the wiki names no tier for Kohm)', 'Class default, 1.5°|Class default, 1.5°', [rowOf(k0, 'recoil').baseText, rowOf(k0, 'recoil').nowText].join('|'));
+      add('Recoil setting off: the recoil row shows the base and "(off)"', 'Class default, 1.5°|Class default, 1.5° (off)', (() => { const r = rowOf(kohmModel([], { recoil: false }), 'recoil'); return r.baseText + '|' + r.nowText; })());
+      add('Hek (wiki tier High): the recoil row says High, 1.5°', 'High, 1.5°', rowOf(stats({ weapon: gun({ name: 'Hek', class: 'Shotgun' }), attack: { shotType: 'Hit-Scan', damage: { Impact: 100 } } }, [], { recoil: true }), 'recoil').baseText);
+      add('Hek, no recoil mods: the recoil row now text shows High and 1.5°; Primed Stabilizer -85%: base High, now 0.23°', 'High, 1.5°|High, 1.5°|High, 1.5°|0.23°', (() => { const hk = (eff) => rowOf(stats({ weapon: gun({ name: 'Hek', class: 'Shotgun' }), attack: { shotType: 'Hit-Scan', damage: { Impact: 100 } } }, eff, { recoil: true }), 'recoil'); const a = hk([]), b = hk([{ stat: 'recoil', value: -0.85, k: 1 }]); return [a.baseText, a.nowText, b.baseText, b.nowText].join('|'); })());
+      add('Recoil -60%: High 1.5° becomes 0.6°', '0.6°', rowOf(kohmModel([{ stat: 'recoil', value: -0.6, k: 1 }], { recoil: true }), 'recoil').nowText);
+      add('Accuracy +100%: the accuracy row says Perfect and counts as better', 'Perfect|better', (() => { const r = rowOf(kohmModel([{ stat: 'accuracy', value: 1, k: 1 }]), 'accuracy'); return r.nowText + '|' + r.trend; })());
+      add('Accuracy -55%: the spread widens x1.55 (5° to 20° becomes 7.75° to 31°) and the row is worse', '7.75°–31° (tight first 4 shots)|worse', (() => { const r = rowOf(kohmModel([{ stat: 'accuracy', value: -0.55, k: 1 }]), 'spread'); return r.nowText + '|' + r.trend; })());
+      add('Accuracy -55%: accuracy 8 becomes 100 / (12.5 x 1.55) = 5.2', '5.2', rowOf(kohmModel([{ stat: 'accuracy', value: -0.55, k: 1 }]), 'accuracy').nowText);
+      /* projectile with falloff */
+      const proj = { shotType: 'Projectile', shotSpeed: 90, range: 0, falloff: { startRange: 10, endRange: 20, reduction: 0.5 }, damage: { Impact: 100 } };
+      const p1 = stats({ attack: proj }, [{ stat: 'projSpeed', value: 0.5, k: 1 }]);
+      add('Projectile with +50% projectile speed: falloff 10 to 20 m becomes 15 to 30 m, speed 90 becomes 135 m/s', '10–20 m, min 50%|15–30 m, min 50%|90 m/s|135 m/s', [rowOf(p1, 'falloff').baseText, rowOf(p1, 'falloff').nowText, rowOf(p1, 'projSpeed').baseText, rowOf(p1, 'projSpeed').nowText].join('|'));
+      add('Projectile with unlimited range: no range row', undefined, rowOf(p1, 'range'));
+      add('Projectile with no falloff but a speed: the falloff row says None', 'None', rowOf(stats({ attack: { shotType: 'Projectile', shotSpeed: 90, damage: { Impact: 100 } } }), 'falloff').nowText);
+      /* area attack */
+      const blast = { shotType: 'AoE', falloff: { startRange: 0, endRange: 3, reduction: 0.1 }, damage: { Blast: 100 } };
+      const b1 = stats({ attack: blast }, [{ stat: 'blastRadius', value: 0.24, k: 1 }]);
+      add('AoE: blast falloff row shows the radius and the edge damage; +24% blast radius stretches the radius', 'radius 3 m, edge 90%|radius 3.72 m, edge 90%', [rowOf(b1, 'blastFalloff').baseText, rowOf(b1, 'blastFalloff').nowText].join('|'));
+      add('AoE without falloff data: no blast row, no falloff row', '|', [rowOf(stats({ attack: { shotType: 'AoE', damage: { Blast: 100 } } }), 'blastFalloff'), rowOf(stats({ attack: { shotType: 'AoE', damage: { Blast: 100 } } }), 'falloff')].join('|'));
+      add('AoE: shot type Area (AoE)', 'Area (AoE)', rowOf(b1, 'shotType').nowText);
+      /* beam range */
+      const beamW = gun({ name: 'Test Beam', tags: ['BEAM'] });
+      const beamA = { shotType: 'Hit-Scan', range: 20, falloff: { startRange: 5, endRange: 15, reduction: 0.5 }, damage: { Heat: 100 } };
+      const bm = (eff) => stats({ weapon: beamW, attack: beamA }, eff);
+      const bm0 = bm([]), bm1 = bm([{ stat: 'beamRange', value: 12, k: 1 }]), bm2 = bm([{ stat: 'beamRangePct', value: 0.3, k: 1 }, { stat: 'beamRange', value: 8, k: 1 }]);
+      add('Beam: shot type Beam, range 20 m', 'Beam|20 m', rowOf(bm0, 'shotType').nowText + '|' + rowOf(bm0, 'range').nowText);
+      add('Beam: +12 m Beam Range gives 32 m (engine range and row)', '32|32 m|20 m', [bm1.res.engage.rangeM, rowOf(bm1, 'range').nowText, rowOf(bm1, 'range').baseText].join('|'));
+      add('Beam: the falloff is not stretched by Beam Range', '5–15 m, min 50%', rowOf(bm1, 'falloff').nowText);
+      add('Beam: +30% and +8 m Beam Range: 20 x 1.3 + 8 = 34 m', 34, bm2.res.engage.rangeM, 1e-9);
+      add('Beam Range does nothing for a weapon that is not a beam', 20, stats({ attack: beamA }, [{ stat: 'beamRange', value: 12, k: 1 }]).res.engage.rangeM, 1e-9);
+      add('Beam: a target beyond the lengthened range is still hit (18 m after +12 m; none out of the old 20 m range at 25 m)', '1|0', [stats({ weapon: beamW, attack: beamA, engage: { dist: 25 } }, [{ stat: 'beamRange', value: 12, k: 1 }]).res.engage.inRange ? 1 : 0, stats({ weapon: beamW, attack: beamA, engage: { dist: 25 } }, []).res.engage.inRange ? 1 : 0].join('|'));
+      add('Beam Range trace names the assumed order', true, /percent first/.test(bm1.res.trace.join('\n')));
+      /* melee */
+      const mm = testModel({ weapon: { name: 'Sword', slot: 'melee', class: 'Sword', isMelee: true } });
+      add('Melee weapons have no range rows', 0, insightStats(calculate(mm), mm).rows.filter((r) => r.group === 'range').length);
+      /* data */
+      const modFx = (name, stat) => modEff(name, stat).join();
+      add('Data: Ruinous Extension +8 m, Sinister Reach +12 m, Sequence Burn +20 m Beam Range', '8|12|20', [modFx('Ruinous Extension', 'beamRange'), modFx('Sinister Reach', 'beamRange'), modFx('Sequence Burn', 'beamRange')].join('|'));
+      add('Data: Galvanized Acceleration +30% Beam Range, plus +30% On Kill (2 stacks)', '0.3,0.3', modFx('Galvanized Acceleration', 'beamRangePct'));
+      add('Data: Beam Range stats are known and labelled', true, knownStat('beamRange') && knownStat('beamRangePct') && statLabel('beamRange') !== 'beamRange' && statLabel('beamRangePct') !== 'beamRangePct');
+      const perkFx = (id, stat) => { const en = IDX.entry.get(id); return en ? (en.effects || []).filter((e) => e.stat === stat).map((e) => e.value + (e.condition ? '@' + e.condition : '') + (e.mode ? '#' + e.mode : '')).join() : 'missing'; };
+      add('Data: Torid Swift Deliverance +50% projectile speed, Phenmor +80%, Stug +50% (normal attack only)', '0.5|0.8|0.5#normal', [perkFx('incarnon-torid-evo3-swift-deliverance', 'projSpeed'), perkFx('incarnon-phenmor-evo2-swift-deliverance', 'projSpeed'), perkFx('incarnon-stug-evo3-swift-deliverance', 'projSpeed')].join('|'));
+      add('Data: Felarx Frictionless Flight +50% projectile speed and Attuned Accuracy +40% accuracy, both while aiming', '0.5@While Aiming|0.4@While Aiming', [perkFx('incarnon-felarx-evo2-frictionless-flight', 'projSpeed'), perkFx('incarnon-felarx-evo2-attuned-accuracy', 'accuracy')].join('|'));
+      add('Data: Braton Void\'s Guidance +60% accuracy next to -60% recoil, Cestra Slayer\'s Nerve +6% accuracy per stack', '0.6|-0.6|0.06@On Hit (6s)', [perkFx('incarnon-braton-evo3-voids-guidance', 'accuracy'), perkFx('incarnon-braton-evo3-voids-guidance', 'recoil'), perkFx('incarnon-cestra-evo3-slayers-nerve', 'accuracy')].join('|'));
+      add('Aiming applies the Felarx Attuned Accuracy perk (+40% accuracy)', 0.4, (() => { const en = IDX.entry.get('incarnon-felarx-evo2-attuned-accuracy'); return en ? expandEntry(en, { on: true, c: {} }, testCtx({ aim: true, weaponName: 'Felarx' })).filter((e) => e.stat === 'accuracy').reduce((a, e) => a + e.value * e.k, 0) : -1; })(), 1e-9);
+      add('Without aiming the Felarx Attuned Accuracy perk does nothing', 0, (() => { const en = IDX.entry.get('incarnon-felarx-evo2-attuned-accuracy'); return en ? expandEntry(en, { on: true, c: {} }, testCtx({ aim: false, weaponName: 'Felarx' })).filter((e) => e.stat === 'accuracy').length : -1; })());
+      add('Data: no Incarnon perk line "+X% Projectile Speed / Accuracy" is left without an effect', '', DATA.incarnon.filter((en) => !/evo1-incarnon-form$/.test(en.id) && /\+\d+% (Projectile Speed|Accuracy)|Increase Accuracy by/.test((en.notModelled || []).join(' ')) && !(en.effects || []).some((e) => e.stat === 'projSpeed' || e.stat === 'accuracy')).map((en) => en.id).join(', '));
+    }
+    add('Riven columns: a shotgun is a Shotgun, a bow a Rifle, a shotgun sidearm a Pistol, an archgun an Archgun, melee Melee', 'Shotgun|Rifle|Pistol|Archgun|Melee', [rivenColumn({ slot: 'primary', class: 'Shotgun' }), rivenColumn({ slot: 'primary', class: 'Bow' }), rivenColumn({ slot: 'secondary', class: 'Shotgun Sidearm' }), rivenColumn({ slot: 'archgun', class: 'Archgun' }), rivenColumn({ slot: 'melee', class: 'Nikana' })].join('|'));
+  }
+  /* ---- augments inside an ability, Invigorations, old ids (abilities v3) ---- */
+  {
+    const augE = (o) => testEntry(Object.assign({ augments: [{ key: 'x', name: 'Shock Trooper', weaponEffect: true }] }, o));
+    const aOn = { on: true, aug: { x: true } }, aOff = { on: true, aug: {} };
+    const vals = (en, st, strength) => expandEntry(en, st, testCtx({ strength })).map((x) => x.value).join(',');
+    /* 1: an augment effect next to a base effect */
+    const f1 = augE({ scaling: 'strength', effects: [{ stat: 'faction', value: 0.5 }, { stat: 'faction', value: 0.2, aug: 'x', scaling: 'none' }] });
+    add('Augment off: only the base faction 0.5', '0.5', vals(f1, aOff, 1));
+    add('Augment on: base 0.5 and augment 0.2', '0.5,0.2', vals(f1, aOn, 1));
+    add('Augment on at 200% strength: base 1, the augment (scaling none) stays 0.2', '1,0.2', vals(f1, aOn, 2));
+    add('Augment text starts with the augment name and a colon', true, summarize(f1, 'Braton Prime', aOn).split('; ')[1].indexOf('Shock Trooper: ') === 0);
+    add('A new state has an empty augment list, and "aug.x" stores a boolean', '{}|true', JSON.stringify(newSt({}).aug) + '|' + (() => { const o = { aug: {} }; setIn(o, 'aug.x', stValue('aug.x', 1)); return o.aug.x; })());
+    /* 2: augOff */
+    const f2 = augE({ effects: [{ stat: 'base', value: 0.3, augOff: 'x' }] });
+    add('augOff: the effect is there while the augment is off, gone while it is on', '1,0', expandEntry(f2, aOff, testCtx()).length + ',' + expandEntry(f2, aOn, testCtx()).length);
+    /* 3: the entry's stacks belong to the base effects; the augment has its own condition */
+    const f3 = augE({ scaling: 'stacks', maxStacks: 6, stackLabel: 'shields', effects: [{ stat: 'elementAdd:Electricity', value: 0.5 }, { stat: 'base', value: 0.4, aug: 'x', condition: 'Augment condition', scaling: 'none' }] });
+    const an3 = analyze(f3);
+    const r3 = (aug, cond) => {
+      const r = expandEntry(f3, { on: true, aug: aug ? { x: true } : {}, c: cond ? { 'Augment condition': true } : {}, s: { [an3.stacks[0].key]: 3 } }, testCtx());
+      return sumStat(r, 'elementAdd:Electricity') + '|' + sumStat(r, 'base');
+    };
+    add('Stacks 3, augment off: base 1.5, no augment effect', '1.5|null', r3(false, true));
+    add('Stacks 3, augment on, its condition on: base stays 1.5, augment effect 0.4', '1.5|0.4', r3(true, true));
+    add('Stacks 3, augment on, its condition off: augment effect absent', '1.5|null', r3(true, false));
+    add('Augment effects do not change the base stack: exactly one stack item, a base one', '1|null', an3.stacks.length + '|' + an3.stacks[0].aug);
+    add('The augment condition is recorded with its augment key', 'x', an3.conds.map((c) => c.aug).join());
+    /* 4: a choice that belongs to an augment, and the chips text */
+    const f4 = augE({ choices: [{ key: 'version', label: 'Version', options: ['Warframe', 'Helminth'], default: 'Warframe' }, { key: 'element', label: 'Element', options: ['Heat', 'Cold'], default: 'Heat', aug: 'x' }], effects: [{ stat: 'base', value: 1 }] });
+    add('Choice text: the choice of an augment is left out while it is off, "+ augment" absent', ' (Warframe)', choiceText(f4, aOff));
+    add('Choice text: with the augment on, its choice and "+ <augment>" show', ' (Warframe, Heat, + Shock Trooper)', choiceText(f4, aOn));
+    add('Choice text: an entry without choices still shows an augment that is on', ' (+ Shock Trooper)', choiceText(f1, aOn));
+    add('Choice text: nothing for an entry with no choices and no augment on', '', choiceText(f1, aOff));
+    /* 5: aug and when on one effect: both must match */
+    const f5 = augE({ choices: [{ key: 'm', label: 'M', options: ['a', 'b'], default: 'a' }], effects: [{ stat: 'base', value: 1, aug: 'x', when: { m: 'b' } }] });
+    const w5 = (aug, m) => whenOk(f5.effects[0], f5, { aug: aug ? { x: true } : {}, ch: { m } });
+    add('whenOk with aug and when: only augment on AND option matching applies', 'true,false,false,false', [w5(true, 'b'), w5(true, 'a'), w5(false, 'b'), w5(false, 'a')].join());
+    add('activeAugments lists the augments that are on', 'Shock Trooper|', activeAugments(f1, aOn).map((a) => a.name).join() + '|' + activeAugments(f1, aOff).map((a) => a.name).join());
+    /* 6: old ids */
+    const fake = { id: 'fake-new-id', name: 'Fake', source: 'ability', group: 'Fake', appliesTo: ['all'], effects: [], formerIds: ['old-id'], augments: [{ key: 'k', name: 'Zzyzx Charge', weaponEffect: false }] };
+    IDX.entry.set(fake.id, fake); IDX.former.set('old-id', fake.id); ALL_ENTRIES.push(fake);
+    try {
+      add('Favorites: an old id gives the new id, once', 'fake-new-id', parseFavorites(JSON.stringify(['old-id', 'fake-new-id', 'old-id'])).join(','));
+      add('An old id resolves to the entry that replaced it; a live or unknown id stays', 'fake-new-id|fake-new-id|nothing', [resolveId('old-id'), resolveId('fake-new-id'), resolveId('nothing')].join('|'));
+      if (typeof S !== 'undefined' && S) add('Search: an augment name finds its ability', true, searchEntries('zzyzx charge').indexOf(fake) >= 0);
+    } finally { IDX.entry.delete(fake.id); IDX.former.delete('old-id'); ALL_ENTRIES.pop(); }
+    /* 7: the loaded data (skipped while it has no v3 fields) */
+    const hasV3 = DATA.buffs.some((en) => en.augments || (en.choices || []).some((c) => c.aug) || (en.effects || []).some((e) => e && (e.aug || e.augOff)));
+    const v3Check = (name, bad) => add(hasV3 ? name : name + ' (skipped: the data has no v3 fields yet)', '', hasV3 ? bad.slice(0, 5).join('; ') : '');
+    const badRef = [], dupKey = [], badInv = [], former = new Map(), badFormer = [];
+    for (const en of DATA.buffs) {
+      const keys = (en.augments || []).map((a) => a.key);
+      if (new Set(keys).size !== keys.length) dupKey.push(en.id);
+      for (const e of en.effects || []) for (const k of [e && e.aug, e && e.augOff]) if (k != null && keys.indexOf(k) < 0) badRef.push(en.id + ': ' + k);
+      for (const c of en.choices || []) if (c.aug != null && keys.indexOf(c.aug) < 0) badRef.push(en.id + ': choice ' + c.aug);
+      if (en.source === 'invigoration' && !(en.choices && en.choices.length)) badInv.push(en.id);
+      for (const old of en.formerIds || []) { if (former.has(old) || IDX.entry.has(old)) badFormer.push(old); former.set(old, en.id); }
+    }
+    v3Check('Data: every aug, augOff and choice aug names an augment key of its entry', badRef);
+    v3Check('Data: augment keys are unique within an entry', dupKey);
+    v3Check('Data: no entry has the source "augment"', DATA.buffs.filter((en) => en.source === 'augment').map((en) => en.id));
+    v3Check('Data: every Invigoration entry has choices', badInv);
+    v3Check('Data: an old id is in the formerIds of one entry and is not a live id', badFormer);
+    add('Data: every id of the common buffs exists, directly or through formerIds', '', COMMON.filter((c) => !IDX.entry.has(resolveId(c[1]))).map((c) => c[1]).join(', '));
+    /* 8: an Invigoration shaped like the research entry */
+    const inv = testEntry({
+      source: 'invigoration', group: 'Helminth',
+      choices: [{ key: 'offense', label: 'Offense', options: ['Primary Damage +250%', 'Melee Damage +250%'], default: 'Primary Damage +250%' }],
+      effects: [{ stat: 'base', value: 2.5, when: { offense: 'Primary Damage +250%' }, appliesTo: ['primary'] }]
+    });
+    const invSt = { on: true, ch: { offense: 'Primary Damage +250%' } };
+    add('Invigoration: Primary Damage +250% applies to a primary weapon', 2.5, sumStat(expandEntry(inv, invSt, testCtx()), 'base'), 1e-9);
+    add('Invigoration: it does not apply to a melee weapon', 0, expandEntry(inv, invSt, testCtx({ tokens: new Set(['melee']), isMelee: true })).length);
+  }
+
+  /* ---- melee stances and combos ---- */
+  {
+    const swordW = { name: 'Test', slot: 'melee', class: 'Sword', isMelee: true };
+    const stRun = (o, combo, extra) => calculate(testModel(Object.assign({ weapon: swordW, attack: { name: 'Normal Attack', kind: 'normal', damage: { Impact: 100 }, fr: 1 }, stance: { stance: 'Test', key: 'Neutral', combo } }, o || {}, extra || {})));
+    const h = (dmg, o) => Object.assign({ dmg, count: 1, procs: [] }, o || {});
+    const cb1 = { name: 'Test combo', key: 'Neutral', duration: 2, hits: [h(1), h(2)] };
+    const plain = calculate(testModel({ weapon: swordW, attack: { name: 'Normal Attack', kind: 'normal', damage: { Impact: 100 }, fr: 1 } }));
+    const s1 = stRun(null, cb1);
+    add('Stance: hits 1.0 and 2.0 in 2 s at speed 1 = 1 hit per second', 1, s1.effFR, 1e-9);
+    add('Stance: average hit multiplier (1 + 2) / 2 = 1.5', 1.5, s1.stance.avgMult, 1e-9);
+    add('Stance: damage per second = 1.5 x the hit at 100%', 1.5 * plain.perShotHp, s1.burstDPS, 1e-9);
+    add('Stance: damage per hit stays the hit at 100%', plain.perShotHp, s1.perShotHp, 1e-9);
+    add('Stance: +100% attack speed = 2 hits per second', 2, stRun({ effects: [{ stat: 'attackSpeed', value: 1, k: 1 }] }, cb1).effFR, 1e-9);
+    const cb3 = { name: 'Slash combo', key: 'Neutral', duration: 2, hits: [h(1), h(2, { typeMult: { Slash: 2 } })] };
+    const s3 = stRun({ attack: { name: 'Normal Attack', kind: 'normal', damage: { Slash: 100 }, fr: 1 } }, cb3);
+    const p3 = calculate(testModel({ weapon: swordW, attack: { name: 'Normal Attack', kind: 'normal', damage: { Slash: 100 }, fr: 1 } }));
+    add('Stance: typeMult Slash 2 on the 2.0 hit, Slash-only weapon: factor (1 + 2 x 2) / 3', 5 / 3, s3.stance.typeF.Slash, 1e-9);
+    add('Stance: that factor multiplies the Slash damage of the combo (DPS = avg hit 1.5 x 5/3 x hit)', 1.5 * 5 / 3 * p3.perShotHp, s3.burstDPS, 1e-9);
+    const cb4 = { name: 'Bleed combo', key: 'Neutral', duration: 2, hits: [h(1, { procs: ['Bleed'] }), h(2, { procs: ['Knockdown'] })] };
+    const s4 = stRun(null, cb4);
+    add('Stance: a forced Bleed on one of two hits = 1 / hitCount forced Slash procs per hit', 0.5, (s4.forcedRows.find((x) => x.name === 'Slash') || { count: 0 }).count, 1e-9);
+    add('Stance: a Knockdown proc is not a damage status (listed, not modelled)', 'Knockdown', s4.stance.ignoredProcs.join(','));
+    const nm = (r) => [r.perShotHp, r.burstDPS, r.sustDPS, r.effFR, r.dotDps, r.ttk, r.shotsToKill].join('|');
+    const noneRun = calculate(testModel({ weapon: swordW, attack: { name: 'Normal Attack', kind: 'normal', damage: { Impact: 100 }, fr: 1 }, stance: { none: true } }));
+    add('Stance: None gives exactly the numbers without a stance', nm(plain), nm(noneRun));
+    add('Stance: a combo without a length gives exactly the numbers without a stance', nm(plain), nm(stRun(null, { name: 'x', key: 'Heavy', duration: null, hits: [h(3)] })));
+    add('Stance: the result says there is no combo length in the wiki data', true, /no combo length in the wiki data/i.test(stRun(null, { name: 'x', key: 'Heavy', duration: null, hits: [h(3)] }).stance.note));
+    add('Stance: a heavy attack keeps the plain model', nm(calculate(testModel({ weapon: swordW, attack: { name: 'Heavy Attack', kind: 'heavy', damage: { Impact: 100 }, fr: 1 } }))), nm(stRun({ attack: { name: 'Heavy Attack', kind: 'heavy', damage: { Impact: 100 }, fr: 1 } }, cb1)));
+    if (DATA.stances && DATA.stances.length && IDX.weapon.size) {
+      const classes = new Set(DATA.weapons.filter((w) => w.slot === 'melee').map((w) => w.class));
+      const exalted = new Set(['Valkyr Talons', 'Iron Staff', 'Desert Wind', 'Shadow Claws']);
+      const badType = DATA.stances.filter((s) => !(classes.has(s.weaponType) || exalted.has(s.weaponType))).map((s) => s.name + ' (' + s.weaponType + ')');
+      add('Stances data: every weaponType is a melee class of weapons.json or one of the four Exalted names', '', badType.join(', '));
+      const exMissing = [...exalted].filter((n) => !DATA.weapons.some((w) => w.class === 'Exalted Weapon' && stanceTypeOf(w) === n));
+      add('Stances data: each of the four Exalted stance types maps from a weapon of weapons.json', '', exMissing.join(', '));
+      const skana = IDX.weapon.get('melee|Skana');
+      if (skana) {
+        const ds = defaultStanceFor(skana, DATA.stances), best = ds ? bestCombo(stanceCombosFor(skana, ds, DATA.stances)) : null;
+        add('Stances data: the default stance of Skana (Sword) has a combo with a duration', true, !!(ds && best && best.duration > 0));
+        add('Stances data: the default stance of Skana is a stance mod, not the stanceless entry', false, !!(ds && ds.stanceless));
+        const sm = stanceModelFor(skana, normalizeStanceChoice(skana, null, DATA.stances), DATA.stances);
+        add('Stances data: Skana with the default combo has a stance model that the engine uses', true, !!(sm && sm.combo && sm.combo.duration > 0));
+      }
+      const badUnique = DATA.stances.filter((s) => s.uniqueToWeapon && !DATA.weapons.some((w) => w.name === s.name && w.class === s.weaponType)).map((s) => s.name);
+      add('Stances data: every weapon-unique entry names a weapon of the same class', '', badUnique.join(', '));
+    }
+  }
+
+  return out;
+}
+window.__selfTest = selfTest;

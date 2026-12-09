@@ -1,0 +1,2040 @@
+{
+ "perk": {
+  "incarnon-ack-and-brunt-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/HeavyAttacksSendOutSpectralAxeAndShield%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-ack-and-brunt-evo2-templars-wrath": {
+   "url": "https://wiki.warframe.com/images/HeavyEfficiencyWithArmour%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-ack-and-brunt-evo2-shieldmaidens-rush": {
+   "url": "https://wiki.warframe.com/images/OnShieldBreakComboGainFromBlockedHits%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-ack-and-brunt-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-ack-and-brunt-evo3-abiding-hold": {
+   "url": "https://wiki.warframe.com/images/IncarnonFireRate%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-ack-and-brunt-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/ComboCounterPausedWhenHolstered%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-ack-and-brunt-evo4-rogue-readiness": {
+   "url": "https://wiki.warframe.com/images/ChanceToReplenishMagOnHeadshot%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-ack-and-brunt-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-ack-and-brunt-evo4-versatile-creed": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-angstrum-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/SeekingFireballs%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-angstrum-evo2-haven-foray": {
+   "url": "https://wiki.warframe.com/images/DamageAndIncreasedDamageWithOvershields%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-angstrum-evo2-paladin-virtue": {
+   "url": "https://wiki.warframe.com/images/IncreasedCritWithEnergy%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-angstrum-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-angstrum-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-angstrum-evo3-hitmans-hoard": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-angstrum-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/IncarnonCritChanceCritDamage%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-angstrum-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-angstrum-evo4-fatal-affliction": {
+   "url": "https://wiki.warframe.com/images/DamagePerActiveStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-anku-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/SlideRangeSlashBias%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-anku-evo2-edge-of-justice": {
+   "url": "https://wiki.warframe.com/images/AttackSpeedInSwordAloneMode%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-anku-evo2-guardians-promise": {
+   "url": "https://wiki.warframe.com/images/DamageAndHeavyEfficiencyWithOvershield%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-anku-evo3-standoff": {
+   "url": "https://wiki.warframe.com/images/ComboCounterPausedWhenHolstered%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-anku-evo3-swordsmans-celerity": {
+   "url": "https://wiki.warframe.com/images/MovementSpeedWhileEquipped%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-anku-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUpSpeed%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-anku-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-anku-evo4-subtle-force": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-anku-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-atomos-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormNapalmGrenadeLauncher%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-atomos-evo2-paladin-virtue": {
+   "url": "https://wiki.warframe.com/images/IncreasedCritWithEnergy%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-atomos-evo2-hoplite-virtue": {
+   "url": "https://wiki.warframe.com/images/DamageOnShieldLoss%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-atomos-evo3-moonrise-velocity": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-atomos-evo3-mercenary-chamber": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-atomos-evo3-resonant-restore": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-atomos-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-atomos-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-atomos-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-ballistica-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/UnchargedAndChargedProjectiles%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-ballistica-evo2-headcracker": {
+   "url": "https://wiki.warframe.com/images/OnHeadshotFireRateForXSecs%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-ballistica-evo2-prolific-perforation": {
+   "url": "https://wiki.warframe.com/images/AdditionalCCForEveryEnemyPunchedThrough%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-ballistica-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-ballistica-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-ballistica-evo3-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/LessRecoilMoreAccuracy%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-ballistica-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-ballistica-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-ballistica-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-bo-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncreaseRangeAndHeavyAttackEfficiency%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-bo-evo2-stalwart-oak": {
+   "url": "https://wiki.warframe.com/images/DmgAndIncreasedBlockAngleComboFromBlockedShotsWArmor%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-bo-evo2-swordsmans-flourish": {
+   "url": "https://wiki.warframe.com/images/DamageAndComboGainInSwordAloneMode%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-bo-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-bo-evo3-overhand": {
+   "url": "https://wiki.warframe.com/images/IncarnonHeavyEfficiency%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-bo-evo3-swordsmans-celerity": {
+   "url": "https://wiki.warframe.com/images/MovementSpeedWhileEquipped%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-bo-evo4-flashing-bleed": {
+   "url": "https://wiki.warframe.com/images/ChanceForSlashOnImpact%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-bo-evo4-subtle-force": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-bo-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-boar-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/ShortRangeBeams%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-boar-evo2-reified-bane": {
+   "url": "https://wiki.warframe.com/images/ReloadFromEmpty%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-boar-evo2-fortress-salvo": {
+   "url": "https://wiki.warframe.com/images/PunchThroughWithArmorAboveX%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-boar-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/ReloadSpeedOnEmpty%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-boar-evo3-mercenary-chamber": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-boar-evo3-practiced-grip": {
+   "url": "https://wiki.warframe.com/images/MoreAccuracy%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-boar-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-boar-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-boar-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-boltor-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormShrapnelMultishotIncreasedSlash%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-boltor-evo2-hunters-mantra": {
+   "url": "https://wiki.warframe.com/images/DamageAccuracyPunchThroughActiveChanAbility%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-boltor-evo2-crimson-overture": {
+   "url": "https://wiki.warframe.com/images/DamageAmmoEfficiencyOnKill%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-boltor-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-boltor-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-boltor-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-boltor-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-boltor-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-boltor-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-braton-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormAOEonHit%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-braton-evo2-daring-reverie": {
+   "url": "https://wiki.warframe.com/images/DamageAmmoEfficiencyDuringActiveChannelledAbility%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-braton-evo2-munitions-grit": {
+   "url": "https://wiki.warframe.com/images/MultishotCostsAmmoTakenFromPoolNotClip%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-braton-evo3-mercenary-chamber": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-braton-evo3-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/EvolutionVoid%27sGuidance%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-braton-evo3-gunsmoke-pick-up": {
+   "url": "https://wiki.warframe.com/images/RestoreAmmoPickUpAmountToCapacity%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-braton-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/IncarnonCritChanceCritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-braton-evo4-prelude-of-might": {
+   "url": "https://wiki.warframe.com/images/CritDamageWhenCritChanceIsBelowX%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-braton-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-bronco-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormIncreasedRangeAndRicochet%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-bronco-evo2-speeding-bullet": {
+   "url": "https://wiki.warframe.com/images/DamageIncreasedFallOffRangeWithSprintSpeedLowerThanX%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-bronco-evo2-infused-shots": {
+   "url": "https://wiki.warframe.com/images/DamageWithEnergySpent%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-bronco-evo3-kinetic-battle": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-bronco-evo3-practised-grip": {
+   "url": "https://wiki.warframe.com/images/MoreAccuracy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-bronco-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-bronco-evo4-enough-for-everyone": {
+   "url": "https://wiki.warframe.com/images/AmmoEffWhenAimGlidingOrSliding%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-bronco-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-bronco-evo4-rain-of-lead": {
+   "url": "https://wiki.warframe.com/images/IncarnonMultishot%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-burston-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/AutomaticKillsExplode%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-burston-evo2-forceful-finality": {
+   "url": "https://wiki.warframe.com/images/MultishotOnLastBurstInMag%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-burston-evo2-fortress-salvo": {
+   "url": "https://wiki.warframe.com/images/PunchThroughWithArmorAboveX%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-burston-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-burston-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-burston-evo3-kinetic-battle": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-burston-evo4-reavers-rapture": {
+   "url": "https://wiki.warframe.com/images/DamageIncreaseOnFullBurstHitResetOnReload%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-burston-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-burston-evo4-fatal-affliction": {
+   "url": "https://wiki.warframe.com/images/DamagePerActiveStatus%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-ceramic-dagger-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/HeavyAttacksThrowSpectralDaggers%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-ceramic-dagger-evo2-gun-and-blade": {
+   "url": "https://wiki.warframe.com/images/InitialComboPerKillWithPrimaryWeapon%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-ceramic-dagger-evo2-breachers-opportunity": {
+   "url": "https://wiki.warframe.com/images/DamageOnShieldBreak%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-ceramic-dagger-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-ceramic-dagger-evo3-adept-reflexes": {
+   "url": "https://wiki.warframe.com/images/InitialComboCount%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-ceramic-dagger-evo3-rogue-readiness": {
+   "url": "https://wiki.warframe.com/images/ChanceToReplenishMagOnHeadshot%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-ceramic-dagger-evo4-red-right-hand": {
+   "url": "https://wiki.warframe.com/images/CritDamageOnFirstAttackFromAGunEquipped%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-ceramic-dagger-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-ceramic-dagger-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-cestra-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/OnEquipCritChanceDamageOnFirstAttack%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-cestra-evo2-steadfast-grit": {
+   "url": "https://wiki.warframe.com/images/OnShieldOverGuardbreakCritdamage%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-cestra-evo2-fortress-salvo": {
+   "url": "https://wiki.warframe.com/images/ArmorAboveXMultishot%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-cestra-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-cestra-evo3-slayers-nerve": {
+   "url": "https://wiki.warframe.com/images/LessRecoilMoreAccuracy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-cestra-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-cestra-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-cestra-evo4-deathtrap-trigger": {
+   "url": "https://wiki.warframe.com/images/CritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-cestra-evo4-wisemans-regard": {
+   "url": "https://wiki.warframe.com/images/GainStatusChanceOfCritChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-dera-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/ShortRangeBeams%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-dera-evo2-crimson-overture": {
+   "url": "https://wiki.warframe.com/images/DamageAmmoEfficiencyOnKill%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-dera-evo2-paragon-essence": {
+   "url": "https://wiki.warframe.com/images/WeaponStatusProcFireRate%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-dera-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/LessRecoilMoreAccuracy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-dera-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-dera-evo3-evolved-autoloader": {
+   "url": "https://wiki.warframe.com/images/RestoreAmmoPickUpAmountToCapacity%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-dera-evo4-deathtrap-trigger": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-dera-evo4-high-ground": {
+   "url": "https://wiki.warframe.com/images/CritDamageWhenCritChanceIsBelowX%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-dera-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-despair-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/DespairExplodingKnives%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-despair-evo2-fatal-affliction": {
+   "url": "https://wiki.warframe.com/images/DamagePerActiveStatus%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-despair-evo2-stalkers-vendetta": {
+   "url": "https://wiki.warframe.com/images/MultishotThatCostsAmmoWithDreadAndHateEquipped%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-despair-evo3-marksmans-focus": {
+   "url": "https://wiki.warframe.com/images/LowerFOV%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-despair-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-despair-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-despair-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-despair-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-despair-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-destreza-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/VoidScytheTier0%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-destreza-evo2-weighted-impetus": {
+   "url": "https://wiki.warframe.com/images/HeavyAttackKillsGrantWindupSpeed%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-destreza-evo2-piercing-stature": {
+   "url": "https://wiki.warframe.com/images/StatusChanceBasedOnModdedPunctureDamage%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-destreza-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-destreza-evo3-overhand": {
+   "url": "https://wiki.warframe.com/images/IncarnonHeavyEfficiency%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-destreza-evo3-adept-reflexes": {
+   "url": "https://wiki.warframe.com/images/InitialComboCount%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-destreza-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-destreza-evo4-critical-forte": {
+   "url": "https://wiki.warframe.com/images/IncarnonBonusCritDamage%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-destreza-evo4-decisive-stature": {
+   "url": "https://wiki.warframe.com/images/ConvertStatusChanceToCritChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-dread-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormIncreaseDamageAndSizeOfProjectile%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-dread-evo2-hitmans-opportunity": {
+   "url": "https://wiki.warframe.com/images/DamageAndAdditionalDamageToEnemiesAtHalfHealth%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-dread-evo2-stalkers-resentment": {
+   "url": "https://wiki.warframe.com/images/IncreasedFireRateWithDespairAndHateEquipped%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-dread-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-dread-evo3-marksmans-focus": {
+   "url": "https://wiki.warframe.com/images/LowerFOV%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-dread-evo3-hitmans-hoard": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-dread-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-dread-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-dread-evo4-zeroed-in": {
+   "url": "https://wiki.warframe.com/images/CritDamage%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-dual-ichor-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/KillsLeaveAPoolOfToxicWaste%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-dual-ichor-evo2-alchemists-wrath": {
+   "url": "https://wiki.warframe.com/images/IncreasedComboGainOnTargetsEffectedByToxin%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-dual-ichor-evo2-ronins-rush": {
+   "url": "https://wiki.warframe.com/images/AttackSpeedForXOnKnockdown%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-dual-ichor-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-dual-ichor-evo3-resolute-force": {
+   "url": "https://wiki.warframe.com/images/IncarnonComboTimer%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-dual-ichor-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUpSpeed%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-dual-ichor-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-dual-ichor-evo4-poison-parasite": {
+   "url": "https://wiki.warframe.com/images/KillingATargetWithToxinAddsHealthRegen%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-dual-ichor-evo4-universal-readiness": {
+   "url": "https://wiki.warframe.com/images/ComboOnAmmoPickup%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-dual-toxocyst-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormRicochetOnHittingEnemies%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-dual-toxocyst-evo2-carnage-reign": {
+   "url": "https://wiki.warframe.com/images/DamagePerStatusOnEnemyWithEnergyPool%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-dual-toxocyst-evo2-fevered-frenzy": {
+   "url": "https://wiki.warframe.com/images/IncreasedFireRateOnAbilityUseStacks%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-dual-toxocyst-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-dual-toxocyst-evo3-evolved-autoloader": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-dual-toxocyst-evo3-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-dual-toxocyst-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-dual-toxocyst-evo4-neurotoxin": {
+   "url": "https://wiki.warframe.com/images/AdditionalViralDamageInFrenziedState%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-dual-toxocyst-evo4-ripper-rounds": {
+   "url": "https://wiki.warframe.com/images/OnKillPunchThrough%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-felarx-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormGun%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-felarx-evo2-attuned-accuracy": {
+   "url": "https://wiki.warframe.com/images/MoreAccuracy%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-felarx-evo2-kinetic-baffle": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-felarx-evo2-frictionless-flight": {
+   "url": "https://wiki.warframe.com/images/EvolutionProjectileSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-felarx-evo3-dual-mode": {
+   "url": "https://wiki.warframe.com/images/ToggleBetweenProjectileSpeedAndPunchThrough%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-felarx-evo3-evolved-autoloader": {
+   "url": "https://wiki.warframe.com/images/ReloadWhileHolstered%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-felarx-evo3-mounting-momentum": {
+   "url": "https://wiki.warframe.com/images/FireRateIncreasesPerShellReloaded%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-felarx-evo4-brutal-edge": {
+   "url": "https://wiki.warframe.com/images/EvolutionCriticalStatusUp%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-felarx-evo4-incarnon-catalyst": {
+   "url": "https://wiki.warframe.com/images/IncreaseChargeGainedOnKills%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-felarx-evo4-racking-wrath": {
+   "url": "https://wiki.warframe.com/images/EvolutionTrade-Off%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-felarx-evo5-devastating-attrition": {
+   "url": "https://wiki.warframe.com/images/EvolutionNon-Critical%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-felarx-evo5-ruptured-plentitude": {
+   "url": "https://wiki.warframe.com/images/Hit3EnemiesAmmoEff%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-felarx-evo5-agile-executor": {
+   "url": "https://wiki.warframe.com/images/MultishotWhileGlidingAndSliding%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-furax-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormEfficientHeavySlamsWithDamageField%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-furax-evo2-swordsmans-flourish": {
+   "url": "https://wiki.warframe.com/images/DamageAndComboGainInSwordAloneMode%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-furax-evo2-kill-joy": {
+   "url": "https://wiki.warframe.com/images/DamageAndAttackSpeedIncreased%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-furax-evo3-moonrise-velocity": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-furax-evo3-overhand": {
+   "url": "https://wiki.warframe.com/images/IncarnonHeavyEfficiency%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-furax-evo3-standoff": {
+   "url": "https://wiki.warframe.com/images/ComboCounterPausedWhenHolstered%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-furax-evo4-flashing-bleed": {
+   "url": "https://wiki.warframe.com/images/ChanceForSlashOnImpact%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-furax-evo4-kinetic-killer": {
+   "url": "https://wiki.warframe.com/images/CritDamageOnSlideAttacks%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-furax-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-furis-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormFatBeamOfFire%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-furis-evo2-haven-foray": {
+   "url": "https://wiki.warframe.com/images/DamageAndIncreasedDamageWithOvershields%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-furis-evo2-stormburst": {
+   "url": "https://wiki.warframe.com/images/DamageAndOnHittingEnemyAffectedByElectricity%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-furis-evo3-practiced-grip": {
+   "url": "https://wiki.warframe.com/images/MoreAccuracy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-furis-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-furis-evo3-executioners-fortune": {
+   "url": "https://wiki.warframe.com/images/ChanceToReplenishMagOnHeadshot%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-furis-evo4-headcracker": {
+   "url": "https://wiki.warframe.com/images/OnHeadshotFireRateForXSecs%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-furis-evo4-prelude-of-might": {
+   "url": "https://wiki.warframe.com/images/CritDamageWhenCritChanceIsBelowX%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-furis-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-gammacor-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/ProjectileBombFreezeProc%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-gammacor-evo2-sages-resolve": {
+   "url": "https://wiki.warframe.com/images/DamageAndMultishotWithActiveChanneledAbility%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-gammacor-evo2-infused-shots": {
+   "url": "https://wiki.warframe.com/images/DamageWithEnergySpent%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-gammacor-evo3-evolved-autoloader": {
+   "url": "https://wiki.warframe.com/images/ReloadWhileHolstered%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-gammacor-evo3-moonrise-velocity": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-gammacor-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-gammacor-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-gammacor-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-gammacor-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-gorgon-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/ExplodingSpikes%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-gorgon-evo2-hunters-mantra": {
+   "url": "https://wiki.warframe.com/images/DamageAccuracyPunchThroughActiveChanAbility%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-gorgon-evo2-hoplite-virtue": {
+   "url": "https://wiki.warframe.com/images/DamageOnShieldBreak%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-gorgon-evo3-resonant-restore": {
+   "url": "https://wiki.warframe.com/images/ReloadOnEmptyGivesMagSize%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-gorgon-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-gorgon-evo3-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-gorgon-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-gorgon-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-gorgon-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-hate-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/NeutralStanceAttacksFlingSpinningBlades%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-hate-evo2-swordsmans-flourish": {
+   "url": "https://wiki.warframe.com/images/ComboGainInSwordAloneMode%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-hate-evo2-stalkers-legacy": {
+   "url": "https://wiki.warframe.com/images/ComboAndHeavyEfficiencyWithDreadAndDespairEquipped%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-hate-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-hate-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUpSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-hate-evo3-resolute-force": {
+   "url": "https://wiki.warframe.com/images/IncarnonComboTimer%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-hate-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-hate-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-hate-evo4-subtle-force": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-innodem-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormBlade%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-innodem-evo2-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/EvolutionOrokinReach%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-innodem-evo2-bladed-harmony": {
+   "url": "https://wiki.warframe.com/images/EvolutionAttackSpeed%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-innodem-evo2-striking-swiftness": {
+   "url": "https://wiki.warframe.com/images/EvolutionStrikingSwiftness%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-innodem-evo3-hawk-momentum": {
+   "url": "https://wiki.warframe.com/images/EvolutionHawkMomentum%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-innodem-evo3-skyborne-hunter": {
+   "url": "https://wiki.warframe.com/images/EvolutionSkyborneHunter%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-innodem-evo3-blade-twister": {
+   "url": "https://wiki.warframe.com/images/EvolutionBladeTwister%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-innodem-evo4-incarnon-imago": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormBlade%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-innodem-evo4-swooping-lunge": {
+   "url": "https://wiki.warframe.com/images/EvolutionSwoopingLunge%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-innodem-evo4-protracted-execution": {
+   "url": "https://wiki.warframe.com/images/EvolutionProtractedExecution%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-innodem-evo5-blood-anointed": {
+   "url": "https://wiki.warframe.com/images/EvolutionBloodAnointed%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-innodem-evo5-stunning-brutality": {
+   "url": "https://wiki.warframe.com/images/EvolutionStunningBrutality%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-innodem-evo5-armed-inspiration": {
+   "url": "https://wiki.warframe.com/images/EvolutionAmmoToCombo%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-kunai-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/AddMultishotAndKunaiSeekHeads%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-kunai-evo2-swift-conclusion": {
+   "url": "https://wiki.warframe.com/images/DamageAndAdditionalDamageToEnemiesAtHalfHealth%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-kunai-evo2-sages-resolve": {
+   "url": "https://wiki.warframe.com/images/DamageAndMultishotWithActiveChanneledAbility%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-kunai-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-kunai-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-kunai-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-kunai-evo4-deathtrap-trigger": {
+   "url": "https://wiki.warframe.com/images/OnEquipCritChanceDamageOnFirstAttack%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-kunai-evo4-accelerating-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonFireRate%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-kunai-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-laetum-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormGun%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-laetum-evo2-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/EvolutionReducedRecoil%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-laetum-evo2-rapid-wrath": {
+   "url": "https://wiki.warframe.com/images/EvolutionRapidWrath%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-laetum-evo2-raptors-chase": {
+   "url": "https://wiki.warframe.com/images/EvolutionRaptor%27sChase%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-laetum-evo3-lethal-rearmament": {
+   "url": "https://wiki.warframe.com/images/EvolutionLethalRearmament%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-laetum-evo3-awakened-readiness": {
+   "url": "https://wiki.warframe.com/images/EvolutionHolsterReload%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-laetum-evo3-feather-of-justice": {
+   "url": "https://wiki.warframe.com/images/EvolutionFeatherOfJustice%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-laetum-evo4-caput-mortuum": {
+   "url": "https://wiki.warframe.com/images/EvolutionCaputMortuum%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-laetum-evo4-incarnon-efficiency": {
+   "url": "https://wiki.warframe.com/images/EvolutionFastTransmutation%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-laetum-evo4-elemental-excess": {
+   "url": "https://wiki.warframe.com/images/EvolutionTrade-Off%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-laetum-evo5-devouring-attrition": {
+   "url": "https://wiki.warframe.com/images/EvolutionNon-Critical%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-laetum-evo5-reapers-plenty": {
+   "url": "https://wiki.warframe.com/images/EvolutionReaper%27sPlenty%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-laetum-evo5-overwhelming-attrition": {
+   "url": "https://wiki.warframe.com/images/EvolutionOverwhelmingAttrition%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-lato-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormRicochetOnHittingEnemies%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-lato-evo2-haven-foray": {
+   "url": "https://wiki.warframe.com/images/DamagePlusXDamageWithOvershields%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-lato-evo2-reified-bane": {
+   "url": "https://wiki.warframe.com/images/ReloadFromEmpty%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-lato-evo3-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/LessRecoilMoreAccuracy%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-lato-evo3-marksmans-gain": {
+   "url": "https://wiki.warframe.com/images/OnHeadshotKillAmmoEff%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-lato-evo3-exact-penance": {
+   "url": "https://wiki.warframe.com/images/ChanceToReplenishMagOnHeadshot%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-lato-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-lato-evo4-deathtrap-trigger": {
+   "url": "https://wiki.warframe.com/images/OnEquipCritChanceDamageOnFirstAttack%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-lato-evo4-carnage-reign": {
+   "url": "https://wiki.warframe.com/images/DamagePerActiveStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-latron-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormFiresWavesOfEnergyThatBounceOff%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-latron-evo2-riddled-target": {
+   "url": "https://wiki.warframe.com/images/DamageAndOnPierce%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-latron-evo2-swift-punishment": {
+   "url": "https://wiki.warframe.com/images/DamageAndWithMoveSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-latron-evo3-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-latron-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-latron-evo3-marksmans-focus": {
+   "url": "https://wiki.warframe.com/images/LowerFOV%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-latron-evo4-flensing-spikes": {
+   "url": "https://wiki.warframe.com/images/ArmourStrippedForEveryStackOfPierce%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-latron-evo4-deadhead": {
+   "url": "https://wiki.warframe.com/images/HeadshotDamage%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-latron-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-lex-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormPassThroughWaveProj%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-lex-evo2-hoplite-virtue": {
+   "url": "https://wiki.warframe.com/images/OnShieldLossDamage%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-lex-evo2-trusty-sidearm": {
+   "url": "https://wiki.warframe.com/images/DamageAndMultishotWithActiveChanneledAbility%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-lex-evo3-lex-talionis": {
+   "url": "https://wiki.warframe.com/images/OnHeadshotDecreaseRecoilIncreaseAccuracy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-lex-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-lex-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-lex-evo4-executioners-dawn": {
+   "url": "https://wiki.warframe.com/images/HeadshotDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-lex-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-lex-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-magistar-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormEfficientSlidingHeavyAttacksFasterWindUp%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-magistar-evo2-crushing-verdict": {
+   "url": "https://wiki.warframe.com/images/IncarnonFallOff%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-magistar-evo2-edge-of-justice": {
+   "url": "https://wiki.warframe.com/images/AttackSpeedInSwordAloneMode%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-magistar-evo3-seismic-slam": {
+   "url": "https://wiki.warframe.com/images/IncarnonSlamRadius%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-magistar-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-magistar-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUpSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-magistar-evo4-flashing-bleed": {
+   "url": "https://wiki.warframe.com/images/ChanceForSlashOnImpact%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-magistar-evo4-subtle-force": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-magistar-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-miter-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormHomingBouncingExplodingProjectiles%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-miter-evo2-swift-sawblades": {
+   "url": "https://wiki.warframe.com/images/IncreasedFireRateWithActiveChanneledAbility%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-miter-evo2-plentiful-mayhem": {
+   "url": "https://wiki.warframe.com/images/MultishotCostsAmmoTakenFromPoolAdditionalDamage%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-miter-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-miter-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-miter-evo3-mercenary-chamber": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-miter-evo4-sawblade-storm": {
+   "url": "https://wiki.warframe.com/images/HoldChargedShotAOEonBounce%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-miter-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-miter-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-nami-solo-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/ExtremeRange%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-nami-solo-evo2-brigands-frenzy": {
+   "url": "https://wiki.warframe.com/images/IncarnonAttackSpeed%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-nami-solo-evo2-masters-flourish": {
+   "url": "https://wiki.warframe.com/images/OnFinisherHealthRegen%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-nami-solo-evo3-lone-blade": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-nami-solo-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUp%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-nami-solo-evo3-resolute-force": {
+   "url": "https://wiki.warframe.com/images/IncarnonComboTimer%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-nami-solo-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-nami-solo-evo4-versatile-creed": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-nami-solo-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-obex-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/VoidScytheTier0%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-obex-evo2-balanced-stagger": {
+   "url": "https://wiki.warframe.com/images/NeutralComboChanceToStunAndFinishers%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-obex-evo2-armored-finisher": {
+   "url": "https://wiki.warframe.com/images/ArmorOver700FinisherDamage%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-obex-evo3-rapid-conclusion": {
+   "url": "https://wiki.warframe.com/images/OnFinisherIncreaseParkourVelocity%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-obex-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-obex-evo3-standoff": {
+   "url": "https://wiki.warframe.com/images/ComboCounterPausedWhenHolstered%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-obex-evo4-subtle-force": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-obex-evo4-absolute-dominion": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-obex-evo4-critical-coefficient": {
+   "url": "https://wiki.warframe.com/images/CritDamage%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-okina-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/OkinaGhosts%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-okina-evo2-seeing-red": {
+   "url": "https://wiki.warframe.com/images/5AdditionalCombosOnTargetsWithBleed%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-okina-evo2-synergist-surety": {
+   "url": "https://wiki.warframe.com/images/OnCriticalHitGainXStatusDamage%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-okina-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-okina-evo3-standoff": {
+   "url": "https://wiki.warframe.com/images/ComboCounterPausedWhenHolstered%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-okina-evo3-swordsmans-celerity": {
+   "url": "https://wiki.warframe.com/images/MovementSpeedWhileEquipped%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-okina-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-okina-evo4-alchemy-of-war": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-okina-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-onos-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormGun%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-onos-evo2-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-onos-evo2-rapid-wrath": {
+   "url": "https://wiki.warframe.com/images/IncarnonFireRate%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-onos-evo2-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-onos-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-onos-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-onos-evo3-hunters-rearmament": {
+   "url": "https://wiki.warframe.com/images/OnKillChancetogetXAmmo%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-onos-evo4-lethal-lance": {
+   "url": "https://wiki.warframe.com/images/OnKillPunchThrough%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-onos-evo4-incarnon-efficiency": {
+   "url": "https://wiki.warframe.com/images/IncreaseChargeGainedOnKills%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-onos-evo4-elemental-excess": {
+   "url": "https://wiki.warframe.com/images/XStatChanceNegYCritChance%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-onos-evo5-sequential-skullbuster": {
+   "url": "https://wiki.warframe.com/images/ConsecutivetHeadshotIncrDmg%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-onos-evo5-impalers-ferocity": {
+   "url": "https://wiki.warframe.com/images/OnPunchThroughIncreaseDmg%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-onos-evo5-devastation-cascade": {
+   "url": "https://wiki.warframe.com/images/ChargeBeamCritChanceDmg%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-paris-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormIncreaseDamageAndSizeOfProjectile%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-paris-evo2-deadly-pace": {
+   "url": "https://wiki.warframe.com/images/DamageAndIncreasedFireRateWithSprint%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-paris-evo2-guardians-might": {
+   "url": "https://wiki.warframe.com/images/DamageAndIncreasedDamageWithOvershields%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-paris-evo3-ardent-trigger": {
+   "url": "https://wiki.warframe.com/images/HittingEnemyAfterPunchThroughEnvironment%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-paris-evo3-markmans-focus": {
+   "url": "https://wiki.warframe.com/images/LowerFOV%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-paris-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-paris-evo4-vicious-promise": {
+   "url": "https://wiki.warframe.com/images/CritChanceDamageToEnemiesAtFullHealth%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-paris-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-paris-evo4-striking-succession": {
+   "url": "https://wiki.warframe.com/images/DamageIncreasesOnEachConsecutiveHit%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-phenmor-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormGun%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-phenmor-evo2-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/EvolutionVoid%27sGuidance%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-phenmor-evo2-rapid-wrath": {
+   "url": "https://wiki.warframe.com/images/EvolutionRapidWrath%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-phenmor-evo2-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/EvolutionProjectileSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-phenmor-evo3-retributions-vessel": {
+   "url": "https://wiki.warframe.com/images/EvolutionRetribution%27sVessel%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-phenmor-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/EvolutionReadyRetaliation%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-phenmor-evo3-executioners-fortune": {
+   "url": "https://wiki.warframe.com/images/EvolutionExecutioner%27sFortune%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-phenmor-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/EvolutionCriticalStatusUp%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-phenmor-evo4-incarnon-efficiency": {
+   "url": "https://wiki.warframe.com/images/EvolutionFastTransmutation%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-phenmor-evo4-elemental-excess": {
+   "url": "https://wiki.warframe.com/images/EvolutionTrade-Off%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-phenmor-evo5-devouring-attrition": {
+   "url": "https://wiki.warframe.com/images/EvolutionNon-Critical%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-phenmor-evo5-spiteful-defilement": {
+   "url": "https://wiki.warframe.com/images/EvolutionSpitefulDefilement.png",
+   "order": 11
+  },
+  "incarnon-phenmor-evo5-lingering-judgement": {
+   "url": "https://wiki.warframe.com/images/EvolutionLingeringJudgement%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-praedos-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/EvolutionIncarnonFormBlade%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-praedos-evo2-seismic-slam": {
+   "url": "https://wiki.warframe.com/images/EvolutionSeismicSlam%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-praedos-evo2-whirling-flurry": {
+   "url": "https://wiki.warframe.com/images/EvolutionAttackSpeed%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-praedos-evo2-drifting-grace": {
+   "url": "https://wiki.warframe.com/images/EvolutionDriftingGrace%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-praedos-evo3-shockwave-synergy": {
+   "url": "https://wiki.warframe.com/images/EvolutionShockwaveSynergy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-praedos-evo3-reaching-lunge": {
+   "url": "https://wiki.warframe.com/images/EvolutionReachingLunge%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-praedos-evo3-adept-reflexes": {
+   "url": "https://wiki.warframe.com/images/EvolutionAdeptReflexes%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-praedos-evo4-swift-transmute": {
+   "url": "https://wiki.warframe.com/images/EvolutionSwiftTransmute%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-praedos-evo4-evolved-ascension": {
+   "url": "https://wiki.warframe.com/images/EvolutionEvolvedAscension%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-praedos-evo4-vaulting-leap": {
+   "url": "https://wiki.warframe.com/images/EvolutionVaultingLeap%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-praedos-evo5-transfigured-momentum": {
+   "url": "https://wiki.warframe.com/images/EvolutionTransfiguredMomentum%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-praedos-evo5-kinetic-harmony": {
+   "url": "https://wiki.warframe.com/images/EvolutionKineticHarmony%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-praedos-evo5-universal-readiness": {
+   "url": "https://wiki.warframe.com/images/EvolutionAmmoToCombo%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-ruvox-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/HeavyAtkVoidSpikesComboCt%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-ruvox-evo2-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-ruvox-evo2-lethal-impetus": {
+   "url": "https://wiki.warframe.com/images/IncarnonAttackSpeed%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-ruvox-evo2-gathering-momentum": {
+   "url": "https://wiki.warframe.com/images/MoveSpdComboMult%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-ruvox-evo3-shockwave-synergy": {
+   "url": "https://wiki.warframe.com/images/IncarnonSlamDamage%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-ruvox-evo3-seismic-slam": {
+   "url": "https://wiki.warframe.com/images/IncarnonSlamRadius%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-ruvox-evo3-adept-reflexes": {
+   "url": "https://wiki.warframe.com/images/InitialComboCount%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-ruvox-evo4-swift-transmute": {
+   "url": "https://wiki.warframe.com/images/HeavyAttackTransformAt6x%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-ruvox-evo4-ternary-vault": {
+   "url": "https://wiki.warframe.com/images/IncarnonTripleJump%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-ruvox-evo4-inspiring-execution": {
+   "url": "https://wiki.warframe.com/images/ComboFromFinishers%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-ruvox-evo5-brutal-efficiency": {
+   "url": "https://wiki.warframe.com/images/HeavyEffOnMultImpaled%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-ruvox-evo5-vulnerability-serum": {
+   "url": "https://wiki.warframe.com/images/ImpaledStatusVuln%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-ruvox-evo5-permanent-perforation": {
+   "url": "https://wiki.warframe.com/images/ImpaledPuncProcCrit%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-sibear-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/SlamsCreateIceFields%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-sibear-evo2-masters-shatter": {
+   "url": "https://wiki.warframe.com/images/IncreasedComboGainOnTargetsWithFreeze%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-sibear-evo2-thanes-wrath": {
+   "url": "https://wiki.warframe.com/images/DamageWithArmorAboveX%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-sibear-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-sibear-evo3-kinetic-harmony": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUpSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-sibear-evo3-resolute-force": {
+   "url": "https://wiki.warframe.com/images/IncarnonComboTimer%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-sibear-evo4-mounting-avalanche": {
+   "url": "https://wiki.warframe.com/images/KillingTargetStacksFreezeAddsOvershields%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-sibear-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-sibear-evo4-red-right-hand": {
+   "url": "https://wiki.warframe.com/images/CritDamageOnFirstAttackFromAGunEquipped%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-sicarus-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormRicochetOnHittingEnemies%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-sicarus-evo2-feigned-retreat": {
+   "url": "https://wiki.warframe.com/images/XDamageToEnemiesAtFullHealthAndBelowHalfHealth%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-sicarus-evo2-kings-gambit": {
+   "url": "https://wiki.warframe.com/images/BodyShotsCantCritHeadshotsIncCritChance%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-sicarus-evo3-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/MoreAccuracy%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-sicarus-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-sicarus-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-sicarus-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-sicarus-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-sicarus-evo4-wisemans-regard": {
+   "url": "https://wiki.warframe.com/images/GainStatusChanceOfCritChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-skana-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/RadialStunOnActivationFinisherKillsPulseStun%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-skana-evo2-guardians-promise": {
+   "url": "https://wiki.warframe.com/images/DamageAndHeavyEfficiencyWithOvershield%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-skana-evo2-wartime-nerve": {
+   "url": "https://wiki.warframe.com/images/DamageAndComboGain%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-skana-evo3-orokin-reach": {
+   "url": "https://wiki.warframe.com/images/MoreRange%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-skana-evo3-resolute-force": {
+   "url": "https://wiki.warframe.com/images/IncarnonComboTimer%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-skana-evo3-swift-break": {
+   "url": "https://wiki.warframe.com/images/IncarnonWindUpSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-skana-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-skana-evo4-elemental-excess": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-skana-evo4-absolute-valor": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-soma-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormMultishotSlowerFireRate%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-soma-evo2-fortress-salvo": {
+   "url": "https://wiki.warframe.com/images/PunchThroughWithArmorAboveX%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-soma-evo2-fortifying-bloodshed": {
+   "url": "https://wiki.warframe.com/images/OnKillSlashDamageAddOvershields%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-soma-evo3-kinetic-battle": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-soma-evo3-practiced-grip": {
+   "url": "https://wiki.warframe.com/images/LessRecoilMoreAccuracy%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-soma-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-soma-evo4-fresh-havoc": {
+   "url": "https://wiki.warframe.com/images/ReloadFromEmpty%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-soma-evo4-fatal-affliction": {
+   "url": "https://wiki.warframe.com/images/DamagePerActiveStatus%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-soma-evo4-zeroed-in": {
+   "url": "https://wiki.warframe.com/images/CritDamage%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-strun-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormExplosiveSlugs%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-strun-evo2-tenno-targeting": {
+   "url": "https://wiki.warframe.com/images/PunchThroughWithOvershields%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-strun-evo2-blazing-barrel": {
+   "url": "https://wiki.warframe.com/images/MultishotIncreasesOnEachShotResetsOnReload%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-strun-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-strun-evo3-galvanic-reload": {
+   "url": "https://wiki.warframe.com/images/IncarnonFallOff%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-strun-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/HittingEnemyWElectricityStatusRestoresRound%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-strun-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-strun-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-strun-evo4-brutal-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-stug-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/ExplodingBouncyBallProjections%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-stug-evo2-blazing-barrel": {
+   "url": "https://wiki.warframe.com/images/GainMultishotOnFireResetOnReload%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-stug-evo2-overcharge-blast": {
+   "url": "https://wiki.warframe.com/images/MaxEnergyAboveXIncreaseRadialSize%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-stug-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-stug-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-stug-evo3-resonant-restore": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-stug-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-stug-evo4-deathtrap-trigger": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-stug-evo4-elemental-dominance": {
+   "url": "https://wiki.warframe.com/images/GainStatusChanceOfCritChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-sybaris-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/4RoundInnateBlast%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-sybaris-evo2-well-rehearsed": {
+   "url": "https://wiki.warframe.com/images/ConsecutivetHeadshotIncrDmg%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-sybaris-evo2-blazing-barrel": {
+   "url": "https://wiki.warframe.com/images/MultishotCostsAmmoTakenFromPoolNotClip%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-sybaris-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonAmmoPool%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-sybaris-evo3-ready-retaliation": {
+   "url": "https://wiki.warframe.com/images/ReloadSpeedOnEmpty%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-sybaris-evo3-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-sybaris-evo4-elemental-dominance": {
+   "url": "https://wiki.warframe.com/images/GainStatusChanceOfCritChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-sybaris-evo4-reavers-rapture": {
+   "url": "https://wiki.warframe.com/images/DamageIncreaseOnFullBurstHitResetOnReload%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-sybaris-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/EvolutionCriticalStatusUp%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-thalys-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/VoidScytheTier0%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-thalys-evo2-dreadful-reach": {
+   "url": "https://wiki.warframe.com/images/StatusProcIncreasesRange%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-thalys-evo2-whirling-flurry": {
+   "url": "https://wiki.warframe.com/images/EvolutionAttackSpeed%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-thalys-evo2-raging-drift": {
+   "url": "https://wiki.warframe.com/images/SlideAttackSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-thalys-evo3-nimble-scythe": {
+   "url": "https://wiki.warframe.com/images/ComboPointOnSlide%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-thalys-evo3-echoes-of-rage": {
+   "url": "https://wiki.warframe.com/images/ComboCountonShardEcho%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-thalys-evo3-adept-reflexes": {
+   "url": "https://wiki.warframe.com/images/EvolutionAdeptReflexes%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-thalys-evo4-swift-transmute": {
+   "url": "https://wiki.warframe.com/images/HeavyAttackTransformAt3x%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-thalys-evo4-vaulting-leap": {
+   "url": "https://wiki.warframe.com/images/JumpHeight%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-thalys-evo4-devastating-mercy": {
+   "url": "https://wiki.warframe.com/images/RadialAttackGroundFinisherKnockdown%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-thalys-evo5-explosive-growth": {
+   "url": "https://wiki.warframe.com/images/GrowingShards%28xWhite%29.png",
+   "order": 10
+  },
+  "incarnon-thalys-evo5-chain-shatter": {
+   "url": "https://wiki.warframe.com/images/HeavyAttackDetonateShards%28xWhite%29.png",
+   "order": 11
+  },
+  "incarnon-thalys-evo5-void-splinters": {
+   "url": "https://wiki.warframe.com/images/LongLastingShards%28xWhite%29.png",
+   "order": 12
+  },
+  "incarnon-torid-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/IncarnonFormLongRangeBeam%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-torid-evo2-final-fusillade": {
+   "url": "https://wiki.warframe.com/images/DamageXMultishotOnLastShotInMag%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-torid-evo2-plentiful-mayhem": {
+   "url": "https://wiki.warframe.com/images/MultishotCostsAmmoTakenFromPoolAdditionalDamage%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-torid-evo3-swift-deliverance": {
+   "url": "https://wiki.warframe.com/images/IncarnonProjectileSpeed%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-torid-evo3-renewed-horror": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-torid-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-torid-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-torid-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-torid-evo4-elemental-balance": {
+   "url": "https://wiki.warframe.com/images/HighStatus%28xWhite%29.png",
+   "order": 9
+  },
+  "incarnon-vasto-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/HammerFanBurstShotgun%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-vasto-evo2-lone-gun": {
+   "url": "https://wiki.warframe.com/images/DamageWithNoPrimaryOrMeleeEquipped%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-vasto-evo2-deathtrap-trigger": {
+   "url": "https://wiki.warframe.com/images/CritChanceAndDmgOnFirstShot%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-vasto-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-vasto-evo3-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-vasto-evo3-awakened-readiness": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-vasto-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-vasto-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-vasto-evo4-reapers-plenty": {
+   "url": "https://wiki.warframe.com/images/OnHeadshotAmmoEfficiency%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-vectis-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/HeadshotsExplodeRadialSpheres%28xWhite%29.png",
+   "order": 0
+  },
+  "incarnon-vectis-evo2-inciting-incident": {
+   "url": "https://wiki.warframe.com/images/IncreasedFireRateWithActiveChanneledAbility%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-vectis-evo2-lone-enforcer": {
+   "url": "https://wiki.warframe.com/images/XMultishotNoEnemiesWithinYm%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-vectis-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-vectis-evo3-marksmans-hand": {
+   "url": "https://wiki.warframe.com/images/LessRecoil%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-vectis-evo3-silent-running": {
+   "url": "https://wiki.warframe.com/images/ShotsAreSilent%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-vectis-evo4-deadhead": {
+   "url": "https://wiki.warframe.com/images/HeadshotDamage%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-vectis-evo4-critical-parallel": {
+   "url": "https://wiki.warframe.com/images/CritChanceCritDamage%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-vectis-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/GainStatusChanceOfCritChance%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-zylok-evo1-incarnon-form": {
+   "url": "https://wiki.warframe.com/images/SingleShotChargeExplosiveHit%28xWhite%29.png",
+   "order": 1
+  },
+  "incarnon-zylok-evo2-precisions-payoff": {
+   "url": "https://wiki.warframe.com/images/OnHeadshotFromFullBurst%28xWhite%29.png",
+   "order": 2
+  },
+  "incarnon-zylok-evo2-maulers-magazine": {
+   "url": "https://wiki.warframe.com/images/CritDamageOnReloadFromEmpty%28xWhite%29.png",
+   "order": 3
+  },
+  "incarnon-zylok-evo3-extended-volley": {
+   "url": "https://wiki.warframe.com/images/IncarnonClipSize%28xWhite%29.png",
+   "order": 4
+  },
+  "incarnon-zylok-evo3-rapid-reinforcement": {
+   "url": "https://wiki.warframe.com/images/IncarnonReloadSpeed%28xWhite%29.png",
+   "order": 5
+  },
+  "incarnon-zylok-evo3-voids-guidance": {
+   "url": "https://wiki.warframe.com/images/LessRecoilMoreAccuracy%28xWhite%29.png",
+   "order": 6
+  },
+  "incarnon-zylok-evo4-survivors-edge": {
+   "url": "https://wiki.warframe.com/images/XCritChanceYStatChance%28xWhite%29.png",
+   "order": 7
+  },
+  "incarnon-zylok-evo4-commodores-fortune": {
+   "url": "https://wiki.warframe.com/images/HighCrit%28xWhite%29.png",
+   "order": 8
+  },
+  "incarnon-zylok-evo4-fatal-affliction": {
+   "url": "https://wiki.warframe.com/images/DamagePerActiveStatus%28xWhite%29.png",
+   "order": 9
+  }
+ }
+}

@@ -1,0 +1,1708 @@
+[
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot added; effect rechecked against Nyx passive text (+40% per confused enemy, max 200%)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "+40% primary and secondary critical chance per confused enemy (Radiation status or Mind Control) within Affinity Range, up to 200% from 5 enemies. Additive to mods like Pistol Gambit and Point Strike. Value is per enemy.",
+    "effects" : [
+      {
+        "stat" : "cc",
+        "value" : 0.4
+      }
+    ],
+    "group" : "Nyx",
+    "helminth" : false,
+    "id" : "passive-nyx-passive-thrive-in-chaos",
+    "maxStacks" : 5,
+    "name" : "Passive: Thrive in Chaos",
+    "notModelled" : [],
+    "replaces" : [
+      "passive-nyx-passive-thrive-in-chaos"
+    ],
+    "scaling" : "stacks",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : "confused enemies within Affinity Range",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nyx/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Controlled enemy's attacks deal +1000% damage (max rank) and it gains +25% movement and attack speed.",
+        "key" : "mind-freak",
+        "name" : "Mind Freak",
+        "notModelled" : [
+          "Boosts the controlled enemy's own attacks and speed; not a weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Mind_Freak"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Mind Freak listed as an info augment"
+    ],
+    "condition" : "Mind-controlled enemy",
+    "conditional" : true,
+    "description" : "The controlled enemy is invulnerable and its attacks gain +750% damage plus sqrt(0.06% x damage Nyx dealt in the first 4 s), additive; 100% Radiation status chance on its attacks. All damage dealt to it by players is stored and dealt when the ability ends. The bonus is on the enemy's attacks, not on Nyx's weapons.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nyx",
+    "helminth" : false,
+    "id" : "debuff-nyx-mind-control",
+    "maxStacks" : null,
+    "name" : "Mind Control",
+    "notModelled" : [
+      "Enemy attack damage and stored damage; no weapon effect. Mind Freak adds +400/600/800/1000% to the enemy's attack damage and +25% enemy movement/attack speed (not weapon stats)."
+    ],
+    "replaces" : [
+      "debuff-nyx-mind-control"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mind_Control"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Chaos creates a stationary, slowly shrinking sphere that lasts 50% of the ability duration; enemies entering it are Chaosed.",
+        "key" : "chaos-sphere",
+        "name" : "Chaos Sphere",
+        "notModelled" : [
+          "Area effect of Chaos only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Chaos_Sphere"
+      }
+    ],
+    "changes" : [
+      "new entry (Chaos had no entry in v2); Chaos Sphere added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Stuns enemies in range and inflicts 10 Radiation status effects (Confusion) for 10 / 15 / 20 / 25 s so they attack each other. No weapon effect of its own; Confused enemies feed Nyx's passive and Absorb.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Nyx",
+    "helminth" : false,
+    "id" : "ability-nyx-chaos",
+    "maxStacks" : null,
+    "name" : "Chaos",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Chaos"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Throws 3 additional force bolts that stun (10 s at max rank) and apply a guaranteed Radiation status (Confusion) to every enemy hit.",
+        "key" : "pacifying-bolts",
+        "name" : "Pacifying Bolts",
+        "notModelled" : [
+          "Stun and Radiation status on enemies; no weapon stat. Extra bolts are not affected by mods. Radiation confusion helps Nyx's passive."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Pacifying_Bolts"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; value 80% / cap 100% rechecked (page 80%, game data 80%, cap 100% at 125% strength)"
+    ],
+    "condition" : "Struck enemies, 5-11 s",
+    "conditional" : true,
+    "description" : "Bolts temporarily remove 20% / 40% / 60% / 80% of enemy armor and shields (strength line) for 5 / 7 / 9 / 11 s; capped at 100% (reached at 125% strength). Armor and shields stolen by Nyx do not change this.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.8
+      }
+    ],
+    "group" : "Nyx",
+    "helminth" : false,
+    "id" : "debuff-nyx-psychic-bolts",
+    "maxStacks" : null,
+    "name" : "Psychic Bolts",
+    "notModelled" : [
+      "Shield removal, armor/shield/Overguard steal, Infested slow."
+    ],
+    "replaces" : [
+      "debuff-nyx-psychic-bolts"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Psychic_Bolts"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Absorb becomes channeled (6.5 energy/s at max rank, no time limit) with half the radius. Nyx can use weapons and roll, and allied projectiles through the bubble have doubled critical damage.",
+        "key" : "assimilate",
+        "name" : "Assimilate",
+        "notModelled" : [
+          "Weapons usable during Absorb, half radius, channel energy drain.",
+          "Does not buff the caster's own shots."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Assimilate"
+      },
+      {
+        "description" : "Creates a ring every 3 s that drags enemies in (15 m range at max rank). Cannot be combined with Assimilate.",
+        "key" : "singularity",
+        "name" : "Singularity",
+        "notModelled" : [
+          "Pulls enemies in; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Singularity"
+      }
+    ],
+    "changes" : [
+      "v3: Assimilate (augment-nyx-assimilate) merged in as an aug effect (cdMult 2 on ally shots through the bubble)",
+      "v3: Singularity listed as info augment"
+    ],
+    "condition" : "For 8 s after the Absorb blast; scales with damage absorbed",
+    "conditional" : true,
+    "description" : "After the blast, 0.025% of the absorbed damage becomes an additive weapon damage bonus: bonus = sqrt(0.025% x Ability Strength x Absorbed Damage), capped at 400% (reached at 64,000 absorbed at 100% strength). Value 4 is the cap. Listed under universal weapon damage sources.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 4
+      },
+      {
+        "aug" : "assimilate",
+        "condition" : "Ally shots passing through Nyx's Absorb bubble; does not buff the caster's own projectiles",
+        "scaling" : "none",
+        "stat" : "cdMult",
+        "value" : 2
+      }
+    ],
+    "group" : "Nyx",
+    "helminth" : false,
+    "id" : "ability-nyx-absorb",
+    "maxStacks" : null,
+    "name" : "Absorb",
+    "notModelled" : [
+      "Variable: 0 to 400%, depends on absorbed damage and strength (square root); the cap itself does not scale.",
+      "Invulnerability, Magnetic blast."
+    ],
+    "replaces" : [
+      "ability-nyx-absorb",
+      "augment-nyx-assimilate"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Absorb"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Collecting Health Orbs gives Oberon and allies in Affinity Range a Righteous Negation charge that blocks the next instance of damage; up to 3 charges.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Oberon",
+    "helminth" : false,
+    "id" : "passive-oberon-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Righteous Negation",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Oberon/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot/subsumable added; Smite Infusion moved to the new self entry ability-oberon-smite"
+    ],
+    "condition" : "Single target",
+    "conditional" : true,
+    "description" : "Removes 100% of the target's Overguard and armor (permanent), deals percentage damage plus Radiation damage, applies 10 Radiation statuses and blinds. Fixed 100%, does not scale. Subsumed (Helminth) Smite: same strip; only the percentage-damage caps change (50% / 20%).",
+    "effects" : [
+      {
+        "stat" : "armorStrip",
+        "value" : 1
+      }
+    ],
+    "group" : "Oberon",
+    "helminth" : false,
+    "id" : "debuff-oberon-smite",
+    "maxStacks" : null,
+    "name" : "Smite",
+    "notModelled" : [
+      "Overguard removal, percentage damage (20-35% of current health, cap 75%; Helminth caps 50% / 20%) and the 10 Radiation statuses (which feed Reckoning)."
+    ],
+    "replaces" : [
+      "debuff-oberon-smite"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Smite"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Hold-cast Smite sends out a wave giving the caster and allies within 15 m +50% / 65% / 80% / 100% Radiation damage on weapons (Ability Strength) for 28 / 32 / 36 / 40 s (Duration). It does not merge with Heat or Electricity and does not boost Exalted Weapons.",
+        "key" : "smite-infusion",
+        "name" : "Smite Infusion",
+        "notModelled" : [
+          "Does not apply to Exalted Weapons or most abilities. Several casts do not stack; the strongest applies. Helminth: same values."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Smite_Infusion"
+      }
+    ],
+    "changes" : [
+      "v3: new self entry hosting the Smite Infusion augment (old augment id in replaces); effect elementAdd:Radiation 1 at max rank, scales with strength (page: 'Damage bonus is affected by Ability Strength')"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Smite itself buffs no weapon: it hits one enemy (see the Smite debuff entry). The Smite Infusion augment turns a hold-cast into a wave that gives Oberon and allies Radiation damage on weapons.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee"
+        ],
+        "aug" : "smite-infusion",
+        "condition" : "Hold-cast Smite; Oberon and allies within 15 m for 28-40 s (duration scales)",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Radiation",
+        "value" : 1
+      }
+    ],
+    "group" : "Oberon",
+    "helminth" : false,
+    "id" : "ability-oberon-smite",
+    "maxStacks" : null,
+    "name" : "Smite (Smite Infusion)",
+    "notModelled" : [
+      "Smite itself has no self weapon effect; its armor and Overguard strip is the Smite debuff entry."
+    ],
+    "replaces" : [
+      "augment-oberon-smite-infusion"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Smite"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Recasting Hallowed Ground detonates the old one for all its remaining damage with a Radiation status; also +50% / 100% / 150% / 200% Hallowed Ground duration, and only one patch can exist.",
+        "key" : "hallowed-eruption",
+        "name" : "Hallowed Eruption",
+        "notModelled" : [
+          "Area damage and duration of Hallowed Ground only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Hallowed_Eruption"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Hallowed Eruption listed as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "25-100 Radiation damage every 0.5 s with 100% status chance; allies standing in the area are cleansed and immune to status effects. No weapon buff.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Oberon",
+    "helminth" : false,
+    "id" : "ability-oberon-hallowed-ground",
+    "maxStacks" : null,
+    "name" : "Hallowed Ground",
+    "notModelled" : [
+      "Immunity/area damage."
+    ],
+    "replaces" : [
+      "ability-oberon-hallowed-ground"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Hallowed_Ground"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Players under Renewal who take fatal damage are instead healed for 20-50% of health and get 5 s invulnerability (60 s cooldown).",
+        "key" : "phoenix-renewal",
+        "name" : "Phoenix Renewal",
+        "notModelled" : [
+          "Survivability only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Phoenix_Renewal"
+      }
+    ],
+    "changes" : [
+      "new entry (Renewal had no entry in v2); Phoenix Renewal added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Channeled aura: Oberon and allies are healed and gain bonus Armor (20-50% of current armor, allies get twice Oberon's gain); downed allies' bleedout timer is slowed. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Oberon",
+    "helminth" : false,
+    "id" : "ability-oberon-renewal",
+    "maxStacks" : null,
+    "name" : "Renewal",
+    "notModelled" : [
+      "No weapon effect (healing, armor, bleedout slow)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Renewal"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies hit by Reckoning drop patches that deal Radiation damage over time (up to 300/s plus 50 per Radiation stack) and give allies armor (250 at max rank); also +40% Reckoning range.",
+        "key" : "hallowed-reckoning",
+        "name" : "Hallowed Reckoning",
+        "notModelled" : [
+          "Area damage and armor patches; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Hallowed_Reckoning"
+      },
+      {
+        "description" : "Conclave-only: Health Orbs from Reckoning kills are invisible to and unusable by enemies for up to 10 s.",
+        "key" : "defiled-reckoning",
+        "name" : "Defiled Reckoning",
+        "notModelled" : [
+          "Conclave only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Defiled_Reckoning"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; value 60% kept from the page and recorded as an unresolved conflict (patch history 50%, game data 30%)",
+      "v3 decision: armor strip 0.6 -> 0.5: the user chose the newest patch note (Update 40: \"Surviving enemies have 50% of their armor permanently removed\")"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Permanently reduces enemy armor by 10% / 20% / 30% / 60% (strength line); fully removed at 167% strength.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Oberon",
+    "helminth" : false,
+    "id" : "debuff-oberon-reckoning",
+    "maxStacks" : null,
+    "name" : "Reckoning",
+    "notModelled" : [
+      "Radiation damage, bonus armor for Oberon.",
+      "Value set by the user's decision of 2026-12-09 (see research/ABILITIES-V3-CONFLICTS.md)."
+    ],
+    "replaces" : [
+      "debuff-oberon-reckoning"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Reckoning"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Activating abilities replenishes 30 energy over 30 s for Octavia and allies within 15 m.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Octavia",
+    "helminth" : false,
+    "id" : "passive-octavia-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Replenish",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Octavia/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allows two Mallets at once, each with reduced range (20% reduction at max rank).",
+        "key" : "partitioned-mallet",
+        "name" : "Partitioned Mallet",
+        "notModelled" : [
+          "Second Mallet; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Partitioned_Mallet"
+      }
+    ],
+    "changes" : [
+      "new entry (Mallet had no entry in v2); Partitioned Mallet added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Throws a hovering orb that draws enemy fire, stores the damage it takes and deals it back as Blast damage to nearby enemies on each percussive beat. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Octavia",
+    "helminth" : false,
+    "id" : "ability-octavia-mallet",
+    "maxStacks" : null,
+    "name" : "Mallet",
+    "notModelled" : [
+      "No weapon effect (ability damage)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mallet"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Reactivating Resonator orders it to move to the reticle with 100-150% more speed.",
+        "key" : "conductor",
+        "name" : "Conductor",
+        "notModelled" : [
+          "Movement command; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Conductor"
+      }
+    ],
+    "changes" : [
+      "new entry (Resonator had no entry in v2); Conductor added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Launches a rollerball that charms enemies to follow it and deals Blast damage per beat; it carries the Mallet. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Octavia",
+    "helminth" : false,
+    "id" : "ability-octavia-resonator",
+    "maxStacks" : null,
+    "name" : "Resonator",
+    "notModelled" : [
+      "No weapon effect (charm, Blast damage). Helminth: same, no different values."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Resonator"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot/subsumable/augments added; value 30% rechecked (page 12/20/25/30, game data 30%)"
+    ],
+    "condition" : "Fire in time with the music until synchronize reaches 100%; buff lasts 5-15 s",
+    "conditional" : true,
+    "description" : "Opera: +12% / 20% / 25% / 30% ranged weapon Multishot (strength line). Stacks additively with multishot mods such as Split Chamber. Alternate fire on some weapons (e.g. Redeemer Prime) can gain it. Beam weapons (except Tenet Flux Rifle) cannot synchronize. Sync buffs are per player and can be active together with Forte.",
+    "effects" : [
+      {
+        "stat" : "ms",
+        "value" : 0.3
+      }
+    ],
+    "group" : "Octavia",
+    "helminth" : false,
+    "id" : "ability-octavia-metronome-opera",
+    "maxStacks" : null,
+    "name" : "Metronome (Opera)",
+    "notModelled" : [
+      "Metronome armor aura (10-35%), Vivace movement speed (10-30%) and Nocturne invisibility are not weapon effects. Sync buffs are per player."
+    ],
+    "replaces" : [
+      "ability-octavia-metronome-opera"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Metronome"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot/subsumable/augments added; value 30% rechecked (page 20/25/25/30, game data 30%)"
+    ],
+    "condition" : "Swing melee in time with the music until synchronize reaches 100%; buff lasts 5-15 s",
+    "conditional" : true,
+    "description" : "Forte: +20% / 25% / 25% / 30% melee weapon damage (strength line). Stacks additively with base damage mods like Pressure Point. Sync buffs are per player and can be active together with Opera (they affect different weapon classes, so they are kept as two entries).",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.3
+      }
+    ],
+    "group" : "Octavia",
+    "helminth" : false,
+    "id" : "ability-octavia-metronome-forte",
+    "maxStacks" : null,
+    "name" : "Metronome (Forte)",
+    "notModelled" : [
+      "Metronome armor aura (10-35%), Vivace movement speed (10-30%) and Nocturne invisibility are not weapon effects. Sync buffs are per player."
+    ],
+    "replaces" : [
+      "ability-octavia-metronome-forte"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Metronome"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot/subsumable/augments added; max 200% / min 25% rechecked (page and game data agree)"
+    ],
+    "choices" : [
+      {
+        "default" : "Maximum (200% at rank 3)",
+        "key" : "sound",
+        "label" : "Environmental sound level",
+        "options" : [
+          "Maximum (200% at rank 3)",
+          "Minimum (25% at rank 3)"
+        ]
+      }
+    ],
+    "condition" : "While inside the Amp field (30 s); value depends on environmental sound level",
+    "conditional" : true,
+    "description" : "Weapon and melee damage buff from a minimum of 10% / 15% / 20% / 25% to a maximum of 125% / 150% / 175% / 200% (strength line), set by the sound level (gunfire, footsteps, melee, Mallet/Resonator/Metronome). Stacks additively with base damage mods (Serration, Pressure Point). Only one Amp at a time; overlapping fields use the highest. Intermediate sound levels are possible in game but not selectable here.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 2,
+        "when" : {
+          "sound" : "Maximum (200% at rank 3)"
+        }
+      },
+      {
+        "stat" : "base",
+        "value" : 0.25,
+        "when" : {
+          "sound" : "Minimum (25% at rank 3)"
+        }
+      }
+    ],
+    "group" : "Octavia",
+    "helminth" : false,
+    "id" : "ability-octavia-amp",
+    "maxStacks" : null,
+    "name" : "Amp",
+    "notModelled" : [
+      "Values between minimum and maximum.",
+      "Mallet range doubling inside the field (Mallet damage is not doubled despite the ability description)."
+    ],
+    "replaces" : [
+      "ability-octavia-amp"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Amp_(Ability)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Wall latching makes Oraxia invisible for 8 s (Predator's Lurk).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Oraxia",
+    "helminth" : false,
+    "id" : "passive-oraxia-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Predator's Lurk",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Oraxia/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (Mercy's Kiss had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Oraxia pounces on an enemy for 1,000-4,000 Toxin damage, or kills it outright if it is at or below 50% health; kills can drop Health and Energy Orbs. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Oraxia",
+    "helminth" : false,
+    "id" : "ability-oraxia-mercys-kiss",
+    "maxStacks" : null,
+    "name" : "Mercy's Kiss",
+    "notModelled" : [
+      "No weapon effect (ability damage, instant kill, orb drops). The wiki ability page marks it subsumable, game data (Module:Ability/data) does not; game data used."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mercy%27s_Kiss"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot/subsumable/augments added; 50% vulnerability at max rank rechecked (page 35/40/45/50%, scales with strength per Update 39.0.5)"
+    ],
+    "condition" : "Enemies cocooned in the web, 10-25 s",
+    "conditional" : true,
+    "description" : "Cocooned enemies take +35% / 40% / 45% / 50% damage vulnerability (strength line, so it scales); multiplicative (not in the additive list). Subsumed (Helminth): only the range changes (6.67 m).",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Oraxia",
+    "helminth" : false,
+    "id" : "debuff-oraxia-webbed-embrace",
+    "maxStacks" : null,
+    "name" : "Webbed Embrace",
+    "notModelled" : [
+      "Toxin damage on entering the web, slow, cocoon."
+    ],
+    "replaces" : [
+      "debuff-oraxia-webbed-embrace"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Webbed_Embrace"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Scuttlers deal Electricity instead of Toxin (1,250-2,000 at max rank) with a forced status; holding the ability sends all Scuttlers at the aimed enemy for 2,000 Electricity in 5 m.",
+        "key" : "brood-s-oversurge",
+        "name" : "Brood's Oversurge",
+        "notModelled" : [
+          "Changes Scuttler ability damage only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Brood%27s_Oversurge"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Brood's Oversurge listed as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Listed as a Weapon Damage Ability: darts deal 300-750 Toxin with 4 forced Toxin; darts have 0% crit and 0% status chance. Gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Oraxia",
+    "helminth" : false,
+    "id" : "ability-oraxia-widows-brood-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Widow's Brood (receives universal buffs)",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source."
+    ],
+    "replaces" : [
+      "ability-oraxia-widows-brood-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Widow%27s_Brood"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot 4/subsumable false (game data) added; 10/20/30/40% (ground) and 20-80% (wall latch) rechecked: Update 39.0.1 raised the bonus from 25% to 40%"
+    ],
+    "choices" : [
+      {
+        "default" : "Ground",
+        "key" : "stance",
+        "label" : "Position",
+        "options" : [
+          "Ground",
+          "Wall latched"
+        ]
+      }
+    ],
+    "condition" : "While Silken Stride is active (energy drain 5/s); melee cannot be used",
+    "conditional" : true,
+    "description" : "Magazine ammo of primary and secondary weapons gets an Extra Hit of 10% / 20% / 30% / 40% Toxin damage (20-80% while wall latched) with 100% status chance (guaranteed Toxin, Extra Hit page). Scales with strength, snapshotted on cast. Overrides Cyte-09 Resupply's element and Reconifex/Demonium Heat. Does not apply to Incarnon forms. Oraxia cannot use her melee weapon. Kills also explode for 200-500 Toxin.",
+    "effects" : [
+      {
+        "stat" : "extraHit:Toxin",
+        "value" : 0.4,
+        "when" : {
+          "stance" : "Ground"
+        }
+      },
+      {
+        "stat" : "extraHit:Toxin",
+        "value" : 0.8,
+        "when" : {
+          "stance" : "Wall latched"
+        }
+      },
+      {
+        "stat" : "forcedProc:Toxin",
+        "value" : 1
+      }
+    ],
+    "group" : "Oraxia",
+    "helminth" : false,
+    "id" : "ability-oraxia-silken-stride",
+    "maxStacks" : null,
+    "name" : "Silken Stride",
+    "notModelled" : [
+      "Kill explosion (200-500 Toxin), max health multiplier, status immunity, movement; melee cannot be used.",
+      "The wiki page marks it subsumable and says hotkey 1 (copy error); game data says key 4, not subsumable; game data used. Helminth page lists Webbed Embrace as Oraxia's subsumable ability."
+    ],
+    "replaces" : [],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Silken_Stride"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot added; +100% additive Ability Strength on every 4th cast rechecked against the passive text"
+    ],
+    "condition" : "Every 4th ability cast",
+    "conditional" : true,
+    "description" : "Every 4th ability cast by Protea gains an additive +100% Ability Strength bonus (power recorder charges by one bar per cast). Affects Grenade Fan, Blaze Artillery, Dispensary and Temporal Anchor values.",
+    "effects" : [
+      {
+        "stat" : "strength",
+        "value" : 1
+      }
+    ],
+    "group" : "Protea",
+    "helminth" : false,
+    "id" : "passive-protea-passive-every-4th-cast",
+    "maxStacks" : null,
+    "name" : "Passive: Every 4th Cast",
+    "notModelled" : [],
+    "replaces" : [
+      "passive-protea-passive-every-4th-cast"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Protea/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Grenade Fan has no augment in game data (Temporal Erosion belongs to Temporal Anchor)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Tap: Shrapnel Vortex (200-500 Slash damage per second, 33% status chance). Hold: Shield Satellites. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Protea",
+    "helminth" : false,
+    "id" : "ability-protea-grenade-fan",
+    "maxStacks" : null,
+    "name" : "Grenade Fan",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-protea-grenade-fan"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Grenade_Fan"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "While Temporal Anchor is active one Blaze Artillery follows Protea with its duration paused and aims freely, but its combo count is capped at 14x-20x (max rank 20x).",
+        "key" : "temporal-artillery",
+        "name" : "Temporal Artillery",
+        "notModelled" : [
+          "Turret behaviour and its own damage; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Temporal_Artillery"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Temporal Artillery listed as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Deploys a plasma turret that fires Heat plasma (100-500 per shot, 100% status chance, +100% damage per enemy hit). No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Protea",
+    "helminth" : false,
+    "id" : "ability-protea-blaze-artillery",
+    "maxStacks" : null,
+    "name" : "Blaze Artillery",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-protea-blaze-artillery"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Blaze_Artillery"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Exilus augment: the Dispensary also drops pickups that heal Companions (5-20%) and cut their respawn timer (3-12 s).",
+        "key" : "repair-dispensary",
+        "name" : "Repair Dispensary",
+        "notModelled" : [
+          "Companion healing only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Repair_Dispensary"
+      }
+    ],
+    "changes" : [
+      "new entry (Dispensary had no entry in v2); Repair Dispensary added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Deploys a cache that spawns an empowered Health Orb, a Universal Ammo Pack and an Energy Orb in turn, with a 10-25% chance of a second copy. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Protea",
+    "helminth" : false,
+    "id" : "ability-protea-dispensary",
+    "maxStacks" : null,
+    "name" : "Dispensary",
+    "notModelled" : [
+      "No weapon effect (pickups). Helminth: no different values."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Dispensary"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "While Temporal Anchor is active, each strike of Grenade Fan and Blaze Artillery removes 5% / 7% / 8% / 10% armor (Ability Strength). Value is per strike and cumulative.",
+        "key" : "temporal-erosion",
+        "name" : "Temporal Erosion",
+        "notModelled" : [
+          "Value is per strike; the number of strikes is not modelled (one strike = 10%)."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Temporal_Erosion"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Temporal Erosion moved to the new enemy entry debuff-protea-temporal-anchor",
+      "v3 fixup: augment(s) Temporal Erosion moved in from `debuff-protea-temporal-anchor` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Records 10% / 15% / 20% / 25% (strength) of each damage instance dealt by Protea's weapons and abilities and releases it as Blast damage on rewind. No weapon buff; the Temporal Erosion augment (see the debuff entry) strips armor.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "temporal-erosion",
+        "cap" : 1,
+        "condition" : "While Temporal Anchor is active; per strike, cumulative",
+        "scaling" : "strength",
+        "stackLabel" : "strikes of Grenade Fan / Blaze Artillery",
+        "stat" : "armorStrip",
+        "value" : 0.1
+      }
+    ],
+    "group" : "Protea",
+    "helminth" : false,
+    "id" : "ability-protea-temporal-anchor",
+    "maxStacks" : null,
+    "name" : "Temporal Anchor",
+    "notModelled" : [
+      "No direct weapon effect.",
+      "Base ability: no weapon effect."
+    ],
+    "replaces" : [
+      "ability-protea-temporal-anchor",
+      "augment-protea-temporal-erosion"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Temporal_Anchor"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: info -> punchThrough 3 (the engine models punch through in metres; Universal Weapon Bonuses: \"Qorvex's Passive - 3m\")",
+      "slot/subsumable/augments added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Weapons wielded by Qorvex gain +3 m Punch Through (Universal Weapon Bonuses lists it as 3 m).",
+    "effects" : [
+      {
+        "stat" : "punchThrough",
+        "value" : 3
+      }
+    ],
+    "group" : "Qorvex",
+    "helminth" : false,
+    "id" : "passive-qorvex-passive-core-exposure",
+    "maxStacks" : null,
+    "name" : "Passive: Core Exposure",
+    "notModelled" : [
+      "Core Exposure's Containment Wall interaction (enemies lined up) is positioning, not a stat."
+    ],
+    "replaces" : [
+      "passive-qorvex-passive-core-exposure"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Qorvex/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (Chyrinka Pillar had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Slams the ground and builds a radioactive pillar (up to 2) that slows enemies by 35% and pulses 700-1,000 Radiation damage with a guaranteed status every 1.5 s for 20-35 s. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Qorvex",
+    "helminth" : false,
+    "id" : "ability-qorvex-chyrinka-pillar",
+    "maxStacks" : null,
+    "name" : "Chyrinka Pillar",
+    "notModelled" : [
+      "No weapon effect (area damage, slow). Helminth: no different values."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Chyrinka_Pillar"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Containment Wall also strips 35% / 40% / 45% / 50% of enemy armor and shields (Ability Strength) once they are crushed by both walls, and refreshes and empowers active Chyrinka Pillars when 5 or more enemies are hit.",
+        "key" : "wrecking-wall",
+        "name" : "Wrecking Wall",
+        "notModelled" : [
+          "Shield strip (percentage of current shields) and the pillar refresh are not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Wrecking_Wall"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Wrecking Wall (augment-qorvex-wrecking-wall) folded in as an aug effect (armorStrip 0.5 at max rank, strength, cap 1); no game data stats exist for Qorvex, so no module comparison possible"
+    ],
+    "condition" : "Enemies smashed by the compressing walls; permanent, does not stack on repeated casts",
+    "conditional" : true,
+    "description" : "Smashed enemies receive +25% damage vulnerability (Ability Strength line) permanently. Stacks additively with the other effects of the additive vulnerability group (Atomi-Barrage, Petrify, Jade, Prey of Dynar, Magus Accelerant/Destruct, Theorem Contagion), not with the multiplicative ones.",
+    "effects" : [
+      {
+        "stat" : "vulnAdd",
+        "value" : 0.25
+      },
+      {
+        "aug" : "wrecking-wall",
+        "cap" : 1,
+        "condition" : "Once enemies are crushed by both walls (armor fully removed at 200% strength)",
+        "scaling" : "strength",
+        "stat" : "armorStrip",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Qorvex",
+    "helminth" : false,
+    "id" : "debuff-qorvex-containment-wall",
+    "maxStacks" : null,
+    "name" : "Containment Wall",
+    "notModelled" : [
+      "Radiation ticks, smash damage."
+    ],
+    "replaces" : [
+      "debuff-qorvex-containment-wall",
+      "augment-qorvex-wrecking-wall"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Containment_Wall"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (Disometric Guard had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Explodes for 200-500 Radiation damage, cleanses Qorvex and allies, and gives them concrete plates (2-5 stacks, max 5-10) that each negate one incoming status effect. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Qorvex",
+    "helminth" : false,
+    "id" : "ability-qorvex-disometric-guard",
+    "maxStacks" : null,
+    "name" : "Disometric Guard",
+    "notModelled" : [
+      "No weapon effect (status immunity stacks)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Disometric_Guard"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Crucible Blast becomes channeled with a ramping energy drain (20 energy/s at max rank, +0.5 per second); Qorvex moves at reduced speed, is invulnerable, and active Chyrinka Pillars are paused and empowered.",
+        "key" : "fused-crucible",
+        "name" : "Fused Crucible",
+        "notModelled" : [
+          "Channel and pillar behaviour; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Fused_Crucible"
+      }
+    ],
+    "changes" : [
+      "new entry (Crucible Blast had no entry in v2); Fused Crucible added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Fires a Radiation beam for 2 s (2,500-10,000 damage per second, guaranteed Radiation status) whose hit enemies explode in a chain reaction scaling with their Radiation statuses. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Qorvex",
+    "helminth" : false,
+    "id" : "ability-qorvex-crucible-blast",
+    "maxStacks" : null,
+    "name" : "Crucible Blast",
+    "notModelled" : [
+      "No weapon effect (ability damage)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Crucible_Blast"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (passive had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "When his shields are depleted, Revenant releases a knockdown shockwave dealing 100 damage to enemies within 7.5 m.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Revenant",
+    "helminth" : false,
+    "id" : "passive-revenant-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Shield Shockwave",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Revenant/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Revenant's primary weapon gains +10% / 15% / 20% / 25% damage per active Thrall (Ability Strength scales it), additive with Serration-type mods. Up to 7 Thralls.",
+        "key" : "thrall-pact",
+        "name" : "Thrall Pact",
+        "notModelled" : [
+          "Thrall count is capped at 7 by Enthrall."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Thrall_Pact"
+      }
+    ],
+    "changes" : [
+      "v3: slot/subsumable/augments added; Thrall Pact (augment-revenant-thrall-pact) folded in as an aug effect: base 0.25 per Thrall, scaling strength, maxStacks 7 on the effect (page: 'Damage bonus is affected by Ability Strength', additive with Serration)"
+    ],
+    "conditional" : false,
+    "description" : "Listed as a Weapon Damage Ability (receives Universal Weapon Bonuses / Buffing Fields): 1000 Impact homing projectiles, 37% status. Gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary"
+        ],
+        "aug" : "thrall-pact",
+        "condition" : "Per active Thrall (up to 7)",
+        "maxStacks" : 7,
+        "scaling" : "strength",
+        "stackLabel" : "active Thralls",
+        "stat" : "base",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Revenant",
+    "helminth" : false,
+    "id" : "ability-revenant-enthrall-receives-universal-buffs",
+    "name" : "Enthrall (receives universal buffs)",
+    "notModelled" : [
+      "Ability damage target of buffs; not a buff source."
+    ],
+    "replaces" : [
+      "ability-revenant-enthrall-receives-universal-buffs",
+      "augment-revenant-thrall-pact"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "wiki" : "https://wiki.warframe.com/w/Enthrall"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Mesmer Skin gains +12% / 25% / 37% / 50% Ability Strength (more charges) and grants allies in Affinity Range 2-5 charges.",
+        "key" : "mesmer-shield",
+        "name" : "Mesmer Shield",
+        "notModelled" : [
+          "Only Mesmer Skin's own charges; not Ability Strength for weapon effects."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Mesmer_Shield"
+      }
+    ],
+    "changes" : [
+      "new entry (Mesmer Skin had no entry in v2); Mesmer Shield added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Wraps Revenant in a shroud that reflects 3-6 incoming attacks (stunning attackers 2-5 s) and makes him invulnerable for 1 s per charge used. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Revenant",
+    "helminth" : false,
+    "id" : "ability-revenant-mesmer-skin",
+    "maxStacks" : null,
+    "name" : "Mesmer Skin",
+    "notModelled" : [
+      "No weapon effect (damage reflection, stun)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mesmer_Skin"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies caught in Reave's fog are blinded for 6-10 s (open to melee finishers); also +40% Reave range.",
+        "key" : "blinding-reave",
+        "name" : "Blinding Reave",
+        "notModelled" : [
+          "Blind; no weapon stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Blinding_Reave"
+      }
+    ],
+    "changes" : [
+      "new entry (Reave had no entry in v2); Blinding Reave added as info augment"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dashes through enemies as Sentient energy, draining their health and shields to restore Revenant's, and transferring his status effects to them. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Revenant",
+    "helminth" : false,
+    "id" : "ability-revenant-reave",
+    "maxStacks" : null,
+    "name" : "Reave",
+    "notModelled" : [
+      "No weapon effect (drain, dash). Helminth: no different values."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Reave"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (Danse Macabre had no entry in v2)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Channeled: 9 rotating Eidolon beams deal 500-1,250 damage per second (double when boosted) and adapt their damage type to the enemy's defenses; damage Revenant takes is stored into the beams. No weapon effect.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Revenant",
+    "helminth" : false,
+    "id" : "ability-revenant-danse-macabre",
+    "maxStacks" : null,
+    "name" : "Danse Macabre",
+    "notModelled" : [
+      "No weapon effect (ability damage)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Danse_Macabre"
+  }
+]

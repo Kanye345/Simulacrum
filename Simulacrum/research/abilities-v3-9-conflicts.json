@@ -1,0 +1,137 @@
+[
+   {
+      "ability" : "Speed",
+      "evidence" : [
+         {
+            "quote" : "Increased base speed from 50% to 75%",
+            "update" : "32"
+         }
+      ],
+      "frame" : "Volt",
+      "id" : "ability-volt-speed",
+      "module" : "50%",
+      "note" : "Module is stale. Update 42 added a 150% cap on allies' movement speed only (not a weapon effect).",
+      "page" : "75%",
+      "status" : "resolved",
+      "used" : "75%",
+      "what" : "attack speed / move speed buff"
+   },
+   {
+      "ability" : "Speed",
+      "evidence" : [
+         {
+            "quote" : "Increased the reload speed buff from 17.5% to 25%",
+            "update" : "32"
+         }
+      ],
+      "frame" : "Volt",
+      "id" : "ability-volt-speed",
+      "module" : "17%",
+      "note" : "Module is stale.",
+      "page" : "25%",
+      "status" : "resolved",
+      "used" : "25%",
+      "what" : "reload speed buff"
+   },
+   {
+      "ability" : "Static Discharge (passive)",
+      "evidence" : [
+         {
+            "quote" : "Increased the points of Electricity Damage added for every 1 meter traveled from 5 to 10",
+            "update" : "32"
+         }
+      ],
+      "frame" : "Volt",
+      "id" : "passive-volt-passive-static-discharge",
+      "module" : "text says 1000 damage per meter",
+      "note" : "The module passive text reads '1000 Damage per meter', which is the cap, not the rate. Not modelled as a stat.",
+      "page" : "10 per meter, max 1000",
+      "status" : "resolved",
+      "used" : "10 per meter, max 1000 (info only)",
+      "what" : "Electricity damage per meter / maximum"
+   },
+   {
+      "ability" : "Electric Shield",
+      "evidence" : [
+         {
+            "quote" : "Fixed Volt's Electric Shield critical multiplier applying twice per Shield",
+            "update" : "38.6"
+         }
+      ],
+      "frame" : "Volt",
+      "id" : "ability-volt-electric-shield",
+      "module" : "200%",
+      "note" : "No patch note changes the number; 38.6 is a bug fix only. The module's 200% may simply be the total multiplier (x2), which would agree with the page. Check in the Arsenal / a crit test with a known weapon through one shield.",
+      "page" : "+100% (multiplicative, doubles crit damage; Buffing Fields: +100% multiplicative)",
+      "status" : "unresolved",
+      "used" : "cdMult 2 (x2)",
+      "what" : "critical damage bonus"
+   },
+   {
+      "ability" : "Paralysis",
+      "evidence" : [
+         {
+            "quote" : "Enemies struck by Paralysis receive a base 50% Melee Damage Vulnerability",
+            "update" : "39"
+         }
+      ],
+      "frame" : "Valkyr",
+      "id" : "debuff-valkyr-paralysis",
+      "module" : "Damage Multiplier 3.5x, knockback, 5 energy (pre-rework Paralysis, no vulnerability line)",
+      "note" : "Module still holds the shield-cost Paralysis from before the Valkyr rework (Update 39). Same rework: energy cost 25.",
+      "page" : "20% / 30% / 40% / 50% Melee Damage Vulnerability",
+      "status" : "resolved",
+      "used" : "50% melee vulnerability (strength scaled)",
+      "what" : "melee damage vulnerability"
+   },
+   {
+      "ability" : "Warcry",
+      "evidence" : [
+         {
+            "quote" : "Warcry's base duration increased to 20 seconds from 15 seconds",
+            "update" : "39"
+         },
+         {
+            "quote" : "Warcry no longer slows enemies",
+            "update" : "39"
+         }
+      ],
+      "frame" : "Valkyr",
+      "id" : "ability-valkyr-warcry",
+      "module" : "duration 15 s, 30% slow",
+      "note" : "Attack speed 50% (max rank) agrees between page and module; recorded because the module's other Warcry lines are stale.",
+      "page" : "duration 10/14/17/20 s, no slow",
+      "status" : "resolved",
+      "used" : "page",
+      "what" : "duration and slow (not weapon effects)"
+   },
+   {
+      "ability" : "Tribute (Full Moon)",
+      "evidence" : [],
+      "frame" : "Titania",
+      "id" : "ability-titania-tribute-full-moon",
+      "module" : "75%",
+      "note" : "The page's own numbers disagree and no Titania patch note changes Full Moon's value. Check in game (Companion damage with the Full Moon aura).",
+      "page" : "75% (misc line); bug note on the same page: 'currently only 50%'",
+      "status" : "unresolved",
+      "used" : "75%",
+      "what" : "Companion and Razorfly damage bonus"
+   },
+   {
+      "ability" : "Shock",
+      "evidence" : [
+         {
+            "quote" : "Reduced cost from 25 to 15 energy",
+            "update" : "32"
+         }
+      ],
+      "frame" : "Volt",
+      "id" : "ability-volt-shock",
+      "module" : "25",
+      "note" : "Module stale; Shock's damage 200 at max rank agrees. Not modelled.",
+      "page" : "15",
+      "status" : "resolved",
+      "used" : "15",
+      "what" : "energy cost (not a weapon effect)"
+   }
+]

@@ -1,0 +1,102 @@
+/* What the Weapon view needs beyond the mockup's classes (views.css, gamecard.css, mod.css). */
+
+@layer views {
+  /* Two fields side by side: a progenitor element and its bonus, a custom modifier and its value. */
+  .loadout__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  /* Attack names from the data can be long ("Heavy Attack (wiki total, normal split)"): the row grows with its text. */
+  .loadout .seg__opt {
+    height: auto;
+    min-height: var(--control-h);
+    padding-block: var(--space-1);
+  }
+
+  .loadout__more {
+    justify-self: start;
+  }
+
+  .loadout__more .icon {
+    margin-inline-start: var(--space-2);
+  }
+
+  .rig__arcane-body {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  /* The selected mod: its settings and the rows of a Riven sit under its text. */
+  .inspector__text,
+  .inspector__settings,
+  .inspector__riven,
+  .inspector__note {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  /* The Riven title with its slot-count toggle (2, 3 or 4 stats) to its right. */
+  .inspector__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    min-width: 0;
+  }
+
+  .inspector__head .seg__opt {
+    min-width: 2.25rem;
+    justify-content: center;
+  }
+
+  .inspector__settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .inspector__riven {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+  }
+
+  /* One riven stat: its fields with its notes under them, so every stat keeps its own cell of the grid. */
+  .inspector__stat {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .inspector__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 8rem);
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  /* The stat list keeps to its column at every window width; a long name ends in an ellipsis instead of
+     running under the value field. */
+  .inspector__pair .control {
+    min-width: 0;
+  }
+
+  .inspector__pair select.field {
+    width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+
+  /* A slot chosen for the next card, and a slot a card is being dragged over. */
+  .mslot[aria-pressed="true"],
+  .mcard[data-over],
+  .mslot[data-over] {
+    filter: var(--halo-energy);
+  }
+}

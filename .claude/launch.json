@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"calc","runtimeExecutable":"powershell","runtimeArgs":["-NoProfile","-ExecutionPolicy","Bypass","-File","Simulacrum/tools/serve.ps1"],"port":8765}]}

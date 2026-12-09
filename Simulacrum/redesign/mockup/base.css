@@ -1,0 +1,95 @@
+@layer base, components, views;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* The scene: one soft light from above, as if the Arsenal screen were lit
+     by the Orbiter. design-ok: ordered by the user on 2026-12-06 ("nicht zu
+     sehr am Framework festhalten"); the flat neutral ground read as no design. */
+  html {
+    background: var(--bg-base);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(ellipse var(--scene-w) var(--scene-h) at 34% 0%, var(--bg-glow) 0%, transparent 100%) no-repeat,
+      linear-gradient(180deg, var(--bg-surface) 0, var(--bg-base) var(--scene-fade)) no-repeat;
+    color: var(--text);
+    font: var(--weight-regular) var(--text-body) / 1.45 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--energy);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--energy);
+    outline-offset: 2px;
+  }
+
+  .sprite {
+    display: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important; /* design-ok: the one place the user's system setting must win */
+    }
+  }
+}

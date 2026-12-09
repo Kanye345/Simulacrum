@@ -1,0 +1,2001 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (every passive gets an entry in v3)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Titania generates Health for herself and nearby allies every time she casts an Ability.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Titania",
+    "helminth" : false,
+    "id" : "passive-titania-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Titania",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Titania/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Hitting at least 4 enemies with Spellbind restores Energy (20/30/40/50, scaled by Ability Strength) and adds +10/20/30/40% range to the next Spellbind cast.",
+        "key" : "spellbound-harvest",
+        "name" : "Spellbound Harvest",
+        "notModelled" : [
+          "Energy restore and range bonus only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Spellbound_Harvest"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Enemies in the area are disarmed and float in mid-air; Titania and allies in the cloud are cleansed of and immune to Status Effects.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Titania",
+    "helminth" : false,
+    "id" : "ability-titania-spellbind",
+    "maxStacks" : null,
+    "name" : "Spellbind",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Spellbind"
+  },
+  {
+    "appliesTo" : [
+      "companion"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Full Moon Tribute buff picked up (aura 120 s, 35 m)",
+    "conditional" : true,
+    "description" : "Tribute is cycled between Thorns, Dust, Full Moon and Entangle. The Full Moon buff aura increases the damage dealt by Companions and Razorwing's Razorflies by 75% (and their Health and Armor by 50%).",
+    "effects" : [
+      {
+        "stat" : "mult",
+        "value" : 0.75
+      }
+    ],
+    "group" : "Titania",
+    "helminth" : false,
+    "id" : "ability-titania-tribute-full-moon",
+    "maxStacks" : null,
+    "name" : "Tribute (Full Moon)",
+    "notModelled" : [
+      "Wiki bug note says the Full Moon damage bonus is currently only 50%; 75% (page misc line and Module:Ability/data/stats) is used. Unresolved: no patch note changes it.",
+      "Misc line value does not scale with Ability Strength.",
+      "Extra Health and Armor of summons not modelled.",
+      "Thorns (damage reflection/reduction), Dust (-50% enemy hit chance), Entangle (25% move-speed debuff) and the tap-cast Impact hit with -25% enemy damage debuff have no weapon effect.",
+      "Overwrites Summoner's Wrath if the summon is created under the buff; otherwise they stack multiplicatively."
+    ],
+    "replaces" : [
+      "ability-titania-tribute-full-moon"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Tribute"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies attracted to the Lantern take +25/50/75/100% more weapon damage (Damage Vulnerability, scaled by Ability Strength). Not applied to damage over time except Blast.",
+        "key" : "beguiling-lantern",
+        "name" : "Beguiling Lantern",
+        "notModelled" : [
+          "Does not affect damage over time (except Blast).",
+          "Does not work on Overguard (listed bug on the augment page, although Update 37 made the vulnerability apply to Shields and Overguard).",
+          "Damage Vulnerability is multiplicative (Damage Vulnerability page)."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Beguiling_Lantern"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: Lantern itself has no weapon effect)",
+      "v3 fixup: augment(s) Beguiling Lantern moved in from `debuff-titania-lantern` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Turns an enemy into an invulnerable floating beacon that attracts and charms nearby enemies and burns them with Heat; all Lanterns explode on command or expiry.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "beguiling-lantern",
+        "condition" : "Weapon damage only; enemies attracted by Lantern",
+        "scaling" : "strength",
+        "stat" : "vuln",
+        "value" : 1
+      }
+    ],
+    "group" : "Titania",
+    "helminth" : false,
+    "id" : "ability-titania-lantern",
+    "maxStacks" : null,
+    "name" : "Lantern",
+    "notModelled" : [
+      "No weapon effect. Its augment Beguiling Lantern (weapon vulnerability on attracted enemies) is in debuff-titania-lantern.",
+      "Base Lantern has no weapon effect (the info effect is the base).",
+      "Vulnerability applies only while the enemy is attracted by the Lantern."
+    ],
+    "replaces" : [
+      "augment-titania-beguiling-lantern"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lantern"
+  },
+  {
+    "appliesTo" : [
+      "exalted"
+    ],
+    "augments" : [
+      {
+        "description" : "While in Razorwing, each ability cast grants 25% Flight Speed and 25% Fire Rate for 8 s (values scaled by Ability Strength), stacking up to 4 times.",
+        "key" : "razorwing-blitz",
+        "name" : "Razorwing Blitz",
+        "notModelled" : [
+          "Only affects Razorwing's exalted weapons Dex Pixia and Diwata; flight speed has no weapon effect.",
+          "Value per stack is 25% x Ability Strength; stacks do not lose value over time, duration is refreshed by further casts."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Razorwing_Blitz"
+      },
+      {
+        "description" : "Removes Razorwing's Vacuum-like passive in exchange for +10/20/30/40% damage resistance while airborne.",
+        "key" : "ironclad-flight",
+        "name" : "Ironclad Flight",
+        "notModelled" : [
+          "Damage resistance only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Ironclad_Flight"
+      }
+    ],
+    "changes" : [
+      "augment merged in from augment-titania-razorwing-blitz (now an augment toggle; effect-level maxStacks 4, appliesTo exalted)",
+      "Ironclad Flight listed (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Titania flies as Razorwing with the exalted Dex Pixia and Diwata and commands 6 Razorfly drones. With Razorwing Blitz each ability cast in Razorwing grants 25% Flight Speed and 25% Fire Rate for 8 s, stacking up to 4 times (100%); Fire Rate raises Dex Pixia's fire rate and Diwata's attack speed.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "razorwing-blitz",
+        "condition" : "While in Razorwing; 8 s per cast, duration refreshed by further casts",
+        "maxStacks" : 4,
+        "scaling" : "strength",
+        "stackLabel" : "ability casts while in Razorwing",
+        "stat" : "fr",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Titania",
+    "helminth" : false,
+    "id" : "ability-titania-razorwing",
+    "maxStacks" : null,
+    "name" : "Razorwing",
+    "notModelled" : [
+      "Razorwing's own exalted weapons (Dex Pixia, Diwata) and Razorfly damage are ability damage.",
+      "The Razorfly Damage Vulnerability is in ability-titania-razorwing-razorfly-vulnerability."
+    ],
+    "replaces" : [
+      "augment-titania-razorwing-blitz"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Razorwing"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "While Razorwing is active, Titania commands 6 Razorfly drones (invulnerable, indefinite) that deal 10 / 24 / 48 / 80 damage each and inflict 100% Damage Vulnerability permanently on enemies they hit. Not in the additive vulnerability group.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 1
+      }
+    ],
+    "group" : "Titania",
+    "helminth" : false,
+    "id" : "ability-titania-razorwing-razorfly-vulnerability",
+    "maxStacks" : null,
+    "name" : "Razorwing (Razorfly Vulnerability)",
+    "notModelled" : [
+      "Drone damage itself is ability damage.",
+      "Value is stated as 100% on the ability page (misc line 'drone damage vulnerability'); Module:Ability/data/stats has no line for it. Update 38.5 (Titania patch history) added the vulnerability but gives no number."
+    ],
+    "replaces" : [
+      "ability-titania-razorwing-razorfly-vulnerability"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Razorwing"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (every passive gets an entry in v3)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Allies in Affinity Range gain 50% of Trinity's Max Energy as Health.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Trinity",
+    "helminth" : false,
+    "id" : "passive-trinity-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Lifegiver",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Trinity/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies marked by Well of Life drop 1/2/3/4 Health Orbs, with a chance (scaled by Ability Strength) of an extra Energy Orb.",
+        "key" : "pool-of-life",
+        "name" : "Pool of Life",
+        "notModelled" : [
+          "Orb drops only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Pool_of_Life"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Suspends an enemy in mid-air; nearby allies regenerate Health, are immune to Status Effects, and gain Health when they hit the enemy.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Trinity",
+    "helminth" : false,
+    "id" : "ability-trinity-well-of-life",
+    "maxStacks" : null,
+    "name" : "Well of Life",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Well_of_Life"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Energy Vampire converts excess Energy into Shields (and Overshields), 150/175/200/225% recharge.",
+        "key" : "vampire-leech",
+        "name" : "Vampire Leech",
+        "notModelled" : [
+          "Shield recharge only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Vampire_Leech"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Drains an enemy with pulses that restore Energy to Trinity and allies and deal a percentage of the target's health as damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Trinity",
+    "helminth" : false,
+    "id" : "ability-trinity-energy-vampire",
+    "maxStacks" : null,
+    "name" : "Energy Vampire",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Energy_Vampire"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Reduces the Armor of all enemies connected by Link by 30/40/50/60% (scaled by Ability Strength; 100% at 167% strength). Temporary while tethered.",
+        "key" : "abating-link",
+        "name" : "Abating Link",
+        "notModelled" : [
+          "Armor is regained when no longer tethered."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Abating_Link"
+      }
+    ],
+    "changes" : [
+      "v3 fixup: augment(s) Abating Link moved in from `debuff-trinity-link` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Link redirects 50% / 60% / 70% / 75% of damage Trinity takes to linked enemies (1 / 2 / 2 / 3 enemies, scaled by Ability Strength) for 14 / 16 / 18 / 20 s.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "abating-link",
+        "cap" : 1,
+        "condition" : "While the enemy is tethered by Link",
+        "scaling" : "strength",
+        "stat" : "armorStrip",
+        "value" : 0.6
+      }
+    ],
+    "group" : "Trinity",
+    "helminth" : false,
+    "id" : "ability-trinity-link",
+    "maxStacks" : null,
+    "name" : "Link",
+    "notModelled" : [
+      "No weapon effect. Its augment Abating Link (armor reduction on tethered enemies) is in debuff-trinity-link.",
+      "Page lists range 12 / 14 / 17 / 20 m and duration 14 / 16 / 18 / 20 s; Module:Ability/data/stats lists 20 m and 12 s (not weapon-relevant, not modelled).",
+      "Base Link has no weapon effect (the info effect is the base)."
+    ],
+    "replaces" : [
+      "ability-trinity-link",
+      "augment-trinity-abating-link"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Link"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Trinity gains up to +350% Primary and Secondary Critical Chance based on the total percentage of Health healed on allies; lasts 12/18/24/30 s.",
+        "key" : "champion-s-blessing",
+        "name" : "Champion's Blessing",
+        "notModelled" : [
+          "Applies only to the caster; only restored Health counts (not Shields); multiple Blessings reset the timer.",
+          "Bonus is variable (0 to 350%); value used is the maximum."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Champion%27s_Blessing"
+      }
+    ],
+    "changes" : [
+      "augment merged in from augment-trinity-champions-blessing (now an augment toggle, crit chance effect appliesTo primary and secondary)",
+      "v3 fixup: augment effect cc (champion-s-blessing) follows the Amount slider (variable: true)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Restores Health and Shields of allies in Affinity Range and gives them damage reduction (up to 75% cap). With Champion's Blessing, Trinity gains Primary and Secondary Critical Chance for each percent of Health healed on allies, up to +350%.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "aug" : "champion-s-blessing",
+        "condition" : "Per percent of Health healed on allies; 12 / 18 / 24 / 30 s (scales with Ability Duration)",
+        "scaling" : "none",
+        "stat" : "cc",
+        "value" : 3.5,
+        "variable" : true
+      }
+    ],
+    "group" : "Trinity",
+    "helminth" : false,
+    "id" : "ability-trinity-blessing",
+    "maxStacks" : null,
+    "name" : "Blessing",
+    "notModelled" : [
+      "Blessing itself: restoration, damage reduction and Link/Vampire Leech synergy have no weapon effect.",
+      "Champion's Blessing duration is 30 s at max rank (Update 38 raised it from 12 s); it scales with Ability Duration."
+    ],
+    "replaces" : [
+      "augment-trinity-champions-blessing"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : "T",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Blessing"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "extraHit and forcedProc now appliesTo primary, secondary (page: 'This Extra Hit is exclusive to primary and secondary weapons')",
+      "fr value kept for all weapons"
+    ],
+    "choices" : [
+      {
+        "default" : "Original",
+        "key" : "demonium",
+        "label" : "Demonium ability",
+        "options" : [
+          "Original",
+          "Replaced (Helminth)"
+        ]
+      }
+    ],
+    "condition" : "After collecting Vythelas runes dropped by fallen foes (10 s)",
+    "conditional" : true,
+    "description" : "Uriel commands three demons: Catenach (chains enemies), Gulphagor (latches on) and Vythelas. Vythelas converts corpses (one ritual every 12 s) into Demonium Runes; a collected rune gives +30% Fire Rate and an Extra Hit of 30% Heat damage with a guaranteed Heat status on every hit for 10 s; up to 3 runes may be active at once and allies may collect them. The values scale with the Ability Strength of whoever picks the rune up; if Demonium is replaced via Helminth the rune stays at its base 30% and 10 s.",
+    "effects" : [
+      {
+        "stat" : "fr",
+        "value" : 0.3,
+        "when" : {
+          "demonium" : "Original"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "stat" : "extraHit:Heat",
+        "value" : 0.3,
+        "when" : {
+          "demonium" : "Original"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "scaling" : "none",
+        "stat" : "forcedProc:Heat",
+        "value" : 1,
+        "when" : {
+          "demonium" : "Original"
+        }
+      },
+      {
+        "scaling" : "none",
+        "stat" : "fr",
+        "value" : 0.3,
+        "when" : {
+          "demonium" : "Replaced (Helminth)"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "scaling" : "none",
+        "stat" : "extraHit:Heat",
+        "value" : 0.3,
+        "when" : {
+          "demonium" : "Replaced (Helminth)"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "scaling" : "none",
+        "stat" : "forcedProc:Heat",
+        "value" : 1,
+        "when" : {
+          "demonium" : "Replaced (Helminth)"
+        }
+      }
+    ],
+    "group" : "Uriel",
+    "helminth" : false,
+    "id" : "passive-uriel-passive-vythelas-runes",
+    "maxStacks" : null,
+    "name" : "Passive: Vythelas Runes",
+    "notModelled" : [
+      "Wiki does not say whether multiple runes (max 3) stack their buffs; modelled as one rune.",
+      "The Extra Hit is exclusive to primary and secondary weapons: Incarnon-form weapons get the fire rate only (unless two charged Incarnons are swapped, listed bug), melee weapons, archguns and archmelees are unaffected by the extra hit. The page does not say whether the fire rate applies to melee; modelled for all.",
+      "Catenach (chain: 100 damage per second and 50% Slow, damage dealt to one chained enemy is copied to the others at 100%, status effects are not shared) and Gulphagor (latch damage, orb drops, circle of pain) have no weapon stat.",
+      "Elemental bonus does not override Oraxia's Silken Stride Toxin and is overwritten by Cyte-09's Resupply Heat (last one picked up wins)."
+    ],
+    "replaces" : [
+      "passive-uriel-passive-vythelas-runes"
+    ],
+    "scaling" : "strength",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Uriel/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Fireballs (1000/1250/1350/1500 Heat AoE) are released in volleys during Infernalis flight, larger for 5 s after collecting a Demonium Rune.",
+        "key" : "infernum",
+        "name" : "Infernum",
+        "notModelled" : [
+          "Ability damage only (weapon-coded fireballs); no weapon buff."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Infernum"
+      }
+    ],
+    "changes" : [
+      "augment Infernum merged in from augment-uriel-infernum (now an augment toggle)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Uriel ignites himself with hellfire and flies, dealing Heat damage with 100% Heat status chance to nearby enemies; unlocks his demon Catenach.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Uriel",
+    "helminth" : false,
+    "id" : "ability-uriel-infernalis",
+    "maxStacks" : null,
+    "name" : "Infernalis",
+    "notModelled" : [
+      "No weapon effect.",
+      "The Infernalis page lists subsumable = true but Module:Ability/data has Subsumable = false; the module flag is used."
+    ],
+    "replaces" : [
+      "augment-uriel-infernum"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Infernalis"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (v2 had none: no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Uriel heals himself and his demons (resurrecting dead ones), is invulnerable during the cast and cleanses Status Effects.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Uriel",
+    "helminth" : false,
+    "id" : "ability-uriel-remedium",
+    "maxStacks" : null,
+    "name" : "Remedium",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Remedium"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Demonium souls explode on enemies, applying 35% / 40% / 45% / 50% Damage Vulnerability (strength line) that lasts indefinitely until death. Multiplicative with other vulnerabilities. The explosion damage is bugged and does not scale with strength; the vulnerability functions normally. The Vythelas rune buff is in passive-uriel-passive-vythelas-runes.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Uriel",
+    "helminth" : false,
+    "id" : "debuff-uriel-demonium",
+    "maxStacks" : null,
+    "name" : "Demonium",
+    "notModelled" : [
+      "Vulnerability lasts until the enemy dies.",
+      "Explosion damage (100 / 150 / 200 / 250 Heat) is ability damage only.",
+      "Subsumed values are not listed as different."
+    ],
+    "replaces" : [
+      "debuff-uriel-demonium"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Demonium"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (v2 had none: ability damage only)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Uriel and his demons unleash fields of Heat damage with 100% Heat status chance around them once the demon gauge is full.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Uriel",
+    "helminth" : false,
+    "id" : "ability-uriel-brimstone",
+    "maxStacks" : null,
+    "name" : "Brimstone",
+    "notModelled" : [
+      "No weapon effect.",
+      "The Brimstone page lists subsumable = true but Module:Ability/data has Subsumable = false; the module flag is used."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Brimstone"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "bucket confirmed as base (page: 'Bonus damage is additive with mods like Pressure Point and Condition Overload')"
+    ],
+    "condition" : "Rage builds from melee hits (3%), kills (12%) and finishers (27%)",
+    "conditional" : true,
+    "description" : "Valkyr accumulates Rage when hitting or killing enemies with melee weapons, gaining up to 300% additional melee damage. Taking fatal damage with Rage at or above 150% consumes it for 5 s of invulnerability. The bonus is additive with mods like Pressure Point and Condition Overload.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 3
+      }
+    ],
+    "group" : "Valkyr",
+    "helminth" : false,
+    "id" : "passive-valkyr-passive-rage",
+    "maxStacks" : null,
+    "name" : "Passive: Rage",
+    "notModelled" : [
+      "Variable: 0 to 300% (decays after 5 s without gaining Rage).",
+      "Second passive, Nimble (immune to hard landings), has no weapon effect.",
+      "Page does not say whether Rage also applies to Valkyr Talons (Hysteria); modelled for melee weapons only."
+    ],
+    "replaces" : [
+      "passive-valkyr-passive-rage"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : "T",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Valkyr/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Rip Line costs no Energy while airborne and passively grants +5/10/15/20% Parkour Velocity.",
+        "key" : "swing-line",
+        "name" : "Swing Line",
+        "notModelled" : [
+          "Energy cost and Parkour Velocity only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Swing_Line"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Valkyr fires a line that pulls her to terrain or pulls an enemy to her, dealing Slash damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Valkyr",
+    "helminth" : false,
+    "id" : "ability-valkyr-rip-line",
+    "maxStacks" : null,
+    "name" : "Rip Line",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rip_Line"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [
+      {
+        "description" : "Each melee kill extends Warcry's duration by 1.25/1.5/1.75/2 s.",
+        "key" : "eternal-war",
+        "name" : "Eternal War",
+        "notModelled" : [
+          "Duration extension only; no weapon stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Eternal_War"
+      }
+    ],
+    "changes" : [
+      "Eternal War augment listed (no weapon effect)"
+    ],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Warcry gives Valkyr and allies in Affinity Range 15% / 20% / 25% / 50% Attack Speed and 25% / 35% / 45% / 50% Armor for 10 / 14 / 17 / 20 s. The Attack Speed bonus is additive to mods such as Fury: Attack Speed Mods + Warcry Modifier x (1 + Strength Mods). Subsumed Warcry's attack speed bonus is 9% / 12% / 15% / 30%.",
+    "effects" : [
+      {
+        "stat" : "attackSpeed",
+        "value" : 0.5,
+        "when" : {
+          "version" : "Warframe"
+        }
+      },
+      {
+        "stat" : "attackSpeed",
+        "value" : 0.3,
+        "when" : {
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Valkyr",
+    "helminth" : false,
+    "id" : "ability-valkyr-warcry",
+    "maxStacks" : null,
+    "name" : "Warcry",
+    "notModelled" : [
+      "Armor bonus (50%, tripled during Hysteria) not modelled.",
+      "Module:Ability/data/stats still lists a 15 s duration and a 30% Slow (pre-Update 39 values); Update 39 made it 20 s and removed the slow (not weapon-relevant)."
+    ],
+    "replaces" : [
+      "ability-valkyr-warcry",
+      "ability-valkyr-warcry-helminth"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Warcry"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [
+      {
+        "description" : "Paralysis pulls affected enemies towards Valkyr and increases their stun duration by 2/3/4/5 s.",
+        "key" : "prolonged-paralysis",
+        "name" : "Prolonged Paralysis",
+        "notModelled" : [
+          "Pull and stun duration only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Prolonged_Paralysis"
+      }
+    ],
+    "changes" : [
+      "Prolonged Paralysis augment listed (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Paralysis releases a wave that deals Impact damage, slows enemies 15-30% and gives them 20% / 30% / 40% / 50% Melee Damage Vulnerability for 15 s (scaled by Ability Strength). Struck enemies are stunned for 3 s, open to Finishers.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Valkyr",
+    "helminth" : false,
+    "id" : "debuff-valkyr-paralysis",
+    "maxStacks" : null,
+    "name" : "Paralysis",
+    "notModelled" : [
+      "Slow, stun and Impact damage are not weapon stats; Overguard enemies are affected by the vulnerability but not the slow.",
+      "Module:Ability/data/stats still holds the pre-Update 39 Paralysis (3.5x damage multiplier, 5 energy); see conflicts file."
+    ],
+    "replaces" : [
+      "debuff-valkyr-paralysis"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Paralysis"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Hysteria claws gain +200/250/300/350% damage and critical chance for up to 15 s, then a matching cooldown. Not affected by mods; additive with Pressure Point and True Steel. Cannot be equipped with Hysterical Assault.",
+        "key" : "enraged",
+        "name" : "Enraged",
+        "notModelled" : [
+          "Applies to the Valkyr Talons only; fixed 15 s duration and matching cooldown; one-time energy cost 50 and no drain.",
+          "Update 39 raised the bonus from 200% to 350%."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Enraged"
+      },
+      {
+        "description" : "In Hysteria, meleeing while aiming leaps onto an enemy up to 25/30/40/50 m away, then grants +20/30/40/50% Parkour Velocity and Sprint Speed for 5 s and brief invulnerability when leaving Hysteria.",
+        "key" : "hysterical-assault",
+        "name" : "Hysterical Assault",
+        "notModelled" : [
+          "Mobility and invulnerability only; no weapon effect. Cannot be equipped with Enraged."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Hysterical_Assault"
+      }
+    ],
+    "changes" : [
+      "new base entry for Hysteria; Enraged merged in from augment-valkyr-enraged (now an augment toggle, effect appliesTo exalted)",
+      "Hysterical Assault listed (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Valkyr unleashes the exalted Valkyr Talons (Puncture/Slash, 50% critical chance, 2x critical multiplier, 10% status chance) that heal her per hit and make her immune to Status Effects. Enraged adds +200 / 250 / 300 / 350% damage and critical chance (max rank 350%) for up to 15 s, then a matching cooldown.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "enraged",
+        "condition" : "Hysteria claws (Valkyr Talons), 15 s then matching cooldown",
+        "scaling" : "none",
+        "stat" : "base",
+        "value" : 3.5
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "enraged",
+        "condition" : "Hysteria claws (Valkyr Talons), 15 s then matching cooldown",
+        "scaling" : "none",
+        "stat" : "cc",
+        "value" : 3.5
+      }
+    ],
+    "group" : "Valkyr",
+    "helminth" : false,
+    "id" : "ability-valkyr-hysteria",
+    "maxStacks" : null,
+    "name" : "Hysteria",
+    "notModelled" : [
+      "Valkyr Talons' own damage (100 / 125 / 200 / 250) and lifesteal are ability stats.",
+      "Armor bonus from Warcry is tripled and Status Effects are blocked while the claws are out."
+    ],
+    "replaces" : [
+      "augment-valkyr-enraged"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Hysteria"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Against incapacitated enemies",
+    "conditional" : true,
+    "description" : "Vauban inflicts 25% bonus damage with his weapons and abilities against enemies that are incapacitated (Electricity stun, Heat panic, Cold frozen at 10 stacks, Tether-Flechette coil, Bastille prison or vortex; Knockdown and Stagger do not count). Damage bonus applies multiplicatively to total damage (Damage x 1.25), multiplicative to Faction Damage Bonus and to Minelayer's Overdriver buff.",
+    "effects" : [
+      {
+        "stat" : "mult",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "passive-vauban-passive-incapacitated-damage",
+    "maxStacks" : null,
+    "name" : "Passive: Incapacitated Damage",
+    "notModelled" : [
+      "The bonus applies a second time to a damaging status effect that is applied while the enemy is incapacitated (and is lost if the enemy is no longer incapacitated); not modelled."
+    ],
+    "replaces" : [
+      "passive-vauban-passive-incapacitated-damage"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Vauban/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "A Tesla Nervos attached to an enemy releases its absorbed damage as an Electricity burst (5/6/7/8 m) on that enemy's death.",
+        "key" : "tesla-bank",
+        "name" : "Tesla Bank",
+        "notModelled" : [
+          "Ability damage only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Tesla_Bank"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: ability damage only)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Vauban throws Tesla drones that attach to enemies and discharge Electricity (with 50% Electricity status chance) on nearby enemies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "ability-vauban-tesla-nervos",
+    "maxStacks" : null,
+    "name" : "Tesla Nervos",
+    "notModelled" : [
+      "No weapon effect. Electricity stun from Tesla Nervos triggers Vauban's passive (incapacitated)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Tesla_Nervos"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "While standing in/affected by a Vector-Overdrive Pad (hold-cast)",
+    "conditional" : true,
+    "description" : "Vector-Overdrive Pad (Minelayer hold-cast): allies crossing the pad gain 25% Movement Speed and 1.25x Weapon Damage for 25 s (25% damage bonus is on the strength line). Weapon Damage bonus stacks multiplicatively with other damage buffs and also affects companions. Stacking pads on top of each other stacks the multiplier (bug: 4 pads = 2.44x). Stacks with Vauban's passive for weapon damage only.",
+    "effects" : [
+      {
+        "stat" : "mult",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "ability-vauban-minelayer-overdriver",
+    "maxStacks" : null,
+    "name" : "Minelayer (Overdriver)",
+    "notModelled" : [
+      "Movement speed bonus not modelled.",
+      "Minelayer has no augments."
+    ],
+    "overrideAs" : "multiplier",
+    "powerStack" : {
+      "default" : 4,
+      "label" : "Pads launched over at once",
+      "max" : 4,
+      "toggle" : "Stack pads (multiplies, known game bug)",
+      "unit" : "pads"
+    },
+    "replaces" : [
+      "ability-vauban-minelayer-overdriver"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Minelayer"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Tether-Flechette Orb (Minelayer tap-cast): weapon-coded ability damage (300 Puncture per nail, 50% crit chance, 2x crit multiplier, forced Puncture) that benefits from Arcane Hot Shot crit chance and universal weapon bonuses. Gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "ability-vauban-minelayer-tether-flechette-orb-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Minelayer (Tether-Flechette Orb) (receives universal buffs)",
+    "notModelled" : [
+      "Ability damage target of buffs; no weapon effect."
+    ],
+    "replaces" : [
+      "ability-vauban-minelayer-tether-flechette-orb-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Minelayer"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "If Photon Strike hits at least 8/7/6/5 enemies, the next cast costs no Energy and fires two additional strikes.",
+        "key" : "photon-repeater",
+        "name" : "Photon Repeater",
+        "notModelled" : [
+          "Energy cost and extra strikes only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Photon_Repeater"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: ability damage only)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Vauban fires a beacon that calls down a Blast laser strike (1,000 to 2,500 damage) after a short delay.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "ability-vauban-photon-strike",
+    "maxStacks" : null,
+    "name" : "Photon Strike",
+    "notModelled" : [
+      "No weapon effect. Page energy 50 vs Module:Ability/data/stats 75 (not weapon-relevant)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Photon_Strike"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Per second while suspended (cumulative)",
+    "conditional" : true,
+    "description" : "Bastille: armored enemies inside the field permanently lose 2.5% / 5% / 7.5% / 10% of their total Armor per second (max rank 10% per second, scaled by Ability Strength). Since the retouch the strip applies to all enemies in range, not only those suspended.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.1
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "debuff-vauban-bastille",
+    "maxStacks" : null,
+    "name" : "Bastille",
+    "notModelled" : [
+      "Per second while inside the field; cumulative up to full removal.",
+      "Vauban and allies gain the stripped armor (cap 1,500); Magnetic vortex damage and status are ability damage."
+    ],
+    "replaces" : [
+      "debuff-vauban-bastille"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Bastille"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Killing enemies inside Bastille extends its duration by 2 s; each additional Vortex thrown in extends the Vortex by 50/55/60/70%.",
+        "key" : "enduring-bastille",
+        "name" : "Enduring Bastille",
+        "notModelled" : [
+          "Duration only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Enduring_Bastille"
+      }
+    ],
+    "changes" : [
+      "Enduring Bastille listed (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Bastille Vortex (hold-cast): a gravity vortex dealing 12.5 Magnetic per 0.25 s with 40% status chance; weapon-coded, not affected by base buffs. Gives no buff itself.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Vauban",
+    "helminth" : false,
+    "id" : "ability-vauban-bastille-vortex-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Bastille (Vortex) (receives universal buffs)",
+    "notModelled" : [
+      "Ability damage target of buffs."
+    ],
+    "replaces" : [
+      "ability-vauban-bastille-vortex-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Bastille"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Next weapon attack or ability cast after traveling",
+    "conditional" : true,
+    "description" : "Traveling along the ground builds static energy: 10 points of Electricity damage per meter, accumulating up to 1000 bonus damage added to the next weapon attack or ability cast. Does not combine with elements or elemental mods; remains a separate Electricity bonus.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Volt",
+    "helminth" : false,
+    "id" : "passive-volt-passive-static-discharge",
+    "maxStacks" : null,
+    "name" : "Passive: Static Discharge",
+    "notModelled" : [
+      "Flat damage added to the next attack (no matching stat name); max 1000.",
+      "Module:Ability/data text says '1000 Damage per meter'; the passive page says 10 per meter up to 1000 (Update 32 raised it from 5 to 10 per meter). Page used (see conflicts)."
+    ],
+    "replaces" : [
+      "passive-volt-passive-static-discharge"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : "T",
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Volt/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary",
+      "melee"
+    ],
+    "augments" : [
+      {
+        "description" : "Hold-cast Shock to give the caster and allies within 15 m +50/65/80/100% Electricity damage on weapon attacks for 28/32/36/40 s (scaled by Ability Strength). Does not combine with other elements; additive with elemental mods.",
+        "key" : "shock-trooper",
+        "name" : "Shock Trooper",
+        "notModelled" : [
+          "Does not apply to Archguns or Exalted Weapons; multiple casts do not stack (highest strength wins).",
+          "Electricity from Shock Trooper does not activate Archon Stretch.",
+          "Also buffs Electricity status (tick) damage since Update 38.6 (not separately modelled)."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Shock_Trooper"
+      }
+    ],
+    "changes" : [
+      "augment merged in from augment-volt-shock-trooper (now an augment toggle with its own scaling/condition)",
+      "Shock base entry added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Shock chains Electricity damage (75 / 100 / 125 / 200) with 100% Electricity status chance between enemies. With Shock Trooper, hold-casting sends out a wave that gives the caster and allies within 15 m +50 / 65 / 80 / 100% Electricity damage on weapon attacks for 28 / 32 / 36 / 40 s (max rank 100%), scaled by Ability Strength.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee"
+        ],
+        "aug" : "shock-trooper",
+        "condition" : "Hold-cast; caster and allies within 15 m for 28 / 32 / 36 / 40 s",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Electricity",
+        "value" : 1
+      }
+    ],
+    "group" : "Volt",
+    "helminth" : false,
+    "id" : "ability-volt-shock",
+    "maxStacks" : null,
+    "name" : "Shock",
+    "notModelled" : [
+      "Shock itself is ability damage.",
+      "Module:Ability/data/stats lists Shock's energy cost as 25; Update 32 reduced it to 15 (page value, not weapon-relevant)."
+    ],
+    "replaces" : [
+      "augment-volt-shock-trooper"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shock"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies touching the electric halo around Volt and affected allies take 300 Electricity damage (75/150/225/300 by rank) with a guaranteed Electricity proc, once per second while moving.",
+        "key" : "shocking-speed",
+        "name" : "Shocking Speed",
+        "notModelled" : [
+          "Ability damage and a forced Electricity proc on enemies near the player; no weapon stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Shocking_Speed"
+      }
+    ],
+    "changes" : [
+      "Shocking Speed augment listed (no weapon effect)",
+      "reload buff only listed once; attackSpeed effect appliesTo melee (reload still all weapons)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Speed: Volt and allies within 25 m gain 75% Movement Speed and melee Attack Speed (strength line 75%) and 10% / 15% / 20% / 25% weapon Reload Speed for 9 / 10 / 11 / 12 s. Attack speed stacks additively with mods like Fury; reload speed additively with Quickdraw.",
+    "effects" : [
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "stat" : "attackSpeed",
+        "value" : 0.75
+      },
+      {
+        "stat" : "reload",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Volt",
+    "helminth" : false,
+    "id" : "ability-volt-speed",
+    "maxStacks" : null,
+    "name" : "Speed",
+    "notModelled" : [
+      "Attack speed applies to melee weapons only; reload speed applies to all weapons.",
+      "Movement speed not modelled. Since Update 42 the movement speed bonus is capped at 150% for allied players (uncapped for the Volt who cast it); not a weapon effect.",
+      "Conflict resolved: Module:Ability/data/stats lists 50% / 17%; the page says 75% / 25%. Update 32: 'Increased base speed from 50% to 75%' and reload buff 17.5% to 25%."
+    ],
+    "replaces" : [
+      "ability-volt-speed"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Speed"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies passing through the barrier restore 20/25/30/35% of their shields.",
+        "key" : "recharge-barrier",
+        "name" : "Recharge Barrier",
+        "notModelled" : [
+          "Shield restore only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Recharge_Barrier"
+      },
+      {
+        "description" : "Allies can pick up and move Electric Shields (several allies at once); 150/200/250/300% of damage absorbed by the shields is added to Volt's Static Discharge passive.",
+        "key" : "transistor-shield",
+        "name" : "Transistor Shield",
+        "notModelled" : [
+          "Carrying and Static Discharge energy only; no weapon stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Transistor_Shield"
+      }
+    ],
+    "changes" : [
+      "Recharge Barrier and Transistor Shield listed as augments (no weapon effect)",
+      "v3 fixup: elementAdd:Electricity gets noDot: the wiki says it does not raise Electricity status damage"
+    ],
+    "condition" : "Shots fired through the shield (Buffing Field); Electricity stacks per shield passed through",
+    "conditional" : true,
+    "description" : "Shots fired through an Electric Shield gain +50% Electricity damage per shield and +100% Critical Damage. The Electricity bonus is additive to the base damage, like an elemental mod, but does not combine with other elements and does not increase Electricity status damage. Firing through several shields stacks the Electricity bonus additively (3 shields = 150%) up to 6 shields; the critical damage bonus does not stack with additional shields and is multiplicative to all other sources of critical damage, effectively doubling the damage of critical hits. Duration 10 / 15 / 20 / 25 s.",
+    "effects" : [
+      {
+        "noDot" : true,
+        "stat" : "elementAdd:Electricity",
+        "value" : 0.5
+      },
+      {
+        "scaling" : "none",
+        "stat" : "cdMult",
+        "value" : 2
+      }
+    ],
+    "group" : "Volt",
+    "helminth" : false,
+    "id" : "ability-volt-electric-shield",
+    "maxStacks" : 6,
+    "name" : "Electric Shield",
+    "notModelled" : [
+      "Buffing Field: a projectile only benefits from one source of buffing field and mainly projectile weapons are affected; melee attacks and most abilities do not benefit.",
+      "Electric Shield has no Ability Strength scaling (strength line is empty).",
+      "Unresolved: Module:Ability/data/stats lists Critical Damage Bonus 200%; the ability page and Buffing Fields say +100% (multiplicative), i.e. a x2 factor, used as cdMult 2. 200% may be the total multiplier; no patch note settles it."
+    ],
+    "replaces" : [
+      "ability-volt-electric-shield"
+    ],
+    "scaling" : "stacks",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : "Electric Shields the shot passes through",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Electric_Shield"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Converts 1.5/2/2.5/3% of Discharge's damage into shields, split between Volt and allies.",
+        "key" : "capacitance",
+        "name" : "Capacitance",
+        "notModelled" : [
+          "Shield gain only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Capacitance"
+      }
+    ],
+    "changes" : [
+      "new entry (v2 had none: no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Discharge stuns nearby enemies and chains Electricity damage between them.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Volt",
+    "helminth" : false,
+    "id" : "ability-volt-discharge",
+    "maxStacks" : null,
+    "name" : "Discharge",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Discharge"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry (every passive gets an entry in v3)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Voruna never fights alone: hold an ability key to invoke one wolf's passive at a time. Dynar +50% Parkour Velocity, Raksh complete resistance to new Status Effects, Lycath +100% Heavy Attack Efficiency (see ability-voruna-lycaths-hunt-passive), Ulfrun death prevention with 3 s invulnerability.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Voruna",
+    "helminth" : false,
+    "id" : "passive-voruna-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Wolf Passives",
+    "notModelled" : [
+      "Only Lycath's passive has a weapon effect (separate entry). A subsumed (Helminth) replacement of an ability disables the matching wolf passive."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Voruna/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "While Shroud of Dynar is active one random enemy within 25 m is marked with +50% Damage Vulnerability (scaled by Ability Strength); Fangs of Raksh cast on it gains +75/100/125/150% spread radius.",
+        "key" : "prey-of-dynar",
+        "name" : "Prey of Dynar",
+        "notModelled" : [
+          "Marked enemy is re-targeted only while the invisibility is active.",
+          "Spread radius bonus has no weapon effect."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Prey_of_Dynar"
+      }
+    ],
+    "changes" : [
+      "v3 fixup: augment(s) Prey of Dynar moved in from `debuff-voruna-shroud-of-dynar` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : "For 3 s after invisibility ends (extends 2-5 s per melee kill, once per cast)",
+    "conditional" : true,
+    "description" : "Shroud of Dynar (tap): after invisibility (8 / 10 / 12 / 14 s) the melee weapon keeps its buffs for 3 s (extended by 2 / 3 / 4 / 5 s on one melee kill, once per cast): +0.5x / 1.0x / 1.5x / 2.0x flat Critical Damage (scaled by Ability Strength), +100% flat Critical Chance, +25% / 50% / 75% / 100% flat Status Chance and a forced Slash status per hit. The Dynar wolf passive (hold) is +50% Parkour Velocity.",
+    "effects" : [
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "stat" : "cdAbs",
+        "value" : 2
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "scaling" : "none",
+        "stat" : "ccAbs",
+        "value" : 1
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "scaling" : "none",
+        "stat" : "scAbs",
+        "value" : 1
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "scaling" : "none",
+        "stat" : "forcedProc:Slash",
+        "value" : 1
+      },
+      {
+        "aug" : "prey-of-dynar",
+        "condition" : "One random marked enemy within 25 m while Shroud's invisibility is active",
+        "scaling" : "strength",
+        "stat" : "vulnAdd",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Voruna",
+    "helminth" : false,
+    "id" : "ability-voruna-shroud-of-dynar-melee-buff",
+    "maxStacks" : null,
+    "name" : "Shroud of Dynar (Melee Buff)",
+    "notModelled" : [
+      "Forced Slash does not apply to non-melee strikes of melee weapons (explosions, projectiles, radial attacks, slams).",
+      "The buffs are also active during the invisibility phase; the critical bonuses also apply to Ulfrun's Descent.",
+      "Flat critical chance and status chance are added after mods (Update 40: now a flat buff, additive after mods); the status chance value differs by rank (25 to 100%) but is not on the strength line.",
+      "The Prey of Dynar augment is in debuff-voruna-shroud-of-dynar.",
+      "Base Shroud has no enemy debuff (the info effect is the base).",
+      "Vulnerability is in the additive group (the Damage Vulnerability page lists Prey of Dynar there)."
+    ],
+    "replaces" : [
+      "ability-voruna-shroud-of-dynar-melee-buff",
+      "augment-voruna-prey-of-dynar"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shroud_of_Dynar"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Fangs of Raksh: Voruna lunges at an enemy, dealing 100 / 150 / 200 / 250 Slash damage and applying 5 random different status effects at 10 stacks each; on the target's death they spread to enemies within 4 / 5 / 6 / 7 m.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Voruna",
+    "helminth" : false,
+    "id" : "ability-voruna-fangs-of-raksh",
+    "maxStacks" : null,
+    "name" : "Fangs of Raksh",
+    "notModelled" : [
+      "The five status types are random, so they cannot be offered as a selection; the debuff-type statuses (Puncture, Cold, Viral, Corrosive, Magnetic ...) affect enemy damage taken but are not modelled.",
+      "Wolf passive: complete resistance to new status effects (no weapon effect)."
+    ],
+    "replaces" : [
+      "ability-voruna-fangs-of-raksh"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fangs_of_Raksh"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry for the tap-cast (v2 had only the wolf passive entry)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Lycath's Hunt (tap): for 8 / 12 / 16 / 20 s each melee kill has a 100% chance to drop a Health Orb and each headshot kill a 100% chance to drop an Energy Orb; killing an enemy with 5 or more statuses extends the duration.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Voruna",
+    "helminth" : false,
+    "id" : "ability-voruna-lycaths-hunt",
+    "maxStacks" : null,
+    "name" : "Lycath's Hunt",
+    "notModelled" : [
+      "No weapon effect for the tap-cast. The hold-cast wolf passive (+100% Heavy Attack Efficiency) is in ability-voruna-lycaths-hunt-passive.",
+      "Subsumed Lycath's Hunt has a 50% orb drop rate and cannot activate the passive."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : "T",
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lycath%27s_Hunt"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "Helminth version choice added: subsumed version cannot activate the passive, so heavyEfficiency applies only for Warframe; subsumable fixed from \"T\" to true"
+    ],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Hold the Lycath's Hunt ability key to select Lycath as Voruna's active wolf passive: her melee weapon gets a permanent additive +100% Heavy Attack Efficiency for no energy cost. Only one wolf passive can be active at a time. Subsumed (Helminth) Lycath's Hunt cannot activate this passive, so the Helminth version gives no weapon effect.",
+    "effects" : [
+      {
+        "stat" : "heavyEfficiency",
+        "value" : 1,
+        "when" : {
+          "version" : "Warframe"
+        }
+      },
+      {
+        "stat" : "info",
+        "value" : null,
+        "when" : {
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Voruna",
+    "helminth" : false,
+    "id" : "ability-voruna-lycaths-hunt-passive",
+    "maxStacks" : null,
+    "name" : "Lycath's Hunt (wolf passive)",
+    "notModelled" : [
+      "Heavy attack efficiency is hard-capped at 90%, the extra 10% only matters with a Riven that penalizes it.",
+      "Only one wolf passive can be selected at a time (the others: Dynar +50% Parkour Velocity, Raksh status resistance, Ulfrun death prevention).",
+      "Helminth version: no passive (orb drop chance also drops to 50%, not a weapon effect)."
+    ],
+    "replaces" : [
+      "ability-voruna-lycaths-hunt-passive"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lycaths_Hunt"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Restores Ulfrun's Descent charges whenever a nearby enemy (5/10/15/20 m) dies from Slash status damage.",
+        "key" : "ulfrun-s-endurance",
+        "name" : "Ulfrun's Endurance",
+        "notModelled" : [
+          "Charge restore only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Ulfrun%27s_Endurance"
+      }
+    ],
+    "changes" : [
+      "Ulfrun's Endurance listed (no weapon effect)"
+    ],
+    "condition" : "Against enemies afflicted by Status Effects",
+    "conditional" : true,
+    "description" : "Voruna lunges up to 5 times at enemies, dealing 2,000 / 3,000 / 4,000 / 5,000 Slash damage with innate 20% critical chance and 1.5x critical multiplier, and +100% bonus damage against enemies with at least one Status Effect; each direct kill raises damage by 200%, critical chance by 5% and critical multiplier by 0.1 for later lunges. Shroud of Dynar's critical bonuses also apply.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Voruna",
+    "helminth" : false,
+    "id" : "ability-voruna-ulfruns-descent",
+    "maxStacks" : null,
+    "name" : "Ulfrun's Descent",
+    "notModelled" : [
+      "Ability damage only (incl. the +100% against statused enemies); no weapon stat.",
+      "Wolf passive: death prevention with 3 s invulnerability, 60 s cooldown."
+    ],
+    "replaces" : [
+      "ability-voruna-ulfruns-descent"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Ulfrun%27s_Descent"
+  }
+]

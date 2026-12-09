@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archon shards, Warframe Damage Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;600&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="gamecard.css">
+<link rel="stylesheet" href="mod.css">
+<link rel="stylesheet" href="views.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="g-mark" viewBox="0 0 48 48"><path d="M24 3 45 24 24 45 3 24z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14l10 10-10 10-10-10z" fill="currentColor"/></symbol>
+</svg>
+<header class="appbar">
+  <span class="brand"><svg class="brand__mark" aria-hidden="true"><use href="#g-mark"/></svg><span><span class="brand__thin">Warframe</span> Damage Calculator</span></span>
+  <nav class="tabs" aria-label="Views"><a class="tab" href="weapon.html">Weapon</a><a class="tab" href="buffs.html" aria-current="page">Buffs</a><a class="tab" href="enemy.html">Enemy</a><a class="tab" href="breakdown.html">Breakdown</a></nav>
+  <div class="appbar__actions">
+    <button class="btn btn--ghost" type="button">Reset</button>
+    <button class="btn" type="button">Copy build</button>
+  </div>
+</header>
+<div class="shell">
+  <main class="view">
+    <div class="strength">
+      <label class="control"><span class="control__label">Your ability strength</span><span class="control__row"><input class="field field--num" type="number" value="100"><span class="muted">%</span></span></label>
+      <label class="control"><span class="control__label">Default ally strength</span><span class="control__row"><input class="field field--num" type="number" value="100"><span class="muted">%</span></span></label>
+      <div class="control"><span class="control__label">Strength in use</span><span class="strength__value">100%</span></div>
+      <label class="combo strength__end"><span class="sr-only">Search all buffs</span><svg class="icon combo__icon combo__icon--start" aria-hidden="true"><use href="#i-search"/></svg><input class="field combo__input--start" type="search" placeholder="Search all buffs"></label>
+    </div>
+    <div class="browser">
+      <nav class="nav" aria-label="Buff sources"><button class="nav__item" type="button">Active<span class="nav__count">5 on</span></button><button class="nav__item" type="button">Common</button><span class="nav__gap"></span><button class="nav__item" type="button">Warframe abilities<span class="nav__count">2 on</span></button><button class="nav__item" type="button">Enemy debuffs</button><button class="nav__item" type="button">Arcanes<span class="nav__count">1 on</span></button><button class="nav__item" type="button">Incarnon<span class="nav__count">2 on</span></button><span class="nav__gap"></span><button class="nav__item" type="button" aria-current="true">Archon shards</button><button class="nav__item" type="button">Auras</button><button class="nav__item" type="button">Blessings and mission buffs</button><button class="nav__item" type="button">Companions</button><button class="nav__item" type="button">Decrees</button><button class="nav__item" type="button">Focus</button><button class="nav__item" type="button">Mod sets</button><button class="nav__item" type="button">Warframe and squad mods</button></nav>
+      <div class="tiles" style="--cols: 8">
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/CrimsonArchonShard.png" alt="">
+          <span class="tile__name">Crimson</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/EmeraldArchonShard.png" alt="">
+          <span class="tile__name">Emerald</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="true" aria-controls="drawer">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/TopazArchonShard.png" alt="">
+          <span class="tile__name">Topaz</span>
+          
+        </button>
+        <button class="tile" type="button" aria-expanded="false">
+          <img class="tile__picture" src="https://wiki.warframe.com/images/VioletArchonShard.png" alt="">
+          <span class="tile__name">Violet</span>
+          
+        </button>
+        <section class="drawer" id="drawer" style="--at: 3" aria-label="Topaz">
+          <div class="drawer__head">
+            <h2 class="heading drawer__title">Topaz</h2>
+            <button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Close Topaz"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="abilities">
+            <article class="panel ability" data-on="false">
+          <input class="switch" type="checkbox" aria-label="Secondary Critical Chance per Heat Kill">
+          <h3 class="ability__name"><img class="ability__icon" src="https://wiki.warframe.com/images/TopazArchonShard.png" alt="">Secondary Critical Chance per Heat Kill</h3>
+          
+          <div class="ability__body">
+            <p>Increase Secondary Critical Chance by 1% (1.5%) every time you kill an enemy affected by Heat Status. Max 50% (75%). <a href="https://wiki.warframe.com/w/Archon_Shard">Wiki</a></p>
+            
+            <p class="note">Not modelled: Per-stack value shown. Cap is 50 stacks (50 / 75% Tauforged) per shard and cap and per-kill gain both add with…</p>
+          </div>
+        </article>
+            <article class="panel ability" data-on="false">
+          <input class="switch" type="checkbox" aria-label="Tauforged Secondary Critical Chance per Heat Kill">
+          <h3 class="ability__name"><img class="ability__icon" src="https://wiki.warframe.com/images/TauforgedTopazArchonShard.png" alt="">Tauforged Secondary Critical Chance per Heat Kill</h3>
+          
+          <div class="ability__body">
+            <p>Increase Secondary Critical Chance by 1% (1.5%) every time you kill an enemy affected by Heat Status. Max 50% (75%). <a href="https://wiki.warframe.com/w/Archon_Shard">Wiki</a></p>
+            
+            <p class="note">Not modelled: Per-stack value shown. Cap is 50 stacks (50 / 75% Tauforged) per shard and cap and per-kill gain both add with…</p>
+          </div>
+        </article>
+            <article class="panel ability" data-on="false">
+          <input class="switch" type="checkbox" aria-label="Ability Damage vs Radiation">
+          <h3 class="ability__name"><img class="ability__icon" src="https://wiki.warframe.com/images/TopazArchonShard.png" alt="">Ability Damage vs Radiation</h3>
+          
+          <div class="ability__body">
+            <p>Gain +10% (+15%) Ability Damage on enemies affected by Radiation Status. <a href="https://wiki.warframe.com/w/Archon_Shard">Wiki</a></p>
+            
+            <p class="note">Not modelled: Ability damage only; additive with other shard ability damage.</p>
+          </div>
+        </article>
+            <article class="panel ability" data-on="false">
+          <input class="switch" type="checkbox" aria-label="Tauforged Ability Damage vs Radiation">
+          <h3 class="ability__name"><img class="ability__icon" src="https://wiki.warframe.com/images/TauforgedTopazArchonShard.png" alt="">Tauforged Ability Damage vs Radiation</h3>
+          
+          <div class="ability__body">
+            <p>Gain +10% (+15%) Ability Damage on enemies affected by Radiation Status. <a href="https://wiki.warframe.com/w/Archon_Shard">Wiki</a></p>
+            
+            <p class="note">Not modelled: Ability damage only; additive with other shard ability damage.</p>
+          </div>
+        </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <aside class="target" aria-label="Result"><div class="target__body">
+    <div class="target__head">
+      <img class="target__picture" src="https://browse.wf/Lotus/Interface/Icons/Npcs/HeavyFemaleGrineerAvatar.png" alt="">
+      <h1 class="target__name">Heavy Gunner</h1>
+      <a class="btn btn--ghost btn--sm" href="enemy.html">Edit</a>
+      <p class="target__sub">Level 250 Eximus, Steel Path, Grineer</p>
+    </div>
+
+    <div class="target__vitals">
+      <div class="bar" role="img" aria-label="Overguard 447,450, Health 2,518,057">
+        <span class="bar__seg" style="--share: 447450; --hue: var(--pool-overguard)"></span><span class="bar__seg" style="--share: 2518057; --hue: var(--pool-armored)"></span>
+      </div>
+      <div class="target__pools">
+        <span class="mark"><span class="swatch" style="--hue: var(--pool-overguard)"></span>Overguard <span class="mark__value">447,450</span></span><span class="mark"><span class="swatch" style="--hue: var(--pool-armored)"></span>Health <span class="mark__value">2,518,057</span></span>
+      </div>
+      <p class="muted">Armor 2,700, 90% damage reduction</p>
+      <div class="target__status"><span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral <span class="mark__value">×10</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash <span class="mark__value">×47</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture <span class="mark__value">×5</span></span></div>
+    </div>
+
+    <div class="kill">
+      <span class="kill__value">2.21<span class="kill__unit">s</span></span>
+      <span class="kill__name">Time to kill</span>
+      <span class="kill__shots"><span class="kill__count">48</span>shots to kill</span>
+    </div>
+
+    <div class="figures">
+      <div class="figure"><span class="figure__value">57,058</span><span class="figure__name">Per shot</span></div>
+      <div class="figure"><span class="figure__value">437,290</span><span class="figure__name">Burst DPS</span></div>
+      <div class="figure"><span class="figure__value">374,072</span><span class="figure__name">Sustained DPS</span></div>
+    </div>
+
+    <section class="target__section">
+      <h2 class="heading">Critical hits</h2>
+      <div class="bar bar--sm" role="img" aria-label="Tier 1 85%, Tier 2 15%">
+        <span class="bar__seg" style="--share: 85; --hue: var(--crit-yellow)"></span><span class="bar__seg" style="--share: 15; --hue: var(--crit-orange)"></span>
+      </div>
+      <div class="hits">
+        <span class="hits__head"></span><span class="hits__head">Body</span><span class="hits__head">Head</span>
+        <span class="hits__chance">85% tier 1</span><span class="hits__damage crit" data-tier="1">50,989</span><span class="hits__damage crit" data-tier="1">305,937</span>
+        <span class="hits__chance">15% tier 2</span><span class="hits__damage crit" data-tier="2">91,444</span><span class="hits__damage crit" data-tier="2">580,269</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Damage by type</h2>
+      <div class="bar bar--sm" role="img" aria-label="Impact 2.6%, Puncture 9.6%, Slash 16.5%, Viral 71.3%">
+        <span class="bar__seg" style="--share: 2.6; --hue: var(--dt-impact)"></span><span class="bar__seg" style="--share: 9.6; --hue: var(--dt-puncture)"></span><span class="bar__seg" style="--share: 16.5; --hue: var(--dt-slash)"></span><span class="bar__seg" style="--share: 71.3; --hue: var(--dt-viral)"></span>
+      </div>
+      <div class="types">
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-impact)"></i>Impact</span><span class="types__share">2.6%</span><span class="types__amount">1,488</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture</span><span class="types__share">9.6%</span><span class="types__amount">5,458</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash</span><span class="types__share">16.5%</span><span class="types__amount">9,427</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral</span><span class="types__share">71.3%</span><span class="types__amount">40,685</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Active buffs</h2>
+      <ul class="chips">
+        <li class="chip"><span>Primary Merciless</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Primary Merciless"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Roar (Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Roar (Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Eclipse (Solar Eclipse (hold), Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Eclipse (Solar Eclipse (hold), Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Munitions Grit</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Munitions Grit"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Critical Parallel</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Critical Parallel"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+      </ul>
+    </section>
+  </div></aside>
+</div>
+</body>
+</html>

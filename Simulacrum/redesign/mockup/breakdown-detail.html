@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakdown, Warframe Damage Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;600&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="gamecard.css">
+<link rel="stylesheet" href="mod.css">
+<link rel="stylesheet" href="views.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="g-mark" viewBox="0 0 48 48"><path d="M24 3 45 24 24 45 3 24z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14l10 10-10 10-10-10z" fill="currentColor"/></symbol>
+</svg>
+<header class="appbar">
+  <span class="brand"><svg class="brand__mark" aria-hidden="true"><use href="#g-mark"/></svg><span><span class="brand__thin">Warframe</span> Damage Calculator</span></span>
+  <nav class="tabs" aria-label="Views"><a class="tab" href="weapon.html">Weapon</a><a class="tab" href="buffs.html">Buffs</a><a class="tab" href="enemy.html">Enemy</a><a class="tab" href="breakdown.html" aria-current="page">Breakdown</a></nav>
+  <div class="appbar__actions">
+    <button class="btn btn--ghost" type="button">Reset</button>
+    <button class="btn" type="button">Copy build</button>
+  </div>
+</header>
+<div class="shell">
+  <main class="view">
+    <section class="section">
+      <h2 class="heading">How this was calculated</h2>
+      <table class="ledger">
+        <caption class="subhead ledger__title">One shot</caption>
+        <colgroup><col class="ledger__col--name"><col><col class="ledger__col--factor"><col class="ledger__col--after"><col class="ledger__col--aside"></colgroup>
+        <thead><tr><th class="ledger__label" scope="col">Step</th><th class="ledger__label" scope="col">What is in it</th><th class="ledger__label ledger__label--num" scope="col">Multiplier</th><th class="ledger__label ledger__label--num" scope="col">Damage</th><td></td></tr></thead>
+        <tbody>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Base damage</th>
+            <td class="ledger__cell ledger__parts">Braton Prime 35, Munitions Grit +2<div class="ledger__detail" id="detail-base-damage" hidden><p>1.75 Impact + 12.25 Puncture + 21 Slash = 35.</p><p>Flat base damage +2 is added first, so the split between the types is kept: 37.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor"></td>
+            <td class="ledger__cell ledger__num">37</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-base-damage" aria-label="How Base damage is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Damage mods</th>
+            <td class="ledger__cell ledger__parts">Serration +165%, Primary Merciless +360%<div class="ledger__detail" id="detail-damage-mods" hidden><p>1 + 165% + 360% = ×6.25.</p><p>Modded base: 37 × 6.25 = 231.25.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×6.25</td>
+            <td class="ledger__cell ledger__num">231</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-damage-mods" aria-label="How Damage mods is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Elements</th>
+            <td class="ledger__cell ledger__parts">Viral from Toxin +90% and Cold +165%<div class="ledger__detail" id="detail-elements" hidden><p>Elements combine in slot order: Toxin + Cold = Viral.</p><p>Each point of bonus adds the full modded base: 231.25 × 255% = 589.7 Viral.</p><p>The game rounds every type to steps of 1/32 of that base. Arsenal total: 823.83.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×3.56</td>
+            <td class="ledger__cell ledger__num">824</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-elements" aria-label="How Elements is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Faction</th>
+            <td class="ledger__cell ledger__parts">Primed Bane of Grineer +55%, Roar +50%<div class="ledger__detail" id="detail-faction" hidden><p>Faction bonuses add up: 55% + 50% = 105%, so ×2.05 on every type.</p><p>The Arsenal numbers of the game leave this out.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×2.05</td>
+            <td class="ledger__cell ledger__num">1,689</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-faction" aria-label="How Faction is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Separate multipliers</th>
+            <td class="ledger__cell ledger__parts">Eclipse<div class="ledger__detail" id="detail-separate-multipliers" hidden><p>Solar Eclipse adds 200% as a multiplier of its own: ×3. It multiplies with everything else.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×3</td>
+            <td class="ledger__cell ledger__num">5,067</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-separate-multipliers" aria-label="How Separate multipliers is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Critical hits</th>
+            <td class="ledger__cell ledger__parts">115% chance, ×4.84 damage<div class="ledger__detail" id="detail-critical-hits" hidden><p>Chance: (weapon 12% + Critical Parallel 18%) × (1 + Critical Delay 200%) + 25% from 5 Puncture stacks = 115%.</p><p>Damage: (weapon 2 + Critical Parallel 0.2) × (1 + Vital Sense 120%) = ×4.84.</p><p>Every shot crits, 15% of them one tier higher. Average ×5.416 on the body, ×32.946 on the head.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×5.42</td>
+            <td class="ledger__cell ledger__num">27,440</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-critical-hits" aria-label="How Critical hits is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Multishot</th>
+            <td class="ledger__cell ledger__parts">3.5 projectiles, extra shots +54%<div class="ledger__detail" id="detail-multishot" hidden><p>1 × (1 + Galvanized Chamber 80% and 150% + Munitions Grit 20%) = 3.5 projectiles per shot.</p><p>The 2.5 extra projectiles deal +54%: 1 + 2.5 × 1.54 = 4.85.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×4.85</td>
+            <td class="ledger__cell ledger__num">133,086</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-multishot" aria-label="How Multishot is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Enemy</th>
+            <td class="ledger__cell ledger__parts">Armor ×0.1, Viral ×4.25, Impact ×1.5<div class="ledger__detail" id="detail-enemy" hidden><p>Level 250: 150 plus 100 from Steel Path.</p><p>Net armor 2,700 blocks 90% of the damage to health: ×0.1.</p><p>10 Viral stacks: ×4.25 on health. Grineer take ×1.5 from Impact.</p><p>Per projectile to health: 724.06.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--loss">×0.43</td>
+            <td class="ledger__cell ledger__num">57,058</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-enemy" aria-label="How Enemy is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+        </tbody>
+        <tfoot><tr>
+          <th class="ledger__cell ledger__cell--result ledger__name ledger__name--result" scope="row">Per shot</th>
+          <td class="ledger__cell ledger__cell--result ledger__parts">Average against the health pool of Heavy Gunner</td>
+          <td class="ledger__cell ledger__cell--result"></td>
+          <td class="ledger__cell ledger__cell--result ledger__num ledger__num--result">57,058</td>
+          <td class="ledger__cell ledger__cell--result"></td>
+        </tr></tfoot>
+      </table>
+      <table class="ledger">
+        <caption class="subhead ledger__title">From shot to kill</caption>
+        <colgroup><col class="ledger__col--name"><col><col class="ledger__col--factor"><col class="ledger__col--after"><col class="ledger__col--aside"></colgroup>
+        <thead><tr><th class="ledger__label" scope="col">Step</th><th class="ledger__label" scope="col">What is in it</th><th class="ledger__label ledger__label--num" scope="col">Multiplier</th><th class="ledger__label ledger__label--num" scope="col">Result</th><td></td></tr></thead>
+        <tbody>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Fire rate</th>
+            <td class="ledger__cell ledger__parts">9.58 per second, Critical Delay −20%<div class="ledger__detail" id="detail-fire-rate" hidden><p>9.58 × (1 − 20%) = 7.664 shots per second, automatic fire.</p><p>Per shot × fire rate = 57,057.67 × 7.664.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×7.66</td>
+            <td class="ledger__cell ledger__num"><span class="ledger__unit">Burst DPS</span>437,290</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-fire-rate" aria-label="How Fire rate is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Reloading</th>
+            <td class="ledger__cell ledger__parts">75 shots, then 1.65 s reload<div class="ledger__detail" id="detail-reloading" hidden><p>Magazine 75 at 1 ammo per shot = 75 shots, then 1.65 s reload: firing 85.5% of the time.</p><p>Burst DPS × uptime = 437,290 × 85.5%.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">×85.5%</td>
+            <td class="ledger__cell ledger__num"><span class="ledger__unit">Sustained DPS</span>374,072</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-reloading" aria-label="How Reloading is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Bleed</th>
+            <td class="ledger__cell ledger__parts">Slash procs tick on health, armor ignored<div class="ledger__detail" id="detail-bleed" hidden><p>Status chance 26% per projectile: 1.96 procs per shot, the Slash on crit of Hunter Munitions included.</p><p>Each Slash proc ticks 23,491 for 6 s and ignores armor. About 47 stacks stand at sustained fire.</p><p>It is counted on the health pool only, on top of the sustained DPS.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor">+1,110,398</td>
+            <td class="ledger__cell ledger__num"><span class="ledger__unit">DPS on health</span>1,484,470</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-bleed" aria-label="How Bleed is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+          <tr>
+            <th class="ledger__cell ledger__name" scope="row">Enemy pools</th>
+            <td class="ledger__cell ledger__parts">Overguard 447,450 first, then health 2,518,057<div class="ledger__detail" id="detail-enemy-pools" hidden><p>Overguard 447,450, then health 2,518,057, at 6.556 sustained shots per second.</p><p>An estimate: average damage, no overkill, no travel time.</p></div></td>
+            <td class="ledger__cell ledger__num ledger__num--factor"></td>
+            <td class="ledger__cell ledger__num"><span class="ledger__unit">Shots to kill</span>48</td>
+            <td class="ledger__cell ledger__aside"><button class="hint" type="button" aria-expanded="false" aria-controls="detail-enemy-pools" aria-label="How Enemy pools is calculated"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></td>
+          </tr>
+        </tbody>
+        <tfoot><tr>
+          <th class="ledger__cell ledger__cell--result ledger__name ledger__name--result" scope="row">Time to kill</th>
+          <td class="ledger__cell ledger__cell--result ledger__parts">Heavy Gunner, level 250 with Steel Path, Eximus</td>
+          <td class="ledger__cell ledger__cell--result"></td>
+          <td class="ledger__cell ledger__cell--result ledger__num ledger__num--result">2.21 s</td>
+          <td class="ledger__cell ledger__cell--result"></td>
+        </tr></tfoot>
+      </table>
+      <div class="detail">
+        <button class="btn" type="button" aria-expanded="true" aria-controls="calculation-detail">Detailed calculation info<svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+        <ol class="steps" id="calculation-detail">
+          <li class="step"><span>Selected buffs by pool: Base damage = Serration +165%, Primary Merciless +360%; Flat base damage = Munitions Grit +2; Faction damage = Primed Bane of Grineer +55%, Roar +50%; Base critical chance = Critical Parallel +18%; Critical chance = Critical Delay +200%; Base critical damage = Critical Parallel +0.2; Critical damage = Vital Sense +120%; Multishot = Galvanized Chamber +80%, Galvanized Chamber +150%, Munitions Grit +20%; Extra-shot damage = Munitions Grit +54%; Fire rate = Critical Delay -20%; Reload speed = Primary Merciless +30%; Element mods (in slot order) = Infected Clip Toxin +90%, Primed Cryo Rounds Cold +165%; Separate multipliers = Eclipse ×3.</span></li>
+          <li class="step"><span>Base damage B = 1.75 Impact + 12.25 Puncture + 21 Slash = 35; flat base damage +2 is added first, so the damage split is kept: B′ = 37.</span></li>
+          <li class="step"><span>Base multiplier = 1 + base mods 525% = ×6.25. Total modded base S = B′ × multiplier = 231.3.</span></li>
+          <li class="step"><span>Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last): Toxin + Cold = Viral. Elemental bonuses use the full modded base: each point of bonus adds S = 231.3.</span></li>
+          <li class="step"><span>Quantization on: each type x = value / S, Q(x) = floor(|x| × 32 + 0.5) / 32. Impact 11.5625 to 14.4531; Puncture 80.9375 to 79.4922; Slash 138.75 to 137.3047; Viral 589.6875 to 592.5781. Arsenal total (no faction) = 823.8281.</span></li>
+          <li class="step"><span>Faction bonuses (additive: Bane, Primed Bane, Roar, blessings) = 105% so ×2.05 on every type. Arsenal numbers exclude it.</span></li>
+          <li class="step"><span>Separate multipliers: Eclipse ×3 = ×3.</span></li>
+          <li class="step"><span>Attack-kind multipliers (only on that kind of attack): none active.</span></li>
+          <li class="step"><span>Crit chance = (weapon 12% + base bonuses 18%) × (1 + 200%) + flat 25% = 115%. Crit damage = (2.2 × (1 + 120%)) + 0 (flat) + 0 (Cold stacks) = ×4.84.</span></li>
+          <li class="step"><span>Average crit multiplier = 1 + (CC + p × min(1, CC)) × (CD - 1) = ×5.416 on the body. Head multiplier = 3 + weak point bonus 0 = 3; headshot crit tiers use HS × (1 + tier × (2 CD - 1)), average ×32.946. Using the body.</span></li>
+          <li class="step"><span>Multishot = 1 × (1 + 250%) = 3.5 projectiles per shot (fraction = chance of one more). Extra shots deal +54%: damage factor = 1 + (MS - 1) × (1 + 0.54) = 4.85.</span></li>
+          <li class="step"><span>Enemy: level 250 (Steel Path +100, ×2.5 health and shields, Eximus, column Grineer). Health 2518057, shield 0, armor 2700, Overguard 447450. Net armor = (2700 - 0) × (1 - 0% strip) × (1 - 0% corrosive) × (1 - 0% heat) = 2700; damage reduction 90% (DM = 0.1). Viral ×4.25 on health, Magnetic ×1 on shields and Overguard. Vulnerability = product of multiplicative sources × (1 + additive sources 0%) = ×1 on every type.</span></li>
+          <li class="step"><span>Per projectile to health = 724.0564; × separate 3 × crit/head 5.416 × shots 4.85 = 57057.671 per shot.</span></li>
+          <li class="step"><span>Fire rate = 9.58 × (1 + -20%) = 7.664/s; mode auto, effective 7.664 shots/s. Magazine 75 / ammo per shot 1 = 75 shots, reload 1.65s, uptime 85.5%.</span></li>
+          <li class="step"><span>Burst DPS = per shot × fire rate = 57057.671 × 7.664 = 437289.99; sustained = burst × uptime = 374071.52.</span></li>
+          <li class="step"><span>Status chance per projectile = (weapon 26% + base bonuses 0%) × (1 + 0%) + flat 0% (flat bonuses, Tau stacks, target status vulnerability) = 26%; above 100% the whole part always procs. Procs per shot = projectiles × SC + forced + slash on crit 1.05 = 1.96. Type weights = quantized damage share; enemy weaknesses do not change weights.</span></li>
+          <li class="step"><span>DoT seed = S × average crit multiplier × separate multipliers (assumed; headshot excluded) = 231.25 × 5.416 × 3 = 3757.35. Tick = (seed × (1 + faction) + 1) × C × M × (1 + faction), C = 0.35 Slash, 0.5 otherwise; M = (1 + that element's bonus from mods and added elements (Heat, Electricity, Toxin and Gas only)) × (1 + status damage 0%) × (1 + status damage for that type). Slash ignores armor; other DoT is reduced by armor; Viral amplifies health damage; vulnerability applies to ticks. Total DoT DPS on health = 1110397.81.</span></li>
+          <li class="step"><span>Kill estimate: Overguard 447450 → shield 0 → health 2518057, depleted in that order using sustained shots/s = 6.556. DoT DPS is added to the health pool only. Time to kill = 2.21s, shots to kill = 48 (approximation: average damage, no overkill or travel time).</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">Critical tiers</h2>
+      <table class="table">
+        <thead><tr><th>Tier</th><th class="table__num">Chance</th><th class="table__num">Body ×</th><th class="table__num">Body damage</th><th class="table__num">Head ×</th><th class="table__num">Head damage</th></tr></thead>
+        <tbody><tr><td>Tier 1</td><td class="table__num">85%</td><td class="table__num">4.84</td><td class="table__num"><span class="crit" data-tier="1">50,989</span></td><td class="table__num">29.04</td><td class="table__num"><span class="crit" data-tier="1">305,937</span></td></tr><tr><td>Tier 2</td><td class="table__num">15%</td><td class="table__num">8.68</td><td class="table__num"><span class="crit" data-tier="2">91,444</span></td><td class="table__num">55.08</td><td class="table__num"><span class="crit" data-tier="2">580,269</span></td></tr></tbody>
+      </table>
+      <p class="note">Crit chance 115%, crit damage ×4.84. Average multiplier ×5.416 body, ×32.946 head (head multiplier 3). Damage columns are per shot against the selected pools’ health.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">Per damage type</h2>
+      <table class="table">
+        <thead><tr><th>Type</th><th class="table__num">Base</th><th class="table__num">Modded</th><th class="table__num">× Faction</th><th class="table__num">× Type</th><th class="table__num">Health</th><th class="table__num">Shield</th><th class="table__num">Overguard</th></tr></thead>
+        <tbody><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-impact)"></i>Impact</span></td><td class="table__num">1.85</td><td class="table__num">14.453</td><td class="table__num">29.629</td><td class="table__num">×1.5</td><td class="table__num">18.888</td><td class="table__num">44.443</td><td class="table__num">29.629</td></tr><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture</span></td><td class="table__num">12.95</td><td class="table__num">79.492</td><td class="table__num">162.959</td><td class="table__num">×1</td><td class="table__num">69.258</td><td class="table__num">162.959</td><td class="table__num">162.959</td></tr><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash</span></td><td class="table__num">22.2</td><td class="table__num">137.305</td><td class="table__num">281.475</td><td class="table__num">×1</td><td class="table__num">119.627</td><td class="table__num">281.475</td><td class="table__num">281.475</td></tr><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral (Toxin + Cold)</span></td><td class="table__num">0</td><td class="table__num">592.578</td><td class="table__num">1,214.785</td><td class="table__num">×1</td><td class="table__num">516.284</td><td class="table__num">1,214.785</td><td class="table__num">1,214.785</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">Status</h2>
+      <table class="table">
+        <thead><tr><th>Type</th><th class="table__num">Share</th><th class="table__num">Procs/s</th><th class="table__num">Lasts</th><th class="table__num">Stacks</th><th class="table__num">DoT tick</th><th class="table__num">DoT DPS</th></tr></thead>
+        <tbody><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-impact)"></i>Impact</span></td><td class="table__num">1.8%</td><td class="table__num">0.105</td><td class="table__num">1 s</td><td class="table__num">0.1</td><td class="table__num">–</td><td class="table__num">–</td></tr><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture</span></td><td class="table__num">9.6%</td><td class="table__num">0.576</td><td class="table__num">10 s</td><td class="table__num">5 / 5</td><td class="table__num">–</td><td class="table__num">–</td></tr><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash</span></td><td class="table__num">16.7%</td><td class="table__num">7.878</td><td class="table__num">6 s</td><td class="table__num">47.3</td><td class="table__num">23,491.07</td><td class="table__num">1,110,397.81</td></tr><tr><td><span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral</span></td><td class="table__num">71.9%</td><td class="table__num">4.291</td><td class="table__num">6 s</td><td class="table__num">10 / 10</td><td class="table__num">–</td><td class="table__num">–</td></tr></tbody>
+      </table>
+      <p class="note">Status chance 26% per projectile. Stacks are steady-state at sustained fire. Slash, Heat, Toxin and Electricity DoTs have no practical cap. Total DoT DPS on health 1,110,397.8.</p>
+    </section>
+  </main>
+  <aside class="target" aria-label="Result"><div class="target__body">
+    <div class="target__head">
+      <img class="target__picture" src="https://browse.wf/Lotus/Interface/Icons/Npcs/HeavyFemaleGrineerAvatar.png" alt="">
+      <h1 class="target__name">Heavy Gunner</h1>
+      <a class="btn btn--ghost btn--sm" href="enemy.html">Edit</a>
+      <p class="target__sub">Level 250 Eximus, Steel Path, Grineer</p>
+    </div>
+
+    <div class="target__vitals">
+      <div class="bar" role="img" aria-label="Overguard 447,450, Health 2,518,057">
+        <span class="bar__seg" style="--share: 447450; --hue: var(--pool-overguard)"></span><span class="bar__seg" style="--share: 2518057; --hue: var(--pool-armored)"></span>
+      </div>
+      <div class="target__pools">
+        <span class="mark"><span class="swatch" style="--hue: var(--pool-overguard)"></span>Overguard <span class="mark__value">447,450</span></span><span class="mark"><span class="swatch" style="--hue: var(--pool-armored)"></span>Health <span class="mark__value">2,518,057</span></span>
+      </div>
+      <p class="muted">Armor 2,700, 90% damage reduction</p>
+      <div class="target__status"><span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral <span class="mark__value">×10</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash <span class="mark__value">×47</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture <span class="mark__value">×5</span></span></div>
+    </div>
+
+    <div class="kill">
+      <span class="kill__value">2.21<span class="kill__unit">s</span></span>
+      <span class="kill__name">Time to kill</span>
+      <span class="kill__shots"><span class="kill__count">48</span>shots to kill</span>
+    </div>
+
+    <div class="figures">
+      <div class="figure"><span class="figure__value">57,058</span><span class="figure__name">Per shot</span></div>
+      <div class="figure"><span class="figure__value">437,290</span><span class="figure__name">Burst DPS</span></div>
+      <div class="figure"><span class="figure__value">374,072</span><span class="figure__name">Sustained DPS</span></div>
+    </div>
+
+    <section class="target__section">
+      <h2 class="heading">Critical hits</h2>
+      <div class="bar bar--sm" role="img" aria-label="Tier 1 85%, Tier 2 15%">
+        <span class="bar__seg" style="--share: 85; --hue: var(--crit-yellow)"></span><span class="bar__seg" style="--share: 15; --hue: var(--crit-orange)"></span>
+      </div>
+      <div class="hits">
+        <span class="hits__head"></span><span class="hits__head">Body</span><span class="hits__head">Head</span>
+        <span class="hits__chance">85% tier 1</span><span class="hits__damage crit" data-tier="1">50,989</span><span class="hits__damage crit" data-tier="1">305,937</span>
+        <span class="hits__chance">15% tier 2</span><span class="hits__damage crit" data-tier="2">91,444</span><span class="hits__damage crit" data-tier="2">580,269</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Damage by type</h2>
+      <div class="bar bar--sm" role="img" aria-label="Impact 2.6%, Puncture 9.6%, Slash 16.5%, Viral 71.3%">
+        <span class="bar__seg" style="--share: 2.6; --hue: var(--dt-impact)"></span><span class="bar__seg" style="--share: 9.6; --hue: var(--dt-puncture)"></span><span class="bar__seg" style="--share: 16.5; --hue: var(--dt-slash)"></span><span class="bar__seg" style="--share: 71.3; --hue: var(--dt-viral)"></span>
+      </div>
+      <div class="types">
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-impact)"></i>Impact</span><span class="types__share">2.6%</span><span class="types__amount">1,488</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture</span><span class="types__share">9.6%</span><span class="types__amount">5,458</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash</span><span class="types__share">16.5%</span><span class="types__amount">9,427</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral</span><span class="types__share">71.3%</span><span class="types__amount">40,685</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Active buffs</h2>
+      <ul class="chips">
+        <li class="chip"><span>Primary Merciless</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Primary Merciless"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Roar (Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Roar (Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Eclipse (Solar Eclipse (hold), Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Eclipse (Solar Eclipse (hold), Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Munitions Grit</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Munitions Grit"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Critical Parallel</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Critical Parallel"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+      </ul>
+    </section>
+  </div></aside>
+</div>
+</body>
+</html>

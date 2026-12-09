@@ -1,0 +1,1803 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dive through an inky frame and emerge invulnerable at the aimed spot, dealing Corrosive damage and Stagger on dive and emergence.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Follie",
+    "helminth" : false,
+    "id" : "ability-follie-forced-perspective",
+    "maxStacks" : null,
+    "name" : "Forced Perspective",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-follie-forced-perspective"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Forced_Perspective"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sketch one of 14 usable objects (barrel, trap, launch pad, ammo dispenser and so on) that last 20 s.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Follie",
+    "helminth" : false,
+    "id" : "ability-follie-shadowgraph",
+    "maxStacks" : null,
+    "name" : "Shadowgraph",
+    "notModelled" : [
+      "No weapon effect. The Universal Ammo shadowgraph only drops ammo; Lohk Surge pedestals exclude the infinite ammo and fire rate surge."
+    ],
+    "replaces" : [
+      "ability-follie-shadowgraph"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shadowgraph"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "An ink effigy and pool that gives Follie and allies up to 50% damage reduction and applies Inkblot to enemies in it.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Follie",
+    "helminth" : false,
+    "id" : "ability-follie-self-portrait",
+    "maxStacks" : null,
+    "name" : "Self Portrait",
+    "notModelled" : [
+      "No weapon effect (damage reduction only; subsumed version caps at 75% and applies no Inkblot)."
+    ],
+    "replaces" : [
+      "ability-follie-self-portrait"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Self_Portrait"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Ties enemies to ink balloons and coats them in Inkblot, reducing their Armor and Shields by 35% / 40% / 45% / 50%; fully removed at 200% strength.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Follie",
+    "helminth" : false,
+    "id" : "debuff-follie-plein-air",
+    "maxStacks" : null,
+    "name" : "Plein Air",
+    "notModelled" : [
+      "Shields are reduced by the same amount; not modelled.",
+      "Balloons lift enemies and fall damage is ability damage.",
+      "Not subsumable."
+    ],
+    "replaces" : [
+      "debuff-follie-plein-air"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Plein_Air"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Follie's abilities coat enemies in ink that slows them 50% for 10 s; ink-coated enemies have a 20% chance to drop Health and Energy Orbs on death.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Follie",
+    "helminth" : false,
+    "id" : "passive-follie-inkblot",
+    "maxStacks" : null,
+    "name" : "Passive: Inkblot",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "passive-follie-inkblot"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Follie/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Hold cast to give allies within 15 m +100% Cold damage (rank 3, scales with Ability Strength) for 40 s; added in parallel to weapon elements and additive with elemental mods.",
+        "key" : "freeze-force",
+        "name" : "Freeze Force",
+        "notModelled" : [
+          "Does not affect exalted weapons or Warframe abilities. Multiple Freeze Forces do not stack; the stronger one applies."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Freeze_Force"
+      }
+    ],
+    "changes" : [
+      "augment folded into Freeze as a toggle (was augment-frost-freeze-force); value 1, strength-scaled, unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Fires a Cold freezing projectile that freezes enemies on a direct hit (10 Cold procs) and nearby ones (6 procs).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee"
+        ],
+        "aug" : "freeze-force",
+        "condition" : "Hold-cast; allies within 15 m (including the caster) for 40 s at rank 3; strongest buff applies, buffs do not stack",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Cold",
+        "value" : 1
+      }
+    ],
+    "group" : "Frost",
+    "helminth" : false,
+    "id" : "ability-frost-freeze",
+    "maxStacks" : null,
+    "name" : "Freeze",
+    "notModelled" : [
+      "Freeze damage and freezing are ability effects."
+    ],
+    "replaces" : [
+      "augment-frost-freeze-force"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Freeze"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Ice Wave leaves a frozen trail for 12 s that applies a Cold status each second to enemies on it.",
+        "key" : "ice-wave-impedance",
+        "name" : "Ice Wave Impedance",
+        "notModelled" : [
+          "Trail applying Cold status; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Ice_Wave_Impedance"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sends a wave of ice across the ground that damages and freezes enemies with 6 Cold procs.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Frost",
+    "helminth" : false,
+    "id" : "ability-frost-ice-wave",
+    "maxStacks" : null,
+    "name" : "Ice Wave",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-frost-ice-wave"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Ice_Wave"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies entering the globe have a 50% chance to be frozen solid for 10 s.",
+        "key" : "chilling-globe",
+        "name" : "Chilling Globe",
+        "notModelled" : [
+          "Freeze chance on entry; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Chilling_Globe"
+      },
+      {
+        "description" : "Snow Globe is attached to Frost with a smaller radius, parkour velocity +25%, and kills on frozen enemies restore 4% of its health.",
+        "key" : "cold-front",
+        "name" : "Cold Front",
+        "notModelled" : [
+          "Mobility and globe health; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Cold_Front"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "A protective dome that blocks enemy fire, freezes and pushes back nearby enemies, and explodes when broken.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Frost",
+    "helminth" : false,
+    "id" : "ability-frost-snow-globe",
+    "maxStacks" : null,
+    "name" : "Snow Globe",
+    "notModelled" : [
+      "No weapon effect (allied fire passes through)."
+    ],
+    "replaces" : [
+      "ability-frost-snow-globe"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Snow_Globe"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies within Affinity Range gain 60 Overguard per enemy hit plus 20% of Frost's armor once per enemy.",
+        "key" : "icy-avalanche",
+        "name" : "Icy Avalanche",
+        "notModelled" : [
+          "Overguard; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Icy_Avalanche"
+      }
+    ],
+    "changes" : [
+      "armor reduction conflict (page 60%, module 40%) settled by Update 32 patch note"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Avalanche permanently reduces enemy Armor by 60% (scales with Ability Strength); armor is fully removed at 167% strength.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.6
+      }
+    ],
+    "group" : "Frost",
+    "helminth" : false,
+    "id" : "debuff-frost-avalanche",
+    "maxStacks" : null,
+    "name" : "Avalanche",
+    "notModelled" : [
+      "Freezing and Cold/shatter damage are ability effects."
+    ],
+    "replaces" : [
+      "debuff-frost-avalanche"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Avalanche"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "+200% Critical Chance and +200% Critical Damage (rank 3) against enemies frozen by 10 Cold status effects, for all weapons; not affected by Ability Strength and additive with Point Strike / Vital Sense.",
+        "key" : "biting-frost",
+        "name" : "Biting Frost",
+        "notModelled" : [
+          "Update 38.5 notes a bugfix to its 'multiplicative' crit chance on acuity mods; the page still calls the bonus additive, so additive is used.",
+          "Enemies with Overguard or status caps cannot be frozen and are not affected."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Biting_Frost"
+      }
+    ],
+    "changes" : [
+      "augment folded into the passive as a toggle (was augment-frost-biting-frost); cc 2, cd 2 unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Cold status effects from Frost's abilities last 100% longer and Frost gains 50 Armor per enemy afflicted with Cold within Affinity Range.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "biting-frost",
+        "condition" : "Against enemies frozen by 10 Cold status effects",
+        "scaling" : "none",
+        "stat" : "cc",
+        "value" : 2
+      },
+      {
+        "aug" : "biting-frost",
+        "condition" : "Against enemies frozen by 10 Cold status effects",
+        "scaling" : "none",
+        "stat" : "cd",
+        "value" : 2
+      }
+    ],
+    "group" : "Frost",
+    "helminth" : false,
+    "id" : "passive-frost-fortifying-freeze",
+    "maxStacks" : null,
+    "name" : "Passive: Fortifying Freeze",
+    "notModelled" : [
+      "Cold duration and armor are not weapon effects."
+    ],
+    "replaces" : [
+      "augment-frost-biting-frost"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Frost/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Shattering Mass Vitrify with Shattered Lash inflicts Splinter Storm on the struck enemies at 25% / 50% / 75% / 100% of Gara's modded strength.",
+        "key" : "shattered-storm",
+        "name" : "Shattered Storm",
+        "notModelled" : [
+          "Modelled as the Splinter Storm vulnerability (35% at 100% strength) at rank 3; lower ranks scale it by 25/50/75%. Splinter Storm's damage and the vulnerability does not benefit the Mass Vitrify blast that applies it."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Shattered_Storm"
+      }
+    ],
+    "changes" : [
+      "now a debuff entry carrying the Shattered Storm augment's Splinter Storm vulnerability; old info entry ability-gara-shattered-lash merged here"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sweeps a glass blade (Puncture and Slash) in a 225 degree arc; recasting within 5 s builds an ability combo counter, and it shatters Mass Vitrify.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "shattered-storm",
+        "condition" : "Enemies struck by the glass when Mass Vitrify's ring is shattered with Shattered Lash (rank 3: Splinter Storm at 100% of Gara's strength)",
+        "scaling" : "strength",
+        "stat" : "vuln",
+        "value" : 0.35
+      }
+    ],
+    "group" : "Gara",
+    "helminth" : false,
+    "id" : "debuff-gara-shattered-lash",
+    "maxStacks" : null,
+    "name" : "Shattered Lash",
+    "notModelled" : [
+      "Shattered Lash damage and its own ability combo counter are ability effects."
+    ],
+    "replaces" : [
+      "ability-gara-shattered-lash"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shattered_Lash"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Splinter Storm heals friendly targets for up to 15 health per second, more for every target it affects.",
+        "key" : "mending-splinters",
+        "name" : "Mending Splinters",
+        "notModelled" : [
+          "Healing; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Mending_Splinters"
+      }
+    ],
+    "changes" : [],
+    "condition" : "Targeted enemy encircled by the storm",
+    "conditional" : true,
+    "description" : "Cast on an enemy, it takes 15% / 20% / 25% / 35% more damage (multiplicative vulnerability) and the storm damages it; cast on an ally or self it gives up to 70% damage reduction.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.35
+      }
+    ],
+    "group" : "Gara",
+    "helminth" : false,
+    "id" : "debuff-gara-splinter-storm",
+    "maxStacks" : null,
+    "name" : "Splinter Storm",
+    "notModelled" : [
+      "Damage per second, damage reduction on allies and the ally damage multiplier are not weapon effects."
+    ],
+    "replaces" : [
+      "debuff-gara-splinter-storm"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Splinter_Storm"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies dying inside Spectrorage have a 50% chance (rank 3) to drop an Energy Orb.",
+        "key" : "spectrosiphon",
+        "name" : "Spectrosiphon",
+        "notModelled" : [
+          "Energy orb drops; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Spectrosiphon"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons a carousel of mirrors that enemies attack, reflecting the damage back and collapsing in an explosion.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gara",
+    "helminth" : false,
+    "id" : "ability-gara-spectrorage",
+    "maxStacks" : null,
+    "name" : "Spectrorage",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-gara-spectrorage"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Spectrorage"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Crystallized enemies for 10-16 s",
+    "conditional" : true,
+    "description" : "Crystallized enemies receive 20% / 30% / 40% / 50% Damage Vulnerability (multiplicative) while a glass barrier protects Gara and allies.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Gara",
+    "helminth" : false,
+    "id" : "debuff-gara-mass-vitrify",
+    "maxStacks" : null,
+    "name" : "Mass Vitrify",
+    "notModelled" : [
+      "Barrier health, shatter explosion damage and crystallization slow are not weapon effects."
+    ],
+    "replaces" : [
+      "debuff-gara-mass-vitrify"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mass_Vitrify"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Casting an ability has a 15% chance (rising 20% per miss) to blind enemies within 12 m for 10 s, exposing them to melee finishers.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gara",
+    "helminth" : false,
+    "id" : "passive-gara-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Glass Body",
+    "notModelled" : [
+      "Blind enables finishers but the page gives no finisher damage bonus; no weapon stat."
+    ],
+    "replaces" : [
+      "passive-gara-passive"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Gara/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Garuda becomes unkillable for 8 s (rank 3) when Dread Mirror instantly kills a target.",
+        "key" : "dread-ward",
+        "name" : "Dread Ward",
+        "notModelled" : [
+          "Survivability; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Dread_Ward"
+      }
+    ],
+    "changes" : [
+      "renamed from 'Dread Mirror (receives universal buffs)'; augment Dread Ward added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Charge an enemy, store damage in a Dread Heart and raise a mirror that captures damage and explodes; the explosion is a Weapon Damage Ability boosted by Garuda's passive.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Garuda",
+    "helminth" : false,
+    "id" : "ability-garuda-dread-mirror",
+    "maxStacks" : null,
+    "name" : "Dread Mirror",
+    "notModelled" : [
+      "Ability damage target of Universal Weapon Bonuses (explosion: Impact, 100% status, 0% crit); gives no buff itself."
+    ],
+    "replaces" : [
+      "ability-garuda-dread-mirror-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Dread_Mirror"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Impales an enemy on an altar of talons that heals Garuda and allies in range each second.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Garuda",
+    "helminth" : false,
+    "id" : "ability-garuda-blood-altar",
+    "maxStacks" : null,
+    "name" : "Blood Altar",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-garuda-blood-altar"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Blood_Altar"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Bloodletting also reloads Garuda's equipped weapon up to 25% / 50% / 75% / 100% from reserves.",
+        "key" : "blood-forge",
+        "name" : "Blood Forge",
+        "notModelled" : [
+          "Instant reload of the equipped weapon (not a reload speed or magazine stat); the calculator has no stat for it."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Blood_Forge"
+      }
+    ],
+    "changes" : [
+      "augment folded in as info toggle (was augment-garuda-blood-forge)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sacrifices 50% of current health to gain energy and cleanse status effects.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Garuda",
+    "helminth" : false,
+    "id" : "ability-garuda-bloodletting",
+    "maxStacks" : null,
+    "name" : "Bloodletting",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "augment-garuda-blood-forge"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Bloodletting"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Adds a 9 m AoE around Garuda and gives Garuda Talons +100% Combo Count Chance (rank 3) against enemies with Slash procs.",
+        "key" : "blending-talons",
+        "name" : "Blending Talons",
+        "notModelled" : [
+          "Combo count chance for Garuda Talons only; the calculator has no combo-count-chance stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Blending_Talons"
+      }
+    ],
+    "changes" : [
+      "augment folded in as info toggle (was augment-garuda-blending-talons)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Charges and throws homing talons that deal Slash damage with a forced Slash proc; talon hit damage is boosted by Garuda's passive and Universal Weapon Bonuses.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Garuda",
+    "helminth" : false,
+    "id" : "ability-garuda-seeking-talons",
+    "maxStacks" : null,
+    "name" : "Seeking Talons",
+    "notModelled" : [
+      "Forced Slash status and talon damage are ability damage."
+    ],
+    "replaces" : [
+      "augment-garuda-blending-talons"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Seeking_Talons"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Per kill/assist; decays 1% per 2 s after 5 s without a kill",
+    "conditional" : true,
+    "description" : "Garuda gains 5% additional Weapon Damage and Melee Damage per kill or assisted kill, up to 100%; multiplicative with other damage multipliers. Value is per stack (max 20).",
+    "effects" : [
+      {
+        "stat" : "mult",
+        "value" : 0.05
+      }
+    ],
+    "group" : "Garuda",
+    "helminth" : false,
+    "id" : "passive-garuda-passive-deaths-gate",
+    "maxStacks" : 20,
+    "name" : "Passive: Death's Gate",
+    "notModelled" : [
+      "Variable: 0 to 100% depending on recent kills.",
+      "Garuda Talons become her melee weapon when none is equipped."
+    ],
+    "replaces" : [
+      "passive-garuda-passive-deaths-gate"
+    ],
+    "scaling" : "stacks",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : "kills or assisted kills",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Garuda/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Mach Rush's impact shockwave leaves a vortex (8 m at rank 3, 3 s) that pulls in enemies.",
+        "key" : "mach-crash",
+        "name" : "Mach Crash",
+        "notModelled" : [
+          "Vortex pull; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Mach_Crash"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dash forward at high speed, leaving an Impact shockwave and charging the battery; casts for half cost while Redline is above its limit.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "ability-gauss-mach-rush",
+    "maxStacks" : null,
+    "name" : "Mach Rush",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-gauss-mach-rush"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mach_Rush"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [
+      "renamed from 'Kinetic Plating (melee damage with Redline)'; slot added; value unchanged"
+    ],
+    "condition" : "Kinetic Plating active and Redline active with battery above 80%",
+    "conditional" : true,
+    "description" : "Damage reduction plating (up to 100% with a full battery). With Redline above its limit it also gives a 100% Melee Damage bonus (additive with Pressure Point), Follow Through 100% and 100% stagger chance.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 1
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "ability-gauss-kinetic-plating-redline-melee",
+    "maxStacks" : null,
+    "name" : "Kinetic Plating",
+    "notModelled" : [
+      "Damage reduction, energy restore and Slash status for Mach Rush are not weapon effects.",
+      "Follow Through set to 100% and 100% stagger chance not modelled."
+    ],
+    "replaces" : [
+      "ability-gauss-kinetic-plating-redline-melee"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Kinetic_Plating"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Gauss and allies in range gain +75% Elemental Damage (rank 3) for 30 s: Cold from a tap cast, Heat from a hold cast, Blast (sum, 150%) when holding both buffs. Scales with Ability Strength.",
+        "key" : "thermal-transfer",
+        "name" : "Thermal Transfer",
+        "notModelled" : [
+          "Added parallel to weapon elements (does not combine), additive with elemental mods; does not affect exalted weapons or abilities.",
+          "Heat bonus also adds to Heat status damage (modelled as statusDamage:Heat); Blast adds no status damage.",
+          "Whether companion weapons are affected is not stated; appliesTo lists the non-exalted weapon scopes."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Thermal_Transfer"
+      }
+    ],
+    "changes" : [
+      "augment folded into Thermal Sunder as a toggle (was augment-gauss-thermal-transfer); statusDamage:Heat 0.75 added for the Heat field (page: Heat bonus is additive for status damage; Update 38.5.11 fix)",
+      "new ability entry (the v2 debuff entry keeps its id)",
+      "v3 fixup: removed statusDamage:Heat from Thermal Transfer: the added Heat already raises Heat DoT (engine rule), so it was counted twice"
+    ],
+    "choices" : [
+      {
+        "aug" : "thermal-transfer",
+        "default" : "Cold",
+        "key" : "field",
+        "label" : "Thermal Sunder field",
+        "options" : [
+          "Cold",
+          "Heat",
+          "Both = Blast"
+        ]
+      }
+    ],
+    "condition" : "Within Thermal Sunder fields; lasts 30 s after leaving (paused while standing in a field)",
+    "conditional" : true,
+    "description" : "Tap casts a Cold area (charges battery 10%), hold casts a Heat area (drains battery 10%); the two combine into Blast on enemies. Tap and hold are separate fields.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee"
+        ],
+        "aug" : "thermal-transfer",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Cold",
+        "value" : 0.75,
+        "when" : {
+          "field" : "Cold"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee"
+        ],
+        "aug" : "thermal-transfer",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Heat",
+        "value" : 0.75,
+        "when" : {
+          "field" : "Heat"
+        }
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee"
+        ],
+        "aug" : "thermal-transfer",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Blast",
+        "value" : 1.5,
+        "when" : {
+          "field" : "Both = Blast"
+        }
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "ability-gauss-thermal-sunder",
+    "maxStacks" : null,
+    "name" : "Thermal Sunder",
+    "notModelled" : [
+      "Area and status damage are ability effects; Helminth values only change ability damage."
+    ],
+    "replaces" : [
+      "augment-gauss-thermal-transfer"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Thermal_Sunder"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Redline active and battery above 80%; enemy affected by both Cold and Heat Thermal Sunder (Blast)",
+    "conditional" : true,
+    "description" : "Combining Heat and Cold on an enemy while Redline is above 80% battery permanently strips armor before damage is dealt: 0% at 80% battery rising linearly to 100% at 100%. Corrosive Projection lowers the battery needed to 96.4%.",
+    "effects" : [
+      {
+        "stat" : "armorStrip",
+        "value" : 1
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "debuff-gauss-thermal-sunder-blast-zone-with-redline",
+    "maxStacks" : null,
+    "name" : "Thermal Sunder (Blast zone with Redline)",
+    "notModelled" : [
+      "Strip scales with battery level (0% at 80%, 100% at 100%); slider covers it."
+    ],
+    "replaces" : [
+      "debuff-gauss-thermal-sunder-blast-zone-with-redline"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Thermal_Sunder"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Scales with battery level while Redline is active",
+    "conditional" : true,
+    "description" : "Overclocks the battery for 15 / 20 / 25 / 30 s. At rank 3 and full battery: Fire Rate +75% and Reload Speed +50% (ranged), melee Attack Speed +40% (separate entry). Values sit on the duration line, so they scale with Ability Duration and battery level.",
+    "effects" : [
+      {
+        "stat" : "fr",
+        "value" : 0.75
+      },
+      {
+        "stat" : "reload",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "ability-gauss-redline",
+    "maxStacks" : null,
+    "name" : "Redline",
+    "notModelled" : [
+      "Variable: the value depends on battery level (low end is 20% of the maximum); slider covers it.",
+      "Casting speed (+50%) and holster speed not modelled.",
+      "Arcing electric bolts (400 damage, 80% Impact / 20% Puncture, 50% accuracy) are ability damage, not a weapon accuracy buff.",
+      "Whether the buff reaches archguns or companions is not stated; appliesTo limited to primary and secondary."
+    ],
+    "replaces" : [
+      "ability-gauss-redline"
+    ],
+    "scaling" : "duration",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Redline"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "While Redline is active; scales with battery level",
+    "conditional" : true,
+    "description" : "Redline grants melee Attack Speed 5 - 25% / 6 - 30% / 7 - 35% / 8 - 40% based on battery (rank 3, full battery: +40%). Scales with Ability Duration, not Strength.",
+    "effects" : [
+      {
+        "stat" : "attackSpeed",
+        "value" : 0.4
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "ability-gauss-redline-melee",
+    "maxStacks" : null,
+    "name" : "Redline (melee attack speed)",
+    "notModelled" : [
+      "Variable: low end is about 20% of the maximum depending on battery level."
+    ],
+    "replaces" : [
+      "ability-gauss-redline-melee"
+    ],
+    "scaling" : "duration",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Redline"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Moving charges Gauss' battery (0.66% per meter); shields recharge up to 120% faster with up to 80% shorter delay depending on battery level.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gauss",
+    "helminth" : false,
+    "id" : "passive-gauss-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Battery",
+    "notModelled" : [
+      "Shield recharge only; no weapon effect. Abilities charge or drain the battery, which Redline and Thermal Sunder entries cover."
+    ],
+    "replaces" : [
+      "passive-gauss-passive"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Gauss/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Feast costs 200 Health (rank 3) instead of energy and the passive grants an additional 150 armor per enemy in the gut.",
+        "key" : "gourmand",
+        "name" : "Gourmand",
+        "notModelled" : [
+          "Cost change and armor; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Gourmand"
+      }
+    ],
+    "changes" : [
+      "Feast has no armor strip: module line Armor Removal 5%/s is stale (Update 32.2 replaced it)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Swallows an enemy (up to 5) to digest in his gut, then vomits Toxin damage in a cone when recast.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Grendel",
+    "helminth" : false,
+    "id" : "ability-grendel-feast",
+    "maxStacks" : null,
+    "name" : "Feast",
+    "notModelled" : [
+      "No weapon effect or armor strip (the game-data module's armor removal line is stale)."
+    ],
+    "replaces" : [
+      "ability-grendel-feast"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Feast"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Nourish clears status effects and gives 5 s (rank 3) of status immunity per victim in Grendel's stomach.",
+        "key" : "hearty-nourishment",
+        "name" : "Hearty Nourishment",
+        "notModelled" : [
+          "Status cleanse and immunity; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Hearty_Nourishment"
+      }
+    ],
+    "changes" : [
+      "augment Hearty Nourishment folded in as info toggle; module Nourish lines (Toxin strike x1.5, energy x1.25) are stale, page Viral 75%/45% kept"
+    ],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "While Grendel digests, all weapons of allies within 10 / 15 / 20 / 25 m gain +40% / 50% / 60% / 75% Viral damage for 10 / 15 / 20 / 25 s (Helminth: +24% / 30% / 36% / 45%). Viral is already a combined element, so it is added as its own Viral amount.",
+    "effects" : [
+      {
+        "stat" : "elementAdd:Viral",
+        "value" : 0.75,
+        "when" : {
+          "version" : "Warframe"
+        }
+      },
+      {
+        "stat" : "elementAdd:Viral",
+        "value" : 0.45,
+        "when" : {
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Grendel",
+    "helminth" : false,
+    "id" : "ability-grendel-nourish",
+    "maxStacks" : null,
+    "name" : "Nourish",
+    "notModelled" : [
+      "Viral explosion on damage taken (100-250 damage) not modelled.",
+      "Energy multiplier (x1.5-2; x1.3-1.6 subsumed) and healing not modelled.",
+      "As an already combined elemental bonus it does not count as a matching bonus for Toxin status damage (Extra Hit page)."
+    ],
+    "replaces" : [
+      "ability-grendel-nourish",
+      "ability-grendel-nourish-helminth",
+      "augment-grendel-hearty-nourishment"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Nourish"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Secondary fire launches Grendel in the aim direction for 5 energy; crouch to slow down.",
+        "key" : "catapult",
+        "name" : "Catapult",
+        "notModelled" : [
+          "Movement; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Catapult"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Enemies impacted by the rolling Grendel permanently lose 20% / 30% / 40% / 50% armor; fully removed at 200% Ability Strength (cap 100%).",
+    "effects" : [
+      {
+        "cap" : 1,
+        "capScales" : false,
+        "stat" : "armorStrip",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Grendel",
+    "helminth" : false,
+    "id" : "debuff-grendel-pulverize",
+    "maxStacks" : null,
+    "name" : "Pulverize",
+    "notModelled" : [
+      "Impact collision and slam damage, Toxin DoT and self heal are ability effects."
+    ],
+    "replaces" : [
+      "debuff-grendel-pulverize"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Pulverize"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Regurgitated enemies bounce up to 3 times, creating gas clouds (8 s at rank 3) that inflict Gas status on nearby enemies.",
+        "key" : "gastro",
+        "name" : "Gastro",
+        "notModelled" : [
+          "Gas clouds; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Gastro"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Enemies hit by the launched enemy permanently lose 75% of their armor; fully removed at 134% Ability Strength (cap 100%).",
+    "effects" : [
+      {
+        "cap" : 1,
+        "capScales" : false,
+        "stat" : "armorStrip",
+        "value" : 0.75
+      }
+    ],
+    "group" : "Grendel",
+    "helminth" : false,
+    "id" : "debuff-grendel-regurgitate",
+    "maxStacks" : null,
+    "name" : "Regurgitate",
+    "notModelled" : [
+      "Toxin impact damage and the 80% slow are ability effects."
+    ],
+    "replaces" : [
+      "debuff-grendel-regurgitate"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Regurgitate"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Adds an Extra Hit of pure Gas damage to primary and secondary weapons: 15% of the hit per enemy in the stomach at rank 3 (max 75%), with a forced Gas proc.",
+        "key" : "gastroparesis",
+        "name" : "Gastroparesis",
+        "notModelled" : [
+          "Each multishot pellet triggers its own extra hit; the extra hit double dips on faction damage; archguns, melees and Incarnon forms do not benefit."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Gastroparesis"
+      }
+    ],
+    "changes" : [
+      "augment folded into the passive as a toggle (was augment-grendel-gastroparesis); values unchanged",
+      "new passive entry"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Each enemy alive in Grendel's stomach grants 250 armor, up to 1,250 at 5 enemies.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "aug" : "gastroparesis",
+        "maxStacks" : 5,
+        "scaling" : "stacks",
+        "stackLabel" : "enemies in Grendel's stomach",
+        "stat" : "extraHit:Gas",
+        "value" : 0.15
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "aug" : "gastroparesis",
+        "scaling" : "none",
+        "stat" : "forcedProc:Gas",
+        "value" : 1
+      }
+    ],
+    "group" : "Grendel",
+    "helminth" : false,
+    "id" : "passive-grendel-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Gut Armor",
+    "notModelled" : [
+      "Armor bonus is not a weapon effect."
+    ],
+    "replaces" : [
+      "augment-grendel-gastroparesis"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Grendel/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Projectiles passing through the Arcsphere field gain a guaranteed Electricity status and +75% Electricity damage and +75% Electricity status damage (rank 3, scales with Ability Strength). A Buffing Field.",
+        "key" : "conductive-sphere",
+        "name" : "Conductive Sphere",
+        "notModelled" : [
+          "Shooting through several fields adds Electricity damage and forced procs per field but not extra status damage (not modelled as stacks).",
+          "Added damage does not combine with other elements; it does not raise Electricity proc damage directly (separate status bonus).",
+          "Does not buff Gyre's own abilities."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Conductive_Sphere"
+      }
+    ],
+    "changes" : [
+      "augment folded into Arcsphere as a toggle (was augment-gyre-conductive-sphere); values unchanged",
+      "v3 fixup: elementAdd:Electricity gets noDot: the wiki says it does not raise Electricity status damage (Conductive Sphere has its own statusDamage:Electricity instead)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Launches an electric sphere that shocks enemies on impact and creates a 7 m field for up to 10 s.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "conductive-sphere",
+        "condition" : "Shooting through or standing inside an Arcsphere field (per field for damage and forced proc; status damage once)",
+        "noDot" : true,
+        "scaling" : "strength",
+        "stat" : "elementAdd:Electricity",
+        "value" : 0.75
+      },
+      {
+        "aug" : "conductive-sphere",
+        "condition" : "Shooting through or standing inside an Arcsphere field",
+        "scaling" : "strength",
+        "stat" : "statusDamage:Electricity",
+        "value" : 0.75
+      },
+      {
+        "aug" : "conductive-sphere",
+        "condition" : "Shooting through or standing inside an Arcsphere field",
+        "scaling" : "none",
+        "stat" : "forcedProc:Electricity",
+        "value" : 1
+      }
+    ],
+    "group" : "Gyre",
+    "helminth" : false,
+    "id" : "ability-gyre-arcsphere",
+    "maxStacks" : null,
+    "name" : "Arcsphere",
+    "notModelled" : [
+      "Sphere and field damage are ability effects."
+    ],
+    "replaces" : [
+      "augment-gyre-conductive-sphere"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Arcsphere"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The sphere can be recalled without detonating, discharging 500 Electricity damage that chains; held cast detonates it with extra discharges.",
+        "key" : "coil-recharge",
+        "name" : "Coil Recharge",
+        "notModelled" : [
+          "Ability damage; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Coil_Recharge"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Hurls a gyratory sphere that knocks down and shocks enemies, then implodes.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gyre",
+    "helminth" : false,
+    "id" : "ability-gyre-coil-horizon",
+    "maxStacks" : null,
+    "name" : "Coil Horizon",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-gyre-coil-horizon"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Coil_Horizon"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies killed while Cathode Grace is active release an extra Rotorswell discharge (200% damage at rank 3) and extend its duration.",
+        "key" : "cathode-current",
+        "name" : "Cathode Current",
+        "notModelled" : [
+          "Ability damage and duration; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Cathode_Current"
+      }
+    ],
+    "changes" : [],
+    "condition" : "For 8 s, extended 3 s per kill (max 60 s); 60 s cooldown",
+    "conditional" : true,
+    "description" : "Gain +25% / 30% / 40% / 50% Critical Chance to weapons and abilities (additive to Point Strike, Pistol Gambit and True Steel) and 1-1.5 energy/s. Each kill extends the duration by 3 s (cap 60 s).",
+    "effects" : [
+      {
+        "stat" : "cc",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Gyre",
+    "helminth" : false,
+    "id" : "ability-gyre-cathode-grace",
+    "maxStacks" : null,
+    "name" : "Cathode Grace",
+    "notModelled" : [
+      "Energy regeneration is not a weapon effect.",
+      "Ability critical chance (+50 percentage points, additive with the passive) applies to Gyre's abilities only."
+    ],
+    "replaces" : [
+      "ability-gyre-cathode-grace"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Cathode_Grace"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "35% of damage received (rank 3) is redirected to the attacker as Electricity damage.",
+        "key" : "reverse-rotorswell",
+        "name" : "Reverse Rotorswell",
+        "notModelled" : [
+          "Damage reflection; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Reverse_Rotorswell"
+      }
+    ],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Creates an electric field that shocks nearby enemies and discharges chained arcs; also boosts move speed 1.5x.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gyre",
+    "helminth" : false,
+    "id" : "ability-gyre-rotorswell",
+    "maxStacks" : null,
+    "name" : "Rotorswell",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [
+      "ability-gyre-rotorswell"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rotorswell"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : "Gyre's abilities only; per Electricity status on the target (10% each), 2.0x crit damage",
+    "conditional" : true,
+    "description" : "Gyre's abilities gain 10% Critical Chance per active Electricity status on an enemy, dealing 2.0x critical damage; up to 300% combined with Cathode Grace.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Gyre",
+    "helminth" : false,
+    "id" : "passive-gyre-passive-electric-critical-chance",
+    "maxStacks" : null,
+    "name" : "Passive: Electric Critical Chance",
+    "notModelled" : [
+      "Abilities only; no weapon effect."
+    ],
+    "replaces" : [
+      "passive-gyre-passive-electric-critical-chance"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Gyre/Abilities/Passive"
+  }
+]

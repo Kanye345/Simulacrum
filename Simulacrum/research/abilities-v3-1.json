@@ -1,0 +1,1805 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Shuriken hits reduce the target's Armor by 70% for 8 s at max rank. The reduction scales with Ability Strength (all armor is removed at 143% strength) and stacks across several shuriken.",
+        "key" : "seeking-shuriken",
+        "name" : "Seeking Shuriken",
+        "notModelled" : [
+          "Armor reduction duration (2 / 4 / 6 / 8 s by rank) scales with Ability Duration; not modelled as a time."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Seeking_Shuriken"
+      }
+    ],
+    "changes" : [
+      "v3: renamed from \"Shuriken (receives universal buffs)\"; slot and subsumable added; Seeking Shuriken (old augment-ash-seeking-shuriken) moved to debuff-ash-shuriken",
+      "v3 fixup: augment(s) Seeking Shuriken moved in from `debuff-ash-shuriken` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Throws up to 5 homing shuriken that each deal Slash damage and force a Slash proc; the damage counts as weapon damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "aug" : "seeking-shuriken",
+        "cap" : 1,
+        "condition" : "8 s after a Shuriken hit (duration scales with Ability Duration); also works when Shuriken is subsumed via Helminth",
+        "scaling" : "strength",
+        "stat" : "armorStrip",
+        "value" : 0.7
+      }
+    ],
+    "group" : "Ash",
+    "helminth" : false,
+    "id" : "ability-ash-shuriken-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Shuriken",
+    "notModelled" : [
+      "No weapon effect.",
+      "Shuriken damage (750 Slash at max rank) is treated as weapon damage and receives Universal Weapon Bonuses; ability damage is not calculated.",
+      "Base Shuriken has no enemy debuff."
+    ],
+    "replaces" : [
+      "ability-ash-shuriken-receives-universal-buffs",
+      "augment-ash-seeking-shuriken"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Shuriken"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Smoke Screen also cloaks allies within 15 m and gives them +150% Critical Chance while invisible at max rank. The bonus is additive with mods like Point Strike, applies to all weapons, and stacks across Ash players up to 4.",
+        "key" : "smoke-shadow",
+        "name" : "Smoke Shadow",
+        "notModelled" : [
+          "Allied cloak and its range are not modelled.",
+          "The bonus is not affected by Ability Strength."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Smoke_Shadow"
+      }
+    ],
+    "changes" : [
+      "v3: new ability entry (Smoke Screen had none); old augment-ash-smoke-shadow folded in as toggle smoke-shadow; cc 1.5 per Ash player, up to 4 (page: up to 600% from 4 players)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Drops a smoke bomb that staggers nearby enemies and makes Ash and his companion invisible.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "all"
+        ],
+        "aug" : "smoke-shadow",
+        "condition" : "While invisible from Smoke Shadow (allies within 15 m, 12 s); bonus is not affected by Ability Strength",
+        "maxStacks" : 4,
+        "scaling" : "stacks",
+        "stackLabel" : "Ash players",
+        "stat" : "cc",
+        "value" : 1.5
+      }
+    ],
+    "group" : "Ash",
+    "helminth" : false,
+    "id" : "ability-ash-smoke-screen",
+    "maxStacks" : null,
+    "name" : "Smoke Screen",
+    "notModelled" : [
+      "No weapon effect.",
+      "Invisibility and stagger are not modelled."
+    ],
+    "replaces" : [
+      "augment-ash-smoke-shadow"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Smoke_Screen"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [
+      {
+        "description" : "Using Teleport gives +30% Parkour Velocity for 12 s at max rank, and a Teleport Finisher kill extends Smoke Screen by 5 s (a Mercy kill refreshes it).",
+        "key" : "teleport-rush",
+        "name" : "Teleport Rush",
+        "notModelled" : [
+          "Parkour velocity and Smoke Screen duration; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Teleport_Rush"
+      }
+    ],
+    "changes" : [
+      "v3: slot, subsumable and augments added; Teleport Rush (no weapon effect) listed; Fatal Teleport stays archived/folded"
+    ],
+    "condition" : "On the melee Finisher or Mercy performed by Teleport",
+    "conditional" : true,
+    "description" : "Teleport performs a melee Finisher or Mercy on the target with a 125% / 150% / 175% / 200% damage bonus (strength line). The bonus stacks additively with Finishing Touch and Covert Lethality and multiplicatively with Finisher damage vulnerability (Savage Silence, Radiant Finish, Lull).",
+    "effects" : [
+      {
+        "scaling" : "strength",
+        "stat" : "finisherDamage",
+        "value" : 2
+      }
+    ],
+    "group" : "Ash",
+    "helminth" : false,
+    "id" : "ability-ash-teleport",
+    "maxStacks" : null,
+    "name" : "Teleport (Finisher)",
+    "notModelled" : [
+      "Energy refund on kill and range not modelled.",
+      "The archived Fatal Teleport augment page says Ash always performs a Back Finisher with this bonus; the base ability now does this (Update 38.5)."
+    ],
+    "replaces" : [
+      "ability-ash-teleport"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Teleport_(Finisher)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Shadow Clone attacks add 4 points to the Ability Combo Counter at max rank, and the augment passively adds 10 s to the Melee Combo duration (not scaled by Ability Duration).",
+        "key" : "rising-storm",
+        "name" : "Rising Storm",
+        "notModelled" : [
+          "The extra Ability Combo Counter points only raise Blade Storm itself and are not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Rising_Storm"
+      }
+    ],
+    "changes" : [
+      "v3: slot and augments added; old augment-ash-rising-storm folded in as toggle rising-storm (comboDuration 10 s, melee)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Marks enemies, then two Shadow Clones (a moddable pseudo-exalted dagger) execute them with Finisher damage and a forced Slash proc.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "rising-storm",
+        "scaling" : "none",
+        "stat" : "comboDuration",
+        "value" : 10
+      }
+    ],
+    "group" : "Ash",
+    "helminth" : false,
+    "id" : "ability-ash-blade-storm",
+    "maxStacks" : null,
+    "name" : "Blade Storm",
+    "notModelled" : [
+      "Blade Storm has its own Ability Combo Counter and its own Shadow Clones weapon (5% crit chance, 1.2x crit damage, 5% status chance); ability damage is not calculated.",
+      "Smoke Shadow crit chance also affects the Shadow Clones."
+    ],
+    "replaces" : [
+      "ability-ash-blade-storm",
+      "augment-ash-rising-storm"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Blade_Storm"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot added; values unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Slash procs inflicted by Ash's weapons and abilities deal 25% more damage and last 50% longer. The damage bonus stacks additively with other Status Damage; the duration bonus stacks additively with status duration mods.",
+    "effects" : [
+      {
+        "stat" : "statusDamage:Slash",
+        "value" : 0.25
+      },
+      {
+        "stat" : "statusDuration",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Ash",
+    "helminth" : false,
+    "id" : "passive-ash-passive-bleed",
+    "maxStacks" : null,
+    "name" : "Passive: Bleed",
+    "notModelled" : [
+      "The +50% duration applies to Slash (bleed) procs only (Universal Weapon Bonuses: \"50% (slash procs only)\"); the calculator stat statusDuration is not type specific."
+    ],
+    "replaces" : [
+      "passive-ash-passive-bleed"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Passive:_Bleed"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Landslide leaves a trail for 12 s at max rank that petrifies enemies touching it for 6 s.",
+        "key" : "path-of-statues",
+        "name" : "Path of Statues",
+        "notModelled" : [
+          "Trail petrification and its duration; no weapon effect (the wiki does not say whether the Petrify damage vulnerability applies to enemies petrified by the trail)."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Path_of_Statues"
+      }
+    ],
+    "changes" : [
+      "v3: slot and augments added; Path of Statues listed (no weapon effect). Replaces the v2 Landslide info entry (same id)."
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Atlas dashes and punches enemies with an explosive sliding strike; recasting within the combo window chains up to three punches.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Atlas",
+    "helminth" : false,
+    "id" : "ability-atlas-landslide",
+    "maxStacks" : null,
+    "name" : "Landslide",
+    "notModelled" : [
+      "No weapon effect.",
+      "Landslide uses its own pseudo-exalted weapon (Landslide Fists, 35% crit chance, 2x crit damage, 15% status chance) and Ability Combo Counter; ability damage is not calculated."
+    ],
+    "replaces" : [
+      "ability-atlas-landslide"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Landslide"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Creates up to 3 walls with 100% health at max rank, but the walls can no longer be turned into boulders.",
+        "key" : "tectonic-fracture",
+        "name" : "Tectonic Fracture",
+        "notModelled" : [
+          "Walls only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Tectonic_Fracture"
+      }
+    ],
+    "changes" : [
+      "v3: new info entry for Tectonics (v2 had none)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Raises a stone Bulwark that absorbs damage; recasting turns it into a rolling Boulder that damages enemies and explodes.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Atlas",
+    "helminth" : false,
+    "id" : "ability-atlas-tectonics",
+    "maxStacks" : null,
+    "name" : "Tectonics",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Tectonics"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Petrified enemies are scanned into the Codex and have a 25% chance (scaled by Ability Strength) to drop extra loot when killed at max rank.",
+        "key" : "ore-gaze",
+        "name" : "Ore Gaze",
+        "notModelled" : [
+          "Codex scan and loot only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Ore_Gaze"
+      }
+    ],
+    "changes" : [
+      "v3: slot, subsumable and augments added; +50% confirmed by Update 36 (\"increased by +50%\")"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Petrified enemies have +50% Damage Vulnerability (misc line, not affected by Ability Strength) and are incapacitated for 5 / 10 / 15 / 20 s. Listed in the additive vulnerability group on the Damage Vulnerability page. Same values when subsumed via Helminth (petrified enemies then drop no Rubble).",
+    "effects" : [
+      {
+        "stat" : "vulnAdd",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Atlas",
+    "helminth" : false,
+    "id" : "debuff-atlas-petrify",
+    "maxStacks" : null,
+    "name" : "Petrify",
+    "notModelled" : [
+      "Bosses, Capture targets, enemies with Overguard and enemies at 10 Cold stacks cannot be petrified, so they get no vulnerability."
+    ],
+    "replaces" : [
+      "debuff-atlas-petrify"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Petrify"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Atlas becomes a Rumbler with stone armor that grants Overguard worth up to 300% of max health at max rank; he throws boulders and slams instead of using weapons.",
+        "key" : "rumbled",
+        "name" : "Rumbled",
+        "notModelled" : [
+          "Atlas unequips all weapons while Rumbled; its boulder and slam damage are ability damage, not weapon damage."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Rumbled"
+      },
+      {
+        "description" : "Creates a single Rumbler with 300% health and 400% damage at max rank; reactivating makes it slam and knock down enemies within 15 m.",
+        "key" : "titanic-rumbler",
+        "name" : "Titanic Rumbler",
+        "notModelled" : [
+          "Rumbler stats and slam only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Titanic_Rumbler"
+      }
+    ],
+    "changes" : [
+      "v3: new info entry for Rumblers; old augment-atlas-rumbled (info) folded in; Titanic Rumbler listed (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons two stone Rumblers that fight for Atlas and petrifies nearby enemies on cast; they collapse into healing Rubble.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Atlas",
+    "helminth" : false,
+    "id" : "ability-atlas-rumblers",
+    "maxStacks" : null,
+    "name" : "Rumblers",
+    "notModelled" : [
+      "No weapon effect.",
+      "Rumblers are summons with their own damage; not modelled."
+    ],
+    "replaces" : [
+      "augment-atlas-rumbled"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rumblers"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Atlas becomes immune to Knockdown effects while on the ground.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Atlas",
+    "helminth" : false,
+    "id" : "passive-atlas-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Immovable",
+    "notModelled" : [
+      "No weapon effect.",
+      "Rubble (health and armor from killing petrified enemies) is not modelled."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Atlas/Abilities"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Banshee gains 50 Armor (scaled by Ability Strength) for each enemy hit by Sonic Boom for 20 s at max rank, up to 1500 Armor (cap not scaled).",
+        "key" : "sonic-siphon",
+        "name" : "Sonic Siphon",
+        "notModelled" : [
+          "Banshee armor only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Sonic_Siphon"
+      }
+    ],
+    "changes" : [
+      "v3: slot and augments added; value confirmed by Update 44 (70% of Armor, scaling up to 100%)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sonic Boom permanently removes 70% (max rank) of enemy Armor in a 15 m cone. The value is on the strength line, so it scales with Ability Strength; armor is fully removed at about 143% strength.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "scaling" : "strength",
+        "stat" : "armorStrip",
+        "value" : 0.7
+      }
+    ],
+    "group" : "Banshee",
+    "helminth" : false,
+    "id" : "debuff-banshee-sonic-boom",
+    "maxStacks" : null,
+    "name" : "Sonic Boom",
+    "notModelled" : [
+      "Impact damage, stagger and push force are not modelled."
+    ],
+    "replaces" : [
+      "debuff-banshee-sonic-boom"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sonic_Boom"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Killing an enemy with a hit on its highlighted weak spot triggers another Sonar pulse for 100% of the remaining duration at max rank.",
+        "key" : "resonance",
+        "name" : "Resonance",
+        "notModelled" : [
+          "Extra Sonar pulses only; they highlight more body parts but add no separate weapon stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Resonance"
+      }
+    ],
+    "changes" : [
+      "v3: slot and augments added; Weak Point note from Update 44 added",
+      "v3 decision: Sonar: Ability Strength scales the whole 5x (scalesWhole: 5 x strength, 6.5x at 130%): the page tags the whole \"2x / 3x / 4x / 5x\" with Ability Strength"
+    ],
+    "condition" : "Hits on the highlighted body part only",
+    "conditional" : true,
+    "description" : "Sonar highlights one body part per enemy: hits on it deal 2x / 3x / 4x / 5x damage (strength line, so scales with Ability Strength), multiplying with the body part multiplier. Extra Hit damage (Xata's Whisper, Toxic Lash) gets the bonus too. Not listed in the Damage Vulnerability page.",
+    "effects" : [
+      {
+        "scalesWhole" : true,
+        "stat" : "vuln",
+        "value" : 4
+      }
+    ],
+    "group" : "Banshee",
+    "helminth" : false,
+    "id" : "debuff-banshee-sonar",
+    "maxStacks" : null,
+    "name" : "Sonar",
+    "notModelled" : [
+      "Applies only to hits on the highlighted body part; it multiplies with the body part multiplier.",
+      "Not documented whether Ability Strength scales the whole 5x or only the +4: value 4 is the bonus above 1x (5x at max rank, strength line); see conflicts file.",
+      "Since Update 44 Sonar spots count as Weak Points (they trigger Acuity-type mods and weak point effects); not modelled separately.",
+      "Value set by the user's decision of 2026-12-09 (see research/ABILITIES-V3-CONFLICTS.md)."
+    ],
+    "replaces" : [
+      "debuff-banshee-sonar"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sonar"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Silence staggers enemies and raises their Finisher damage taken by 300% at max rank. The value scales with Ability Strength and is multiplicative with Finishing Touch, Radiant Finish and Lull.",
+        "key" : "savage-silence",
+        "name" : "Savage Silence",
+        "notModelled" : [
+          "The stagger that opens enemies to standing Finishers is not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Savage_Silence"
+      }
+    ],
+    "changes" : [
+      "v3: new info entry for Silence",
+      "v3 fixup: augment(s) Savage Silence moved in from `debuff-banshee-silence` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Emits an aura that stuns and then silences enemies, deafening them to gunfire and stopping their abilities.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "savage-silence",
+        "condition" : "Finisher damage only, against enemies affected by Silence (also works when Silence is subsumed via Helminth)",
+        "scaling" : "strength",
+        "stat" : "vuln:Finisher",
+        "value" : 3
+      }
+    ],
+    "group" : "Banshee",
+    "helminth" : false,
+    "id" : "ability-banshee-silence",
+    "maxStacks" : null,
+    "name" : "Silence",
+    "notModelled" : [
+      "No weapon effect.",
+      "Savage Silence (the only Silence augment) adds a Finisher vulnerability: see debuff-banshee-silence.",
+      "Base Silence has no weapon effect."
+    ],
+    "replaces" : [
+      "augment-banshee-savage-silence"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Silence"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Sound Quake becomes a channeled ability that deals Gas damage and Gas procs with a 2.75x damage multiplier per second of channeling at max rank.",
+        "key" : "gaseous-quake",
+        "name" : "Gaseous Quake",
+        "notModelled" : [
+          "Ability damage only; the Gas Cloud procs can hit Sonar spots."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Gaseous_Quake"
+      }
+    ],
+    "changes" : [
+      "v3: new info entry for Sound Quake; old augment-banshee-gaseous-quake (info) folded in"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Creates a zone for up to 25 s that damages and staggers enemies with Blast damage and Blast procs.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Banshee",
+    "helminth" : false,
+    "id" : "ability-banshee-sound-quake",
+    "maxStacks" : null,
+    "name" : "Sound Quake",
+    "notModelled" : [
+      "No weapon effect.",
+      "Sound Quake damage per second cannot be increased by Sonar (its Detonate procs can hit Sonar spots)."
+    ],
+    "replaces" : [
+      "augment-banshee-gaseous-quake"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sound_Quake"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: forcedProc:Puncture 5 -> enemyMinStacks:Puncture 5 (5 is a stack count, not a chance; same stat the Rhino Piercing Roar fix uses)"
+    ],
+    "condition" : "Enemies within 20 m when Banshee casts an ability",
+    "conditional" : true,
+    "description" : "All of Banshee's abilities inflict maximum (5) Puncture Status Effects on all enemies within 20 m, and her weapon noise is hushed.",
+    "effects" : [
+      {
+        "stat" : "enemyMinStacks:Puncture",
+        "value" : 5
+      }
+    ],
+    "group" : "Banshee",
+    "helminth" : false,
+    "id" : "passive-banshee-passive-puncture-on-cast",
+    "maxStacks" : null,
+    "name" : "Passive: Puncture on Cast",
+    "notModelled" : [
+      "Banshee weapons are silent (not modelled).",
+      "Each Puncture stack gives +5% crit chance (additive after mods, not for AoE or abilities) and reduces enemy damage; the calculator derives these from the minimum enemy stacks."
+    ],
+    "replaces" : [
+      "passive-banshee-passive-puncture-on-cast"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Banshee/Abilities"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Every attack Baruuk Eludes gives +5% Melee Attack Speed and +5% Melee Critical Damage per stack, up to 6 stacks at max rank (30% total). Both bonuses scale with Ability Strength; stacks last 6 s (scaled by Ability Duration).",
+        "key" : "elusive-retribution",
+        "name" : "Elusive Retribution",
+        "notModelled" : [
+          "Stack duration (6 s, one stack lost per expiry) is not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Elusive_Retribution"
+      }
+    ],
+    "changes" : [
+      "v3: new ability entry for Elude; old augment-baruuk-elusive-retribution folded in as toggle elusive-retribution; fr 0.05 -> attackSpeed 0.05 (melee attack speed; the calculator adds both to melee), stacks moved onto the effects (6 at rank 3)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Baruuk dodges incoming projectiles and melee attacks within an arc while he is not attacking, draining energy per second.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "elusive-retribution",
+        "maxStacks" : 6,
+        "scaling" : "strength",
+        "stackLabel" : "attacks Eluded",
+        "stat" : "attackSpeed",
+        "value" : 0.05
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "elusive-retribution",
+        "maxStacks" : 6,
+        "scaling" : "strength",
+        "stackLabel" : "attacks Eluded",
+        "stat" : "cd",
+        "value" : 0.05
+      }
+    ],
+    "group" : "Baruuk",
+    "helminth" : false,
+    "id" : "ability-baruuk-elude",
+    "maxStacks" : null,
+    "name" : "Elude",
+    "notModelled" : [
+      "No weapon effect.",
+      "Each dodged attack erodes Baruuk's Restraint (passive); not modelled."
+    ],
+    "replaces" : [
+      "augment-baruuk-elusive-retribution"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Elude"
+  },
+  {
+    "appliesTo" : [
+      "melee"
+    ],
+    "augments" : [
+      {
+        "description" : "Performing a Finisher on or killing a sleeping enemy retriggers Lull for 100% of the remaining duration at max rank (3 s cooldown), and the augment passively adds 50% to Lull's sleep duration.",
+        "key" : "endless-lullaby",
+        "name" : "Endless Lullaby",
+        "notModelled" : [
+          "Lull duration only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Endless_Lullaby"
+      }
+    ],
+    "changes" : [
+      "v3: slot, subsumable and augments added; values unchanged"
+    ],
+    "condition" : "Sleeping enemies, Finisher damage only",
+    "conditional" : true,
+    "description" : "Sleeping enemies take +100% Damage Vulnerability to Finisher damage (misc line, not affected by Ability Strength; sleep lasts 10 / 13 / 18 / 20 s). Lull is in the multiplicative vulnerability group (multiplicative with Finishing Touch, Savage Silence, Radiant Finish). Same values when subsumed via Helminth.",
+    "effects" : [
+      {
+        "stat" : "vuln:Finisher",
+        "value" : 1
+      }
+    ],
+    "group" : "Baruuk",
+    "helminth" : false,
+    "id" : "debuff-baruuk-lull",
+    "maxStacks" : null,
+    "name" : "Lull",
+    "notModelled" : [
+      "Damage (other than Finishers) wakes sleeping enemies early; sleep, slow and amnesia are not modelled."
+    ],
+    "replaces" : [
+      "debuff-baruuk-lull"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lull"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: renamed from \"Desolate Hands (receives universal buffs)\"; slot added; no augments exist"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons orbiting daggers that give Baruuk damage reduction, then launch to disarm enemies and explode with Blast damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Baruuk",
+    "helminth" : false,
+    "id" : "ability-baruuk-desolate-hands-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Desolate Hands",
+    "notModelled" : [
+      "No weapon effect.",
+      "Listed as a weapon-damage ability (250 Blast per dagger) that receives base damage buffs, but Buffing Fields testing was bugged; ability damage is not calculated."
+    ],
+    "replaces" : [
+      "ability-baruuk-desolate-hands-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Desolate_Hands"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Desert Wind gets +250% Status Chance at max rank (scaled by Ability Strength, additive with other status chance mods), and its Impact damage changes to match the enemy's weakness.",
+        "key" : "reactive-storm",
+        "name" : "Reactive Storm",
+        "notModelled" : [
+          "The damage type change of Desert Wind (never a physical type, prioritises combined elements) is not modelled as convert, because Desert Wind is an ability weapon."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Reactive_Storm"
+      }
+    ],
+    "changes" : [
+      "v3: new ability entry for Serene Storm; old augment-baruuk-reactive-storm folded in as toggle reactive-storm (sc 2.5, strength, exalted)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Baruuk wields the Desert Wind exalted melee weapon, gains damage reduction and slows nearby enemies, restoring Restraint instead of using energy.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "reactive-storm",
+        "scaling" : "strength",
+        "stat" : "sc",
+        "value" : 2.5
+      }
+    ],
+    "group" : "Baruuk",
+    "helminth" : false,
+    "id" : "ability-baruuk-serene-storm",
+    "maxStacks" : null,
+    "name" : "Serene Storm",
+    "notModelled" : [
+      "No weapon effect on the player's own weapons: Desert Wind is an ability weapon (35% crit chance, 2x crit damage, 15% status chance, moddable with melee mods)."
+    ],
+    "replaces" : [
+      "augment-baruuk-reactive-storm"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Serene_Storm"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Each projectile dodged and each enemy lulled or disarmed erodes Baruuk's Restraint, making him up to 50% more resistant to damage.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Baruuk",
+    "helminth" : false,
+    "id" : "passive-baruuk-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Restraint",
+    "notModelled" : [
+      "No weapon effect (damage resistance)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Baruuk/Abilities"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Razor Gyre groups enemies together, and Lethal Progeny's Ortholysts focus fire on them with +70% Electricity damage and Fire Rate for 6 s at max rank.",
+        "key" : "razor-mortar",
+        "name" : "Razor Mortar",
+        "notModelled" : [
+          "Buff applies to Caliban's Ortholysts, not the player's weapons."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Razor_Mortar"
+      }
+    ],
+    "changes" : [
+      "v3: new ability entry hosting Razor Mortar (old augment-caliban-razor-mortar, info); slot added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Caliban dashes in a spinning vortex that deals Tau damage and inflicts Tau status, restoring energy, health and shields for each enemy hit.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Caliban",
+    "helminth" : false,
+    "id" : "ability-caliban-razor-gyre",
+    "maxStacks" : null,
+    "name" : "Razor Gyre",
+    "notModelled" : [
+      "The weapon effect of Razor Gyre (Tau status vulnerability) is in debuff-caliban-razor-gyre-tau."
+    ],
+    "replaces" : [
+      "augment-caliban-razor-mortar"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Razor_Gyre"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot added; values unchanged"
+    ],
+    "condition" : "Enemy has Tau status stacks from Razor Gyre (25% per 0.1 s damage tick), Sentient Wrath, Fusion Strike or Ortholysts; each stack lasts 8 s",
+    "conditional" : true,
+    "description" : "Tau status: +10% Status Chance received from all other sources per stack, up to 10 stacks (+100%), 8 s per stack. Multiplicative with the source's status chance. Not scaled by Ability Strength. Forced procs do not create additional procs from this vulnerability.",
+    "effects" : [
+      {
+        "stat" : "statusVuln",
+        "value" : 0.1
+      }
+    ],
+    "group" : "Caliban",
+    "helminth" : false,
+    "id" : "debuff-caliban-razor-gyre-tau",
+    "maxStacks" : 10,
+    "name" : "Razor Gyre (Tau status)",
+    "notModelled" : [
+      "Subsumed Sentient Wrath does not inflict Tau."
+    ],
+    "replaces" : [
+      "debuff-caliban-razor-gyre-tau"
+    ],
+    "scaling" : "stacks",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : "Tau stacks",
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Razor_Gyre"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot and subsumable added; values unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Sentient Wrath raises enemies into aerial stasis and applies +15% / 20% / 25% / 35% Damage Vulnerability (strength line, scales with Ability Strength) for 4 / 6 / 8 / 10 s, multiplicative with other vulnerabilities. Subsumed via Helminth: frontal cone only and no Tau status; vulnerability values are not listed as changed.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.35
+      }
+    ],
+    "group" : "Caliban",
+    "helminth" : false,
+    "id" : "debuff-caliban-sentient-wrath",
+    "maxStacks" : null,
+    "name" : "Sentient Wrath",
+    "notModelled" : [
+      "Enemies with Overguard are raised only after the Overguard is removed."
+    ],
+    "replaces" : [
+      "debuff-caliban-sentient-wrath"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Sentient_Wrath"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for Lethal Progeny (no augments exist)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons Sentient allies (Conculysts, Ortholysts or a Summulyst) that fight for Caliban; Ortholysts inflict Tau status and the Summulyst restores shields.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Caliban",
+    "helminth" : false,
+    "id" : "ability-caliban-lethal-progeny",
+    "maxStacks" : null,
+    "name" : "Lethal Progeny",
+    "notModelled" : [
+      "No direct weapon effect; the Tau status Ortholysts inflict is covered by debuff-caliban-razor-gyre-tau."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Lethal_Progeny"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot added; values unchanged"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Fusion Strike beams strip 20% / 25% / 35% / 50% of enemy armor and shields (strength line). Armor and shields are fully removed at 200% strength (cap 100%).",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Caliban",
+    "helminth" : false,
+    "id" : "debuff-caliban-fusion-strike",
+    "maxStacks" : null,
+    "name" : "Fusion Strike",
+    "notModelled" : [
+      "Shields are stripped by the same amount; not modelled.",
+      "The strip happens once per cast."
+    ],
+    "replaces" : [
+      "debuff-caliban-fusion-strike"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fusion_Strike"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Allies within Affinity range gain increased resistance to the types of damage they are currently taking.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Caliban",
+    "helminth" : false,
+    "id" : "passive-caliban-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Shared resistance",
+    "notModelled" : [
+      "No weapon effect (damage resistance)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Caliban/Abilities"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "On deactivation Chroma launches an elemental projectile dealing 100 damage for each second Spectral Scream was active, up to 500 damage at max rank.",
+        "key" : "afterburn",
+        "name" : "Afterburn",
+        "notModelled" : [
+          "Ability damage only (receives elemental bonuses); no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Afterburn"
+      }
+    ],
+    "changes" : [
+      "v3: renamed from \"Spectral Scream (receives universal buffs)\"; slot added; old augment-chroma-afterburn (info) folded in"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Chroma breathes a cone of elemental energy (Heat, Electricity, Toxin or Cold, chosen by tapping the key) that damages enemies and sets the element of all his abilities.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Chroma",
+    "helminth" : false,
+    "id" : "ability-chroma-spectral-scream-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Spectral Scream",
+    "notModelled" : [
+      "No weapon effect.",
+      "Spectral Scream is listed as a weapon-coded ability (400/s elemental) that receives universal bonuses but is not affected by elemental bonuses; ability damage is not calculated.",
+      "The chosen element sets Elemental Ward's element: use the element choice on the Elemental Ward entry."
+    ],
+    "replaces" : [
+      "ability-chroma-spectral-scream-receives-universal-buffs",
+      "augment-chroma-afterburn"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Spectral_Scream"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies that leave the aura keep the ward for 100% of its remaining duration at max rank.",
+        "key" : "everlasting-ward",
+        "name" : "Everlasting Ward",
+        "notModelled" : [
+          "Ward duration for allies only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Everlasting_Ward"
+      }
+    ],
+    "changes" : [
+      "v3: augments added; choice label corrected (the element follows the emission colour, not the energy colour, per page and Update 38 notes)"
+    ],
+    "choices" : [
+      {
+        "default" : "Toxin",
+        "key" : "element",
+        "label" : "Element (primary emission colour, or the element set on Spectral Scream)",
+        "options" : [
+          "Heat",
+          "Electricity",
+          "Toxin",
+          "Cold"
+        ]
+      }
+    ],
+    "condition" : "Toxin only: weapon damage applies for 3 s after holstering; reload speed applies for the whole aura. Elemental auras from several Chromas do not stack.",
+    "conditional" : true,
+    "description" : "Elemental Ward depends on the element (Chroma's primary emission colour, or the element chosen on Spectral Scream; Helminth: the Warframe's primary emission colour). Heat: +15% / 20% / 30% / 55% Health, Heat aura. Electricity: +Shields, damage reflected as arcs. Cold: +Armor, damage reflected. Toxin: +15% / 25% / 30% / 35% Reload Speed and +15% / 25% / 30% / 35% weapon damage for 3 s after holstering (additive with Serration and Vex Armor Fury), plus a Toxin pulse on enemies. Only Toxin affects weapons.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.35,
+        "when" : {
+          "element" : "Toxin"
+        }
+      },
+      {
+        "scaling" : "duration",
+        "stat" : "reload",
+        "value" : 0.35,
+        "when" : {
+          "element" : "Toxin"
+        }
+      }
+    ],
+    "group" : "Chroma",
+    "helminth" : false,
+    "id" : "ability-chroma-elemental-ward",
+    "maxStacks" : null,
+    "name" : "Elemental Ward",
+    "notModelled" : [
+      "Heat / Electricity / Cold: health, shield, armor and ability damage only (no weapon effect).",
+      "Toxin pulse (5% enemy max health every 2 s, guaranteed Toxin proc within 5 m) not modelled.",
+      "Conflict (see conflicts file): the page and Universal Weapon Bonuses put holster damage on Ability Strength, while the game-data module lists a stale \"Holster Rate Bonus\" under Ability Duration. Holster damage kept on strength; reload speed on duration (page and module agree)."
+    ],
+    "replaces" : [
+      "ability-chroma-elemental-ward"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Elemental_Ward"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Chroma reduces the damage squadmates within Affinity range take by 75% at max rank, and squad kills restore 5% of his Health over 3 s and extend Vex Armor by 1 s (capped at its modded duration).",
+        "key" : "guardian-armor",
+        "name" : "Guardian Armor",
+        "notModelled" : [
+          "Damage reduction, healing and duration only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Guardian_Armor"
+      },
+      {
+        "description" : "Taking 150 damage triggers a 9 m burst: Shield damage causes a Puncture proc and Health damage causes a Blast proc on nearby enemies.",
+        "key" : "vexing-retaliation",
+        "name" : "Vexing Retaliation",
+        "notModelled" : [
+          "Procs on enemies from a defensive trigger; not a weapon stat."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Vexing_Retaliation"
+      }
+    ],
+    "changes" : [
+      "v3: augments added (Guardian Armor, Vexing Retaliation); old augment-chroma-vexing-retaliation (info) folded in; 2.75 re-confirmed (module 275%, Universal Weapon Bonuses 275%)"
+    ],
+    "condition" : "Fury builds from Health lost or ranged weapon kills (double on weak point kills); up to the cap",
+    "conditional" : true,
+    "description" : "Fury increases weapon and Chroma's abilities' base damage by 2% / 2.25% / 2.5% / 2.75% per Health point lost or 7% / 10% / 12% / 15% per ranged weapon kill (doubled for weak spot kills), up to 200% / 225% / 250% / 275% (max given). Additive with base-damage mods like Serration: Base Damage x (1 + mods + Fury x (1 + Strength)). Multiple Chromas stack. Range 8 / 10 / 15 / 18 m, duration 10 / 15 / 20 / 25 s.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 2.75
+      }
+    ],
+    "group" : "Chroma",
+    "helminth" : false,
+    "id" : "ability-chroma-vex-armor-fury",
+    "maxStacks" : null,
+    "name" : "Vex Armor (Fury)",
+    "notModelled" : [
+      "Variable: 0 to 275% depending on health lost / ranged kills (19 ranged kills or 100 health lost to max at rank 3; weak point kills count double).",
+      "Fury and its cap scale linearly with Ability Strength; recasting with higher strength only raises the cap if not already at the cap.",
+      "The Scorn (armor) half of the ability is not modelled."
+    ],
+    "replaces" : [
+      "ability-chroma-vex-armor-fury",
+      "augment-chroma-vexing-retaliation"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Vex_Armor_(Fury)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Hold to move the Effigy to your aim point, dealing 4000 damage per second along its path, restoring 5 Energy per enemy and stunning enemies on arrival at max rank.",
+        "key" : "guided-effigy",
+        "name" : "Guided Effigy",
+        "notModelled" : [
+          "Ability damage and energy only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Guided_Effigy"
+      }
+    ],
+    "changes" : [
+      "v3: renamed from \"Effigy (receives universal buffs)\"; slot and augments added"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Chroma turns his pelt into a floating elemental sentry that attacks and stuns enemies and boosts the credits enemies drop.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Chroma",
+    "helminth" : false,
+    "id" : "ability-chroma-effigy-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Effigy",
+    "notModelled" : [
+      "No weapon effect.",
+      "Effigy is a summon that benefits from Fury (as long as it stays in range of Vex Armor) and Buffing Fields; ability damage is not calculated."
+    ],
+    "replaces" : [
+      "ability-chroma-effigy-receives-universal-buffs"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Effigy"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Wings sprout for an additional jump and bullet jump.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Chroma",
+    "helminth" : false,
+    "id" : "passive-chroma-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Dragon's Flight",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Chroma/Abilities"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for Fractured Blast (no augments exist)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Flicks a seeking cluster of crystal shards that deal Impact and Slash damage with guaranteed procs and mark enemies to drop extra Health and Energy orbs.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Citrine",
+    "helminth" : false,
+    "id" : "ability-citrine-fractured-blast",
+    "maxStacks" : null,
+    "name" : "Fractured Blast",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fractured_Blast"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for Preserving Shell (no augments exist)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Surrounds Citrine, allies and companions with a crystalline shell that reduces incoming damage; kills and assists raise it.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Citrine",
+    "helminth" : false,
+    "id" : "ability-citrine-preserving-shell",
+    "maxStacks" : null,
+    "name" : "Preserving Shell",
+    "notModelled" : [
+      "No weapon effect (damage reduction)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Preserving_Shell"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The gem attaches to your free-moving companion and the augment passively adds 50% to the gem's duration at max rank.",
+        "key" : "prismatic-companion",
+        "name" : "Prismatic Companion",
+        "notModelled" : [
+          "Gem placement and duration only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Prismatic_Companion"
+      }
+    ],
+    "changes" : [
+      "v3: slot and augments added; value unchanged (page 100%, Universal Weapon Bonuses 100%)"
+    ],
+    "condition" : "Inside the gem's aurora (23-30 s)",
+    "conditional" : true,
+    "description" : "Citrine and allied Warframes inside the aurora gain a 60% / 70% / 85% / 100% Status Chance bonus for their weapons. The bonus is additive to mods such as Rifle Aptitude, Sure Shot and Melee Prowess; companions and allied NPCs do not benefit, abilities coded as weapons (e.g. Breach Surge) do, and multiple Citrines stack. The gem also fires prismatic beams that inflict Heat, Cold, Toxin and Electricity statuses.",
+    "effects" : [
+      {
+        "stat" : "sc",
+        "value" : 1
+      }
+    ],
+    "group" : "Citrine",
+    "helminth" : false,
+    "id" : "ability-citrine-prismatic-gem-status-chance",
+    "maxStacks" : null,
+    "name" : "Prismatic Gem (Status Chance)",
+    "notModelled" : [
+      "Multiple Citrines stack their gem buffs; the ability beams cannot be triggered by weapons-coded abilities.",
+      "Beam damage (500 / 650 / 800 / 1000 per element) is ability damage; not calculated."
+    ],
+    "replaces" : [
+      "ability-citrine-prismatic-gem-status-chance"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Prismatic_Gem_(Status_Chance)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: slot added; value unchanged"
+    ],
+    "condition" : "Inside the gem's aurora",
+    "conditional" : true,
+    "description" : "+60% / 70% / 85% / 100% Status Duration for both weapons and abilities (scales with Ability Duration per Universal Weapon Bonuses). Additive to mods such as Continuous Misery, Perpetual Agony and Lasting Sting.",
+    "effects" : [
+      {
+        "stat" : "statusDuration",
+        "value" : 1
+      }
+    ],
+    "group" : "Citrine",
+    "helminth" : false,
+    "id" : "ability-citrine-prismatic-gem-status-duration",
+    "maxStacks" : null,
+    "name" : "Prismatic Gem (Status Duration)",
+    "notModelled" : [],
+    "replaces" : [
+      "ability-citrine-prismatic-gem-status-duration"
+    ],
+    "scaling" : "duration",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Prismatic_Gem"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies killed by crystalline growths stagger and spread the crystals to enemies within 16 m at max rank.",
+        "key" : "recrystalize",
+        "name" : "Recrystalize",
+        "notModelled" : [
+          "Crystal spreading only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Recrystalize"
+      }
+    ],
+    "changes" : [
+      "v3: slot and augments added; values unchanged (ccSet 3 from fixups kept)"
+    ],
+    "choices" : [
+      {
+        "default" : "Hitscan",
+        "key" : "weapon",
+        "label" : "Weapon type",
+        "options" : [
+          "Hitscan",
+          "Projectile / continuous"
+        ]
+      }
+    ],
+    "condition" : "Hitting the crystal growth on a Crystallized enemy directly (growth is not a weak point or headshot); growth lasts 5 / 6 / 7 / 8 s",
+    "conditional" : true,
+    "description" : "Hitting the crystal growth sets the weapon's Critical Chance to 300% (misc line: \"=300% absolute critical chance\"; ignores other modifiers). For hitscan weapons (not continuous or projectile) critical damage is also multiplied by 2x. Weak point and headshot bonuses do not apply to growth hits. Vigilante set mods can raise the crit to tier 4.",
+    "effects" : [
+      {
+        "stat" : "ccSet",
+        "value" : 3
+      },
+      {
+        "stat" : "cdMult",
+        "value" : 2,
+        "when" : {
+          "weapon" : "Hitscan"
+        }
+      }
+    ],
+    "group" : "Citrine",
+    "helminth" : false,
+    "id" : "ability-citrine-crystallize",
+    "maxStacks" : null,
+    "name" : "Crystallize (crystal growth hit)",
+    "notModelled" : [
+      "Impact damage of the fractals and the paralysis are not modelled."
+    ],
+    "replaces" : [
+      "ability-citrine-crystallize"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Crystallize_(crystal_growth_hit)"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "v3: new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Citrine grants nearby allies 5 health regeneration per second, rising by 0.1 for each Health Orb picked up, up to 25.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Citrine",
+    "helminth" : false,
+    "id" : "passive-citrine-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Geoluminesence",
+    "notModelled" : [
+      "No weapon effect (health regeneration)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Citrine/Abilities"
+  }
+]

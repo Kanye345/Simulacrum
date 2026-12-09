@@ -1,0 +1,2014 @@
+[
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "checked against Cyte-09 passive text: unchanged"
+    ],
+    "condition" : "Against weak points only",
+    "conditional" : true,
+    "description" : "Each Weak Point kill raises Cyte-09's Weak Point Critical Chance by 1%, up to 300%, for the rest of the mission.",
+    "effects" : [
+      {
+        "stat" : "ccWeakPoint",
+        "value" : 0.01
+      }
+    ],
+    "group" : "Cyte-09",
+    "helminth" : false,
+    "id" : "passive-cyte-09-passive-practiced-aim",
+    "maxStacks" : 300,
+    "name" : "Passive: Practiced Aim",
+    "notModelled" : [],
+    "replaces" : [
+      "passive-cyte-09-passive-practiced-aim"
+    ],
+    "scaling" : "stacks",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : "weak point kills (1% each)",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Cyte-09/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added punchThrough 10 m (scaling range) for primary and secondary (page: weapons gain 10 meter Punch Through against enemy bodies)",
+      "weakPoint 0.75 / strength re-confirmed"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Plants an antenna that scans enemies: scanned enemies take +75% weak point damage at max rank, and Cyte-09's primary and secondary weapons gain punch through.",
+    "effects" : [
+      {
+        "stat" : "weakPoint",
+        "value" : 0.75
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary"
+        ],
+        "scaling" : "range",
+        "stat" : "punchThrough",
+        "value" : 10
+      }
+    ],
+    "group" : "Cyte-09",
+    "helminth" : false,
+    "id" : "ability-cyte-09-seek",
+    "maxStacks" : null,
+    "name" : "Seek",
+    "notModelled" : [
+      "Weak point bonus is additive to the weak point multiplier formula (e.g. (1.25 + 3.5 + 0.75) x 1.5 with Primary Acuity).",
+      "Punch through is 10 m against enemy bodies and infinite against terrain; the page also says it applies to melee (hitting through walls), which has no calculator effect.",
+      "Allies do not benefit from scanned weak spots. Antenna duration, range, 3 antennae max and silhouette highlight not modelled."
+    ],
+    "replaces" : [
+      "ability-cyte-09-seek"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Seek"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary",
+      "exalted"
+    ],
+    "augments" : [],
+    "changes" : [
+      "appliesTo primary, secondary -> primary, secondary, exalted (page: Neutralizer receives the doubled bonus)"
+    ],
+    "choices" : [
+      {
+        "default" : "Heat",
+        "key" : "element",
+        "label" : "Element",
+        "options" : [
+          "Heat",
+          "Cold",
+          "Electricity",
+          "Toxin",
+          "Blast",
+          "Radiation",
+          "Gas",
+          "Magnetic",
+          "Viral",
+          "Corrosive"
+        ]
+      },
+      {
+        "default" : "Other weapon",
+        "key" : "weapon",
+        "label" : "Weapon",
+        "options" : [
+          "Other weapon",
+          "Sniper rifle (includes Neutralizer)"
+        ]
+      }
+    ],
+    "condition" : "After collecting an Elemental Ammo Pack, until the next reload; does not apply to archguns or battery weapons",
+    "conditional" : true,
+    "description" : "Elemental Ammo Packs refill the magazine and add an Extra Hit of the chosen element (25% of the hit at max rank, 50% for sniper rifles) with a forced status.",
+    "effects" : [
+      {
+        "stat" : "extraHit:{element}",
+        "value" : 0.25,
+        "when" : {
+          "weapon" : "Other weapon"
+        }
+      },
+      {
+        "stat" : "extraHit:{element}",
+        "value" : 0.5,
+        "when" : {
+          "weapon" : "Sniper rifle (includes Neutralizer)"
+        }
+      },
+      {
+        "stat" : "forcedProc:{element}",
+        "value" : 1
+      }
+    ],
+    "group" : "Cyte-09",
+    "helminth" : false,
+    "id" : "ability-cyte-09-resupply",
+    "maxStacks" : null,
+    "name" : "Resupply",
+    "notModelled" : [
+      "\"Randomized\" element is not an option here.",
+      "The forced status does not apply if the enemy dies to a single bullet.",
+      "Extra Hit damage is the weapon hit damage x percentage; its statuses use the extra hit as base damage. Update 41: the extra instance is applied twice on headshot / weak point hits.",
+      "Does not override Oraxia's Silken Stride Toxin bonus; can be overridden by Uriel's Demonium Heat bonus."
+    ],
+    "replaces" : [
+      "ability-cyte-09-resupply",
+      "ability-cyte-09-resupply-elemental-extra-hit",
+      "ability-cyte-09-resupply-sniper"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Resupply"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry (every ability gets an entry in v3)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dodges backward and turns Cyte-09 and his companion invisible; weak point kills extend the duration and restore health.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Cyte-09",
+    "helminth" : false,
+    "id" : "ability-cyte-09-evade",
+    "maxStacks" : null,
+    "name" : "Evade",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Evade"
+  },
+  {
+    "appliesTo" : [
+      "exalted"
+    ],
+    "augments" : [],
+    "changes" : [],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons the Neutralizer exalted sniper rifle; its damage multiplier (1x to 1.25x at max rank) is additive with base damage mods.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Cyte-09",
+    "helminth" : false,
+    "id" : "ability-cyte-09-neutralize",
+    "maxStacks" : null,
+    "name" : "Neutralize (Neutralizer damage multiplier)",
+    "notModelled" : [
+      "Only for the Neutralizer exalted weapon; the wiki strength line is \"1x / 1.08x / 1.16x / 1.25x\"; how Ability Strength scales the 0.25 is not documented.",
+      "Ricochets (4 times, 20% loss each) not modelled."
+    ],
+    "replaces" : [
+      "ability-cyte-09-neutralize"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Neutralize"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "35% chance for Energy and Health Orbs to be 300% more effective on Dagath.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Dagath",
+    "helminth" : false,
+    "id" : "passive-dagath-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Abundant Abyss",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Dagath/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new entry: Wyrd Scythes had none in v2. Quote: \"Viral status per sickle\" (misc line)"
+    ],
+    "condition" : "Enemies sliced by the sickles",
+    "conditional" : true,
+    "description" : "Seven spectral sickles each inflict Viral damage and a Viral status on enemies they slice, and slow them by 35% at max rank.",
+    "effects" : [
+      {
+        "stat" : "enemyMinStacks:Viral",
+        "value" : 1
+      }
+    ],
+    "group" : "Dagath",
+    "helminth" : false,
+    "id" : "debuff-dagath-wyrd-scythes",
+    "maxStacks" : 7,
+    "name" : "Wyrd Scythes (Viral stacks)",
+    "notModelled" : [
+      "Wiki lists \"Viral status per sickle\" and says later sickle damage rises per status stack; how many sickles hit one enemy is not documented, so the stack count is a user choice (max 7 = number of sickles).",
+      "Slow (20 / 25 / 30 / 35%, 15 / 18 / 22 / 26% when subsumed, capped 95% / 71%) and the 350-1,000 Viral ability damage are not weapon effects.",
+      "Hitting Doomed enemies triggers Phantom Wrath and spreads Doom (see Doom)."
+    ],
+    "replaces" : [],
+    "scaling" : "stacks",
+    "slot" : 1,
+    "source" : "debuff",
+    "stackLabel" : "sickles hitting the same enemy (1 Viral stack each)",
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Wyrd_Scythes"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot 2 added; Spectral Spirit interaction noted"
+    ],
+    "choices" : [
+      {
+        "default" : "No",
+        "key" : "graveSpirit",
+        "label" : "Grave Spirit hitting a Doomed enemy",
+        "options" : [
+          "No",
+          "Yes"
+        ]
+      }
+    ],
+    "condition" : "Against Doomed enemies, damage dealt by Dagath (7 / 10 / 12 / 15 s per Doom); stored for 2 s or until lethal",
+    "conditional" : true,
+    "description" : "Doomed enemies store 35% of every damage instance Dagath deals within 2 s and take it back as True damage; Grave Spirit doubles the stored damage.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "extraHit:True",
+        "value" : 0.35,
+        "when" : {
+          "graveSpirit" : "No"
+        }
+      },
+      {
+        "cap" : 1,
+        "stat" : "extraHit:True",
+        "value" : 0.7,
+        "when" : {
+          "graveSpirit" : "Yes"
+        }
+      }
+    ],
+    "group" : "Dagath",
+    "helminth" : false,
+    "id" : "ability-dagath-doom-phantom-wrath",
+    "maxStacks" : null,
+    "name" : "Doom (Phantom Wrath)",
+    "notModelled" : [
+      "Modelled as extraHit:True for lack of a better stat; the wiki does not call it an Extra Hit. Stored damage includes Viral status but not bonuses such as Roar or vulnerabilities (per the Doom page).",
+      "Doom itself deals 350-500 Viral damage and Stagger as an ability only; weapons do not gain forced Viral.",
+      "Lethal damage handling (strikes early when the stored damage would kill) not modelled.",
+      "With the Spectral Spirit augment Grave Spirit only doubles Phantom Wrath in physical form, which that augment prevents, so the Yes option does not apply while Spectral Spirit is used."
+    ],
+    "replaces" : [
+      "ability-dagath-doom-phantom-wrath"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Doom"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Casting Grave Spirit enters spectral form at once and gives weapons and abilities a chance (25% to 100% by rank) to inflict Doom; kills outside spectral form reduce the cooldown by 1 s.",
+        "key" : "spectral-spirit",
+        "name" : "Spectral Spirit",
+        "notModelled" : [
+          "Only adds a chance to apply Doom and changes when the critical damage bonus is active (only in spectral form); no new weapon stat.",
+          "Prevents Grave Spirit's doubling of Phantom Wrath."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Spectral_Spirit"
+      }
+    ],
+    "changes" : [
+      "slot 3, augments array added (Spectral Spirit moved inside, was augment-dagath-spectral-spirit)"
+    ],
+    "choices" : [
+      {
+        "default" : "Not Doomed",
+        "key" : "target",
+        "label" : "Target",
+        "options" : [
+          "Not Doomed",
+          "Doomed"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Weapons gain 50% critical damage at max rank (100% against Doomed enemies) until Dagath takes a lethal hit and enters an invulnerable spectral form.",
+    "effects" : [
+      {
+        "stat" : "cd",
+        "value" : 0.5,
+        "when" : {
+          "target" : "Not Doomed"
+        }
+      },
+      {
+        "stat" : "cd",
+        "value" : 1,
+        "when" : {
+          "target" : "Doomed"
+        }
+      }
+    ],
+    "group" : "Dagath",
+    "helminth" : false,
+    "id" : "ability-dagath-grave-spirit",
+    "maxStacks" : null,
+    "name" : "Grave Spirit",
+    "notModelled" : [
+      "Wiki: 70 / 80 / 90 / 100% is the total bonus against Doomed enemies (replacing the 35-50%), read that way here; critical damage \"stacks additively with critical damage mods such as Vital Sense\".",
+      "With the Spectral Spirit augment the bonus only applies in spectral form.",
+      "Invulnerable spectral form, dodge, Health Orb drops and 25 s cooldown not modelled."
+    ],
+    "replaces" : [
+      "ability-dagath-grave-spirit",
+      "ability-dagath-grave-spirit-critical-damage",
+      "ability-dagath-grave-spirit-vs-doomed-enemies",
+      "augment-dagath-spectral-spirit"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Grave_Spirit"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot 4 added"
+    ],
+    "condition" : "Doomed enemies; per hit (0.15 s intervals per Kaithe)",
+    "conditional" : true,
+    "description" : "Kaithes charging through Doomed enemies permanently remove 35% of their armor and shields per hit at max rank.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.35
+      }
+    ],
+    "group" : "Dagath",
+    "helminth" : false,
+    "id" : "debuff-dagath-rakhalis-cavalry",
+    "maxStacks" : null,
+    "name" : "Rakhali's Cavalry",
+    "notModelled" : [
+      "Shields are reduced by the same amount; not modelled.",
+      "Stampeding Doomed foes also triggers Phantom Wrath.",
+      "Damage (15,000-30,000 Viral per interval per Kaithe) is ability damage."
+    ],
+    "replaces" : [
+      "debuff-dagath-rakhalis-cavalry"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rakhali%27s_Cavalry"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "unchanged; Update 35.5.x fix noted: applies to enemies fully scanned before the mission too"
+    ],
+    "condition" : "Against enemy types whose Codex research is complete (scan Noctua kills record entries)",
+    "conditional" : true,
+    "description" : "Dante's weapons have 50% more status chance against enemies that are fully scanned in the Codex.",
+    "effects" : [
+      {
+        "stat" : "statusVuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Dante",
+    "helminth" : false,
+    "id" : "passive-dante-chroniclers-mark",
+    "maxStacks" : null,
+    "name" : "Passive: Chronicler's Mark",
+    "notModelled" : [
+      "Codex scanning not modelled.",
+      "Passive text: \"Status Chance increases by 50% on fully scanned targets\"; Final Verse page says status chance bonuses from enemies are multiplicative with total status chance, so it is modelled as a status vulnerability (also multiplicative with Pageflight)."
+    ],
+    "replaces" : [
+      "passive-dante-chroniclers-mark"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Dante/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "When Noctua's alt-fire hits a surface it leaves an 8 m zone for 15 s that Silences and chain-Stuns enemies, deals 500 Slash per second, and restores 2 energy per second per enemy (max 20) to allies within 25 m.",
+        "key" : "noctua-swarm",
+        "name" : "Noctua Swarm",
+        "notModelled" : [
+          "Zone damage, crowd control and energy regeneration only; not affected by Noctua's weapon mods."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Noctua_Swarm"
+      }
+    ],
+    "changes" : [
+      "new info entry; Noctua Swarm added inside as an augment (weaponEffect false)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Summons Noctua, Dante's exalted tome sidearm that fires slashing arcane energy and a charged Radiation alt-fire.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Dante",
+    "helminth" : false,
+    "id" : "ability-dante-noctua",
+    "maxStacks" : null,
+    "name" : "Noctua",
+    "notModelled" : [
+      "No weapon effect on other weapons: Noctua is an exalted weapon with its own stats (damage 175-250 Slash primary, 2,000-2,750 alt-fire, scaling with Ability Strength). Noctua's +50% status chance on fully scanned targets is Dante's passive."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Noctua"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Grants Dante and allies Overguard and heals them for 20% of max health at max rank; also fills a Light page of Final Verse.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Dante",
+    "helminth" : false,
+    "id" : "ability-dante-light-verse",
+    "maxStacks" : null,
+    "name" : "Light Verse",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Light_Verse"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Scribbles a cone that deals two instances of Slash damage with guaranteed status to enemies in front of Dante; also fills a Dark page of Final Verse.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Dante",
+    "helminth" : false,
+    "id" : "ability-dante-dark-verse",
+    "maxStacks" : null,
+    "name" : "Dark Verse",
+    "notModelled" : [
+      "No weapon effect (ability damage only). Pageflight's status chance vulnerability raises its Slash status stacks."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Dark_Verse"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "slot 4 added; status damage increase confirmed by Update 35.5.6 (returned at 50%, scaling with Ability Strength)"
+    ],
+    "condition" : "For 15-30 s on enemies hit by Paragrimms (Dark page then Light page)",
+    "conditional" : true,
+    "description" : "Paragrimms make enemies they hit take 50% more status chance and 50% more status damage at max rank.",
+    "effects" : [
+      {
+        "stat" : "statusVuln",
+        "value" : 0.5
+      },
+      {
+        "stat" : "statusDamageMult",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Dante",
+    "helminth" : false,
+    "id" : "debuff-dante-final-verse-pageflight",
+    "maxStacks" : null,
+    "name" : "Final Verse (Pageflight)",
+    "notModelled" : [
+      "Status chance vulnerability is multiplicative to total status chance after mods and also multiplicative with Chronicler's Mark; it does not add statuses from forced procs.",
+      "Status damage increase is multiplicative to other sources of status damage.",
+      "Other Final Verse stories have no weapon effect: Triumph (Overguard), Tragedy (Slash damage and status detonation), Wordwarden (spectral Noctua copy that attacks for 35-50% of Noctua's damage).",
+      "Paragrimm hits, Slash status and Stagger are ability damage."
+    ],
+    "replaces" : [
+      "debuff-dante-final-verse-pageflight"
+    ],
+    "scaling" : "strength",
+    "slot" : 4,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Final_Verse"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "checked: 5% per burning enemy confirmed; cap not documented"
+    ],
+    "condition" : "Per enemy with an active Heat status within Affinity Range",
+    "conditional" : true,
+    "description" : "Ember gains 5% Ability Strength for every enemy burning with an active Heat status within Affinity Range.",
+    "effects" : [
+      {
+        "stat" : "strength",
+        "value" : 0.05
+      }
+    ],
+    "group" : "Ember",
+    "helminth" : false,
+    "id" : "passive-ember-passive-heat-strength",
+    "maxStacks" : null,
+    "name" : "Passive: Heat Strength",
+    "notModelled" : [
+      "Update 26.0 notes the bonus is \"up to a cap\", but no cap value is given on the passive page, the Warframes data or the patch history, so no maxStacks is set."
+    ],
+    "replaces" : [
+      "passive-ember-passive-heat-strength"
+    ],
+    "scaling" : "stacks",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : "enemies burning within Affinity Range",
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Ember/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Holding Fireball sends out a wave that gives the caster and allies within 15 m an extra 100% Heat damage on their weapons for 40 s at max rank (scales with Ability Strength).",
+        "key" : "fireball-frenzy",
+        "name" : "Fireball Frenzy",
+        "notModelled" : [
+          "Heat bonus is added in parallel and does not combine with other elements, but contributes to DoT and is additive with elemental mods (wiki).",
+          "Does not affect Exalted Weapons or abilities; multiple casts do not stack, the buff with the highest Ability Strength applies."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Fireball_Frenzy"
+      }
+    ],
+    "changes" : [
+      "slot 1; Fireball Frenzy moved inside as augment (elementAdd:Heat 1, strength, primary/secondary/melee)",
+      "Fireball Frenzy checked: page and Module:Mods data both give +100% Heat"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Hurls a Heat fireball that can be charged and combos with Immolation and Inferno.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "primary",
+          "secondary",
+          "melee"
+        ],
+        "aug" : "fireball-frenzy",
+        "condition" : "Hold-cast; allies within 15 m (including the caster) for 40 s; strongest buff applies, buffs do not stack",
+        "scaling" : "strength",
+        "stat" : "elementAdd:Heat",
+        "value" : 1
+      }
+    ],
+    "group" : "Ember",
+    "helminth" : false,
+    "id" : "ability-ember-fireball-receives-universal-buffs",
+    "maxStacks" : null,
+    "name" : "Fireball",
+    "notModelled" : [
+      "Fireball itself is ability damage (300-800 Heat on impact, 100-300 area) and has no weapon effect.",
+      "Page and Module:Ability/data/stats disagree on impact / area damage (800 / 300 vs 400 / 150); not a weapon value, so not recorded as a conflict."
+    ],
+    "replaces" : [
+      "ability-ember-fireball-receives-universal-buffs",
+      "augment-ember-fireball-frenzy"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fireball"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies within Affinity Range receive 50% of Immolation's damage reduction at max rank (capped at 45%).",
+        "key" : "immolated-radiance",
+        "name" : "Immolated Radiance",
+        "notModelled" : [
+          "Shares damage reduction with other Warframes; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Immolated_Radiance"
+      }
+    ],
+    "changes" : [
+      "slot 2; Immolated Radiance listed as augment (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Wraps Ember in fire that reduces incoming damage (up to 85%, cap 90%) while a heat gauge builds; the gauge strengthens her other abilities.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Ember",
+    "helminth" : false,
+    "id" : "ability-ember-immolation",
+    "maxStacks" : null,
+    "name" : "Immolation",
+    "notModelled" : [
+      "No direct weapon effect (damage reduction and heat gauge)."
+    ],
+    "replaces" : [
+      "ability-ember-immolation"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Immolation"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each enemy hit by Fire Blast heals the caster 25 to 50 Health at max rank depending on Immolation level; over-healing becomes Overguard (Ember only).",
+        "key" : "healing-flame",
+        "name" : "Healing Flame",
+        "notModelled" : [
+          "Healing / Overguard only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Healing_Flame"
+      },
+      {
+        "description" : "Allies (and the caster) hit by the expanding fire ring have status effects removed and get 4 s of status immunity at max rank.",
+        "key" : "purifying-flames",
+        "name" : "Purifying Flames",
+        "notModelled" : [
+          "Status cleanse and immunity only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Purifying_Flames"
+      }
+    ],
+    "changes" : [
+      "new ability-level entry hosting the two augments with no weapon effect"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Slams the ground to release a Heat wave that knocks enemies down and strips their armor (see the Fire Blast debuff entry).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Ember",
+    "helminth" : false,
+    "id" : "ability-ember-fire-blast",
+    "maxStacks" : null,
+    "name" : "Fire Blast (augments)",
+    "notModelled" : [
+      "Heat damage (66-200) and its 100% Heat status chance are ability damage."
+    ],
+    "replaces" : [
+      "augment-ember-purifying-flames"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fire_Blast"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "added Immolation heat choice (0 / 50 / 100%): wiki says armor reduction \"scales linearly with Immolation's heat level\"",
+      "Helminth effect value 1 (cap 0.75) -> 0.75 (cap 0.75): page says the 75% cap is reached at 100% Ability Strength"
+    ],
+    "choices" : [
+      {
+        "default" : "Warframe",
+        "key" : "version",
+        "label" : "Version",
+        "options" : [
+          "Warframe",
+          "Helminth"
+        ]
+      },
+      {
+        "default" : "100%",
+        "key" : "heat",
+        "label" : "Immolation heat (Warframe version)",
+        "options" : [
+          "0%",
+          "50%",
+          "100%"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Permanently strips 50% to 100% of enemy armor per cast (set by Immolation heat), capped at 75% when subsumed.",
+    "effects" : [
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.5,
+        "when" : {
+          "heat" : "0%",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 0.75,
+        "when" : {
+          "heat" : "50%",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "cap" : 1,
+        "stat" : "armorStrip",
+        "value" : 1,
+        "when" : {
+          "heat" : "100%",
+          "version" : "Warframe"
+        }
+      },
+      {
+        "cap" : 0.75,
+        "stat" : "armorStrip",
+        "value" : 0.75,
+        "when" : {
+          "version" : "Helminth"
+        }
+      }
+    ],
+    "group" : "Ember",
+    "helminth" : false,
+    "id" : "debuff-ember-fire-blast",
+    "maxStacks" : null,
+    "name" : "Fire Blast",
+    "notModelled" : [
+      "Armor reduction scales linearly with Immolation heat (0% heat = minimum 50%, 100% heat = 100%); the 50% option is the midpoint of that line. Immolation heat only exists on Ember herself.",
+      "Helminth: armor reduction capped at 75%, achievable with 100% Ability Strength; the base Helminth value is read as 75%.",
+      "Strip is permanent and unaffected by Ability Duration; Heat status (100% chance) not modelled."
+    ],
+    "replaces" : [
+      "debuff-ember-fire-blast"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Fire_Blast"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies killed while under Inferno have a 15% chance at max rank to drop an Energy Orb.",
+        "key" : "exothermic",
+        "name" : "Exothermic",
+        "notModelled" : [
+          "Energy orb drops only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Exothermic"
+      }
+    ],
+    "changes" : [
+      "new info entry"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Calls meteorites and a Ring of Fire on enemies in range; its damage grows with Immolation heat.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Ember",
+    "helminth" : false,
+    "id" : "ability-ember-inferno",
+    "maxStacks" : null,
+    "name" : "Inferno",
+    "notModelled" : [
+      "No weapon effect (ability damage only)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Inferno"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "new info entry for the passive"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "10% of Health Orbs are converted into Energy and 10% of Energy Orbs into Health; Equinox also switches between Day-Form and Night-Form.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Equinox",
+    "helminth" : false,
+    "id" : "passive-equinox-passive",
+    "maxStacks" : null,
+    "name" : "Passive: Equilibrium",
+    "notModelled" : [
+      "No weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Equinox/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "primary",
+      "secondary"
+    ],
+    "augments" : [
+      {
+        "description" : "Equinox's opposite form splits off as a Specter armed with her equipped weapon for 10 s at max rank and deals 300% damage; its damage is not affected by Ability Strength.",
+        "key" : "duality",
+        "name" : "Duality",
+        "notModelled" : [
+          "Specter damage only; no buff to the player's weapons."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Duality"
+      }
+    ],
+    "changes" : [
+      "Duality moved inside as augment (no weapon effect)",
+      "checked: page 25% damage = Module:Ability/data/stats 25%, no conflict"
+    ],
+    "condition" : "Day-Form only. Starts at full value after the swap and decays linearly to zero over the duration (10 / 15 / 20 / 25 s). Night-Form gives armor and shields only",
+    "conditional" : true,
+    "description" : "Switching to Day-Form gives +25% weapon damage at max rank (additive with base damage mods) that decays to zero over the duration.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.25
+      }
+    ],
+    "group" : "Equinox",
+    "helminth" : false,
+    "id" : "ability-equinox-metamorphosis-day-form",
+    "maxStacks" : null,
+    "name" : "Metamorphosis (Day-Form)",
+    "notModelled" : [
+      "Night-Form: +100 / 150 / 200 / 250 Armor and +50 / 75 / 100 / 150 Shield capacity only (no weapon effect).",
+      "Decays linearly every second until zero at expiry (use the first-second value for peak); \"Does not work on melee weapons\".",
+      "Movement speed bonus (5% / 10% / 12% / 15%) not modelled."
+    ],
+    "replaces" : [
+      "ability-equinox-metamorphosis-day-form",
+      "augment-equinox-duality"
+    ],
+    "scaling" : "strength",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : true,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Metamorphosis"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Enemies killed while affected by Rest or Rage spread the effect to enemies within 5 m (at max rank) for 100% of the remaining duration.",
+        "key" : "calm-frenzy",
+        "name" : "Calm & Frenzy",
+        "notModelled" : [
+          "Spreads Rest / Rage to more enemies; does not change any value."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Calm_%26_Frenzy"
+      }
+    ],
+    "changes" : [
+      "new info entry hosting Calm & Frenzy"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Night-Form puts the target and nearby enemies to sleep (Rest); Day-Form enrages them (Rage, see the Rage debuff entry).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Equinox",
+    "helminth" : false,
+    "id" : "ability-equinox-rest-and-rage",
+    "maxStacks" : null,
+    "name" : "Rest & Rage (Rest, augment)",
+    "notModelled" : [
+      "Rest: sleep only, no weapon damage bonus modelled (sleeping enemies take stealth damage multipliers and finishers)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rest_%26_Rage"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [],
+    "changes" : [
+      "checked: page 50% = Module 50%, no conflict"
+    ],
+    "condition" : "Day-Form (Rage)",
+    "conditional" : true,
+    "description" : "Rage makes enraged enemies take 50% more damage at max rank (multiplicative with other damage) and move and attack faster.",
+    "effects" : [
+      {
+        "stat" : "vuln",
+        "value" : 0.5
+      }
+    ],
+    "group" : "Equinox",
+    "helminth" : false,
+    "id" : "debuff-equinox-rest-and-rage-rage",
+    "maxStacks" : null,
+    "name" : "Rest & Rage (Rage)",
+    "notModelled" : [
+      "Enemy speed and attack speed +5% - 20% not modelled.",
+      "Subsumed via Helminth no value changes are listed.",
+      "Casting Rage while Provoke is active raises the vulnerability (Provoke's Ability Strength bonus)."
+    ],
+    "replaces" : [
+      "debuff-equinox-rest-and-rage-rage"
+    ],
+    "scaling" : "strength",
+    "slot" : 2,
+    "source" : "debuff",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "enemy",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Rest_%26_Rage"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Provoke converts damage dealt to enemies in the aura into up to 15% extra Ability Strength (capped at 30%); Pacify converts damage taken into an enemy slow of up to 40%.",
+        "key" : "peaceful-provocation",
+        "name" : "Peaceful Provocation",
+        "notModelled" : [
+          "Variable: +0.02% Ability Strength per 1% of enemy max health + shields dealt, so 0 to 15% (30% cap) depending on damage dealt; set by the toggle as the maximum.",
+          "Pacify slow (up to 40%, 80% cap) has no weapon effect.",
+          "Resets on form switch."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Peaceful_Provocation"
+      }
+    ],
+    "changes" : [
+      "Peaceful Provocation moved inside as augment (strength 0.15, cap 0.3, scaling strength)",
+      "base cap 0.5 only while the augment is off (page: \"cannot exceed 50%, unless Peaceful Provocation is equipped\"); with the augment the base 0.2 is uncapped"
+    ],
+    "condition" : "Day-Form (Provoke)",
+    "conditional" : true,
+    "description" : "Day-Form aura that gives Equinox and allies inside it +20% Ability Strength at max rank (capped at 50% unless Peaceful Provocation is equipped).",
+    "effects" : [
+      {
+        "augOff" : "peaceful-provocation",
+        "cap" : 0.5,
+        "stat" : "strength",
+        "value" : 0.2
+      },
+      {
+        "aug" : "peaceful-provocation",
+        "condition" : "Day-Form (Provoke)",
+        "scaling" : "strength",
+        "stat" : "strength",
+        "value" : 0.2
+      },
+      {
+        "aug" : "peaceful-provocation",
+        "cap" : 0.3,
+        "condition" : "Day-Form (Provoke); grows with damage dealt to enemies in the aura",
+        "scaling" : "strength",
+        "stat" : "strength",
+        "value" : 0.15
+      }
+    ],
+    "group" : "Equinox",
+    "helminth" : false,
+    "id" : "ability-equinox-pacify-and-provoke-provoke",
+    "maxStacks" : null,
+    "name" : "Pacify & Provoke (Provoke)",
+    "notModelled" : [
+      "Pacify (Night-Form): reduces enemy damage 20-50% and has no weapon effect.",
+      "Provoke applies to allies' abilities cast inside the aura; the 50% cap is reached at 250% Ability Strength; it stacks additively with Ability Strength mods; auras do not stack."
+    ],
+    "replaces" : [
+      "ability-equinox-pacify-and-provoke-provoke",
+      "augment-equinox-peaceful-provocation"
+    ],
+    "scaling" : "strength",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Pacify_%26_Provoke"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Conserves 100% of the stored charge when switching between Mend and Maim at max rank.",
+        "key" : "energy-transfer",
+        "name" : "Energy Transfer",
+        "notModelled" : [
+          "Charge conservation only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Energy_Transfer"
+      }
+    ],
+    "changes" : [
+      "new info entry hosting Energy Transfer"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Night-Form aura gives shields per kill and stores damage as healing (Mend); Day-Form aura deals Slash damage and stores enemy health for a final burst (Maim).",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Equinox",
+    "helminth" : false,
+    "id" : "ability-equinox-mend-and-maim",
+    "maxStacks" : null,
+    "name" : "Mend & Maim",
+    "notModelled" : [
+      "No weapon effect (healing and ability damage)."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Mend_%26_Maim"
+  },
+  {
+    "appliesTo" : [
+      "melee",
+      "exalted"
+    ],
+    "augments" : [],
+    "changes" : [
+      "re-checked against Excalibur/Abilities/Passive page: +10% attack speed and +10% damage, additive to Pressure Point / Fury; unchanged"
+    ],
+    "condition" : "While wielding swords, dual swords, nikanas, rapiers or Exalted Blade (also Excalibur Prime)",
+    "conditional" : true,
+    "description" : "Excalibur gets +10% damage and +10% attack speed with swords, dual swords, nikanas, rapiers and Exalted Blade, additive with mods like Pressure Point and Fury.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.1
+      },
+      {
+        "stat" : "fr",
+        "value" : 0.1
+      }
+    ],
+    "group" : "Excalibur",
+    "helminth" : false,
+    "id" : "passive-excalibur-passive-swordsmanship",
+    "maxStacks" : null,
+    "name" : "Passive: Swordsmanship",
+    "notModelled" : [
+      "appliesTo should be sword types only (not selectable in schema)."
+    ],
+    "replaces" : [
+      "passive-excalibur-passive-swordsmanship"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Excalibur/Abilities/Passive"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies in the path of Slash Dash have 4 debuffs removed and 70% of their shields restored at max rank.",
+        "key" : "purging-slash",
+        "name" : "Purging Slash",
+        "notModelled" : [
+          "Debuff removal and shield restore for allies only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Purging_Slash"
+      },
+      {
+        "description" : "Each enemy hit during Slash Dash adds 8 to the melee combo counter at max rank.",
+        "key" : "surging-dash",
+        "name" : "Surging Dash",
+        "notModelled" : [
+          "Adds combo counter hits (not a combo multiplier value); the calculator takes the combo multiplier as an input."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Surging_Dash"
+      }
+    ],
+    "changes" : [
+      "Purging Slash and Surging Dash moved inside as augments (no weapon effect)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dashes forward invulnerably and strikes and chains between enemies with Exalted Blade's damage, adding to the melee combo counter.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "group" : "Excalibur",
+    "helminth" : false,
+    "id" : "ability-excalibur-slash-dash",
+    "maxStacks" : null,
+    "name" : "Slash Dash",
+    "notModelled" : [
+      "Combo gain: every instance of damage adds 1 to the melee combo counter (not modelled). Damage uses Exalted Blade's stats."
+    ],
+    "replaces" : [
+      "ability-excalibur-slash-dash",
+      "augment-excalibur-surging-dash",
+      "augment-excalibur-purging-slash"
+    ],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Slash_Dash"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Conclave augment: blinded enemies are marked on the minimap for 12 s at max rank.",
+        "key" : "signal-flare",
+        "name" : "Signal Flare",
+        "notModelled" : [
+          "Minimap marking only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Signal_Flare"
+      },
+      {
+        "description" : "Enemies affected by Radial Blind (or Radial Howl) take +300% Finisher damage at max rank; the final multiplier is 1 + the vulnerability, scaled by Ability Strength.",
+        "key" : "radiant-finish",
+        "name" : "Radiant Finish",
+        "notModelled" : [
+          "Multiplicative with Finishing Touch and with Banshee's Savage Silence."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Radiant_Finish"
+      }
+    ],
+    "changes" : [
+      "new info entry; Signal Flare added inside",
+      "v3 fixup: augment(s) Radiant Finish moved in from `debuff-excalibur-radial-blind` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Releases a flash that blinds enemies within range (up to 25 m) for up to 15 s, leaving them open to finishers and stealth damage bonuses.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "radiant-finish",
+        "condition" : "Finisher damage only, against blinded enemies (Radial Blind, also when subsumed via Helminth)",
+        "scaling" : "strength",
+        "stat" : "vuln:Finisher",
+        "value" : 3
+      }
+    ],
+    "group" : "Excalibur",
+    "helminth" : false,
+    "id" : "ability-excalibur-radial-blind",
+    "maxStacks" : null,
+    "name" : "Radial Blind",
+    "notModelled" : [
+      "Blinded enemies are open to finishers and the stealth damage bonus; the base ability adds no damage number the calculator models (Radiant Finish does, see the Radial Blind debuff entry).",
+      "Radial Blind itself has no weapon damage value."
+    ],
+    "replaces" : [
+      "augment-excalibur-radiant-finish"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : true,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Radial_Blind"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each enemy hit by Radial Javelin raises Excalibur's melee damage by 15% (scaled by Ability Strength) for 16 s at max rank; Exalted Blade and its waves also benefit.",
+        "key" : "furious-javelin",
+        "name" : "Furious Javelin",
+        "notModelled" : [
+          "Damage multiplier is 1 + 0.15 x (1 + Ability Strength) x enemies hit, multiplicative with other melee damage; the stack limit of 50 is only an input limit (Radial Javelin has had no enemy cap since a past update)."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Furious_Javelin"
+      }
+    ],
+    "changes" : [
+      "Furious Javelin moved inside as augment: stat mult 0.15 per enemy, scaling strength, own stacks (50 is an input limit), appliesTo melee + exalted (page: \"applies to Exalted Blade and its waves\")"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Floating javelins impale every enemy in line of sight within 25 m, dealing damage with a forced Slash status.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee",
+          "exalted"
+        ],
+        "aug" : "furious-javelin",
+        "condition" : "For 16 s after the cast; recasts override the previous bonus",
+        "maxStacks" : 50,
+        "scaling" : "strength",
+        "stackLabel" : "enemies hit by Radial Javelin (16 s)",
+        "stat" : "mult",
+        "value" : 0.15
+      }
+    ],
+    "group" : "Excalibur",
+    "helminth" : false,
+    "id" : "ability-excalibur-radial-javelin",
+    "maxStacks" : null,
+    "name" : "Radial Javelin",
+    "notModelled" : [
+      "Radial Javelin deals 500-1,000 ability damage with 10% status chance and forced Slash; ability damage is not modelled."
+    ],
+    "replaces" : [
+      "ability-excalibur-radial-javelin",
+      "augment-excalibur-furious-javelin"
+    ],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Radial_Javelin"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Exalted Blade's damage changes from physical to an element set by Excalibur's primary emission colour, and its status chance rises by 300% at max rank (scaled by Ability Strength).",
+        "key" : "chromatic-blade",
+        "name" : "Chromatic Blade",
+        "notModelled" : [
+          "Element follows the primary emission colour, not the energy colour.",
+          "Elemental damage replaces the innate physical elements and combines with modded elements; physical mods no longer affect the blade; does not change slam attacks.",
+          "Status chance bonus is additive with other status chance mods; in the Simulacrum the bonus is applied twice (wiki bug)."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Chromatic_Blade"
+      }
+    ],
+    "changes" : [
+      "new ability entry; Chromatic Blade moved inside as augment with element choice (page lists Cold, Electricity, Heat, Toxin by emission colour)"
+    ],
+    "choices" : [
+      {
+        "aug" : "chromatic-blade",
+        "default" : "Heat",
+        "key" : "element",
+        "label" : "Element (primary emission colour)",
+        "options" : [
+          "Cold",
+          "Electricity",
+          "Heat",
+          "Toxin"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Draws the Exalted Blade, an ethereal sword with its own damage that fires energy waves; it benefits from melee mods and Excalibur's passive.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "chromatic-blade",
+        "scaling" : "strength",
+        "stat" : "sc",
+        "value" : 3
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "chromatic-blade",
+        "scaling" : "none",
+        "stat" : "convert:{element}",
+        "value" : 1
+      }
+    ],
+    "group" : "Excalibur",
+    "helminth" : false,
+    "id" : "ability-excalibur-exalted-blade",
+    "maxStacks" : null,
+    "name" : "Exalted Blade",
+    "notModelled" : [
+      "Exalted Blade is a weapon with its own stats (damage 100-250 Impact/Puncture/Slash 15/15/70, 15% crit chance, 2.0x crit, 15% status) and gets Excalibur's passive; its damage is not modelled here."
+    ],
+    "replaces" : [
+      "augment-excalibur-chromatic-blade"
+    ],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Exalted_Blade"
+  },
+  {
+    "appliesTo" : [
+      "melee",
+      "exalted"
+    ],
+    "augments" : [
+      {
+        "description" : "Umbra's Ability Strength increases by 15% at max rank, but his Sentience no longer fights independently alongside his Operator.",
+        "key" : "warriors-rest",
+        "name" : "Warrior's Rest",
+        "notModelled" : [
+          "Treated as a flat Ability Strength bonus, additive with Intensify (Update 33 text: \"Umbra's Ability Strength increases by 15%\")."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Warrior's_Rest"
+      }
+    ],
+    "changes" : [
+      "Warrior's Rest moved inside as augment",
+      "appliesTo melee -> melee + exalted (Exalted Umbra Blade is a sword with identical stats)",
+      "passive text re-checked against Module:Warframes/data: 10% damage / 10% attack speed"
+    ],
+    "condition" : "While wielding swords",
+    "conditional" : true,
+    "description" : "Umbra deals 10% more damage and attacks 10% faster while wielding swords, and his Sentience keeps fighting after Transference.",
+    "effects" : [
+      {
+        "stat" : "base",
+        "value" : 0.1
+      },
+      {
+        "stat" : "fr",
+        "value" : 0.1
+      },
+      {
+        "appliesTo" : [
+          "all"
+        ],
+        "aug" : "warriors-rest",
+        "scaling" : "none",
+        "stat" : "strength",
+        "value" : 0.15
+      }
+    ],
+    "form" : "Umbra",
+    "group" : "Excalibur Umbra",
+    "helminth" : false,
+    "id" : "passive-excalibur-umbra-passive-swordsmanship",
+    "maxStacks" : null,
+    "name" : "Passive: Swordsmanship",
+    "notModelled" : [
+      "Umbra's own passive text (Module:Warframes/data) says only \"swords\"; Excalibur's page lists dual swords, nikanas, rapiers and Exalted Blade, and Exalted Umbra Blade has identical stats. Umbra's weapon list is not confirmed on any page.",
+      "Sentience (acts like a Specter while the player is in Operator form) not modelled."
+    ],
+    "replaces" : [
+      "passive-excalibur-umbra-passive-swordsmanship",
+      "augment-excalibur-umbra-warriors-rest"
+    ],
+    "scaling" : "none",
+    "slot" : "passive",
+    "source" : "passive",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Excalibur_Umbra"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Allies in the path of Slash Dash have 4 debuffs removed and 70% of their shields restored at max rank.",
+        "key" : "purging-slash",
+        "name" : "Purging Slash",
+        "notModelled" : [
+          "Debuff removal and shield restore for allies only; Umbra's Sentience Slash Dash with it also shields the Operator and companion."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Purging_Slash"
+      },
+      {
+        "description" : "Each enemy hit during Slash Dash adds 8 to the melee combo counter at max rank.",
+        "key" : "surging-dash",
+        "name" : "Surging Dash",
+        "notModelled" : [
+          "Adds combo counter hits (not a combo multiplier value)."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Surging_Dash"
+      }
+    ],
+    "changes" : [
+      "new Umbra entry (same as Excalibur's Slash Dash)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Dashes forward invulnerably and strikes and chains between enemies with Exalted Umbra Blade's damage, adding to the melee combo counter.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      }
+    ],
+    "form" : "Umbra",
+    "group" : "Excalibur Umbra",
+    "helminth" : false,
+    "id" : "ability-excalibur-umbra-slash-dash",
+    "maxStacks" : null,
+    "name" : "Slash Dash",
+    "notModelled" : [
+      "Same ability as Excalibur's (Module:Ability/data lists it only under Excalibur); no weapon effect."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 1,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Slash_Dash"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Conclave augment: stunned enemies are marked on the minimap for 12 s at max rank.",
+        "key" : "signal-flare",
+        "name" : "Signal Flare",
+        "notModelled" : [
+          "Minimap marking only."
+        ],
+        "weaponEffect" : false,
+        "wiki" : "https://wiki.warframe.com/w/Signal_Flare"
+      },
+      {
+        "description" : "Enemies affected by Radial Howl (or Radial Blind) take +300% Finisher damage at max rank; the final multiplier is 1 + the vulnerability, scaled by Ability Strength.",
+        "key" : "radiant-finish",
+        "name" : "Radiant Finish",
+        "notModelled" : [
+          "Multiplicative with Finishing Touch."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Radiant_Finish"
+      }
+    ],
+    "changes" : [
+      "new info entry; Signal Flare added inside",
+      "v3 fixup: augment(s) Radiant Finish moved in from `debuff-excalibur-umbra-radial-howl` (an enemy-debuff entry made only for the augment), so the toggle sits inside the ability; that entry is gone"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Umbra's howl stuns enemies within range (up to 25 m) for up to 15 s and strips Sentients and Shadow Stalkers of their resistances.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "radiant-finish",
+        "condition" : "Finisher damage only, against enemies affected by Radial Howl",
+        "scaling" : "strength",
+        "stat" : "vuln:Finisher",
+        "value" : 3
+      }
+    ],
+    "form" : "Umbra",
+    "group" : "Excalibur Umbra",
+    "helminth" : false,
+    "id" : "ability-excalibur-umbra-radial-howl",
+    "maxStacks" : null,
+    "name" : "Radial Howl",
+    "notModelled" : [
+      "Removing Sentient resistances is not a modelled weapon effect; stunned enemies are open to finishers and the stealth damage bonus.",
+      "Radial Howl itself has no weapon damage value."
+    ],
+    "replaces" : [
+      "augment-excalibur-umbra-radiant-finish"
+    ],
+    "scaling" : "none",
+    "slot" : 2,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Radial_Howl"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "Each enemy hit by Radial Javelin raises Umbra's melee damage by 15% (scaled by Ability Strength) for 16 s at max rank; Exalted Blade and its waves also benefit.",
+        "key" : "furious-javelin",
+        "name" : "Furious Javelin",
+        "notModelled" : [
+          "Damage multiplier is 1 + 0.15 x (1 + Ability Strength) x enemies hit; the stack limit of 50 is only an input limit.",
+          "Known bug: the bonus is not carried over when Umbra's Sentience casts Radial Javelin."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Furious_Javelin"
+      }
+    ],
+    "changes" : [
+      "new Umbra entry (same values as Excalibur's Radial Javelin and Furious Javelin; the Umbra page lists Furious Javelin among Umbra's augments only through its bug notes)"
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Floating javelins impale every enemy in line of sight within 25 m, dealing damage with a forced Slash status.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee",
+          "exalted"
+        ],
+        "aug" : "furious-javelin",
+        "condition" : "For 16 s after the cast; recasts override the previous bonus",
+        "maxStacks" : 50,
+        "scaling" : "strength",
+        "stackLabel" : "enemies hit by Radial Javelin (16 s)",
+        "stat" : "mult",
+        "value" : 0.15
+      }
+    ],
+    "form" : "Umbra",
+    "group" : "Excalibur Umbra",
+    "helminth" : false,
+    "id" : "ability-excalibur-umbra-radial-javelin",
+    "maxStacks" : null,
+    "name" : "Radial Javelin",
+    "notModelled" : [
+      "Same ability as Excalibur's; ability damage is not modelled."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 3,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Radial_Javelin"
+  },
+  {
+    "appliesTo" : [
+      "all"
+    ],
+    "augments" : [
+      {
+        "description" : "The blade's damage changes from physical to an element set by the primary emission colour, and its status chance rises by 300% at max rank (scaled by Ability Strength).",
+        "key" : "chromatic-blade",
+        "name" : "Chromatic Blade",
+        "notModelled" : [
+          "Element follows the primary emission colour, not the energy colour; Update 40 fixed the Umbra NPC using the wrong element.",
+          "Physical mods no longer affect the blade; does not change slam attacks."
+        ],
+        "weaponEffect" : true,
+        "wiki" : "https://wiki.warframe.com/w/Chromatic_Blade"
+      }
+    ],
+    "changes" : [
+      "new Umbra entry (same values as Excalibur's Exalted Blade and Chromatic Blade)"
+    ],
+    "choices" : [
+      {
+        "aug" : "chromatic-blade",
+        "default" : "Heat",
+        "key" : "element",
+        "label" : "Element (primary emission colour)",
+        "options" : [
+          "Cold",
+          "Electricity",
+          "Heat",
+          "Toxin"
+        ]
+      }
+    ],
+    "condition" : null,
+    "conditional" : false,
+    "description" : "Draws the Exalted Umbra Blade, a sword with the same stats as Excalibur's Exalted Blade.",
+    "effects" : [
+      {
+        "stat" : "info",
+        "value" : null
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "chromatic-blade",
+        "scaling" : "strength",
+        "stat" : "sc",
+        "value" : 3
+      },
+      {
+        "appliesTo" : [
+          "exalted"
+        ],
+        "aug" : "chromatic-blade",
+        "scaling" : "none",
+        "stat" : "convert:{element}",
+        "value" : 1
+      }
+    ],
+    "form" : "Umbra",
+    "group" : "Excalibur Umbra",
+    "helminth" : false,
+    "id" : "ability-excalibur-umbra-exalted-blade",
+    "maxStacks" : null,
+    "name" : "Exalted Blade",
+    "notModelled" : [
+      "Exalted Umbra Blade has stats identical to Exalted Blade (Umbra page); the weapon itself is not modelled here."
+    ],
+    "replaces" : [],
+    "scaling" : "none",
+    "slot" : 4,
+    "source" : "ability",
+    "stackLabel" : null,
+    "subsumable" : false,
+    "target" : "self",
+    "variable" : false,
+    "variants" : null,
+    "wiki" : "https://wiki.warframe.com/w/Exalted_Blade"
+  }
+]

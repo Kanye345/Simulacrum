@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auras, Warframe Damage Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;600&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="gamecard.css">
+<link rel="stylesheet" href="mod.css">
+<link rel="stylesheet" href="views.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="g-mark" viewBox="0 0 48 48"><path d="M24 3 45 24 24 45 3 24z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14l10 10-10 10-10-10z" fill="currentColor"/></symbol>
+</svg>
+<header class="appbar">
+  <span class="brand"><svg class="brand__mark" aria-hidden="true"><use href="#g-mark"/></svg><span><span class="brand__thin">Warframe</span> Damage Calculator</span></span>
+  <nav class="tabs" aria-label="Views"><a class="tab" href="weapon.html">Weapon</a><a class="tab" href="buffs.html" aria-current="page">Buffs</a><a class="tab" href="enemy.html">Enemy</a><a class="tab" href="breakdown.html">Breakdown</a></nav>
+  <div class="appbar__actions">
+    <button class="btn btn--ghost" type="button">Reset</button>
+    <button class="btn" type="button">Copy build</button>
+  </div>
+</header>
+<div class="shell">
+  <main class="view">
+    <div class="strength">
+      <label class="control"><span class="control__label">Your ability strength</span><span class="control__row"><input class="field field--num" type="number" value="100"><span class="muted">%</span></span></label>
+      <label class="control"><span class="control__label">Default ally strength</span><span class="control__row"><input class="field field--num" type="number" value="100"><span class="muted">%</span></span></label>
+      <div class="control"><span class="control__label">Strength in use</span><span class="strength__value">100%</span></div>
+      <label class="combo strength__end"><span class="sr-only">Search all buffs</span><svg class="icon combo__icon combo__icon--start" aria-hidden="true"><use href="#i-search"/></svg><input class="field combo__input--start" type="search" placeholder="Search all buffs"></label>
+    </div>
+    <div class="browser">
+      <nav class="nav" aria-label="Buff sources"><button class="nav__item" type="button">Active<span class="nav__count">5 on</span></button><button class="nav__item" type="button">Common</button><span class="nav__gap"></span><button class="nav__item" type="button">Warframe abilities<span class="nav__count">2 on</span></button><button class="nav__item" type="button">Enemy debuffs</button><button class="nav__item" type="button">Arcanes<span class="nav__count">1 on</span></button><button class="nav__item" type="button">Incarnon<span class="nav__count">2 on</span></button><span class="nav__gap"></span><button class="nav__item" type="button">Archon shards</button><button class="nav__item" type="button" aria-current="true">Auras</button><button class="nav__item" type="button">Blessings and mission buffs</button><button class="nav__item" type="button">Companions</button><button class="nav__item" type="button">Decrees</button><button class="nav__item" type="button">Focus</button><button class="nav__item" type="button">Mod sets</button><button class="nav__item" type="button">Warframe and squad mods</button></nav>
+      <div class="tiles tiles--cards" style="--cols: 4">
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+9<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerMeleeBuff.jpg!00_uqQ5EO2NHTy2DJKCd3OPlA" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Steel Charge</p><p>Squad receives +60% Melee Damage</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard is-selected"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerRifleDamageBuff.jpg!00_GBVYnUV8IDAnC0GekGUv9Q" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Rifle Amp</p><p>Squad receives +27% Rifle Damage</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerPistolDamageBuff.jpg!00_lB24hPrDjbhB4atbn+GZKw" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Pistol Amp</p><p>Squad receives +27% Pistol Damage</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerShellDamageBuff.jpg!00_VNqbnBCemnIsGKbuU6JQdA" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Shotgun Amp</p><p>Squad receives +18% Shotgun Damage</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <section class="drawer" id="drawer" style="--at: 2" aria-label="Rifle Amp">
+          <div class="drawer__head">
+            <h2 class="heading drawer__title">Rifle Amp</h2>
+            <button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Close Rifle Amp"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="abilities">
+            <article class="panel ability" data-on="false">
+          <input class="switch" type="checkbox" aria-label="Rifle Amp">
+          <h3 class="ability__name"><img class="ability__icon ability__icon--cover" src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerRifleDamageBuff.jpg!00_GBVYnUV8IDAnC0GekGUv9Q" alt="">Rifle Amp</h3>
+          
+          <div class="ability__body">
+            <p>Squad receives +27% Rifle Damage <a href="https://wiki.warframe.com/w/Rifle_Amp">Wiki</a></p>
+            
+            <p class="note">Not modelled: Adds to base damage like Serration. Wiki: also affects bows, sniper rifles and launchers (Ogris, Penta); not…</p>
+          </div>
+        </article>
+          </div>
+        </section>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerSniperDamageBuff.jpg!00_8HALPyCjlapvYy9LQQp0FA" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Dead Eye</p><p>Squad receives +52.5% Sniper Rifle Damage</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.242086,35.426443 c 0,0 -2.7932962,-7.44879 -6.8901312,-15.642458 l 20.6703922,-0.558659 15.828677,-0.18622 0.744879,-5.027933 3.165736,7.63501 3.351955,6.89013 -22.346368,0.186219 -12.849162,-0.186219 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/EnemyArmorReductionBuff.jpg!00_mjCUkuBBQm9idvVOP-GHaQ" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Corrosive Projection</p><p>Enemies lose -18% Armor</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.242086,35.426443 c 0,0 -2.7932962,-7.44879 -6.8901312,-15.642458 l 20.6703922,-0.558659 15.828677,-0.18622 0.744879,-5.027933 3.165736,7.63501 3.351955,6.89013 -22.346368,0.186219 -12.849162,-0.186219 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/EnemyShieldReductionBuff.jpg!00_fg+z32yrKSa7PaLpkqvs3w" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Shield Disruption</p><p>Enemies lose -18% Shield Capacity</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/PlayerWeakpointCriticalChanceAuraMod.jpg!00_LMBmLAHjDy0HX890tW7B0w" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Worthy Comradery</p><p>Squad receives +75% Weak Point Critical Chance</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.242086,35.426443 c 0,0 -2.7932962,-7.44879 -6.8901312,-15.642458 l 20.6703922,-0.558659 15.828677,-0.18622 0.744879,-5.027933 3.165736,7.63501 3.351955,6.89013 -22.346368,0.186219 -12.849162,-0.186219 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/MissionBuffs/PlayerWeaponSwitchSpeedBuff.jpg!00_LhCndK47a7qTK9u768ODtw" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Holster Amp</p><p>On Equip:\r\nSquad gains 60% Weapon Damage for 3s</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/FairyQuestCritToAbilityAura.jpg!00_QIBCZigcyE44Ufjb+U+8TQ" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Growing Power</p><p>On Status Effect with Weapon: Squad increases personal Ability Strength by 25% for 6s.</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.242086,35.426443 c 0,0 -2.7932962,-7.44879 -6.8901312,-15.642458 l 20.6703922,-0.558659 15.828677,-0.18622 0.744879,-5.027933 3.165736,7.63501 3.351955,6.89013 -22.346368,0.186219 -12.849162,-0.186219 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/FairyQuestShieldsToCritAura.jpg!00_wArw048EeORd2NBkaSV1-Q" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Empowered Blades</p><p>Squad receives +60% Status Chance and Status Damage on Heavy Attacks, but lose 90 Shields…</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.242086,35.426443 c 0,0 -2.7932962,-7.44879 -6.8901312,-15.642458 l 20.6703922,-0.558659 15.828677,-0.18622 0.744879,-5.027933 3.165736,7.63501 3.351955,6.89013 -22.346368,0.186219 -12.849162,-0.186219 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Sets/Mecha/AuraMechaEmpowerMod.jpg!00_3Plg7FtHyn4jX-Av9h+xAQ" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Mecha Empowered</p><p>Increased Pistol Ammo recovery.\r\nSquad deals +150% extra Damage against a Marked Enemy</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/PlayerCompanionSummonDamageAuraMod.jpg!00_W-towRtFNC2aSPxSaxULyw" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Summoner's Wrath</p><p>Squad receives 75% Companion and Summon Damage</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/WarframeAuraWickedStrikesMod.jpg!00_xKN1tcTdDwxguGZ7MsoSQw" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Swift Momentum</p><p>Squad receives +30% Heavy Attack Wind Up Speed and +6s Melee Combo Duration</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--uncommon"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 36.652538,6.3559322 c 0,0 -13.559317,0 -31.355928,0.8474576 C 33.262712,25.211865 35.381356,44.279661 35.381356,44.279661 50.211868,27.330509 37.711868,4.0254237 37.711868,4.0254237 Z"/>
+  <path d="m 38.135598,16.949153 -12.500004,0.847458 9.745763,11.440678 c 0,0 4.237291,-5.29661 2.754241,-12.288136 z"/>
+  <path d="M 37.640856,5.1003873 C 36.765017,5.2841879 37.028695,6.7637876 35.901504,6.308675 26.719831,6.602264 17.523026,6.6025768 8.3526715,7.15241 7.5312902,7.0176536 6.7787941,7.9655835 7.6243876,8.5229078 11.40461,11.59298 15.425424,14.356797 18.925202,17.760941 c 7.318042,6.861254 13.4384,15.241864 16.215076,24.977241 0.705891,1.031852 1.741461,-0.291445 2.158368,-0.93601 C 41.62747,35.649636 43.195017,27.881506 42.40768,20.465226 41.853131,15.267761 40.540519,10.085642 38.225966,5.3904595 38.100324,5.1997821 37.878597,5.0560634 37.640856,5.1003873 Z m 0.525938,11.8751657 c 0.841342,4.226753 -0.293565,8.723053 -2.760444,12.237653 -3.277079,-3.736753 -6.494106,-7.526665 -9.656797,-11.35585 4.074873,-0.432813 8.315945,-0.644555 12.417241,-0.881803 z"/>
+  <path d="M 7.0101176,7.2193778 C 6.5475877,7.255502 6.3929253,7.8639901 6.7369076,8.1492846 7.0042471,8.5658337 7.745735,8.3471082 7.6887024,7.8401981 7.6791581,7.5065169 7.3290564,7.2277311 7.0101176,7.2193778 Z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/PlayerMeleeStartingComboAuraMod.jpg!00_y0g6CFeN0gZqZ3v9Wbx9xw" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Ready Steel</p><p>Squad begins the mission with +24 Initial Combo</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+7<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/WarframeAuraBladedRestraintMod.jpg!00_k-N1FqstWp4-BpfHMi9yLg" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Melee Guidance</p><p>You lose 6s Melee Combo Duration\r\nSquadmates gain 12s Melee Combo Duration</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">+9<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.59322,45.127118 0.635593,-29.449152 c 0,0 -2.3305077,-2.542373 -5.5084737,-4.025424 C 13.559322,8.2627119 19.915254,4.8728813 19.915254,4.8728813 l 0.211865,18.6440677 c 8.68644,-6.991526 16.313559,-13.9830507 16.313559,-13.9830507 5.932204,-1.2711865 9.322034,5.2966097 9.322034,5.2966097 0,0 -26.483051,7.415255 -35.169492,30.29661 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/Auras/AvatarAuraPowerMaxMod.jpg!00_iJuOo+UBdJnN2ilQpyt3Ig" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Power Donation</p><p>You lose 30% Ability Strength\r\nSquadmates gain 30% Ability Strength</p></div>
+      <div class="mface__compat"><p>AURA</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+        <div class="mcard"><div class="mface mface--rare"><div class="mface__content">
+      <div class="mface__border"></div>
+      
+      <div class="mface__drain">9<i class="mface__pol"><svg viewBox="0 0 50 50" aria-hidden="true">
+  
+  
+  
+  <path d="m 10.242086,35.426443 c 0,0 -2.7932962,-7.44879 -6.8901312,-15.642458 l 20.6703922,-0.558659 15.828677,-0.18622 0.744879,-5.027933 3.165736,7.63501 3.351955,6.89013 -22.346368,0.186219 -12.849162,-0.186219 z"/>
+</svg></i></div>
+      <figure class="mface__image"><div class="mface__imgwrap"><img src="https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/OrokinMoonChallenges/OrokinChallengeModCollaboration.jpg!00_fpJA3ig9qQXbCHYE2UOGQg" width="256" height="256" alt=""></div></figure>
+      <div class="mface__desc"><p class="mface__name">Coaction Drift</p><p>Squad benefits +15% more from Auras\r\nYou benefit an additional +15% from Auras</p></div>
+      <div class="mface__compat"><p>WARFRAME</p></div>
+      <div class="mface__fusion mface__fusion--max" data-rank="5" role="img" aria-label="Rank 5 of 5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    </div></div></div>
+      </div>
+    </div>
+  </main>
+  <aside class="target" aria-label="Result"><div class="target__body">
+    <div class="target__head">
+      <img class="target__picture" src="https://browse.wf/Lotus/Interface/Icons/Npcs/HeavyFemaleGrineerAvatar.png" alt="">
+      <h1 class="target__name">Heavy Gunner</h1>
+      <a class="btn btn--ghost btn--sm" href="enemy.html">Edit</a>
+      <p class="target__sub">Level 250 Eximus, Steel Path, Grineer</p>
+    </div>
+
+    <div class="target__vitals">
+      <div class="bar" role="img" aria-label="Overguard 447,450, Health 2,518,057">
+        <span class="bar__seg" style="--share: 447450; --hue: var(--pool-overguard)"></span><span class="bar__seg" style="--share: 2518057; --hue: var(--pool-armored)"></span>
+      </div>
+      <div class="target__pools">
+        <span class="mark"><span class="swatch" style="--hue: var(--pool-overguard)"></span>Overguard <span class="mark__value">447,450</span></span><span class="mark"><span class="swatch" style="--hue: var(--pool-armored)"></span>Health <span class="mark__value">2,518,057</span></span>
+      </div>
+      <p class="muted">Armor 2,700, 90% damage reduction</p>
+      <div class="target__status"><span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral <span class="mark__value">×10</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash <span class="mark__value">×47</span></span><span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture <span class="mark__value">×5</span></span></div>
+    </div>
+
+    <div class="kill">
+      <span class="kill__value">2.21<span class="kill__unit">s</span></span>
+      <span class="kill__name">Time to kill</span>
+      <span class="kill__shots"><span class="kill__count">48</span>shots to kill</span>
+    </div>
+
+    <div class="figures">
+      <div class="figure"><span class="figure__value">57,058</span><span class="figure__name">Per shot</span></div>
+      <div class="figure"><span class="figure__value">437,290</span><span class="figure__name">Burst DPS</span></div>
+      <div class="figure"><span class="figure__value">374,072</span><span class="figure__name">Sustained DPS</span></div>
+    </div>
+
+    <section class="target__section">
+      <h2 class="heading">Critical hits</h2>
+      <div class="bar bar--sm" role="img" aria-label="Tier 1 85%, Tier 2 15%">
+        <span class="bar__seg" style="--share: 85; --hue: var(--crit-yellow)"></span><span class="bar__seg" style="--share: 15; --hue: var(--crit-orange)"></span>
+      </div>
+      <div class="hits">
+        <span class="hits__head"></span><span class="hits__head">Body</span><span class="hits__head">Head</span>
+        <span class="hits__chance">85% tier 1</span><span class="hits__damage crit" data-tier="1">50,989</span><span class="hits__damage crit" data-tier="1">305,937</span>
+        <span class="hits__chance">15% tier 2</span><span class="hits__damage crit" data-tier="2">91,444</span><span class="hits__damage crit" data-tier="2">580,269</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Damage by type</h2>
+      <div class="bar bar--sm" role="img" aria-label="Impact 2.6%, Puncture 9.6%, Slash 16.5%, Viral 71.3%">
+        <span class="bar__seg" style="--share: 2.6; --hue: var(--dt-impact)"></span><span class="bar__seg" style="--share: 9.6; --hue: var(--dt-puncture)"></span><span class="bar__seg" style="--share: 16.5; --hue: var(--dt-slash)"></span><span class="bar__seg" style="--share: 71.3; --hue: var(--dt-viral)"></span>
+      </div>
+      <div class="types">
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-impact)"></i>Impact</span><span class="types__share">2.6%</span><span class="types__amount">1,488</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-puncture)"></i>Puncture</span><span class="types__share">9.6%</span><span class="types__amount">5,458</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-slash)"></i>Slash</span><span class="types__share">16.5%</span><span class="types__amount">9,427</span>
+        <span class="mark"><i class="wfic sign" style="--hue: var(--dt-viral)"></i>Viral</span><span class="types__share">71.3%</span><span class="types__amount">40,685</span>
+      </div>
+    </section>
+
+    <section class="target__section">
+      <h2 class="heading">Active buffs</h2>
+      <ul class="chips">
+        <li class="chip"><span>Primary Merciless</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Primary Merciless"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Roar (Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Roar (Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Eclipse (Solar Eclipse (hold), Warframe)</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Eclipse (Solar Eclipse (hold), Warframe)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Munitions Grit</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Munitions Grit"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li><li class="chip"><span>Critical Parallel</span><button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Remove Critical Parallel"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+      </ul>
+    </section>
+  </div></aside>
+</div>
+</body>
+</html>
