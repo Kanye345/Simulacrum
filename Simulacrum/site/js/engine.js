@@ -11,7 +11,9 @@ const COMBINED = {
   Blast: ['Cold', 'Heat'], Radiation: ['Electricity', 'Heat'], Gas: ['Heat', 'Toxin'],
   Magnetic: ['Cold', 'Electricity'], Viral: ['Cold', 'Toxin'], Corrosive: ['Electricity', 'Toxin']
 };
-const TYPE_ORDER = ['Impact', 'Puncture', 'Slash', 'Cold', 'Electricity', 'Heat', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral', 'Void', 'Tau', 'True'];
+const TYPE_ORDER = ['Impact', 'Puncture', 'Slash', 'Cold', 'Electricity', 'Heat', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral', 'Void', 'Tau', 'Bind', 'Marrow', 'Rend', 'True'];
+/* Update 45: Tau combined with a physical mod (see step 3) */
+const TAU_COMBOS = { Impact: 'Bind', Puncture: 'Marrow', Slash: 'Rend' };
 const COLUMNS = ['Tenno', 'Grineer', 'Kuva Grineer', 'Corpus', 'Corpus Amalgam', 'Infested', 'Infested Deimos', 'Orokin', 'Sentient', 'Tau Sentient', 'Narmer', 'The Murmur', 'Zariman', 'Scaldra', 'Techrot', 'Anarchs', 'Dazannah'];
 // +1 vulnerable (x1.5), -1 resistant (x0.5). Parsed from the wiki's Damage Overview Table.
 const TYPE_MOD_TABLE = {
@@ -264,7 +266,7 @@ const STAT_PREFIXES = ['faction:', 'physical:', 'elementAdd:', 'element:', 'extr
 function knownStat(s) { return SUM_STATS.indexOf(s) >= 0 || SPECIAL_STATS.indexOf(s) >= 0 || STAT_PREFIXES.some((p) => s.indexOf(p) === 0); }
 function aggregate(effects, model) {
   const B = {
-    phys: { Impact: 0, Puncture: 0, Slash: 0 }, elem: [], elemAdd: [], faction: 0, sep: [], cdMult: [], ccBody: [], vuln: [],
+    phys: { Impact: 0, Puncture: 0, Slash: 0 }, physOrder: [], elem: [], elemAdd: [], faction: 0, sep: [], cdMult: [], ccBody: [], vuln: [],
     vulnBy: {}, vulnAddBy: {}, statusDamageBy: {}, forced: {}, extraHit: [], derived: [], specials: [], set: {}, contrib: {},
     perStatus: 0, co: 0, ignored: [], convert: [], forcedX: [], sdMult: [], vulnFin: [], ccSetV: null, ccSetLabel: '', minStacks: {}
   };
@@ -304,7 +306,7 @@ function aggregate(effects, model) {
       const x = s.slice(8);
       if ((x === col || x === group) && !(lab && facSeen.has(lab))) { if (lab) facSeen.add(lab); B.faction += v; note('faction', lab, v); }
     }
-    else if (s.startsWith('physical:')) { const t = s.slice(9); if (t in B.phys) { B.phys[t] += v; note('physical ' + t, lab, v); } }
+    else if (s.startsWith('physical:')) { const t = s.slice(9); if (t in B.phys) { B.phys[t] += v; if (v > 0 && !B.physOrder.includes(t)) B.physOrder.push(t); note('physical ' + t, lab, v); } }
     else if (s.startsWith('elementAdd:')) { B.elemAdd.push({ type: s.slice(11), v, label: lab, noDot: !!e.noDot }); }
     else if (s.startsWith('element:')) { B.elem.push({ type: s.slice(8), v, label: lab }); }
     else if (s.startsWith('extraHit:')) { B.extraHit.push({ type: s.slice(9), v, label: lab, onlyOnTier: e.onlyOnTier }); }
@@ -614,9 +616,26 @@ function calculate(model, opts) {
   for (const s of slots) raw.push({ type: s.type, value: s.amount, parts: s.parts, base: 0, mods: 0 });
   if (Bt.True > 0) raw.push({ type: 'True', value: Bt.True * gFlat * Ffac, base: Bt.True, mods: 0 });
   for (const e of B.elemAdd) raw.push({ type: e.type, label: e.type + ' (added)', value: S * e.v, parts: [], base: 0, mods: 0, added: true });
+  /* Update 45: Tau from mods with an Impact, Puncture or Slash mod (the first in slot order) becomes Bind, Marrow or Rend, which takes all of that
+     physical type (the weapon's own and the mod's) plus that Tau and is neutral to every faction. Measured on the U45 client: Impact 1000 + Rupture
+     + Tau mod hit a Grineer for 1406 (no x1.5 on the Impact), Slash 1000 + Sawtooth Clip + Tau mod hit a Dazannah for 1406 (no x1.5 on the Tau).
+     Without such a mod the Tau stays Tau. Marrow is assumed to follow the same rule. */
+  const tauModAmt = S * sum(B.elem.filter((e) => e.type === 'Tau').map((e) => e.v));
+  const ipsType = B.physOrder.find((t) => B.phys[t] > 0);
+  const tauSlot = raw.find((r) => r.type === 'Tau' && !r.added);
+  let tauCombo = null;
+  if (tauModAmt > 0 && ipsType && tauSlot && raw.some((r) => PHYS.includes(r.type))) {
+    tauCombo = TAU_COMBOS[ipsType];
+    const physEntry = raw.find((r) => r.type === ipsType);
+    const moved = physEntry ? physEntry.value : 0;
+    if (physEntry) raw.splice(raw.indexOf(physEntry), 1);
+    tauSlot.value -= tauModAmt;
+    if (!(Math.abs(tauSlot.value) > 1e-9)) raw.splice(raw.indexOf(tauSlot), 1);
+    raw.push({ type: tauCombo, value: moved + tauModAmt, parts: [ipsType, 'Tau'], base: 0, mods: 0 });
+  }
   raw.sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type));
   const combos = slots.filter((s) => s.parts.length === 2).map((s) => s.parts.join(' + ') + ' = ' + s.type);
-  T(`Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last)${combos.length ? ': ' + combos.join('; ') : ' (no combinations formed)'}. Elemental bonuses use the full modded base: each point of bonus adds S = ${n(S)}.${B.elemAdd.length ? ' Added elements (' + B.elemAdd.map((e) => e.type).join(', ') + ') are separate types and never combine.' : ''}`);
+  T(`Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last)${combos.length ? ': ' + combos.join('; ') : ' (no combinations formed)'}. Elemental bonuses use the full modded base: each point of bonus adds S = ${n(S)}.${B.elemAdd.length ? ' Added elements (' + B.elemAdd.map((e) => e.type).join(', ') + ') are separate types and never combine.' : ''}${tauCombo ? ' Tau from mods + the ' + ipsType + ' mod: all the ' + ipsType + ' and that Tau became ' + tauCombo + ', neutral to every faction (measured on the Update 45 client' + (tauCombo === 'Marrow' ? '; Marrow itself was not measured and follows Bind and Rend' : '') + ').' : ''}`);
 
   /* 4 quantization */
   const quant = C.quantize !== false;
@@ -967,7 +986,8 @@ function calculate(model, opts) {
       hpTick = acc / s.perShot;
       tick = hpTick / (mod * armorMul * (1 + viral) * vulnOf(t) || 1);
     }
-    /* Blast: one detonation per proc, 0.3 x the proc's own hit after armor, at the end of the proc (FINDINGS E38, E40). The game data's 10-stack and death
+    /* Blast: one detonation per proc, 0.3 x the seed (the modded base, not the hit's elements or faction bonus on other types) after armor, at the end
+       of the proc (FINDINGS E38, E40; U45 lab: Impact 1000 + Cryo + Hellfire hit a Grineer for 1813 and each Blast proc detonated for 300). The game data's 10-stack and death
        explosion (DeathRadialPercentBaseDamage 3) is radial with RadialDamageIgnoreSelf=1, so it never hits the target that holds the stacks. */
     const per = hpTick * ticks;
     if (t === 'Blast') s.blastH = hpTick;

@@ -1068,6 +1068,17 @@ function selfTest() {
     add('punctureMaxStacks is a known stat with a label', true, knownStat('punctureMaxStacks') && statLabel('punctureMaxStacks') !== 'punctureMaxStacks');
     add('Tau Sentient: Cold x1.5, Electricity x1.5, Toxin x0.5', '1.5|1.5|0.5', ['Cold', 'Electricity', 'Toxin'].map((t) => typeModifier('Tau Sentient', t)).join('|'));
     add('Dazannah: Impact x1.5, Tau x1.5, Radiation x0.5', '1.5|1.5|0.5', ['Impact', 'Tau', 'Radiation'].map((t) => typeModifier('Dazannah', t)).join('|'));
+    const tauFx = (phys) => [{ stat: 'physical:' + phys, value: 0.25, k: 1, label: 'IPS' }, { stat: 'element:Tau', value: 0.15, k: 1, label: 'Sensate' }];
+    add('U45 lab: Impact 1000 + Tau mod on a Grineer stays Impact x1.5 + Tau: 1656.25', 1656.25, calc({ attack: { damage: { Impact: 1000 } }, enemy: { column: 'Grineer', faction: 'Grineer' }, effects: [tauFx('Impact')[1]] }).perShotHp, 1e-6);
+    add('U45 lab: Impact 1000 + Rupture + Tau mod on a Grineer is all Bind, neutral: 1406.25', 1406.25, calc({ attack: { damage: { Impact: 1000 } }, enemy: { column: 'Grineer', faction: 'Grineer' }, effects: tauFx('Impact') }).perShotHp, 1e-6);
+    add('U45 lab: Slash 1000 + Sawtooth + Tau mod on a Dazannah is all Rend, neutral: 1406.25', 1406.25, calc({ attack: { damage: { Slash: 1000 } }, enemy: { column: 'Dazannah', faction: 'Dazannah' }, effects: tauFx('Slash') }).perShotHp, 1e-6);
+    add('U45 lab: Slash 1000 + Tau mod on a Dazannah: Tau x1.5 = 1234.375', 1234.375, calc({ attack: { damage: { Slash: 1000 } }, enemy: { column: 'Dazannah', faction: 'Dazannah' }, effects: [tauFx('Slash')[1]] }).perShotHp, 1e-6);
+    const ipsFx = (t) => ({ stat: 'physical:' + t, value: 0.25, k: 1, label: t + ' mod' });
+    const u45blast = calc({ attack: { damage: { Impact: 1000 }, sc: 1, cc: 0 }, enemy: { column: 'Grineer', faction: 'Grineer' }, effects: [{ stat: 'element:Cold', value: 0.15, k: 1 }, { stat: 'element:Heat', value: 0.15, k: 1 }] });
+    add('U45 lab: Impact 1000 + Cryo + Hellfire on a Grineer: hit 1812.5, each Blast proc detonates for 300 (0.3 x the modded base)', '1812.5|300', [u45blast.perShotHp, (u45blast.status.find((s) => s.type === 'Blast') || {}).tick].map((x) => Math.round(x * 1000) / 1000).join('|'));
+    const corpus = { column: 'Corpus', faction: 'Corpus' };
+    add('U45: the first IPS mod picks the combination; Sawtooth first: Rend 781.25 + Puncture 625 x1.5 on Corpus', 1718.75, calc({ attack: { damage: { Puncture: 500, Slash: 500 } }, enemy: corpus, effects: [ipsFx('Slash'), ipsFx('Puncture'), tauFx('Slash')[1]] }).perShotHp, 1e-6);
+    add('U45: Piercing first: Marrow 781.25 (no Puncture x1.5) + Slash 625 on Corpus', 1406.25, calc({ attack: { damage: { Puncture: 500, Slash: 500 } }, enemy: corpus, effects: [ipsFx('Puncture'), ipsFx('Slash'), tauFx('Slash')[1]] }).perShotHp, 1e-6);
     add('Tau Sentient Cold hit: 100 x 1.5', 150, calc({ attack: { damage: { Cold: 100 } }, enemy: { column: 'Tau Sentient', faction: 'Tau Sentient' } }).perShotHp, 1e-9);
     add('Damage-type columns include Tau Sentient and Dazannah', true, COLUMNS.includes('Tau Sentient') && COLUMNS.includes('Dazannah'));
     const kin = [{ stat: 'faction:Sentient', value: 0.33, k: 1, label: 'Kinbound' }, { stat: 'faction:Tau Sentient', value: 0.33, k: 1, label: 'Kinbound' }];
