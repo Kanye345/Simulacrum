@@ -20,6 +20,8 @@ sub round6 { my $v = shift; return defined $v ? 0 + sprintf('%.6g', $v) : undef 
 sub put { my ($h, $k, $v) = @_; $h->{$k} = $v if defined $v && !(ref $v eq 'ARRAY' && !@$v) && $v ne ''; }
 sub bool { my $v = shift; return ($v && ref $v && $$v) ? 1 : (ref $v ? 0 : ($v ? 1 : 0)); }
 sub truthy { my $v = shift; return 0 unless defined $v; return $v ? 1 : 0 }
+# value of a Lua key regardless of its letter case (Coda Bassocyst Alt-Fire has `Ammocost = 4`, every other attack `AmmoCost`)
+sub ci { my ($h, $k) = @_; return undef unless ref $h eq 'HASH'; return $h->{$k} if exists $h->{$k}; for my $x (keys %$h) { return $h->{$x} if lc $x eq lc $k } return undef }
 
 # ---------------------------------------------------------------- weapons
 my %slotmap = (
@@ -38,7 +40,11 @@ for my $wf (@weapon_files) {
   for my $name (sort keys %$d) {
     my $w = $d->{$name}; next unless ref $w eq 'HASH' && ref $w->{Attacks} eq 'ARRAY';
     next if $w->{_IgnoreEntry};
-    my $o = { name => ($w->{Name} // $name) };
+    # Wiki data bug: the table "Vitrica Prime" (Link "Vitrica Prime") carries Name = "Vitrica", which is another weapon.
+    # When Name differs from the table key but the Link is the key, the key is the page name and is used.
+    my $wname = $w->{Name} // $name;
+    $wname = $name if $wname ne $name && defined $w->{Link} && $w->{Link} eq $name;
+    my $o = { name => $wname };
     my $slotRaw = $w->{Slot} // '';
     $o->{slot} = $slotmap{$slotRaw} // lc $slotRaw;
     $o->{slotRaw} = $slotRaw if $slotRaw =~ /Atmosphere|Beast|Hound|Robotic/;
@@ -47,7 +53,7 @@ for my $wf (@weapon_files) {
     put $o, magazine => num($w->{Magazine});
     put $o, reload => num($w->{Reload});
     my $first = $w->{Attacks}[0] || {};
-    put $o, ammoCost => num($first->{AmmoCost});
+    put $o, ammoCost => num(ci($first, 'AmmoCost'));
     # Riven Disposition was retired in Hotfix 44.1.3 (2026-10-22); the wiki normalised every weapon to 1.20x.
     $o->{disposition} = 1.2;
     # Reload / accuracy fields (weapon level in the Lua):
@@ -95,7 +101,12 @@ for my $wf (@weapon_files) {
       put $x, burstCount => num($a->{BurstCount});
       put $x, burstDelay => num($a->{BurstDelay});
       put $x, forcedProcs => $a->{ForcedProcs};
-      put $x, ammoCost => num($a->{AmmoCost});
+      put $x, ammoCost => num(ci($a, 'AmmoCost'));
+      # attack-level reload and accuracy (Zenith Semi-Auto Mode, Kuva Kraken Alt-Fire, Tenet Plinx Alt-Fire battery, ...): the engine uses these before the weapon's
+      put $x, reload => num($a->{Reload});
+      put $x, reloadDelay => num($a->{ReloadDelay});
+      put $x, reloadRate => num($a->{ReloadRate});
+      put $x, accuracy => num($a->{Accuracy});
       put $x, incarnonCharges => num($a->{IncarnonCharges});
       put $x, extraHeadshot => num($a->{ExtraHeadshotDmg});
       put $x, spool => num($a->{Spool});
@@ -143,10 +154,14 @@ sub parse_description {
   my (@eff, @unp);
   return ([], []) unless defined $desc && length $desc;
   my $ctx = undef;     # standing condition text from a header line
+  my $frlock = 0;
   for my $raw (split /\r?\n/, $desc) {
     my $line = clean_desc($raw);
     $line =~ s/^\s+|\s+$//g;
     next if $line eq '';
+    # "Fire Rate cannot be modified" (Semi-Pistol, Rifle and Shotgun Cannonade): frLock, every fire rate bonus is ignored while equipped.
+    # The line also says "Only compatible with Semi-Auto Trigger", so it stays in the unparsed list as before.
+    $frlock = 1 if $line =~ /Fire Rate cannot be modified/i;
     # pure header: "On Kill:" etc
     if ($line =~ /^((?:On|While|During|If|Hold|Upon|When)\b[^:]*?):\s*$/) { $ctx = $1; next; }
     my $cond = $ctx; my $body = $line;
@@ -156,6 +171,7 @@ sub parse_description {
     my ($e, $ok) = parse_body($body, $cond);
     if ($ok) { push @eff, @$e } else { push @unp, $raw =~ /\S/ ? clean_desc($raw) : $line }
   }
+  push @eff, { stat => 'frLock', value => 1, conditional => JSON::PP::false } if $frlock;
   return (\@eff, \@unp);
 }
 
@@ -169,6 +185,10 @@ sub parse_body {
   if ($b =~ /Stacks up to (\d+)\s*(?:x|times)\b/i) { $stacks = $1 }
   # lines that carry gameplay text we deliberately do not model
   return ([], 0) if $b =~ /^CURSE:/i;
+  # "Non-Critical hits deal +240% damage" (Cull the Weak): base damage on non-critical hits only
+  if ($b =~ /^Non-Critical hits deal \+?(\d+(?:\.\d+)?)% (?:bonus )?damage\.?$/i) {
+    return ([{ stat => 'baseNonCrit', value => 0 + sprintf('%.6g', $1 / 100), conditional => JSON::PP::false }], 1);
+  }
   my @out;
   my $mk = sub {
     my (%a) = @_;
@@ -194,6 +214,7 @@ sub parse_body {
   my $tailcond;
   if    ($b =~ /\bwhen Aiming\b/i)            { $tailcond = 'when Aiming' }
   elsif ($b =~ /\bwhile Aiming\b/i)           { $tailcond = 'while Aiming' }
+  elsif ($b =~ /\bwhile Aim Gliding\b/i)      { $tailcond = 'while Aim Gliding' }
   elsif ($b =~ /\bwhile Invisible\b/i)        { $tailcond = 'while Invisible' }
   elsif ($b =~ /\bon first shot in Magazine\b/i) { $tailcond = 'first shot in Magazine' }
   elsif ($b =~ /\bon final shot\b/i)          { $tailcond = 'final shot in Magazine' }
@@ -218,7 +239,8 @@ sub parse_body {
 
   # shorthand combos
   my $t = $b;
-  $t =~ s/([+-]?\d+(?:\.\d+)?)%\s+Critical Chance and Damage/$1% Critical Chance and $1% Damage/i;
+  # "+60% Critical Chance and Damage" (Critical Focus) = crit chance and CRIT damage, not base damage
+  $t =~ s/([+-]?\d+(?:\.\d+)?)%\s+Critical Chance and Damage/$1% Critical Chance and $1% Critical Damage/i;
   $t =~ s/([+-]?\d+(?:\.\d+)?)%\s+Status and Critical Chance/$1% Status Chance and $1% Critical Chance/i;
   $t =~ s/([+-]?\d+(?:\.\d+)?)%\s+Critical and Status Chance/$1% Critical Chance and $1% Status Chance/i;
   $t =~ s/(^|\s)(\d+(?:\.\d+)?%\s+Critical Chance and \d)/$1+$2/ if 0;
@@ -235,7 +257,7 @@ sub parse_body {
     elsif ($ph eq 'critical chance' && $rest =~ /stacks with Combo Multiplier/i) { $stat = 'ccCombo' }
     elsif ($ph eq 'status chance' && $rest =~ /per Combo Multiplier/i) { $stat = 'scCombo' }
     elsif ($ph =~ /^(damage|melee damage|direct damage|throw damage|primary weapon damage|bonus damage)$/) { $stat = 'base' }
-    elsif ($ph eq 'slam attack damage') { $stat = 'base'; $extra{condOverride} = 'Slam Attack' unless defined $cond; }
+    elsif ($ph eq 'slam attack damage') { $stat = 'slamDamage'; $extra{condOverride} = 'On Slam Attack' unless defined $cond; }   # multiplicative per the Melee page (Seismic Wave is the audited twin)
     elsif ($ph eq 'status damage') { $stat = 'statusDamage' }
     elsif ($ph eq 'tau damage') { $stat = 'element:Tau' }
     elsif ($ph eq 'critical chance') { $stat = 'cc' }
@@ -247,10 +269,11 @@ sub parse_body {
     elsif ($ph eq 'reload speed') { $stat = 'reload' }
     elsif ($ph eq 'magazine capacity') { $stat = 'mag' }
     elsif ($ph eq 'status duration') { $stat = 'statusDuration' }
-    elsif ($ph eq 'weak point damage' || $ph eq 'headshot multiplier') { $stat = 'weakPoint' }
-    elsif ($ph eq 'weak point critical chance') { $stat = 'cc'; $extra{condOverride} = 'on Weak Point Hits' unless defined $cond; }
+    elsif ($ph eq 'weak point damage') { $stat = 'weakPoint' }
+    elsif ($ph eq 'headshot multiplier') { $stat = 'headshotMult' }
+    elsif ($ph eq 'weak point critical chance') { $stat = 'ccWeakPoint' }   # relative, heads only (Primary / Pistol Acuity)
     elsif ($ph eq 'heavy attack efficiency') { $stat = 'heavyEfficiency' }
-    elsif ($ph eq 'combo duration') { $stat = 'comboDuration'; $extra{unit} = $unit eq 's' ? 's' : '%'; }
+    elsif ($ph eq 'combo duration') { $stat = $unit eq 's' ? 'comboDuration' : 'comboDurationPct'; $extra{unit} = $unit eq 's' ? 's' : '%'; }   # seconds stay comboDuration; percent lines (Corrupt Charge, True Punishment) are comboDurationPct
     elsif ($ph eq 'initial combo') { $stat = 'initialCombo'; $extra{unit} = 'count'; }
     elsif ($ph eq 'heavy attack wind up speed') { $stat = 'windUpSpeed' }
     elsif ($ph eq 'punch through') { $stat = 'punchThrough'; $extra{unit} = 'm'; }
@@ -279,7 +302,7 @@ sub condkey {
   my ($c, $b) = @_;
   my $s = lc($c // '');
   $s .= ' ' . lc($b // '') unless $s =~ /weak point|headshot|kill|critical hit|status effect|reload|heavy|slam|slid|aim/;
-  return 'aim'   if $s =~ /aiming|aim glid/;
+  return 'aim'   if $s =~ /aiming/;   # "aim gliding" is aiming while airborne: not the Aiming toggle, a manual tick (condKey other)
   return 'heavy'  if $s =~ /heavy attack/;
   return 'slam'   if $s =~ /slam attack/;
   return 'slide'  if $s =~ /slid/;

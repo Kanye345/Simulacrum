@@ -463,7 +463,18 @@
     "appliesTo" : [
       "all"
     ],
-    "augments" : [],
+    "augments" : [
+      {
+        "description" : "Dagath mounts her Warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 15% and add 0.5% Life Steal for Dagath and her allies for 30s.",
+        "key" : "rakhali-s-charge",
+        "name" : "Rakhali's Charge",
+        "notModelled" : [
+          "Source: Update 45 patch notes (Dagath's Rakhali Cavalry augment; no wiki page or data yet, checked 2026-12-10). Max Health and Life Steal only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : null
+      }
+    ],
     "changes" : [
       "slot 4 added"
     ],

@@ -63,7 +63,7 @@ function buffDescription(entry) {
 function buffSentence(entry, st, ctx) {
   if (st.on && (entry.maxRank > 0 || analyze(entry).stacks.length)) {
     const effects = buffEffects(entry, st, ctx);
-    if (effects.length) return times(effects.map((f) => statLabel(f.stat) + ' ' + fmtStatValue(f.stat, f.value)).join('; '));
+    if (effects.length) return times(effects.map((f) => statLabel(f.stat) + ' ' + fmtStatValue(f.stat, f.value, f)).join('; '));
   }
   return times(summarize(entry, curWeapon().name, st, ctx));
 }
@@ -100,7 +100,7 @@ function buffState(entry) {
 /* What a buff that is on is worth, as its first effect: "+50%", "×3". Empty when nothing of it applies right now. */
 function buffValue(entry, st, ctx) {
   const first = buffEffects(entry, st, ctx)[0];
-  return first ? times(fmtStatValue(first.stat, first.value)) : '';
+  return first ? times(fmtStatValue(first.stat, first.value, first)) : '';
 }
 
 /* The settings of a buff that is on: choices, conditions, stacks, amount, override, caster. */
@@ -121,7 +121,8 @@ function buffControls(entry, st, ctx) {
   };
   const stackControl = (sp) => {
     const current = st.s[sp.key] == null ? sp.def : st.s[sp.key];
-    const label = String(sp.label).replace(/^./, (c) => c.toUpperCase());
+    /* a set bonus: the typed number counts the Warframe pieces; the equipped weapon pieces of the set are added by the calculation (default 0) */
+    const label = entry.setOf ? 'Warframe pieces of the set (equipped weapon mods count too)' : String(sp.label).replace(/^./, (c) => c.toUpperCase());
     return sp.max != null
       ? control(label, stepper(label, `${current} / ${sp.max}`, { action: 'entry-field', value: current, min: 0, max: sp.max, attrs: path('s.' + sp.key) }))
       : numberField(label, current, '', { action: 'entry-field', key: `${id}:s:${sp.key}`, min: 0, step: 1, attrs: { ...path('s.' + sp.key), 'data-type': 'number' } });

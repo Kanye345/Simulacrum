@@ -63,7 +63,7 @@ function railVitals(r, m) {
   return `<div class="target__vitals">
       ${railBar(pools.map(([, amount, token]) => [amount, hue(token)]), pools.map(([name, amount]) => name + ' ' + fmtBig(amount)).join(', '))}
       <div class="target__pools">${pools.map(([name, amount, token]) => `<span${railTitle(amount)}>${mark(name, railNum(amount), hue(token))}</span>`).join('')}</div>
-      <p class="muted"${railTitle(r.enemy.armor)}>Armor ${esc(railNum(r.enemy.armor))}, ${esc(fmtNum(r.DR * 100, 1))}% damage reduction</p>
+      <p class="muted"${railTitle(r.enemy.armor)}>Armor ${esc(railNum(r.enemy.armor) + (Math.abs(r.netArmor - r.enemy.armor) > 0.5 ? ' (net ' + railNum(r.netArmor) + ')' : ''))}, ${esc(fmtNum(r.DR * 100, 1))}% damage reduction</p>
       ${standing.length ? `<div class="target__status">${standing.map((s) => typeMark(s.type, '×' + Math.round(s.stacks))).join('')}</div>` : ''}
     </div>`;
 }
@@ -163,7 +163,7 @@ function rail() {
     ${railVitals(r, m)}
     ${railKill(r)}
     <div class="figures">
-      ${railFigure(r.perShotHp, r.heavy ? 'Per hit' : 'Per shot')}
+      ${railFigure(r.perShotHp, r.heavy || (m && m.weapon && m.weapon.isMelee) ? 'Per hit' : 'Per shot')}
       ${railFigure(r.burstDPS, 'Burst DPS')}
       ${railFigure(r.sustDPS, 'Sustained DPS')}    </div>
     ${railNotes(r, m)}

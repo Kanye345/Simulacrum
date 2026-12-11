@@ -119,7 +119,7 @@ function validColumn(c) { return COLUMNS.includes(c) ? c : null; }
 function enemyFromData(e) {
   return {
     key: e.name + '|' + e.faction, name: e.name, faction: e.faction, baseLevel: e.baseLevel || 1, health: e.health || 0, shield: e.shield || 0,
-    armor: e.armor || 0, head: e.head != null ? e.head : 3, eximusHealth: e.eximusHealth != null ? e.eximusHealth : null,
+    armor: e.armor || 0, head: e.head != null ? e.head : defaultHeadMult(e.faction), headCrits: defaultHeadCrits(e.faction), eximusHealth: e.eximusHealth != null ? e.eximusHealth : null,
     eximusShield: e.eximusShield != null ? e.eximusShield : null, overguard: e.overguard != null ? e.overguard : null,
     procResists: e.procResists || [], column: validColumn(e.factionDamageOverride) || validColumn(e.faction) || 'Tenno', custom: false
   };
@@ -137,7 +137,7 @@ function defaultState() {
     eng: { dist: 0, blast: 0, size: 0.5, spread: 'max', reloads: true, recoil: true, drift: null, pellets: 'centre' },
     enemy: Object.assign(enemyFromData(en), {
       level: 100, sp: false, exi: false, ogIntact: false, dmode: 'auto', stacks: emptyStacks(),
-      stripPct: 0, stripFlat: 0, cp: 0, hit: 'body', weak: 0, headCrits: true
+      stripPct: 0, stripFlat: 0, cp: 0, hit: 'body', weak: 0
     })
   };
 }
@@ -569,7 +569,7 @@ function setIn(st, path, v) {
 const FIELD_AFTER = {
   'enemy.health': () => { S.enemy.eximusHealth = null; },
   'enemy.shield': () => { S.enemy.eximusShield = null; },
-  'enemy.column': (v) => { if (S.enemy.custom) S.enemy.faction = v === 'Tenno' || v === 'Zariman' ? 'Anarchs' : v; },
+  'enemy.column': (v) => { if (S.enemy.custom) { S.enemy.faction = v === 'Tenno' || v === 'Zariman' ? 'Anarchs' : v; S.enemy.headCrits = defaultHeadCrits(S.enemy.faction); } },
   /* A number typed into "Status types on target" is kept; without one, Manual mode counts the stacks. */
   'cond.uniq': () => { S.cond.uniqUser = true; },
   'enemy.dmode': (v) => { if (v !== 'manual') S.cond.uniqUser = false; },
@@ -612,16 +612,27 @@ function setCustom(i, field, value) {
 }
 
 /* ---------- model ---------- */
+/* How many mods of each mod set (modSet, e.g. Kinbound) are equipped in the slots: the set level of their effects (setLevel). */
+function equippedSets() {
+  const counts = {};
+  for (const s of S.slots) {
+    const m = s.mod && s.mod !== '__riven' ? IDX.mod.get(s.mod) : null;
+    if (m && m.modSet) counts[m.modSet] = (counts[m.modSet] || 0) + 1;
+  }
+  return counts;
+}
 function buildCtx() {
   const w = curWeapon(), info = curInfo(), atk = curAttack(), e = S.enemy;
   const hits = Number(S.cond.hits) || 0;
   return {
     tokens: info.tokens, weaponName: w.name, strength: 1, allyStrength: 1,
-    comboMult: info.isMelee ? comboMultiplier(hits) : 1, uniq: Number(S.cond.uniq) || 0, punctureStacks: Number(e.stacks.punc) || 0,
+    comboMult: comboMultiplier(hits),   // the player's combo multiplier counts for every slot (Secondary Outburst, Tandem Bond); buildModel adds the initial combo and combo buffs
+    uniq: Number(S.cond.uniq) || 0, punctureStacks: Number(e.stacks.punc) || 0,
     head: e.hit === 'head' && atk.shotType !== 'AoE',   // a condition that says headshot or weak point follows Hit location (area damage cannot headshot)
     aim: !!S.cond.aim, heavy: atk.kind === 'heavy', slam: atk.kind === 'slam' || /slam/i.test(atk.name), slide: atk.kind === 'slide' || /slide/i.test(atk.name),
     incarn: /incarnon/i.test(atk.name), isMelee: info.isMelee,
-    coactionMe: !!(S.buffs && S.buffs.cd)
+    coactionMe: !!(S.buffs && S.buffs.cd),
+    setCounts: equippedSets()
   };
 }
 /* Everything the calculation takes: weapon mods in slot order first, then selected buffs (abilities, arcanes, Incarnon perks, auras and so on). */
@@ -636,13 +647,18 @@ function selections() {
   for (const en of activeEntries()) if (entryState(en) === 'yes') list.push({ entry: en, st: getSt(en) });
   return list;
 }
+/* Riven traits follow the riven column: companion Glaive and Melee weapons (Deconstructor ...) use the Melee traits (wiki Riven Mods: robotic weapons use their class's values). */
+function rivenIsMelee() { return rivenColumn(curWeapon()) === 'Melee'; }
 function expandAll(sels, ctx) {
   const effects = [];
-  /* fromMod marks the effects of the weapon's own mods (slots, rivens, augments): only those can form Bind, Marrow and Rend (Update 45, provisional; see engine.js). */
+  const riven = rivenIsMelee();
+  /* fromMod marks the effects of the weapon's own mods (slots, rivens, augments): only those can form Bind, Marrow and Rend (Update 45; see engine.js). */
   for (const x of sels) {
-    if (x.riven) { for (const f of rivenEffects(x.riven.riven, curInfo().isMelee)) effects.push(Object.assign({}, f, { fromMod: true })); continue; }
+    if (x.riven) { for (const f of rivenEffects(x.riven.riven, riven, ctx)) effects.push(Object.assign({}, f, { fromMod: true })); continue; }
     const fromMod = x.mod === true;
-    for (const f of expandEntry(x.entry, x.st, ctx)) effects.push(fromMod ? Object.assign({}, f, { fromMod: true }) : f);
+    const fs = expandEntry(x.entry, x.st, ctx);
+    if (ctx.ownNext) ctx.ownNext[x.entry.id] = strengthFrom(fs, 0).add;   // what this entry adds to ability strength (buffs scaled by their caster's strength exclude it)
+    for (const f of fs) effects.push(fromMod ? Object.assign({}, f, { fromMod: true }) : f);
   }
   return effects;
 }
@@ -657,8 +673,27 @@ function buildModel() {
   const sels = selections();
   const ctx = buildCtx();
   const baseStr = (Number(S.buffs.strength) || 0) / 100;
-  const str = strengthFrom(expandAll(sels, ctx), baseStr);
+  ctx.ownNext = {};
+  let fx = expandAll(sels, ctx);
+  ctx.ownStrength = ctx.ownNext;
+  /* what the engine adds to the combo (Melee Combo: initial combo, combo buffs) and the Puncture stacks buffs put on the enemy (Piercing Roar) are known only from the effects: the second pass sees them in ctx */
+  const fxSum = (stat) => sum(fx.filter((x) => x.stat === stat && typeof x.value === 'number').map((x) => x.value * (x.k == null ? 1 : x.k)));
+  ctx.comboMult = comboMultiplier((Number(S.cond.hits) || 0) + fxSum('initialCombo')) + fxSum('combo');
+  const minPunc = Math.max(0, ...fx.filter((x) => x.stat === 'enemyMinStacks:Puncture' && typeof x.value === 'number').map((x) => x.value));
+  ctx.punctureStacks = Math.max(ctx.punctureStacks, minPunc);
+  let str = strengthFrom(fx, baseStr);
   ctx.strength = str.total;
+  /* strength-type buffs (Provoke ...) depend on the strength without their own contribution: settle it in a few passes (only when such a buff is on) */
+  if (ctx.sbUsed) {
+    for (let i = 0; i < 3; i++) {
+      ctx.ownNext = {};
+      fx = expandAll(sels, ctx);
+      ctx.ownStrength = ctx.ownNext;
+      str = strengthFrom(fx, baseStr);
+      ctx.strength = str.total;
+    }
+  }
+  ctx.ownNext = null;
   const effects = expandAll(sels, ctx).concat(customEffects(S.custom));
   const e = S.enemy;
   return {
@@ -671,7 +706,7 @@ function buildModel() {
     cond: { comboHits: Number(S.cond.hits) || 0, quantize: !!S.cond.quant, coMode: S.cond.co, uniqueStatuses: Number(S.cond.uniq) || 0, hit: e.hit, headCrits: !!e.headCrits, weakExtra: Number(e.weak) || 0, finisher: !!S.cond.finisher },
     enemy: {
       faction: e.faction, baseLevel: Number(e.baseLevel) || 1, health: Number(e.health) || 0, shield: Number(e.shield) || 0, armor: Number(e.armor) || 0,
-      eximusHealth: e.eximusHealth, eximusShield: e.eximusShield, overguard: e.overguard, head: Number(e.head) || 3, column: e.column,
+      eximusHealth: e.eximusHealth, eximusShield: e.eximusShield, overguard: e.overguard, head: e.head != null && e.head !== '' && isFinite(Number(e.head)) ? Number(e.head) : defaultHeadMult(e.faction), column: e.column,
       level: Math.max(1, Number(e.level) || 1), steelPath: !!e.sp, eximus: !!e.exi, overguardIntact: !!e.ogIntact, procResists: e.procResists || [],
       stacks: modelStacks(e.stacks),
       /* Auto: the kill simulation builds the stacks up from the weapon's own procs (the stacks above are the steady state); Manual: the typed stacks are there from shot 1 */
@@ -686,10 +721,13 @@ function applyEstimate(res) {
   const g = (t) => (res.status.find((s) => s.type === t) || { stacks: 0 }).stacks;
   const st = S.enemy.stacks;
   for (const [type, key] of STACK_TYPES) {
-    const cap = (STATUS_MAX[type] || 99) + (type === 'Corrosive' ? (res.B.corrosionMaxStacks || 0) : 0);
+    const cap = (type === 'Cold' ? res.coldCap : (STATUS_MAX[type] || 99)) + (type === 'Corrosive' ? (res.B.corrosionMaxStacks || 0) : 0);
     st[key] = clamp(Math.round(g(type)), 0, cap);
   }
-  S.cond.uniq = clamp(res.status.filter((s) => s.stacks >= 0.5).length, 0, 20);
+  /* the statuses on the target: the weapon's own types with at least half a stack, plus the types a buff puts there (minimum stacks of 1 or more), each once; Condition Overload counts at most 16 (data maxStacks) */
+  const types = new Set(res.status.filter((s) => s.stacks >= 0.5).map((s) => s.type));
+  for (const t of Object.keys(res.B.minStacks || {})) if (res.B.minStacks[t] >= 1) types.add(t);
+  S.cond.uniq = clamp(types.size, 0, 16);
 }
 /* Model and result for the current state S; in Auto mode the debuff stacks are estimated first (two passes). No DOM. */
 function solve() {
@@ -714,7 +752,7 @@ function manualStatusTypes(model, res) {
     const min = res.B.minStacks[type];
     if (Math.max(entered, min != null ? min : 0) >= 1) n++;
   }
-  return clamp(n, 0, 20);
+  return clamp(n, 0, 16);
 }
 /* Manual mode: fill the stack fields once from what this weapon would hold on the enemy. */
 function estimateDebuffs() {

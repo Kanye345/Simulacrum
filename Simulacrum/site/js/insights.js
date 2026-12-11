@@ -71,7 +71,7 @@
      resist: [{ type, mult, hit }]   resisted types (mult 0.5)
      statuses: [{ type, share, chance (status chance per hit x share), procsPerSecond, duration, cap, stacks, standing, inert, applied, tick, dotDps, effect }]
        standing: from half a stack on (the rule of applyEstimate); inert: the status has no effect on the damage at all
-     standing: [type], below: [type], count (statuses that count as standing), blocked (Overguard intact), immune: [type]
+     standing: [type], below: [type], count (statuses that count as standing), ogUp (Overguard is up: statuses still land, Cold is held to coldCap), coldCap, immune: [type]
    }
 
    Needs from the old app: fmtNum, clamp, sum, typeModifier, TYPE_ORDER, TYPE_MOD_TABLE, viralBonus,
@@ -143,10 +143,11 @@
     const modParts = named(contrib(res, 'base'), true);
     /* Condition Overload (B.co) and the Galvanized kind (B.perStatus) share one pool; with "separate" the first one is a multiplier of its own. */
     const perItems = contrib(res, 'per status type');
-    const perTotal = model.cond.coMode === 'separate' ? B.perStatus : B.perStatus + B.co;
+    /* The engine says what counts: res.galv (Galvanized per-status bonus) and res.coAdd (Condition Overload, 0 when separate or AoE); area damage gets neither (wiki). */
+    const perTotal = uniq > 0 ? (res.galv + res.coAdd) / uniq : 0;
     const perText = (label, v) => label + ' ' + signedPct(v) + ' for each of ' + plural(uniq, 'status type');
-    if (perTotal) {
-      if (!B.co || !B.perStatus) for (const c of perItems) modParts.push(perText(c.label, c.v));
+    if (perTotal > 0) {
+      if ((!B.co || !B.perStatus) && !(model.cond.coMode === 'separate' && B.co)) for (const c of perItems) modParts.push(perText(c.label, c.v));
       else modParts.push(perText('Per status type', perTotal));
     }
     const modsDetail = [];
@@ -163,7 +164,7 @@
       if (s.parts.length === 2) elemParts.push(s.type + ' from ' + s.parts.map(elemName).join(' and '));
       else elemParts.push(elemName(s.type));
     }
-    if (sec) elemParts.push(sec.type + ' from ' + sec.phys + ' ' + signedPct(sec.physSum) + ' and Tau ' + signedPct(sec.tauSum) + ' (provisional)');
+    if (sec) elemParts.push(sec.type + ' from ' + sec.phys + ' ' + signedPct(sec.physSum) + ' and Tau ' + signedPct(sec.tauSum) + ' (amount formula provisional)');
     for (const e of B.elemAdd) elemParts.push((e.label ? e.label + ' ' : '') + e.type + ' ' + signedPct(e.v) + ' added');
     for (const t of Object.keys(physNow)) if (physNow[t]) elemParts.push(t + ' ' + signedPct(physNow[t]));
     const elemDetail = [];
@@ -204,27 +205,54 @@
 
     /* 6 critical hits */
     const A_cc = A.cc || 0, A_cd = A.cd || 1;
+    /* The text prints exactly the terms the engine multiplies (combo scaled by combo - 1, weak point on head hits, slide on slide attacks) and critCheck adds them up again, so a test can compare with res.CC and res.CD. */
+    const slideHit = res.slide;
+    const critCheck = { CC: null, CD: null };
     const chanceText = (() => {
-      if (B.ccSetV != null) return 'Critical chance is set to ' + pct(res.CC, 2) + ' by ' + B.ccSetLabel + ' and ignores all other bonuses.';
-      const baseBits = ['weapon ' + pct(A_cc)].concat(contrib(res, 'baseCC').map((c) => c.label + ' ' + pct(c.v)), B.derived.filter((d) => d.stat === 'baseCC').map((d) => d.label + ' (from status chance)'));
-      const rel = contrib(res, 'cc').concat(contrib(res, 'ccCombo'), contrib(res, 'ccWeakPoint'), contrib(res, 'slideCC'));
+      if (B.ccSetV != null) { critCheck.CC = B.ccSetV; return 'Critical chance is set to ' + pct(res.CC, 2) + ' by ' + B.ccSetLabel + ' and ignores all other bonuses.'; }
+      const baseItems = contrib(res, 'baseCC');
+      const baseBits = ['weapon ' + pct(A_cc)].concat(baseItems.map((c) => c.label + ' ' + pct(c.v)), B.derived.filter((d) => d.stat === 'baseCC').map((d) => d.label + ' (from status chance)'));
+      const cm = res.comboMult;
+      const relItems = contrib(res, 'cc').map((c) => ({ label: c.label, v: c.v }))
+        .concat(contrib(res, 'ccCombo').map((c) => ({ label: c.label + ' ' + pct(c.v) + ' × (combo ' + num(cm, 2) + ' − 1)', v: c.v * (cm - 1), shown: true })))
+        .concat(res.head ? contrib(res, 'ccWeakPoint') : [], slideHit ? contrib(res, 'slideCC') : []);
       let s = (baseBits.length > 1 ? '(' + baseBits.join(' + ') + ')' : baseBits[0]);
-      if (rel.length) s += ' × (1 + ' + rel.map((c) => c.label + ' ' + pct(c.v)).join(' + ') + ')';
-      for (const x of (res.head ? [] : B.ccBody)) s += ' × ' + x.label + ' ' + times(x.x);
+      if (relItems.length) s += ' × (1 + ' + relItems.map((c) => (c.shown ? c.label + ' = ' + pct(c.v) : c.label + ' ' + pct(c.v))).join(' + ') + ')';
+      let body = 1;
+      for (const x of (res.head ? [] : B.ccBody)) { s += ' × ' + x.label + ' ' + times(x.x); body *= x.x; }
       const abs = contrib(res, 'ccAbs').concat(res.head ? contrib(res, 'ccAbsHeadshot') : []);
       for (const c of abs) s += ' + ' + c.label + ' ' + pct(c.v);
-      const punct = A.shotType === 'AoE' ? 0 : punctureCCBonus(appliedStacks(model, res, 'Puncture'));
-      if (punct) s += ' + ' + pct(punct) + ' from ' + appliedStacks(model, res, 'Puncture') + ' Puncture stacks';
+      const stacksP = appliedStacks(model, res, 'Puncture');
+      const punct = res.isAoE ? 0 : punctureCCBonus(stacksP);
+      if (punct) s += ' + ' + pct(punct) + ' from ' + stacksP + ' Puncture stacks';
+      critCheck.CC = Math.max(0, (A_cc + sum(baseItems.map((c) => c.v))) * (1 + sum(relItems.map((c) => c.v))) * body + sum(abs.map((c) => c.v)) + punct);
       return 'Chance: ' + s + ' = ' + pct(res.CC, 2) + '.';
     })();
     const damageText = (() => {
       const setBase = contrib(res, 'set baseCD')[0];
-      const baseBits = [setBase ? 'set to ' + num(setBase.v) + ' by ' + setBase.label : 'weapon ' + num(A_cd)].concat(setBase ? [] : contrib(res, 'baseCD').map((c) => c.label + ' ' + num(c.v)));
+      const baseItems = setBase ? [] : contrib(res, 'baseCD');
+      /* The game rounds the base critical multiplier to steps of 32/4095 (quantCD, engine); a base of 2 reads 2.00049. */
+      const rawBase = setBase ? setBase.v : (A_cd + sum(baseItems.map((c) => c.v)));
+      const cdBase = setBase ? setBase.v : quantCD(rawBase);
+      const baseBits = [setBase ? 'set to ' + num(setBase.v) + ' by ' + setBase.label : 'weapon ' + num(A_cd)].concat(baseItems.map((c) => c.label + ' ' + num(c.v)));
       let s = baseBits.length > 1 ? '(' + baseBits.join(' + ') + ')' : baseBits[0];
-      if (B.cd) s += ' × (1 + ' + contrib(res, 'cd').map((c) => c.label + ' ' + pct(c.v)).join(' + ') + ')';
-      for (const x of B.cdMult) s += ' × ' + x.label + ' ' + times(x.x);
-      for (const c of contrib(res, 'cdAbs')) s += ' + ' + c.label + ' ' + num(c.v);
+      if (!setBase) s += ' (as the game rounds it: ' + num(cdBase, 5) + ')';
+      const cdItems = contrib(res, 'cd');
+      if (B.cd) s += ' × (1 + ' + cdItems.map((c) => c.label + ' ' + pct(c.v)).join(' + ') + ')';
+      let mulP = 1;
+      for (const x of B.cdMult) { s += ' × ' + x.label + ' ' + times(x.x); mulP *= x.x; }
+      const absItems = contrib(res, 'cdAbs');
+      for (const c of absItems) s += ' + ' + c.label + ' ' + num(c.v);
       if (res.cdAbs) s += ' + ' + num(res.cdAbs) + ' from Cold stacks';
+      /* Melee Doughty and the other special flat terms: what is left of res.CD after the terms above (res.cdSpecial). */
+      const known = cdBase * (1 + B.cd) * mulP + sum(absItems.map((c) => c.v)) + res.cdAbs;
+      const special = B.specials.filter((sp) => sp.kind === 'doughty');
+      let cdSpecial = 0;
+      if (special.length) {
+        cdSpecial = res.cdSpecial;
+        s += ' + ' + special.map((sp) => sp.label || 'Melee Doughty').join(' + ') + ' ' + num(cdSpecial, 1);
+      }
+      critCheck.CD = known + cdSpecial;
       return 'Damage: ' + s + ' = ' + times(res.CD, 3) + '.';
     })();
     const tierText = (() => {
@@ -238,7 +266,7 @@
     })();
     const critDetail = [chanceText, damageText, tierText + ' Average ' + times(res.bodyAvg, 3) + ' on the body, ' + times(res.headAvg, 3) + ' on the head.'];
     if (res.B.critTierUp) critDetail.push('Tier-up chance ' + pct(B.critTierUp) + ' is included.');
-    const critParts = pct(res.CC) + ' chance, ' + times(res.CD) + ' damage' + (res.head ? ', head ×' + num(res.HS, 3) : '');
+    const critParts = pct(res.CC) + ' chance, ' + times(res.CD) + ' damage' + (res.head ? ', head ×' + num(res.headMult, 3) : '');
 
     /* 7 multishot */
     const msBits = contrib(res, 'ms');
@@ -261,11 +289,20 @@
     const magStacks = res.magnetic > 0 ? Math.round((res.magnetic - 1) / 0.25) + 1 : 0;
     const extraRows = res.rows.filter((r) => !res.raw.includes(r));
     const extraShare = sum(extraRows.map((r) => r.health)) / (res.hpPerProj || 1);
+    /* Falloff (res.engage.fS: the engine's own factor on the hit) and the type-specific vulnerability (wiki Damage Falloff; vulnerability to one type) belong to the factor too. */
+    const fallF = res.engage && ok(res.engage.fS) ? res.engage.fS : 1;
+    const typeVuln = [];
+    for (const r of res.raw) {
+      const x = res.vulnAll > 0 ? r.vuln / res.vulnAll : 1;   // the engine's own factor of the type (row.vuln) against the all-type vulnerability
+      if (Math.abs(x - 1) > EPS && !typeVuln.some((v) => v.type === r.type)) typeVuln.push({ type: r.type, x });
+    }
     const enemyParts = [];
+    if (Math.abs(fallF - 1) > EPS) enemyParts.push('Falloff ' + times(fallF, 3));
     if (res.DM < 1) enemyParts.push('Armor ' + times(res.DM, 3));
     if (res.viral > 0) enemyParts.push('Viral ' + times(1 + res.viral));
     for (const r of mods) if (!enemyParts.some((p) => p.startsWith(r.type + ' '))) enemyParts.push(r.type + ' ' + times(r.mod));
     if (Math.abs(res.vulnAll - 1) > EPS) enemyParts.push('Vulnerability ' + times(res.vulnAll));
+    for (const v of typeVuln) enemyParts.push(v.type + ' vulnerability ' + times(v.x, 3));
     if (extraRows.length) enemyParts.push('Extra hits ' + signedPct(extraShare, 1));
     const enDetail = [];
     enDetail.push('Level ' + en.level + (model.enemy.steelPath ? ': ' + model.enemy.level + ' plus 100 from Steel Path.' : '.'));
@@ -275,6 +312,8 @@
     if (weakTypes.length) enDetail.push((model.enemy.column || 'This enemy') + ' take ×1.5 from ' + list(weakTypes) + '.');
     if (resistTypes.length) enDetail.push((model.enemy.column || 'This enemy') + ' take ×0.5 from ' + list(resistTypes) + '.');
     if (Math.abs(res.vulnAll - 1) > EPS) enDetail.push('Vulnerability: ' + times(res.vulnAll, 3) + ' on every type.');
+    for (const v of typeVuln) enDetail.push('Vulnerability to ' + v.type + ' alone: ' + times(v.x, 3) + ' on that type only.');
+    if (Math.abs(fallF - 1) > EPS) enDetail.push('Damage falloff at this distance: ' + times(fallF, 3) + ' on every type' + (Math.abs(fallF - res.falloff) > 1e-9 ? ' (' + times(res.falloff, 3) + ' on the damage that is not the per-status bonus)' : '') + '.');
     if (extraRows.length) enDetail.push('Extra hits (' + list(extraRows.map((r) => r.label || r.type)) + ') are part of the damage to health.');
     enDetail.push('Per projectile to health: ' + num(res.hpPerProj, 3) + '.');
 
@@ -298,8 +337,9 @@
     });
     return {
       rows: steps,
-      result: { name: res.heavy ? 'Per hit' : 'Per shot', value: res.perShotHp, valueText: big(res.perShotHp), parts: 'Average against the health pool of ' + enemyName() },
-      perShot: res.perShotHp
+      result: { name: res.heavy || W.isMelee ? 'Per hit' : 'Per shot', value: res.perShotHp, valueText: big(res.perShotHp), parts: 'Average against the health pool of ' + enemyName() },
+      perShot: res.perShotHp,
+      critCheck
     };
   }
 
@@ -355,17 +395,14 @@
     const dots = res.status.filter((s) => s.dotDps > 0 || s.tick != null);
     const dotTypes = dots.map((s) => s.type);
     const onlySlash = dotTypes.every((t) => t === 'Slash');
-    const blocked = !!model.enemy.overguardIntact && en.overguard > 0;
-    const dotParts = blocked ? 'No status applies while Overguard is intact'
-      : !dots.length ? 'No bleed or other damage over time'
+    const dotParts = !dots.length ? 'No bleed or other damage over time'
       : onlySlash ? 'Slash procs tick on health, armor ignored'
         : list(dotTypes) + ' procs tick on health' + (dotTypes.includes('Slash') ? ', Slash ignores armor' : '');
     const dotDetail = [];
-    for (const s of blocked ? [] : dots) {
+    for (const s of dots) {
       dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once') + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
     }
-    if (blocked) dotDetail.push('Overguard is intact, so no proc lands and nothing ticks.');
-    else if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
+    if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
     dotDetail.push('It is counted on the health pool only, on top of the sustained DPS.');
 
     /* pools */
@@ -519,27 +556,28 @@
     add('rate', melee ? 'Attack speed' : 'Fire rate', 'main', A.fr || 1, a.fr, plain);
     add('multishot', 'Multishot', 'main', A.ms || 1, a.ms, plain);
     if (W.magazine > 0 || a.mag > 0) add('magazine', 'Magazine', 'main', W.magazine || 0, a.mag, (x) => num(x, 0));
-    if (W.reload > 0 || a.reload > 0) add('reload', 'Reload', 'main', W.reload || 0, a.reload, (x) => num(x, 2) + ' s', { lowerIsBetter: true });
+    if (W.reload > 0 || a.reload > 0 || res.reloadTimeBase > 0) add('reload', 'Reload', 'main', res.reloadTimeBase || 0, a.reload, (x) => num(x, 2) + ' s', { lowerIsBetter: true });
     const trigger = String(A.trigger || W.trigger || '');
     if (trigger) rows.push({ key: 'trigger', label: 'Trigger', group: 'main', base: null, now: trigger, baseText: '', nowText: trigger, trend: 'same', lowerIsBetter: false, extra: false });
 
     add('critChance', 'Critical chance', 'damage', A.cc || 0, a.cc, (x) => pct(x, 1));
-    add('critDamage', 'Critical damage', 'damage', A.cd || 1, a.cd, (x) => num(x, 3) + 'x');
+    add('critDamage', 'Critical damage', 'damage', quantCD(A.cd || 1), a.cd, (x) => num(x, 3) + 'x');
     add('statusChance', 'Status chance', 'damage', A.sc || 0, a.sc, (x) => pct(x, 1));
     for (const r of res.raw) {
       const label = r.label || (r.parts && r.parts.length === 2 ? r.type + ' (' + r.parts.join(' + ') + ')' : r.type);
-      const own = A.damage && A.damage[r.type] > 0 && !r.added ? A.damage[r.type] : 0;
+      const own = r.added ? 0 : r.parts && r.parts.length === 2 ? res.baseQ.of(r.parts) : (res.baseQ.byType[r.type] || 0);   // res.baseQ: the no-mod damage, quantized like the modded one
       add('type:' + (r.label || r.type), label, 'damage', own, r.q, (x) => num(x, 1));
     }
-    const baseTotal = sum(Object.keys(A.damage || {}).map((t) => (A.damage[t] > 0 ? A.damage[t] : 0))) * (A.ms || 1);
-    add('total', 'Total', 'damage', baseTotal, res.Q * res.ms, (x) => num(x, 1));
+    const baseTotal = res.baseQ.total * (A.ms || 1);
+    add('total', melee ? 'Total per hit' : 'Total per shot', 'damage', baseTotal, res.Q * res.ms, (x) => num(x, 1));
 
     if (ok(a.effFR) && Math.abs(a.effFR - a.fr) > 1e-6) add('effective', 'Effective rate', 'main', null, a.effFR, (x) => num(x, 3) + '/s', { extra: true, noTrend: true });
     if (a.ammoEff && ok(a.shotsPerMag)) add('shotsPerMag', 'Shots per magazine', 'main', null, a.shotsPerMag, (x) => num(x, 1), { extra: true, noTrend: true });
     else if (a.ammoEff) rows.push({ key: 'shotsPerMag', label: 'Shots per magazine', group: 'main', base: null, now: null, baseText: '', nowText: 'unlimited', trend: 'same', lowerIsBetter: false, extra: true });
     if (melee) {
       if (a.heavyEff) add('heavyEff', 'Heavy attack efficiency', 'main', null, a.heavyEff, (x) => '+' + pct(x), { extra: true, noTrend: true });
-      if (a.comboDur) add('comboDur', 'Combo duration', 'main', null, a.comboDur, (x) => '+' + num(x), { extra: true, noTrend: true });
+      /* seconds (comboDuration) and percent (comboDurationPct): the engine adds them up as (5 + seconds) x (1 + percent) = comboDurTotal */
+      if (a.comboDur || a.comboDurPct) add('comboDur', 'Combo duration', 'main', null, a.comboDurTotal, (x) => num(x, 1) + ' s', { extra: true, noTrend: true });
       if (a.initialCombo) add('initialCombo', 'Initial combo', 'main', null, a.initialCombo, (x) => '+' + num(x), { extra: true, noTrend: true });
     }
     if (!melee && res.engage && res.engage.stats) addRange(res.engage.stats);
@@ -585,7 +623,7 @@
       }
       if (es.range) row('range', 'Range', num(es.range.base) + ' m', num(es.range.now) + ' m', es.range.base, es.range.now);
       if (es.shotSpeed) row('projSpeed', 'Projectile speed', num(es.shotSpeed.base) + ' m/s', num(es.shotSpeed.now) + ' m/s', es.shotSpeed.base, es.shotSpeed.now);
-      if (es.punchThrough.base > 0 || es.punchThrough.now > 0) row('punchThrough', 'Punch through', num(es.punchThrough.base) + ' m', num(es.punchThrough.now) + ' m', es.punchThrough.base, es.punchThrough.now);
+      if (es.punchThrough.base > 0 || es.punchThrough.now > 0) { const pt = (x) => (x >= 999 ? 'unlimited' : num(x) + ' m'); row('punchThrough', 'Punch through', pt(es.punchThrough.base), pt(es.punchThrough.now), es.punchThrough.base, es.punchThrough.now); }
       if (es.recoil) {
         const rc = es.recoil, deg = (x) => num(x, 2) + '°';
         const tierName = rc.tier && RECOIL_TIER_NAMES[rc.tier] ? RECOIL_TIER_NAMES[rc.tier].replace(/^./, (c) => c.toUpperCase()) : '';
@@ -616,7 +654,7 @@
     const armorSources = [];
     const flat = (E.stripFlat || 0) + B.armorStripFlat;
     if (flat) armorSources.push('flat ' + num(flat));
-    const strip = clamp(B.armorStrip + (E.stripPct || 0) / 100 + 0.18 * clamp(E.cpCount || 0, 0, 4), 0, 1);
+    const strip = clamp(B.armorStrip - (B.cpAura || 0) + res.cpStrip + (E.stripPct || 0) / 100, 0, 1);   // res.cpStrip: Corrosive Projection, aura copies and the Enemy field capped together at 72%
     if (strip) armorSources.push(pct(strip, 1) + ' armor strip');
     const corr = corrosiveStrip(appliedStacks(model, res, 'Corrosive'), B.corrosionMaxStacks);
     if (corr) armorSources.push(pct(corr, 1) + ' from Corrosive');
@@ -641,16 +679,16 @@
       if (t === 'Viral') { inert = false; parts.push(res.viral > 0 ? 'Damage to health ' + times(1 + res.viral) : 'Raises the damage to health from the first full stack'); }
       else if (t === 'Magnetic') { inert = false; parts.push(res.magnetic > 0 ? 'Damage to shields and Overguard ' + times(1 + res.magnetic) : 'Raises the damage to shields and Overguard from the first full stack'); }
       else if (t === 'Corrosive') { inert = false; parts.push(corr > 0 ? 'Strips ' + pct(corr, 1) + ' of the armor' : 'Strips armor from the first full stack'); }
-      else if (t === 'Cold') { inert = false; parts.push(res.cdAbs > 0 ? 'Critical multiplier +' + num(res.cdAbs, 2) : 'Raises the critical multiplier from the first full stack'); }
-      else if (t === 'Puncture') { inert = false; parts.push(applied > 0 ? '+' + pct(punctureCCBonus(applied)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
-      else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? '+' + pct(0.10 * clamp(applied, 0, 10)) + ' status chance' : 'Raises the status chance from the first full stack'); }
+      else if (t === 'Cold') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : res.cdAbs > 0 ? 'Critical multiplier +' + num(res.cdAbs, 2) : 'Raises the critical multiplier from the first full stack'); if (res.ogUp) parts.push('held to ' + res.coldCap + ' stacks while Overguard lasts'); }
+      else if (t === 'Puncture') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : applied > 0 ? '+' + pct(punctureCCBonus(applied)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
+      else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? 'Status chance x' + num(res.tauSC, 2) + ' (multiplicative, +10% per stack; forced procs unchanged)' : 'Multiplies the status chance by 10% per stack from the first full stack'); }
       else if (t === 'Bind') parts.push('Pull-in of nearby enemies on death: not modelled (Update 45, no numbers beyond 5 m)');
       else if (t === 'Marrow') parts.push('Damage redirection onto the afflicted enemy: not modelled (Update 45)');
       else if (t === 'Rend') parts.push('Health and energy orb drops: not modelled (Update 45)');
       if (tick != null) {
         inert = false;
         if (t === 'Slash') parts.unshift('Bleeds for ' + num(tick) + ' per tick, armor ignored');
-        else parts.unshift((t === 'Heat' ? 'Burns' : 'Deals') + (t === 'Heat' ? ' for ' : ' ') + num(tick) + ' per tick' + (res.DR > 0 && t !== 'Heat' ? ', reduced by armor' : ''));
+        else parts.unshift((t === 'Heat' ? 'Burns' : 'Deals') + (t === 'Heat' ? ' for ' : ' ') + num(tick) + ' per tick' + (res.DR > 0 ? ', reduced by armor' : ''));
       }
       if (t === 'Heat') { inert = false; parts.push(applied > 0 ? 'strips 50% of the armor' : 'strips armor from the first stack'); }
       if (parts.length) effect = parts.join('; ');
@@ -668,7 +706,7 @@
       standing: statuses.filter((s) => s.standing).map((s) => s.type),
       below: statuses.filter((s) => !s.standing).map((s) => s.type),
       count: statuses.filter((s) => s.standing).length,
-      blocked: !!E.overguardIntact && en.overguard > 0,
+      ogUp: !!res.ogUp, coldCap: res.coldCap,
       immune: res.immune.slice()
     };
   }

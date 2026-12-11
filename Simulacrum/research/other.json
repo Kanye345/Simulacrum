@@ -1184,6 +1184,7 @@
          "Enhance = upgrade the crit by one tier, i.e. X% chance for +100% flat crit chance on crits (wiki note). Set is 2 Warframe mods + 4 Primary mods; all count toward the bonus."
       ],
       "scaling" : "stacks",
+      "setOf" : "Vigilante",
       "source" : "set",
       "stackLabel" : "set mods equipped from this set",
       "target" : "self",
@@ -1212,6 +1213,7 @@
          "Per piece, per combo multiplier above 1x: 10% per piece gives 110% at 12x with one piece, 660% with six. Stacks with Blood Rush (wiki: total +100% melee crit per combo multiplier). Wiki patch note says it was restored to a stacking multiplier rather than additive: exact bucket (like Blood Rush, ccCombo) assumed. Set is 3 Warframe mods (Finesse, Resolve, Aegis) + 3 melee mods. Not usable on Deconstructor/Akaten/Batoten/Lacerten."
       ],
       "scaling" : "combo",
+      "setOf" : "Gladiator",
       "source" : "set",
       "stackLabel" : "set mods equipped from this set",
       "target" : "self",
@@ -1622,6 +1624,7 @@
       "helminth" : false,
       "id" : "set-gladiator-set-gladiator-might",
       "maxStacks" : null,
+      "modSet" : "Gladiator",
       "name" : "Gladiator Might",
       "notModelled" : [
          "Additive with Organ Shatter (total +150% crit multiplier)."
@@ -1650,6 +1653,7 @@
       "helminth" : false,
       "id" : "set-gladiator-set-gladiator-rush",
       "maxStacks" : null,
+      "modSet" : "Gladiator",
       "name" : "Gladiator Rush",
       "notModelled" : [
          "Combo duration +6s (11s total at max rank)."
@@ -1678,6 +1682,7 @@
       "helminth" : false,
       "id" : "set-gladiator-set-gladiator-vice",
       "maxStacks" : null,
+      "modSet" : "Gladiator",
       "name" : "Gladiator Vice",
       "notModelled" : [
          "Stacks with Quickening / Fury style attack speed mods (additive)."
@@ -1706,6 +1711,7 @@
       "helminth" : false,
       "id" : "set-vigilante-set-vigilante-armaments",
       "maxStacks" : null,
+      "modSet" : "Vigilante",
       "name" : "Vigilante Armaments",
       "notModelled" : [
          "Additive with Split Chamber."
@@ -1734,6 +1740,7 @@
       "helminth" : false,
       "id" : "set-vigilante-set-vigilante-fervor",
       "maxStacks" : null,
+      "modSet" : "Vigilante",
       "name" : "Vigilante Fervor",
       "notModelled" : [
          "x2 for bows (+90%)."
@@ -1762,6 +1769,7 @@
       "helminth" : false,
       "id" : "set-vigilante-set-vigilante-offense",
       "maxStacks" : null,
+      "modSet" : "Vigilante",
       "name" : "Vigilante Offense",
       "notModelled" : [
          "+1.5 Punch Through; not a damage stat."
@@ -2630,7 +2638,8 @@
       "description" : "Companion melee hits increase your Combo by 6. Heavy Attacks increase Companion melee damage by 30% multiplied by your combo multiplier for 30s.",
       "effects" : [
          {
-            "stat" : "base",
+            "comboScale" : "full",
+            "stat" : "mult",
             "value" : 0.3
          }
       ],
@@ -2640,7 +2649,7 @@
       "maxStacks" : null,
       "name" : "Tandem Bond",
       "notModelled" : [
-         "Companion melee damage +30% per combo multiplier (multiplicative with base damage mods like Maul per wiki: bucket not clear), plus each companion melee hit adds +6 combo to the player (value 6 at rank 5, not modelled as a stat)."
+         "Companion melee damage +30% x combo multiplier for 30s after a Heavy Attack (wiki Tandem Bond: \"multiplicative to base damage mods like Maul, Precision Conditioning\", so a separate multiplier; value 0.3 per combo multiplier at rank 5). Each companion melee hit adds +6 combo to the player (not modelled as a stat)."
       ],
       "scaling" : "combo",
       "source" : "companion",
@@ -4690,7 +4699,7 @@
       "description" : "Precision head shot damage increased by 100% on enemies afflicted with Temporal Drag.",
       "effects" : [
          {
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 1
          }
       ],
@@ -7437,5 +7446,33 @@
          "Min" : 0.25
       },
       "wiki" : "https://wiki.warframe.com/w/Valence_Fusion"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Squad receives +12% Status Chance",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Aura",
+      "helminth" : false,
+      "id" : "aura-aura-elemental-focus",
+      "maxStacks" : 4,
+      "name" : "Elemental Focus",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Aura polarity, drain and max rank are not stated (the value is taken as the stated one, +12%). Status chance additive with other status chance mods (assumed like Empowered Blades); copies stack by the aura rule assumed for the other auras. Sentient Training (the other new aura, overshields) is not damage and is not added."
+      ],
+      "scaling" : "none",
+      "source" : "aura",
+      "stackLabel" : "squad members with this aura",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
    }
 ]

@@ -1,0 +1,30 @@
+{
+  "base": "https://wiki.warframe.com/images/",
+  "weapon": {
+    "Rauta Prime": "RautaPrime.png?8def1",
+    "Vitrica Prime": "VitricaPrime.png?d7853"
+  },
+  "mod": {
+    "Caustic Ravage": "CausticRavageMod.png?4a5db",
+    "Caustic Trigger": "CausticTriggerMod.png?cea74",
+    "Overkill": "OverkillMod.png?d54b8",
+    "Kinbound Hornet Strike": "KinboundHornetStrikeMod.png?d1e59",
+    "Kinbound Gunslinger": "KinboundGunslingerMod.png?d1e59",
+    "Sensate Edge": "SensateEdgeMod.png?d54b8",
+    "Sensate Barrel": "SensateBarrelMod.png?d54b8",
+    "Focus Fire": "FocusFireMod.png?cea74",
+    "Crack Shot": "CrackShotMod.png?cea74",
+    "Exploitation": "ExploitationMod.png?cea74",
+    "Death Sender": "DeathSenderMod.png?cea74",
+    "Final Mercy": "FinalMercyMod.png?cea74",
+    "Caustic Scope": "CausticScopeMod.png?cea74",
+    "Caustic Reach": "CausticReachMod.png?4a5db",
+    "Caustic Furor": "CausticFurorMod.png?4a5db",
+    "Caustic Edge": "CausticEdgeMod.png?4a5db",
+    "Caustic Ammo Chain": "CausticAmmoChainMod.png?4a5db",
+    "Elemental Focus": "ElementalFocusMod.png?d54b8",
+    "Point Attraction": "PointAttractionMod.png?d54b8",
+    "Blazing Glory": "BlazingGloryMod.png?4a5db",
+    "Undying Rampage": "UndyingRampageMod.png?d54b8"
+  }
+}

@@ -56,3 +56,5 @@ The five Sensate (Tau) mods (Sensate Claws, Rounds, Shell, Shot, Strike; `elemen
 - The rework of the Impact, Puncture and Slash mods.
 - Enemy stats of the Drowners, the Sump enemies and the Hokra Brothers (levels, health, armor).
 - The status effects of Bind, Marrow and Rend (pull-in, damage redirection, orb drops) and their duration.
+
+Batch 2 (2026-12-10, `u45-tau-notes-2.md`) confirms several of the rules above (Tau status chance is multiplicative, Bind needs base physical damage, no Bind for beams or area attacks, Bind stacks to 10) and removes the "provisional" mark from them.

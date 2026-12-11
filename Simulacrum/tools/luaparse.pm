@@ -44,7 +44,10 @@ sub tokenize {
       my $v = $1; push @t, ['n', ($v =~ /^0[xX]/ ? hex($v) : 0 + $v)]; $i = pos($s); next;
     }
     if ($c =~ /[A-Za-z_]/) {
-      pos($s) = $i; $s =~ /\G([A-Za-z_][A-Za-z_0-9]*)/gc; push @t, ['id', $1]; $i = pos($s); next;
+      pos($s) = $i; $s =~ /\G([A-Za-z_][A-Za-z_0-9]*)/gc; my $id = $1; $i = pos($s);
+      # math.huge (PunchThrough of Fluctus, AmmoMax of the companions) = unlimited: stored as 999 (never evaluated)
+      if ($id eq 'math' && substr($s, $i, 5) eq '.huge') { push @t, ['n', 999]; $i += 5; next; }
+      push @t, ['id', $id]; next;
     }
     if ($c eq '[' && substr($s, $i, 2) =~ /^\[[\[=]/ && substr($s,$i) =~ /^\[(=*)\[/) {
       my $eq = $1; my $close = ']' . $eq . ']'; my $st = $i + 2 + length $eq;

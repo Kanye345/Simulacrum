@@ -95,10 +95,24 @@
   }
 
   /* Combo, heavy attack and finisher are the melee weapon's own switches. */
+  /* The combo multiplier as the engine used it (res.comboMult: hits, initial combo and combo buffs), not recomputed from the hits. */
+  function comboField() {
+    const mult = last && !calcError ? last.comboMult : comboMultiplier(Number(S.cond.hits) || 0);
+    return numberField('Combo hits', S.cond.hits, `Multiplier ×${fmtNum(mult, 2)}`, { action: 'field', key: 'combo-hits', min: 0, max: 999, step: 1, attrs: { 'data-path': 'cond.hits', 'data-type': 'number' } });
+  }
+
+  /* Does anything that is switched on scale with the combo multiplier (Blood Rush, Outburst, Tandem Bond, ...)? Then a non-melee weapon needs the Combo hits input as well. */
+  function comboScaleUsed() {
+    const scales = (entry) => (entry.effects || []).some((e) => e && (e.scaling === 'combo' || entry.scaling === 'combo' || e.stat === 'ccCombo' || e.stat === 'scCombo'));
+    const mods = S.slots.map((s) => (s.mod && s.mod !== '__riven' ? IDX.mod.get(s.mod) : null)).filter(Boolean);
+    const entries = typeof ALL_ENTRIES !== 'undefined' ? ALL_ENTRIES.filter(isOn) : [];
+    return mods.some(scales) || entries.some(scales);
+  }
+
   function meleeControls() {
     const heavyAt = curAttacks().findIndex(isPlainHeavy);
     return [
-      numberField('Combo hits', S.cond.hits, `Multiplier ×${comboMultiplier(Number(S.cond.hits) || 0)}`, { action: 'field', key: 'combo-hits', min: 0, max: 999, step: 1, attrs: { 'data-path': 'cond.hits', 'data-type': 'number' } }),
+      comboField(),
       toggle(heavyAt < 0 ? 'Heavy attack (no heavy data)' : 'Heavy attack', isPlainHeavy(curAttack()), {
         action: 'weapon-heavy', key: 'heavy', disabled: heavyAt < 0, title: heavyAt < 0 ? 'This weapon has no heavy attack in the data' : 'Uses the heavy attack data and the combo multiplier'
       }),
@@ -141,7 +155,7 @@
           ${attackControl()}
           ${curInfo().isMelee ? stanceControls() : ''}
           ${toggle('Aiming', S.cond.aim, { action: 'field', key: 'aim', attrs: { 'data-path': 'cond.aim' } })}
-          ${curInfo().isMelee ? meleeControls() : ''}
+          ${curInfo().isMelee ? meleeControls() : comboScaleUsed() ? comboField() : ''}
           ${w.isLich ? progenitorControls() : ''}
         </div>
         ${statsMarkup()}
@@ -196,7 +210,7 @@
 
   /* The stack an effect counts with, found by the rule analyze() uses when it builds the entry's stacks. */
   function stackOfEffect(effect, entry, an) {
-    if (effect.flat || effect.perStatusType || effect.perPunctureStatus) return null;
+    if (effect.flat || effect.perStatusType || effect.perPunctureStatus || isCondOverload(effect, entry)) return null;
     let label = null;
     if (effect.maxStacks != null) label = effect.stackLabel || 'stacks';
     else if (effect.perUnit) label = String(effect.perUnit);
@@ -216,7 +230,7 @@
       .map((effect) => {
         const stack = stackOfEffect(effect, entry, an);
         const at = stack ? ` at ${fmtNum(stackCount(stack, st))} ${stack.label}` : '';
-        return `${fmtStatValue(effect.stat, effect.value)} ${statLabel(effect.stat)}${at}`;
+        return `${fmtStatValue(effect.stat, effect.value, effect)} ${statLabel(effect.stat)}${at}`;
       });
     if (parts.length) return clip(parts.join(', '), 200);
     if (an.conds.length) return `Inactive until: ${clip(an.conds.map((c) => c.text).join(', '), 120)}`;
@@ -262,7 +276,7 @@
   }
 
   function rivenMarkup(i) {
-    const melee = curInfo().isMelee, w = curWeapon();
+    const melee = rivenIsMelee(), w = curWeapon();
     const col = rivenColumn(w);
     const options = rivenOptionsFor(melee, col).map((o) => [o.id, o.label]);
     const rivenRows = S.slots[i].riven;
