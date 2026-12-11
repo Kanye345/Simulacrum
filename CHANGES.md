@@ -3,7 +3,7 @@
 What this branch changes against `main`, and the measurements behind each change.
 The lab evidence lives in `Korp\_scratch\damage\` (FORMULAS.md, CATALOGUE.md,
 `u45lab\FINDINGS2.md`, `u45lab\XREF-sim.md`, `u45lab\vectors2.json`,
-`u45lab\FINDINGS3.md`, `u45lab\enemies-census.json`). Self-test: **887 / 887** pass. Values that clash with the wiki and are not yet matched by
+`u45lab\FINDINGS3.md`, `u45lab\enemies-census.json`). Self-test: **899 / 899** pass (1.0.1). Values that clash with the wiki and are not yet matched by
 OpenWF testing are held back by the verification gate (section 7, `VERIFY-AUDIT.md`).
 
 ## Commits
@@ -22,7 +22,11 @@ OpenWF testing are held back by the verification gate (section 7, `VERIFY-AUDIT.
 | 123dd06 | docs: record the final census in changes |
 | cb5275e | fix: hold back enemy values and the magnetic break that openwf has not verified |
 | f636f00 | chore: rebuild simulacrum app and dist with the verification gate |
-| (last) | docs: record the verification gate commits in changes |
+| 1bd212e | docs: record the verification gate commits in changes |
+| 95dc35e | feat: apply openwf lab pass 4 to enemies, magnetic break and cold cap |
+| 3d452fc | release: bump simulacrum to 1.0.1 with release notes |
+| 00add6c | chore: rebuild simulacrum app and dist for 1.0.1 |
+| (last) | docs: record openwf lab pass 4 in changes |
 
 ## 1. Update 45 data and engine (cherry-picked: 9acc95c, d7e7fb3, 26e33da)
 
@@ -236,6 +240,47 @@ Each is a row in `VERIFY-AUDIT.md` and `tools/unverified.json`, and its WIKI-DIF
 - `desktop\release.ps1` builds, checksums, refreshes the root copy and publishes with `gh release create`
   (`-DryRun` stops before publishing). Release notes in `desktop\release-notes\`.
 - User data was already outside the install folder (`%LOCALAPPDATA%\Simulacrum\webview`); nothing moved.
+## 9. OpenWF lab pass 4 (branch kanye345/feat-lab4, release 1.0.1)
+
+Evidence: `Korp\_scratch\damage\u45lab\FINDINGS4.md`, `findings4-armour-table.md`, `verify4.json`,
+`mag4-analysis.json`, `out4-*.jsonl`. Pass 4 re-read units alone at levels 1-101 (armour solved
+from reads inside the 200..2700 clamp, every read within 1.6) and swept Magnetic breaks.
+
+- **Lab data.** `tools/build_lab4.cjs` turns `verify4.json` into `research/lab4.json`: 509 unit
+  records (verified, or contradicted with the measured value of the same unit) and two rules.
+  Inconclusive records (Tusk Butcher, Narmer Flameblade, Narmer and Frontier Regulator, The Hyena
+  Pack armour) are left out.
+- **Merge.** `merge_enemies.cjs --lab4` applies it first (section "0. OpenWF lab pass 4"): 400
+  lab records used, 91 enemies changed. Agent-label matches only count for the same unit (fixes a
+  Lancer Survivor / Trooper clash). The run is byte-identical on repeat.
+- **Executioners**: Garesh 175 / 600 / 100, Reth 125 / 350 / 50, Nok 125 / 500 / 100, Dok Thul
+  125 / 500 / 75, Dhurnam 400 / 600 / 225, Gorth 250 / 800 / 250, Harkonar 100 / 500 / 50,
+  Zura 125 / 500 / 50, Vay Molta 225 / 750 / 150 (the Rathuum agents read the same as the
+  event agents).
+- **Armour**: about 65 values. Many are 50 (Tusk Reaver, Ghoul Devourer, Lt Lech Kril, Ghouls,
+  Hyenas, Raptors, Juggernaut, Oculyst, Drahk and Hyekka Masters, the Corpus Champions and
+  Targets, Acolyte); Sol 80, Terra Oxium Osprey 75, Deimos Saxum 125, Vay Hek Terra Frame 200,
+  Narmer Power Carrier 100.
+- **Corrections to the census**: Scavenger Drone and Narmer Scavenger Drone back to 25 shield
+  (the 925 was random extra shield some spawns pick up later); Kuva Trokarian innate Overguard
+  back to 2, scaled from level 1 (the census 117 was 2 at level 15). Mutalist Cannon Battery
+  gains a flat 100 shield about 2 s after spawning; not modelled (it has none).
+- **Armour base level.** Enemies may carry `armorBaseLevel` when the lab found armour scaling
+  from another level; the engine uses it for armour only. No enemy in `enemies.json` needs it
+  now: Kuva Lich, Marrowtick and Sump Captor are not in the data, and the Drowner Brachiolyst
+  reads fit base level 10 (255 / 347 / 431) better than the lab's 11.
+- **Magnetic break (F41)**, always on (the `engage.unverifiedMagneticBreak` setting is gone):
+  D = max shield or Overguard x k / 150, k = Magnetic stacks after the breaking hit's proc (at
+  most 10); one Electricity hit of D plus 6 ticks of (D + 1) x 0.5, one with the break then one
+  per second (scaled by status duration); armour, faction, Viral and vulnerability apply. In
+  Auto mode k comes from the ramp, in Manual from the Magnetic stacks set on the enemy.
+- **Cold (F38)**: 9 stacks, then the next proc freezes (+1.0, shown as stack 10); the "Cold stack
+  limit" setting is gone. Overguard still holds Cold at 4.
+- **Gate**: `tools/unverified.json` 122 -> 75 entries (47 settled by pass 4);
+  `VERIFY-AUDIT.md` regenerated (295 changed, 220 verified, 75 unverified and gated, 18 engine
+  rules verified).
+- Self-test: **899 / 899** (new Magnetic break, Cold cap, Executioner, armour, Trokarian,
+  Scavenger Drone and armour base level tests).
 ## Where Simulacrum follows the game over the wiki
 
 Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
@@ -247,30 +292,29 @@ Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
   keeps rising.
 - **Bind, Marrow, Rend** (F11): Tau with a physical (IPS) mod takes the whole physical type plus
   the Tau and is neutral to every faction; the wiki gives no amount.
-- **Magnetic** (F41): shields and Overguard take x2 + 0.25 per stack (x4 at 9 stacks). The break on
-  health is not applied (unverified, section 7).
+- **Magnetic** (F41): shields and Overguard take x2 + 0.25 per stack (x4 at 9 stacks). The break
+  hits health for max x stacks / 150 plus 6 ticks of half that (section 9).
 - **DoT +1** (F31, F36, F37): the tick keeps its "+1"; Heat, Electricity and Gas consolidate their
   live stacks into one tick with one "+1"; status damage does not multiply the "+1".
-- **Cold** (F38): +0.1 for the first stack, then +0.05; Overguard holds Cold at 4.
+- **Cold** (F38): +0.1 for the first stack, then +0.05, 9 stacks, then frozen (+1.0); Overguard holds Cold at 4.
 - **Acolytes** (S48): 2,500 health and 1,500 shields at level 1 (wiki 5,500 / 2,500, Underframe
   3,500 / 500).
 - **Enemy stats from the census**: Thumpers x1.5 (wiki 9,000 / 12,000 / 15,000), Venus Directors
-  0 shield (wiki 1,200), Scavenger Drone 925 shield (wiki 25), Kuva Trokarian Overguard 117 (wiki 2), Corpus Target dummies 1,200 shield (the wiki
+  0 shield (wiki 1,200), Executioner health and armour, about 65 armour values (section 9), Corpus Target dummies 1,200 shield (the wiki
   agrees; Underframe 400), faction corrections (Syzygy Infested, The Hyena Pack Corpus).
 - **Unit curves** (F53): the level curve follows the unit, not the faction, for the measured units
   (Narmer Crewman, Disc MOA, Shield Osprey, Militant, Archon Amar, Penta Ranger, Sikula).
 - **Shield gate** (F52): no gate on a Grineer Lancer (not modelled as a gate in Simulacrum).
 ## Open questions
 
-- Cold cap 9 or 10 without Overguard: the lab saw at most 8 stacks.
-- Magnetic break on armoured or non-Grineer units: armour, faction row and Viral are assumed
-  to apply to the Electricity instances.
-- Innate Overguard scaling (assumed: the Eximus Overguard curve) and whether faction mods
+- Magnetic break: armour and Corpus were measured; Viral, vulnerability and a non-neutral faction
+  row are assumed to apply as on other Electricity damage.
+- Whether faction mods
   count against Overguard.
 - Steel Path factors were measured before Update 45.
 - Underframe-added units have no `head` or `type`; they use the faction defaults.
-- Magnetic break at high stacks: the break seed grows with stacks (9 stacks: ticks of (max / 15 + 1) x 0.5 for over 9 s); the low-stack 8 x max / 150 does not fit, so the break is off until one form fits every measured case.
-- Executioners: the census read the `/Events/WFGrineerChampion*` agents (Underframe's link), the wiki describes the Rathuum `GrineerChampion*` agents; their health (125-400 vs the wiki's 250-600) may belong to the event variants only. Wiki values kept until the Rathuum agents are read.
-- Faction-corrected units (Syzygy, Mutalist Cannon Battery, The Hyena Pack) keep their old curves: not measured.
+- Armour of Tusk Butcher, Narmer Flameblade, the Regulators and The Hyena Pack: every read at the
+  200 floor (inconclusive), unchanged.
+- 75 values that clash with the wiki stay gated (`tools/unverified.json`).
 - Terra Rocket Turret has no census curve fit; it stays on the Corpus curves while the Auto Turret fitted the Grineer ones.
 - 174 U45 units the census measured that neither the wiki nor Underframe has (Tau Primes, Uriel, Circuit of Hell units) are not added.

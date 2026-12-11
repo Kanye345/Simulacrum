@@ -1,7 +1,7 @@
 // Merges measured and game-export enemy stats into site/data/enemies.json.
 //
 //   node tools/merge_enemies.cjs [--underframe <data.json>] [--census <enemies-census.json>] [--out <file>]
-//                                [--gate <unverified.json> | --no-gate] [--provenance <file>]
+//                                [--lab4 <lab4.json>] [--gate <unverified.json> | --no-gate] [--provenance <file>]
 //
 // Verification gate (tools/unverified.json): a value that clashes with the wiki goes in only once OpenWF testing matches it.
 // Each gate entry names a record (name and faction as the wiki or Underframe has them, before any faction correction) and a
@@ -14,6 +14,11 @@
 // second run first puts the file back to the wiki state and then merges again.
 //
 // Order of trust for base health, shield, armour and base level (the first that has a value wins):
+//   0. --lab4: research/lab4.json (tools/build_lab4.cjs from u45lab/verify4.json), the OpenWF lab pass 4: each unit spawned
+//      alone and read at several levels. It also gives armorBaseLevel (the level a unit's armour scales from, where that is
+//      not its base level), innate Overguard, factions and unit curves. A record is applied to the enemy with the same agent
+//      (or whose wiki InternalName is that agent); an enemy with neither is matched by name, never to a Circuit of Hell,
+//      Steel Path (HardMode), quest, ally or debug agent.
 //   1. LAB below: Update 45 lab measurements (u45lab FINDINGS2, XREF-sim, vectors2.json ids u45-level-*).
 //   2. --census: u45lab/enemies-census.json, the game's own numbers read in the lab per agent at its base level.
 //      A row is used only when no other enemy was alive while it was read (others 0) or when it agrees with
@@ -39,10 +44,11 @@ const outFile = option('--out', path.join(root, 'site', 'data', 'enemies.json'))
 const noGate = args.includes('--no-gate');
 const gateFile = option('--gate', path.join(__dirname, 'unverified.json'));
 const provFile = option('--provenance', null);
+const lab4File = option('--lab4', path.join(root, 'research', 'lab4.json'));
 const inFile = path.join(root, 'site', 'data', 'enemies.json');
 
 const STAT_KEYS = ['health', 'shield', 'armor', 'baseLevel'];
-const TOOL_KEYS = ['agent', 'statsFrom', 'wiki', 'resist', 'healthGroup', 'shieldGroup', 'innateOverguard', 'added', 'factionFrom'];
+const TOOL_KEYS = ['agent', 'statsFrom', 'wiki', 'resist', 'healthGroup', 'shieldGroup', 'innateOverguard', 'added', 'factionFrom', 'armorBaseLevel'];
 const lc = (s) => String(s || '').toLowerCase();
 
 /* Update 45 lab measurements (u45lab/vectors2.json u45-level-*, FINDINGS2 section 1, XREF-sim). */
@@ -141,7 +147,7 @@ const setStat = (e, k, v, from) => {
   e.statsFrom = from;
   return true;
 };
-const stats = { ufMatched: 0, ufAdded: 0, ufChanged: 0, censusUsed: 0, censusSkipped: 0, censusOtherAgent: 0, censusFaction: 0, labUsed: 0, labAdded: 0 };
+const stats = { ufMatched: 0, ufAdded: 0, ufChanged: 0, censusUsed: 0, censusSkipped: 0, censusOtherAgent: 0, censusFaction: 0, labUsed: 0, labAdded: 0, lab4Used: 0, lab4Changed: 0, lab4NoEnemy: 0, lab4Shared: 0, lab4Conflict: 0 };
 
 /* 3. Underframe */
 const ufByAgent = new Map();
@@ -243,6 +249,93 @@ for (const L of LAB) {
   stats.labUsed++;
 }
 
+/* 0. OpenWF lab pass 4 (research/lab4.json) */
+/* the engine's armour curve (engine.js smoothMult, ARMOR_CURVE) and the largest gap between it and the reads [level, armour] (the game shows whole armour, cut down) */
+const armourMult = (q) => {
+  const f32 = Math.fround, t = Math.min(1, Math.max(0, f32(f32(q - 70) / 10)));
+  const g1 = f32(f32(0.005) * f32(Math.pow(q, 1.75))), g2 = f32(f32(0.4) * f32(Math.pow(q, 0.75)));
+  return f32(f32(f32(f32(f32(g2 - g1) * f32(3 - f32(2 * t))) * f32(t * t)) + g1) + 1);
+};
+const armourFit = (base, bl, reads) => Math.max(...reads.map(([L, a]) => Math.abs(Math.floor(Math.fround(base * armourMult(Math.max(0, L - bl)))) - a)));
+const lab4 = fs.existsSync(lab4File) ? readJson(lab4File) : null;
+if (!lab4) console.warn('no lab pass 4 data at ' + lab4File + ': skipped');
+else {
+  /* the wiki's InternalName per enemy name (Module:Enemies/data), to match records the merge gave no agent */
+  const wikiAgent = new Map();
+  const rawDir = path.join(root, 'research', 'wiki_raw');
+  if (fs.existsSync(rawDir)) for (const f of fs.readdirSync(rawDir).filter((x) => /^Module_Enemies_data.*\.lua$/.test(x)).sort()) {
+    const text = fs.readFileSync(path.join(rawDir, f), 'utf8');
+    const re = /^\t\["([^"]+)"\] = \{([\s\S]*?)(?=^\t\["|^\}|(?![\s\S]))/gm;
+    let m;
+    while ((m = re.exec(text))) { const a = /InternalName = "([^"]+)"/.exec(m[2]); if (a && !wikiAgent.has(m[1])) wikiAgent.set(m[1], a[1]); }
+  }
+  const NOT_BY_NAME = /\/CoH\/|HardMode|TMW|Quest|\/Ally\/|Ally\w*Agent$|\/Debug\//;
+  /* the wiki's InternalName is wrong for some units (its Lancer Survivor names the Trooper Survivor agent), so it only links
+     a record whose label agrees: the same name, the name without a "(Field Boss)" style suffix, or the bare agent name the lab
+     used for a unit it had no display name for (GrineerChampionSniper is Executioner Harkonar) */
+  const agentLabel = (a) => (a || '').split('/').pop().replace(/Agent$/, '');
+  const sameUnit = (e, u) => { const n = lc(u.unit); return n === lc(e.name) || n === lc(e.name.replace(/\s*\([^)]*\)$/, '')) || n.split(' ')[0] === lc(agentLabel(u.agent)); };
+  const matches = (u) => {
+    const list = enemies.filter((e) => e.agent === u.agent || (!e.added && wikiAgent.get(e.name) === u.agent && sameUnit(e, u)));
+    if (list.length || NOT_BY_NAME.test(u.agent || '')) return list;
+    return (byName.get(lc(u.unit)) || []).filter((e) => !e.agent && !wikiAgent.has(e.name));
+  };
+  /* enemy -> [{ unit record, field values }]; two records that disagree on one enemy apply neither value */
+  const plan = new Map();
+  for (const u of lab4.units || []) {
+    const list = matches(u);
+    if (!list.length) { stats.lab4NoEnemy++; continue; }
+    for (const e of list) { if (!plan.has(e)) plan.set(e, []); plan.get(e).push({ u, shared: list.length > 1 }); }
+  }
+  for (const [e, items] of plan) {
+    const want = {};
+    for (const { u, shared } of items) {
+      for (const [k, v] of Object.entries(u.fields)) {
+        if (k === 'armorBaseLevel' && u.fields.armor == null) continue;
+        const w = want[k] || (want[k] = { v, ids: [], conflict: false, shared: false });
+        if (w.v !== v) w.conflict = true;
+        w.ids.push(u.id);
+        if (shared) w.shared = true;
+      }
+    }
+    const p = provOf(e);
+    const ids = new Set();
+    for (const [k, w] of Object.entries(want)) {
+      if (w.conflict) { stats.lab4Conflict++; console.warn('lab4: ' + e.name + ' ' + k + ' differs between ' + w.ids.join(', ') + ': kept'); continue; }
+      /* one agent behind several records (Profit-Taker phases, Hemocyte heads): the read confirms a value, it does not set one */
+      if (w.shared && k !== 'armorBaseLevel' && (e[k] == null ? null : e[k]) !== w.v) { stats.lab4Shared++; continue; }
+      if (k === 'armorBaseLevel') {
+        if (want.armor && (want.armor.conflict || (want.armor.shared && e.armor !== want.armor.v)) || gated(e, 'armor')) continue;
+        /* the lab solved the armour base level against a spawn base level of 1; where the enemy's own base level reproduces the reads as well
+           (Drowner Brachiolyst: base level 10 gives 255.7 / 347.3 / 431.0 for reads 255 / 347 / 431, level 11 gives 253.8 / 345.6 / 429.4), it stays */
+        const reads = items.map(({ u }) => u.fields.armorBaseLevel === w.v && u.reads).find((r) => r && r.length) || [];
+        const bl = e.baseLevel || 1;
+        if (w.v !== bl && !(reads.length && armourFit(want.armor ? want.armor.v : e.armor, bl, reads) <= armourFit(want.armor ? want.armor.v : e.armor, w.v, reads))) { e.armorBaseLevel = w.v; p.armorBaseLevel = 'lab4'; }
+        else delete e.armorBaseLevel;
+        continue;
+      }
+      if (gated(e, k)) continue;
+      if (STAT_KEYS.includes(k)) { if (setStat(e, k, w.v, 'lab4')) stats.lab4Changed++; }
+      else if (k === 'innateOverguard') { if (e.innateOverguard !== w.v) stats.lab4Changed++; e.innateOverguard = w.v; p.innateOverguard = 'lab4'; }
+      else if (k === 'healthGroup' || k === 'shieldGroup') {
+        const def = k === 'healthGroup' ? facHealth(e.faction) : facShield(e.faction);
+        if (w.v !== def) e[k] = w.v; else delete e[k];
+        p[k] = 'lab4';
+      } else if (k === 'faction') {
+        if (w.v !== e.faction) {
+          if (!e.added) { e.wiki = e.wiki || {}; if (!('faction' in e.wiki)) e.wiki.faction = e.faction; }
+          e.faction = w.v;
+          stats.lab4Changed++;
+        }
+        e.factionFrom = 'lab4';
+        p.faction = 'lab4';
+      } else continue;
+      for (const id of w.ids) ids.add(id);
+    }
+    if (ids.size) { p.lab4 = [...ids].sort(); e.statsFrom = 'lab4'; stats.lab4Used++; }
+  }
+}
+
 /* unit curves for the rest of the Narmer units */
 for (const e of enemies) {
   if (e.healthGroup || e.shieldGroup) continue;
@@ -268,7 +361,7 @@ for (const e of enemies) { const k = e.name + '|' + e.faction; if (seen.has(k)) 
 fs.writeFileSync(outFile, JSON.stringify(sortKeys(enemies)));
 if (provFile) {
   const rows = enemies.map((e) => ({ name: e.name, faction: e.faction, faction0: faction0.get(e) || e.faction, added: e.added || null, agent: e.agent || null, statsFrom: e.statsFrom || null, wiki: e.wiki || null,
-    value: { health: e.health, shield: e.shield, armor: e.armor, baseLevel: e.baseLevel, faction: e.faction, healthGroup: e.healthGroup || null, shieldGroup: e.shieldGroup || null, innateOverguard: e.innateOverguard || null, overguard: e.overguard == null ? null : e.overguard },
+    value: { health: e.health, shield: e.shield, armor: e.armor, baseLevel: e.baseLevel, armorBaseLevel: e.armorBaseLevel || null, faction: e.faction, healthGroup: e.healthGroup || null, shieldGroup: e.shieldGroup || null, innateOverguard: e.innateOverguard || null, overguard: e.overguard == null ? null : e.overguard },
     from: prov.get(e) || {} }));
   fs.writeFileSync(provFile, JSON.stringify(rows, null, 1));
 }

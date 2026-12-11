@@ -716,7 +716,7 @@
 
   /* ---------- The enemy pool by pool, the kill timeline and the time to kill by level (Breakdown) ---------- */
   const curveName = (g) => (g ? g.charAt(0).toUpperCase() + g.slice(1) : '');
-  const SOURCE_TEXT = { lab: 'the Update 45 lab (measured)', census: 'the Update 45 lab census (read at base level)', underframe: 'the game export (Underframe presets)', wiki: 'the wiki', custom: 'your own input' };
+  const SOURCE_TEXT = { lab: 'the Update 45 lab (measured)', lab4: 'the Update 45 lab (spawned alone, read at several levels)', census: 'the Update 45 lab census (read at base level)', underframe: 'the game export (Underframe presets)', wiki: 'the wiki', custom: 'your own input' };
 
   /* insightPools(res, model) -> { level, rows: [{ key, label, base, curve, mult, sp, scaled, perShot, perSec, shots }], armor: { base, mult, scaled, sources, net, reduction, factor }, source, notes: [text] } */
   function insightPools(res, model) {
@@ -737,15 +737,13 @@
     if (armor) notes.push('Armor follows the armor curve and is held between 200 and 2,700 at any level; strips act on what that leaves.');
     if (en.overguard > 0) {
       notes.push('Overguard takes every hit first and ignores the faction column, armor and Viral; Magnetic raises the damage to it. While it lasts, Cold holds at 4 stacks. The part of a shot it does not need carries on to the next pool (Update 45 lab).');
-      if (!E.eximus && E.innateOverguard > 0) notes.push('Innate Overguard (no Eximus): base ' + num(E.innateOverguard) + ', assumed to scale on the Overguard curve.');
+      if (!E.eximus && E.innateOverguard > 0) notes.push('Innate Overguard (no Eximus): base ' + num(E.innateOverguard) + ' at level 1, scaling on the Overguard curve (measured on the Kuva Trokarian, Update 45 lab).');
     }
     if (en.shield > 0) notes.push('Shields take the faction column but not armor or Viral; Magnetic raises the damage to them, Toxin goes past them to health. The part of a shot the shield does not need carries on to health.');
     if (en.shield > 0 || en.overguard > 0) {
-      notes.push(!res.magBreakOn
-        ? 'Magnetic break: not applied. The lab saw Electricity on health when a Magnetic proc breaks shields or Overguard, but the measured amounts do not fit one formula yet (unverified, FORMULAS F41).'
-        : res.magBreaks.length
-        ? 'Magnetic break (unverified): ' + res.magBreaks.map((b) => 'the ' + b.pool + ' break at ' + num(b.t, 2) + ' s with a ' + pct(b.p, 1) + ' chance of a Magnetic proc on that shot, which adds 8 Electricity instances of ' + num(b.perInst, 1) + ' (' + num(b.health, 1) + ' each on health)').join('; ') + '. Measured on unarmored Grineer (FORMULAS F41); armor and faction are assumed to apply.'
-        : 'Magnetic break (unverified): a shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150; none in this fight.');
+      notes.push(res.magBreaks.length
+        ? 'Magnetic break: ' + res.magBreaks.map((b) => 'the ' + b.pool + ' break at ' + num(b.t, 2) + ' s with ' + num(b.k, 2) + ' Magnetic stacks adds an Electricity hit of ' + num(b.hit, 1) + ' and ' + num(b.ticks, 2) + ' ticks of ' + num(b.tickH, 1) + ' on health').join('; ') + '. Measured in the Update 45 lab: max x stacks / 150, then ticks of (that + 1) x 0.5, reduced by armor (FORMULAS F41).'
+        : 'Magnetic break: a shot that empties shields or Overguard while the enemy holds Magnetic stacks adds an Electricity hit of max x stacks / 150 and 6 ticks of half that (Update 45 lab); none in this fight.');
     }
     return { level: en.level, rows, armor, source: src, notes };
   }
