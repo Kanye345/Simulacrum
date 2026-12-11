@@ -1135,6 +1135,8 @@ function calculate(model, opts) {
      Over a long fight the rate reaches the steady-state dotDps; a short fight only sees the procs stacked so far. */
   let ttk = 0, shotsToKill = 0, valid = true, reloadsDone = 0, killT = 0;
   const magBreaks = [];
+  /* what the breakdown draws: the pools after sampled shots (thinned to at most 240 points) and the moments a pool ran out */
+  const timeline = { points: [], marks: [], stride: 1 };
   const HPn = sc.health, SHn = sc.shield, OGn = sc.overguard;
   const MAX_SHOTS = 1e6, MAX_TIME = 1e5;
   const vOf = (h) => { const k = ms > 0 && inRange ? h / ms : 0; return { hits: ms > 0 && inRange ? h : 0, hp: hpK * hitFactor * shotFactor * k * stAvg, sh: shK * hitFactor * shotFactor * k * stAvg, og: ogK * hitFactor * shotFactor * k * stAvg, tox: toxHp * hitFactor * shotFactor * k * stAvg }; };
@@ -1158,6 +1160,16 @@ function calculate(model, opts) {
   }
   if (valid && OGn + SHn + HPn > 0) {
     let og = OGn, sh = SHn, hp = HPn, t = chargeT, tPrev = 0, inMag = 0, done = false;
+    let ogGone = !(OGn > 0), shGone = !(SHn > 0);
+    const poolsAt = (now, by) => {
+      if (!ogGone && og <= 0) { ogGone = true; timeline.marks.push({ kind: 'overguard', t: now, by, shot: shotsToKill }); }
+      if (!shGone && sh <= 0) { shGone = true; timeline.marks.push({ kind: 'shield', t: now, by, shot: shotsToKill }); }
+    };
+    const record = (now) => {
+      if ((shotsToKill - 1) % timeline.stride) return;
+      timeline.points.push({ t: now, shot: shotsToKill, og: Math.max(0, og), sh: Math.max(0, sh), hp: Math.max(0, hp) });
+      if (timeline.points.length > 240) { timeline.points = timeline.points.filter((p) => ((p.shot - 1) / timeline.stride) % 2 === 0); timeline.stride *= 2; }
+    };
     /* DoT pulses still running: {n procs, rH / rS / rO damage per second on health / shields / Overguard, end}; one pulse per DoT status type for every shot that landed (one shared pulse for Heat) */
     let pulses = [];
     /* The enemy's stack state builds up shot by shot in Auto mode (rampOn): baseline stacks (enemyMinStacks) from the start plus the weapon's own procs that are alive.
@@ -1302,6 +1314,7 @@ function calculate(model, opts) {
         if (empties === 1) og = 0; else og -= rO * dt;
         if (empties === 2) sh = 0; else sh -= rS * dt;
         hp -= rH * dt; cur = segEnd;
+        if (empties) poolsAt(cur, 'dot');
         pulses = pulses.filter((p) => p.end > cur);
       }
       return -1;
@@ -1313,6 +1326,7 @@ function calculate(model, opts) {
         const b = blasts.shift();
         if (cur < b.end) { const kt = runDot0(cur, b.end); if (kt >= 0) return kt; cur = b.end; }
         hitPools(b.n * b.hOg, b.n * b.hSh, b.n * b.h);
+        poolsAt(b.end, 'timed');
         if (og <= 0 && hp <= 1e-9) return b.end;
       }
       return runDot0(cur, to);
@@ -1350,15 +1364,23 @@ function calculate(model, opts) {
         } else { hp -= v.tox * frac; frac = 0; }
       }
       if (frac > 0 && og <= 0 && sh <= 0) hp -= v.hp * frac;
+      poolsAt(t, 'shot');
       if (og0 > 0 && og <= 0) magBreak('Overguard', OGn, t, scale);
       if (sh0 > 0 && sh <= 0) magBreak('shields', SHn, t, scale);
+      record(t);
       if (og <= 0 && hp <= 1e-9) { killT = t; done = true; break; }
       if (rampEval) rampEval.add(t, scale);
       if (v.hits > 0 && dotTypes.length) for (const d of dotTypes) { if (d.blast) addBlast(d, d.n * scale, t); else addPulse(d, d.n * scale, t); }
       inMag++;
-      if (reloading && inMag >= magShots) { t += reloadGap; inMag = 0; reloadsDone++; } else t += interval;
+      if (reloading && inMag >= magShots) { if (!reloadsDone) timeline.marks.push({ kind: 'reload', t, shot: shotsToKill, gap: reloadGap }); t += reloadGap; inMag = 0; reloadsDone++; } else t += interval;
     }
     if (!done) valid = false;
+    else {
+      const last = timeline.points[timeline.points.length - 1];
+      if (!last || last.t < killT - 1e-9 || last.shot !== shotsToKill) timeline.points.push({ t: killT, shot: shotsToKill, og: 0, sh: Math.max(0, sh), hp: 0 });
+      else { last.hp = 0; last.og = 0; }
+      timeline.marks.push({ kind: 'kill', t: killT, shot: shotsToKill, by: killT > tPrev + 1e-9 ? 'dot' : 'shot' });
+    }
     if (rampSteadyEv) {
       const sx = rampSteadyEv();
       rampInfo = { on: true, samples: rampSamples, steady: { t: null, stacks: Object.assign({}, sx.raw.stk), uniq: sx.raw.uq, heatStrip: sx.raw.hs, netArmor: sx.ev.netArmor, hp: sx.ev.vSel.hp, cc: sx.ev.CC } };
@@ -1410,7 +1432,7 @@ function calculate(model, opts) {
     heavy, forcedRows, raw, rows: allRows, status, tiers, B, S, Q, Btot, BaseMult, F, fac, sepMult, kindMult, shotFactor, sepEff, coShare, CC, CCe, CD, HS, headMult, hitAvg, bodyAvg, headAvg, head,
     ms, projectiles, perShotHp, perShotSh, perShotOg, hpPerProj, burstDPS, sustDPS, effFR: eff, mode, uptime, mag, reloadTime, shotsPerMag,
     SC, scAbs, tauSC, ccAbs, cdAbs, dotDps, ttk: valid ? ttk : null, shotsToKill: valid ? shotsToKill : null,
-    enemy: sc, netArmor, DR, DM, viral, magnetic, magBreaks, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
+    enemy: sc, netArmor, DR, DM, viral, magnetic, magBreaks, timeline, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
     perProjectileHealthAvg: hpPerProj * hitFactor, dotInfo, slots, secondary: sec, physUse,
     engage: { stats: engStats, dist, tgtR, spState, pattern: pat, falloff: FOd, fS, rangeM, inRange, travel, theta: hcSel.theta, thetaP: hcSel.thetaP, c: hcSel.c, p: hcSel.p, q: hcSel.q, rho, rhoBase, rhoDefault, pellets, recoilOn, hitsExp, hitScale, kohmFirst: kohmFirst ? kohmFirst.hits : null },
     stance, perShotHpC,

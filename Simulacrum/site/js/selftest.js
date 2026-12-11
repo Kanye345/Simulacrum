@@ -1741,6 +1741,73 @@ function selfTest() {
     add('U45 data: every one has a head value (1 where the unit has no head)', '', newEn.filter((e) => e.head == null).map((e) => e.name).join(', '));
   }
 
+  /* ---- Breakdown: rifle, shotgun, melee, AoE and Tau weapons against Grineer, Corpus, Infested, Tau Sentient and an Eximus, at levels 1 and 100 and on the Steel Path ---- */
+  {
+    const keepS = S, kl = last, km = lastModel, kc = calcError;
+    const weapons = [['primary|Braton Prime', 0, ['Serration', 'Split Chamber', 'Point Strike', 'Vital Sense', 'Infected Clip', 'Cryo Rounds']], ['primary|Hek', 0, []], ['melee|Skana', 0, []], ['primary|Ogris', 1, []], ['primary|Haalvu', 0, []]];
+    const enemies = [['Heavy Gunner|Grineer', false], ['Crewman|Corpus', false], ['Charger|Infested', false], ['Drowner Soldato|Tau Sentient', false], ['Heavy Gunner|Grineer', true]];
+    const levels = [[1, false], [100, false], [100, true]];
+    const bad = { render: [], timeline: [], levels: [], pools: [], marks: [] };
+    const dump = [];
+    let count = 0;
+    try {
+      for (const [wk, ai, mods] of weapons) {
+        if (!IDX.weapon.get(wk)) { bad.render.push(wk + ' missing'); continue; }
+        for (const [ek, exi] of enemies) {
+          const ed = IDX.enemy.get(ek);
+          if (!ed) { bad.render.push(ek + ' missing'); continue; }
+          for (const [lv, sp] of levels) {
+            const tag = wk.split('|')[1] + ' / ' + ek.split('|')[0] + (exi ? ' Eximus' : '') + ' / L' + lv + (sp ? ' SP' : '');
+            S = defaultState();
+            S.weapon = wk; S.attack = ai;
+            mods.forEach((n, i) => { S.slots[i] = newSlot(n); });
+            S.enemy = Object.assign({}, S.enemy, enemyFromData(ed), { level: lv, sp, exi });
+            const r = solve(); last = r.res; lastModel = r.model; calcError = '';
+            const html = VIEWS.get('breakdown').render();
+            count++;
+            const text = html.replace(/<[^>]+>/g, ' ');
+            if (!/Enemy at level/.test(text) || !/Kill timeline/.test(text) || !/Time to kill by level/.test(text) || /NaN|undefined|\[object/.test(text)) bad.render.push(tag);
+            const res = r.res, tl = res.timeline;
+            if (res.ttk != null) {
+              const lastP = tl.points[tl.points.length - 1];
+              if (!lastP || Math.abs(lastP.t + res.travel - res.ttk) > 1e-6 || lastP.hp !== 0 || lastP.shot !== res.shotsToKill) bad.timeline.push(tag);
+              const kinds = tl.marks.map((x) => x.kind);
+              if (kinds[kinds.length - 1] !== 'kill' || (res.enemy.shield > 0 && kinds.indexOf('shield') < 0 && !res.rows.some((x) => x.type === 'Toxin')) || (res.enemy.overguard > 0 && kinds.indexOf('overguard') < 0)) bad.marks.push(tag + ' [' + kinds.join(',') + ']');
+            }
+            const lr = insightLevels(r.model, [1, 100]).find((x) => x.selected);
+            if (!lr || lr.ttk !== res.ttk || lr.hp !== res.enemy.health) bad.levels.push(tag);
+            const pr = insightPools(res, r.model).rows;
+            const hpRow = pr.find((x) => x.key === 'health');
+            if (!hpRow || hpRow.scaled !== res.enemy.health || (res.enemy.shield > 0) !== pr.some((x) => x.key === 'shield') || (res.enemy.overguard > 0) !== pr.some((x) => x.key === 'overguard')) bad.pools.push(tag);
+            dump.push({ tag, perShot: res.perShotHp, burst: res.burstDPS, sust: res.sustDPS, dot: res.dotDps, hp: res.enemy.health, sh: res.enemy.shield, og: res.enemy.overguard, armor: res.enemy.armor, net: res.netArmor, ttk: res.ttk, shots: res.shotsToKill, marks: tl.marks.map((x) => x.kind + '@' + fmtNum(x.t, 2)).join(' ') });
+          }
+        }
+      }
+    } finally { S = keepS; last = kl; lastModel = km; calcError = kc; }
+    window.__breakdownDump = dump;
+    add('Breakdown: ' + count + ' scenarios (5 weapons x 5 enemies x level 1, 100 and Steel Path) render the enemy, timeline and level sections with no NaN', '', bad.render.join('; '));
+    add('Breakdown: the timeline ends at the kill (time + travel = time to kill, health 0, shots to kill)', '', bad.timeline.join('; '));
+    add('Breakdown: the timeline marks end with the kill and name the shield and Overguard breaks', '', bad.marks.join('; '));
+    add('Breakdown: the selected row of the level table is the result shown (same time to kill and health)', '', bad.levels.join('; '));
+    add('Breakdown: the pool table has exactly the pools the enemy has, health as scaled', '', bad.pools.join('; '));
+  }
+  /* ---- Breakdown: the timeline and level helpers on small fixtures ---- */
+  {
+    const sh = testModel({ attack: { damage: { Impact: 100 }, fr: 1 }, enemy: { health: 250, shield: 150, faction: 'Corpus', column: 'Tenno' } }), shr = calculate(sh), stl = insightTimeline(shr, sh, 10);
+    add('Timeline: shield 150 then health 250 at 100 per shot: shield gone by shot 2 at 1 s, kill by shot 4 at 3 s', 'shield@1/2|kill@3/4', shr.timeline.marks.map((x) => x.kind + '@' + x.t + '/' + x.shot).join('|'));
+    add('Timeline: the first row is shot 1 with 50 shield left, the last the kill', '1|50|250|4|0', stl ? [stl.rows[0].shot, stl.rows[0].sh, stl.rows[0].hp, stl.rows[stl.rows.length - 1].shot, stl.rows[stl.rows.length - 1].hp].join('|') : 'none');
+    const long = testModel({ attack: { damage: { Impact: 1 }, fr: 10 }, enemy: { health: 5000 } }), lr = calculate(long);
+    add('Timeline: a 5,000-shot fight is thinned to at most 241 points, the last one the kill', true, lr.timeline.points.length <= 241 && lr.timeline.points[lr.timeline.points.length - 1].shot === 5000);
+    const rl = testModel({ weapon: { name: 'T', slot: 'primary', isMelee: false, magazine: 2, reload: 2 }, attack: { damage: { Impact: 100 }, fr: 1 }, enemy: { health: 450 }, engage: { reloads: true } }), rlr = calculate(rl);
+    add('Timeline: the first reload is marked after the last shot of the magazine', 'reload@2', rlr.timeline.marks.filter((x) => x.kind === 'reload').map((x) => x.kind + '@' + x.shot).join(''));
+    const og = testModel({ attack: { damage: { Impact: 100 }, fr: 1 }, enemy: { health: 100, faction: 'Zariman', column: 'Tenno', innateOverguard: 150 } }), ogr = calculate(og);
+    add('Timeline: innate Overguard 150 breaks on shot 2, the kill comes on shot 3', 'overguard@2|kill@3', ogr.timeline.marks.map((x) => x.kind + '@' + x.shot).join('|'));
+    const lv = insightLevels(testModel({ enemy: { health: 100, faction: 'Grineer', column: 'Grineer', level: 50 } }), [1, 100]);
+    add('Levels: rows for 1, 50 and 100, each without and with the Steel Path, the selected one marked', '1N 1Y 50N* 50Y 100N 100Y', lv.map((x) => x.level + (x.steelPath ? 'Y' : 'N') + (x.selected ? '*' : '')).join(' '));
+    add('Levels: Steel Path is 100 levels higher and x2.5 health', true, lv[1].effective === 101 && Math.abs(lv[1].hp / scaleEnemy({ faction: 'Grineer', health: 100, baseLevel: 1 }, { level: 101 }).health - 2.5) < 1e-9);
+    const pm = testModel({ enemy: { health: 300, armor: 500, baseLevel: 8, faction: 'Grineer', column: 'Grineer', level: 100, statsFrom: 'census' } }), pp = insightPools(calculate(pm), pm);
+    add('Pools: health on the Grineer curve, armor with its net value, source named', 'Grineer health|true|true', [pp.rows[0].curve, pp.armor && pp.armor.net > 0, /^Base stats from the Update 45 lab census/.test(pp.notes[0])].join('|'));
+  }
   return out;
 }
 window.__selfTest = selfTest;
