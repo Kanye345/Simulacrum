@@ -1,0 +1,206 @@
+// Merges measured and game-export enemy stats into site/data/enemies.json.
+//
+//   node tools/merge_enemies.cjs [--underframe <data.json>] [--census <enemies-census.json>] [--out <file>]
+//
+// Run it after convert.pl and merge_research.pl (which rebuild enemies.json from the wiki). It is re-runnable:
+// every value it changed keeps the wiki value under `wiki`, and every record it added carries `added`, so a
+// second run first puts the file back to the wiki state and then merges again.
+//
+// Order of trust for base health, shield, armour and base level (the first that has a value wins):
+//   1. LAB below: Update 45 lab measurements (u45lab FINDINGS2, XREF-sim, vectors2.json ids u45-level-*).
+//   2. --census: u45lab/enemies-census.json, the game's own numbers read in the lab per agent at its base level.
+//      A row is used only when no other enemy was alive while it was read (others 0) or when it agrees with
+//      Underframe; an armour of 200 or less is the low-level floor of the game's armour read, so it is not used.
+//   3. --underframe: Underframe's dummy_presets (game export: base_hp, base_shields, base_armor, base_level).
+//   4. The wiki (what convert.pl wrote).
+// Fields this adds: agent (game type path), statsFrom (the most trusted source that gave the stats: lab | census |
+// underframe; none = wiki only), wiki (the replaced wiki
+// values), resist (the game's health resistance keyword, informational: Update 45 damage uses the faction
+// column), healthGroup / shieldGroup (the unit's own level curves where they differ from its faction's: the
+// curve follows the unit, so Narmer Corpus units scale on the Corpus curves), innateOverguard (Overguard a unit
+// has without being Eximus) and added (records that the wiki does not have).
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+const args = process.argv.slice(2);
+const option = (flag, fallback) => { const at = args.indexOf(flag); return at >= 0 ? args.splice(at, 2)[1] : fallback; };
+const scratch = path.resolve(root, '..', '..', 'Korp', '_scratch', 'damage');
+const ufFile = option('--underframe', path.join(scratch, 'underframe', 'raw', 'data.json'));
+const censusFile = option('--census', path.join(scratch, 'u45lab', 'enemies-census.json'));
+const outFile = option('--out', path.join(root, 'site', 'data', 'enemies.json'));
+const inFile = path.join(root, 'site', 'data', 'enemies.json');
+
+const STAT_KEYS = ['health', 'shield', 'armor', 'baseLevel'];
+const TOOL_KEYS = ['agent', 'statsFrom', 'wiki', 'resist', 'healthGroup', 'shieldGroup', 'innateOverguard', 'added'];
+const lc = (s) => String(s || '').toLowerCase();
+
+/* Update 45 lab measurements (u45lab/vectors2.json u45-level-*, FINDINGS2 section 1, XREF-sim). */
+const LAB = [
+  { name: 'Narmer Crewman', faction: 'Narmer', agent: '/Lotus/Types/Enemies/Corpus/Narmer/NarmerRifleSpacemanAgent', health: 90, shield: 120, baseLevel: 1, healthGroup: 'corpus', shieldGroup: 'corpus' },
+  { name: 'Narmer Disc MOA', faction: 'Narmer', agent: '/Lotus/Types/Enemies/Corpus/Narmer/NarmerShipMoaDiscAgent', health: 60, shield: 200, baseLevel: 1, healthGroup: 'corpus', shieldGroup: 'corpus' },
+  { name: 'Narmer Shield Osprey', faction: 'Narmer', agent: '/Lotus/Types/Enemies/Corpus/Narmer/NarmerShieldDroneAgent', health: 35, shield: 25, baseLevel: 1, healthGroup: 'corpus', shieldGroup: 'corpus' },
+  { name: 'Narmer Lancer', faction: 'Narmer', agent: '/Lotus/Types/Enemies/Grineer/Narmer/NarmerRifleLancer', health: 100, armor: 100, baseLevel: 1 },
+  { name: 'Narmer Bombard', faction: 'Narmer', agent: '/Lotus/Types/Enemies/Grineer/Narmer/NarmerRocketBombard', health: 300, armor: 500, baseLevel: 4 },
+  { name: 'Archon Amar (ArchonAmarAgent)', faction: 'Narmer', agent: '/Lotus/Types/Enemies/NewWar/Archons/ArchonAmarAgent', health: 18000, armor: 350, baseLevel: 1, healthGroup: 'murmur', shieldGroup: 'grineer', type: 'Boss', add: true },
+  { name: 'Drowner Soldato', faction: 'Tau Sentient', agent: '/Lotus/Types/Enemies/TauFornax/Sentients/TscSoldato/TscSoldatoAgent', health: 175, shield: 200, armor: 25, baseLevel: 1 },
+  { name: 'Dazannah Archer', faction: 'Dazannah', agent: '/Lotus/Types/Enemies/TauHighMoon/HMTauDaxArcher/HMTauDaxArcherAgent', health: 100, armor: 35, baseLevel: 1 },
+  { name: 'Commander', faction: 'Grineer', agent: '/Lotus/Types/Enemies/Grineer/GrineerMarineLeader', health: 500, armor: 95, baseLevel: 3 },
+  { name: 'Brachiolyst', faction: 'Sentient', agent: '/Lotus/Types/Enemies/Sentients/Brachiolyst/SentientBrachiolystAgent', health: 300, shield: 450, armor: 50, baseLevel: 10 },
+  { name: 'Lancer', faction: 'Grineer', agent: '/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer', health: 100, armor: 100, baseLevel: 1 },
+  { name: 'Crewman', faction: 'Corpus', agent: '/Lotus/Types/Enemies/Corpus/Spaceman/AIWeek/RifleSpacemanAgent', health: 90, shield: 120, baseLevel: 1 },
+  { name: 'Corrupted Crewman', faction: 'Orokin', agent: '/Lotus/Types/Enemies/Orokin/RifleSpacemanAgent', health: 50, shield: 120, baseLevel: 1 }
+];
+/* Underframe's faction names that are other spellings of the app's */
+const UF_FACTION = { zariman: 'Zariman', infested: 'Infested', orokin: 'Orokin', 'Spectral Thrax': 'Zariman' };
+/* census curve tables (build-census.cjs) to the app's curve groups */
+const CENSUS_HEALTH = { default: 'murmur', grineer: 'grineer', corpus: 'corpus', infested: 'infested', orokin: 'corrupted', techrot: 'techrot' };
+const CENSUS_SHIELD = { default: 'grineer', grineer: 'grineer', corpus: 'corpus', orokin: 'corrupted', techrot: 'techrot' };
+/* the app's faction curves (engine.js healthGroup / shieldGroup), to store a unit group only where it differs */
+const FACTION_HEALTH = { Grineer: 'grineer', 'Kuva Grineer': 'grineer', Scaldra: 'grineer', Narmer: 'grineer', Corpus: 'corpus', 'Corpus Amalgam': 'corpus', Infested: 'infested', 'Infested Deimos': 'infested', Orokin: 'corrupted', Dazannah: 'corrupted', 'Sump Dazannah': 'corrupted', Techrot: 'techrot' };
+const FACTION_SHIELD = { Corpus: 'corpus', 'Corpus Amalgam': 'corpus', Orokin: 'corrupted', Anarchs: 'corrupted', Dazannah: 'corrupted', 'Sump Dazannah': 'corrupted', Techrot: 'techrot' };
+const facHealth = (f) => FACTION_HEALTH[f] || 'murmur';
+const facShield = (f) => FACTION_SHIELD[f] || 'grineer';
+/* Narmer units: the curve follows the unit (lab: Narmer Crewman, MOA and Osprey on Corpus curves, Lancer and Bombard on Grineer curves) */
+function unitCurves(e) {
+  if (e.faction !== 'Narmer') return null;
+  const a = e.agent || '';
+  if (/\/Archons\//.test(a) || /^Archon /.test(e.name)) return { healthGroup: 'murmur', shieldGroup: 'grineer' };
+  if (/\/Enemies\/Corpus\//.test(a)) return { healthGroup: 'corpus', shieldGroup: 'corpus' };
+  if (/\/Enemies\/Grineer\//.test(a)) return null;
+  if (!a && /\b(Crewman|MOA|Osprey|Raknoid|Jailer|Coildrive|Corpus Tech)\b/i.test(e.name)) return { healthGroup: 'corpus', shieldGroup: 'corpus' };
+  return null;
+}
+
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+let enemies = readJson(inFile);
+/* back to the wiki state */
+enemies = enemies.filter((e) => !e.added);
+for (const e of enemies) {
+  if (e.wiki) for (const k of Object.keys(e.wiki)) { if (e.wiki[k] == null) delete e[k]; else e[k] = e.wiki[k]; }
+  for (const k of TOOL_KEYS) delete e[k];
+}
+const wikiCount = enemies.length;
+
+const uf = fs.existsSync(ufFile) ? readJson(ufFile).dummy_presets : null;
+if (!uf) console.warn('no Underframe data at ' + ufFile + ': skipped');
+const census = fs.existsSync(censusFile) ? readJson(censusFile) : null;
+if (!census) console.warn('no census at ' + censusFile + ': skipped');
+
+const byName = new Map();
+for (const e of enemies) { const k = lc(e.name); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); }
+const find = (name, faction) => {
+  const list = byName.get(lc(name)) || [];
+  return list.find((e) => lc(e.faction) === lc(faction)) || (list.length === 1 ? list[0] : null);
+};
+const setStat = (e, k, v, from) => {
+  if (v == null || !(v >= 0)) return false;
+  const cur = e[k] == null ? null : e[k];
+  e.statsFrom = from;
+  if (cur === v) return false;
+  if (!e.added) { e.wiki = e.wiki || {}; if (!(k in e.wiki)) e.wiki[k] = cur; }
+  e[k] = v;
+  e.statsFrom = from;
+  return true;
+};
+const stats = { ufMatched: 0, ufAdded: 0, ufChanged: 0, censusUsed: 0, censusSkipped: 0, labUsed: 0, labAdded: 0 };
+
+/* 3. Underframe */
+const ufByAgent = new Map();
+if (uf) {
+  for (const [name, u] of Object.entries(uf)) {
+    if (!(u.base_hp > 0)) continue;
+    const faction = UF_FACTION[u.faction] || u.faction;
+    const agent = u.source && u.source.agent;
+    let e = find(name, faction);
+    if (!e) {
+      e = { name, faction, baseLevel: u.base_level || 1, health: u.base_hp, file: 'underframe', added: 'underframe', statsFrom: 'underframe' };
+      if (u.base_shields > 0) e.shield = u.base_shields;
+      if (u.base_armor > 0) e.armor = u.base_armor;
+      enemies.push(e);
+      const k = lc(name); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e);
+      stats.ufAdded++;
+    } else {
+      stats.ufMatched++;
+      let ch = false;
+      ch = setStat(e, 'health', u.base_hp, 'underframe') || ch;
+      ch = setStat(e, 'shield', u.base_shields > 0 ? u.base_shields : (e.shield != null ? 0 : null), 'underframe') || ch;
+      ch = setStat(e, 'armor', u.base_armor > 0 ? u.base_armor : (e.armor != null ? 0 : null), 'underframe') || ch;
+      ch = setStat(e, 'baseLevel', u.base_level || 1, 'underframe') || ch;
+      if (ch) stats.ufChanged++;
+    }
+    if (agent) { e.agent = agent; ufByAgent.set(agent, e); }
+    if (u.health_resistance_keyword) e.resist = u.health_resistance_keyword;
+    if (u.base_overguard > 0) e.innateOverguard = u.base_overguard;
+  }
+}
+
+/* 2. census */
+const curveOf = (e, health, shield) => {
+  const hg = health && CENSUS_HEALTH[health], sg = shield && CENSUS_SHIELD[shield];
+  if (hg && hg !== facHealth(e.faction)) e.healthGroup = hg;
+  if (sg && sg !== facShield(e.faction)) e.shieldGroup = sg;
+};
+if (census) {
+  for (const c of Array.isArray(census) ? census : census.enemies || []) {
+    /* 50,000,000 is the lab's own invulnerable health (the player and some scripted units), not a base value */
+    if (c.err || c.health == null || !(c.health > 0) || c.health >= 1e7) { stats.censusSkipped++; continue; }
+    const e = (c.agent && ufByAgent.get(c.agent)) || find(c.name, UF_FACTION[c.ufFaction] || c.ufFaction || c.faction);
+    if (!e) { stats.censusSkipped++; continue; }
+    const trusted = c.others === 0 || !c.mismatch;
+    if (!trusted || c.eximus) { stats.censusSkipped++; continue; }
+    const atBase = c.measuredAtLevel == null || c.measuredAtLevel <= (c.baseLevel || e.baseLevel || 1);
+    if (!atBase) { stats.censusSkipped++; continue; }
+    setStat(e, 'health', c.health, 'census');
+    setStat(e, 'shield', c.shield > 0 ? c.shield : (e.shield != null ? 0 : null), 'census');
+    if (c.armor > 200) setStat(e, 'armor', c.armor, 'census');
+    if (c.overguard > 0) e.innateOverguard = c.overguard;
+    if (c.healthType && !e.resist) e.resist = c.healthType;
+    if (c.agent && !e.agent) e.agent = c.agent;
+    if (c.curve) curveOf(e, c.curve.health && c.curve.health.err < 0.005 ? c.curve.health.table : null, c.curve.shield && c.curve.shield.err < 0.005 ? c.curve.shield.table : null);
+    stats.censusUsed++;
+  }
+}
+
+/* 1. lab */
+for (const L of LAB) {
+  let e = find(L.name, L.faction);
+  if (!e && L.add) {
+    e = { name: L.name, faction: L.faction, baseLevel: L.baseLevel, health: L.health, file: 'lab', added: 'lab', type: L.type };
+    enemies.push(e);
+    stats.labAdded++;
+  }
+  if (!e) { console.warn('lab record without an enemy: ' + L.name); continue; }
+  for (const k of STAT_KEYS) if (L[k] != null) setStat(e, k, L[k], 'lab');
+  if (L.shield == null && e.shield > 0 && L.health != null) { /* the lab saw no shield on this unit */ }
+  e.statsFrom = 'lab';
+  e.agent = L.agent;
+  if (L.healthGroup) e.healthGroup = L.healthGroup;
+  if (L.shieldGroup) e.shieldGroup = L.shieldGroup;
+  stats.labUsed++;
+}
+
+/* unit curves for the rest of the Narmer units */
+for (const e of enemies) {
+  if (e.healthGroup || e.shieldGroup) continue;
+  const u = unitCurves(e);
+  if (u) { if (u.healthGroup !== facHealth(e.faction)) e.healthGroup = u.healthGroup; if (u.shieldGroup !== facShield(e.faction)) e.shieldGroup = u.shieldGroup; }
+}
+
+/* a value that a later source put back to the wiki's is not a change */
+for (const e of enemies) {
+  if (!e.wiki) continue;
+  for (const k of Object.keys(e.wiki)) if ((e[k] == null ? null : e[k]) === e.wiki[k]) delete e.wiki[k];
+  if (!Object.keys(e.wiki).length) delete e.wiki;
+}
+
+/* write: keys sorted, names sorted case-insensitively by code point (as merge_research.pl does) */
+const sortKeys = (v) => Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { if (v[k] !== undefined) o[k] = sortKeys(v[k]); return o; }, {}) : v;
+const cmp = (a, b) => { const x = lc(a.name), y = lc(b.name); return x < y ? -1 : x > y ? 1 : 0; };
+enemies.sort(cmp);
+const seen = new Set();
+for (const e of enemies) { const k = e.name + '|' + e.faction; if (seen.has(k)) console.warn('duplicate ' + k); seen.add(k); }
+fs.writeFileSync(outFile, JSON.stringify(sortKeys(enemies)));
+console.log(`enemies: ${wikiCount} from the wiki, ${enemies.length} written to ${outFile}`);
+console.log(JSON.stringify(stats));
+console.log('stats from: ' + JSON.stringify(enemies.reduce((o, e) => { const k = e.statsFrom || 'wiki'; o[k] = (o[k] || 0) + 1; return o; }, {})) + ', unit curves: ' + enemies.filter((e) => e.healthGroup || e.shieldGroup).length);

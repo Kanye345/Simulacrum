@@ -122,7 +122,7 @@ function enemyFromData(e) {
     armor: e.armor || 0, head: e.head != null ? e.head : defaultHeadMult(e.faction), headCrits: defaultHeadCrits(e.faction), eximusHealth: e.eximusHealth != null ? e.eximusHealth : null,
     eximusShield: e.eximusShield != null ? e.eximusShield : null, overguard: e.overguard != null ? e.overguard : null,
     procResists: e.procResists || [], column: validColumn(e.factionDamageOverride) || validColumn(e.faction) || 'Tenno', custom: false,
-    healthGroup: e.healthGroup || null, shieldGroup: e.shieldGroup || null
+    healthGroup: e.healthGroup || null, shieldGroup: e.shieldGroup || null, innateOverguard: e.innateOverguard || 0, resist: e.resist || '', statsFrom: e.statsFrom || 'wiki'
   };
 }
 /* `ui` is new: harmless choices of the views (an open section, a sort order) that are remembered between launches. */
@@ -710,7 +710,7 @@ function buildModel() {
     cond: { comboHits: Number(S.cond.hits) || 0, quantize: !!S.cond.quant, coMode: S.cond.co, uniqueStatuses: Number(S.cond.uniq) || 0, hit: e.hit, headCrits: !!e.headCrits, weakExtra: Number(e.weak) || 0, finisher: !!S.cond.finisher },
     enemy: {
       faction: e.faction, baseLevel: Number(e.baseLevel) || 1, health: Number(e.health) || 0, shield: Number(e.shield) || 0, armor: Number(e.armor) || 0,
-      eximusHealth: e.eximusHealth, eximusShield: e.eximusShield, overguard: e.overguard, healthGroup: e.custom ? null : e.healthGroup || null, shieldGroup: e.custom ? null : e.shieldGroup || null, head: e.head != null && e.head !== '' && isFinite(Number(e.head)) ? Number(e.head) : defaultHeadMult(e.faction), column: e.column,
+      eximusHealth: e.eximusHealth, eximusShield: e.eximusShield, overguard: e.overguard, healthGroup: e.custom ? null : e.healthGroup || null, shieldGroup: e.custom ? null : e.shieldGroup || null, innateOverguard: e.custom ? 0 : Number(e.innateOverguard) || 0, resist: e.custom ? '' : e.resist || '', statsFrom: e.custom ? 'custom' : e.statsFrom || 'wiki', head: e.head != null && e.head !== '' && isFinite(Number(e.head)) ? Number(e.head) : defaultHeadMult(e.faction), column: e.column,
       level: Math.max(1, Number(e.level) || 1), steelPath: !!e.sp, eximus: !!e.exi, overguardIntact: !!e.ogIntact, procResists: e.procResists || [],
       stacks: modelStacks(e.stacks),
       /* Auto: the kill simulation builds the stacks up from the weapon's own procs (the stacks above are the steady state); Manual: the typed stacks are there from shot 1 */

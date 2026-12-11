@@ -1695,6 +1695,28 @@ function selfTest() {
   if (IDX.weapon.size && DATA.enemies.length) {
     const u45 = ['primary|Vondar', 'melee|Dabormu', 'melee|Rain & Shine', 'secondary|Corecracker'];
     add('U45 data: Vondar, Dabormu, Rain & Shine and Corecracker are in the weapon list', '', u45.filter((k) => !IDX.weapon.get(k)).join(', '));
+    /* enemies.json merged by tools/merge_enemies.cjs: U45 lab > lab census > Underframe presets (game export) > wiki */
+    {
+      const enOf = (k) => IDX.enemy.get(k);
+      const atL = (k, L, sp) => { const e = enOf(k); return e ? scaleEnemy(enemyFromData(e), { level: L, steelPath: !!sp }) : null; };
+      const nc = enOf('Narmer Crewman|Narmer');
+      add('Data u45-level-narmer-L1: Narmer Crewman 90 health, 120 shield on the Corpus curves (statsFrom lab)', '90|120|corpus|corpus|lab', nc ? [nc.health, nc.shield, nc.healthGroup, nc.shieldGroup, nc.statsFrom].join('|') : 'missing');
+      add('Data u45-level-narmer-L100-maxHp/maxSh: Narmer Crewman at level 100: 15,208 health, 8,007 shield', '15208|8007', (() => { const r = atL('Narmer Crewman|Narmer', 100); return r ? Math.round(r.health) + '|' + Math.round(r.shield) : 'missing'; })());
+      add('Data u45-level-narmerbombard-L50: Narmer Bombard base level 4, 15,375 health and 2,531 armour at level 50', '4|15375|2531', (() => { const r = atL('Narmer Bombard|Narmer', 50); return r ? enOf('Narmer Bombard|Narmer').baseLevel + '|' + Math.round(r.health) + '|' + Math.round(r.armor) : 'missing'; })());
+      add('Data u45-level-narmerlancer-L100: Narmer Lancer stays on the Grineer curves: 29,449 health', 29449, (atL('Narmer Lancer|Narmer', 100) || {}).health, 1.5);
+      add('Data u45-level-narmerosprey-L1-maxSh: Narmer Shield Osprey 35 health, 25 shield (wiki had 50)', '35|25', (() => { const e = enOf('Narmer Shield Osprey|Narmer'); return e ? e.health + '|' + e.shield : 'missing'; })());
+      add('Data u45-level-archonamar-L50: Archon Amar (ArchonAmarAgent) 18,000 health, 350 armour: 666,270 health and 1,938 armour at level 50', '666270|1938', (() => { const r = atL('Archon Amar (ArchonAmarAgent)|Narmer', 50); return r ? Math.round(r.health) + '|' + Math.round(r.armor) : 'missing'; })());
+      add('Data u45-level-tausentient / dazannah: Drowner Soldato 175/200/25 and Dazannah Archer 100/35 carry their lab agents', '175|200|25|100|35|true', (() => { const a = enOf('Drowner Soldato|Tau Sentient'), b = enOf('Dazannah Archer|Dazannah'); return a && b ? [a.health, a.shield, a.armor, b.health, b.armor, /TscSoldato/.test(a.agent) && /DaxArcher/.test(b.agent)].join('|') : 'missing'; })());
+      add('Data: base level offsets Commander 3, Brachiolyst 10 (XREF-sim)', '3|10', [(enOf('Commander|Grineer') || {}).baseLevel, (enOf('Brachiolyst|Sentient') || {}).baseLevel].join('|'));
+      add('Data: every Narmer unit with a Corpus agent scales on the Corpus curves', '', DATA.enemies.filter((e) => e.faction === 'Narmer' && /\/Enemies\/Corpus\//.test(e.agent || '') && e.healthGroup !== 'corpus').map((e) => e.name).join(', '));
+      add('Data: every unit curve group is a curve the engine has', '', DATA.enemies.filter((e) => (e.healthGroup && !HEALTH_CURVES[e.healthGroup]) || (e.shieldGroup && !SHIELD_CURVES[e.shieldGroup])).map((e) => e.name).join(', '));
+      add('Data: no two enemies share name and faction', '', (() => { const seen = new Set(), d = []; for (const e of DATA.enemies) { const k = e.name + '|' + e.faction; if (seen.has(k)) d.push(k); seen.add(k); } return d.join(', '); })());
+      add('Data: every merged record names its source (lab, census, underframe) and keeps the wiki values it replaced', '', DATA.enemies.filter((e) => (e.wiki && !e.statsFrom) || (e.added && !e.statsFrom && e.added !== 'lab')).map((e) => e.name).join(', '));
+      add('Data: Underframe presets added the units the wiki lacks (more than 1,000 enemies in all)', true, DATA.enemies.length > 1000 && DATA.enemies.some((e) => e.added === 'underframe'));
+      add('Data: Underframe faction spellings are folded into the app\'s (no zariman, infested, orokin or Spectral Thrax faction)', '', DATA.enemies.filter((e) => ['zariman', 'infested', 'orokin', 'Spectral Thrax'].includes(e.faction)).map((e) => e.name).join(', '));
+      add('Innate Overguard (Thrax): base x the Overguard curve without Eximus, none when the field is absent', '15|0', [scaleEnemy({ faction: 'Zariman', baseLevel: 1, health: 100, innateOverguard: 15 }, { level: 1 }).overguard, scaleEnemy({ faction: 'Zariman', baseLevel: 1, health: 100 }, { level: 1 }).overguard].join('|'));
+      add('Data: Thrax Centurion has innate Overguard', true, (enOf('Thrax Centurion|Zariman') || {}).innateOverguard > 0);
+    }
     const soldato = DATA.enemies.find((e) => e.name === 'Drowner Soldato' && e.faction === 'Tau Sentient');
     add('U45 data: Drowner Soldato is a Tau Sentient', true, !!soldato);
     if (soldato) {
