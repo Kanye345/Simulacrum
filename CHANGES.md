@@ -221,6 +221,21 @@ Each is a row in `VERIFY-AUDIT.md` and `tools/unverified.json`, and its WIKI-DIF
 - **Magnetic break** (above).
 - Kept although unverified, because there is nothing older to go back to: Acolyte armour 50 (Underframe; the census
   read 200, the floor; the wiki has no armour for Acolytes).
+## 8. Installer and updates (branch kanye345/feat-installer)
+
+- `Simulacrum-setup-<version>.exe` (NSIS, `desktop\installer.nsi`, `build.ps1 -Installer`): per user, no admin,
+  `%LOCALAPPDATA%\Programs\Simulacrum`, the same Desktop and Start Menu shortcuts as `install.ps1`, an
+  Installed apps entry under HKCU, lzma, the app icon; closes a running copy; replaces only the app's own
+  files; offers the WebView2 Runtime when it is missing; `/S`, `/S /RELAUNCH`, `/D=`. The uninstaller asks
+  before deleting `%LOCALAPPDATA%\Simulacrum`.
+- One version number in `desktop\version.txt` (1.0.0), compiled into the exe's file properties, the
+  manifest and the window title ("Simulacrum 1.0.0").
+- Update check in the launcher: GitHub's latest release of Kanye345/Simulacrum, once per start and at most
+  every six hours; Install now / Later / Skip this version; the setup's SHA-256 (asset `digest` or a
+  `.sha256` asset) is checked before it runs. Failures are quiet and go to `%LOCALAPPDATA%\Simulacrum\update.log`.
+- `desktop\release.ps1` builds, checksums, refreshes the root copy and publishes with `gh release create`
+  (`-DryRun` stops before publishing). Release notes in `desktop\release-notes\`.
+- User data was already outside the install folder (`%LOCALAPPDATA%\Simulacrum\webview`); nothing moved.
 ## Where Simulacrum follows the game over the wiki
 
 Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
