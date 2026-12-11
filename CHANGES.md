@@ -3,7 +3,8 @@
 What this branch changes against `main`, and the measurements behind each change.
 The lab evidence lives in `Korp\_scratch\damage\` (FORMULAS.md, CATALOGUE.md,
 `u45lab\FINDINGS2.md`, `u45lab\XREF-sim.md`, `u45lab\vectors2.json`,
-`u45lab\FINDINGS3.md`, `u45lab\enemies-census.json`). Self-test: **884 / 884** pass.
+`u45lab\FINDINGS3.md`, `u45lab\enemies-census.json`). Self-test: **887 / 887** pass. Values that clash with the wiki and are not yet matched by
+OpenWF testing are held back by the verification gate (section 7, `VERIFY-AUDIT.md`).
 
 ## Commits
 
@@ -18,7 +19,8 @@ The lab evidence lives in `Korp\_scratch\damage\` (FORMULAS.md, CATALOGUE.md,
 | 64efff4 | chore: rebuild simulacrum app and dist |
 | e2ed195 | feat: merge the final lab census and follow its engine findings |
 | 464cbc1 | chore: rebuild simulacrum app and dist with the final census |
-| (last) | docs: record the final census in changes |
+| 123dd06 | docs: record the final census in changes |
+| (gate) | fix: hold back enemy values and the magnetic break that openwf has not verified |
 
 ## 1. Update 45 data and engine (cherry-picked: 9acc95c, d7e7fb3, 26e33da)
 
@@ -167,6 +169,56 @@ Tusk Reaver, Kuva Trokarian, and the same-name guard). Two older tests changed w
 damage rule: the riven Status Damage +90% test is now (100 x 1.9 + 1) / 101, and the Heat "+1"
 sharing test uses seed 1001.
 
+## 7. Verification gate
+
+Rule (user, 2026-12-11): a value that clashes with the wiki or any other source goes into Simulacrum only once OpenWF
+testing matches it. A reading that is only a bound (armour read at the 200 floor), a test of a different unit or variant,
+or a formula that does not fit every measured case is not a match. The full audit is in `VERIFY-AUDIT.md`.
+
+- **Gate.** `Simulacrum/tools/unverified.json` lists 122 enemy fields (name, faction before any correction, field, the
+  value kept, the candidate, its source, why it is unverified and what would verify it). `merge_enemies.cjs` lets no source
+  change a gated field, so it keeps the wiki value. To apply a value once the lab verifies it, delete its entry and run
+  `node tools/merge_enemies.cjs` again (a second run is still byte-identical). `--no-gate` gives the ungated merge (the
+  same file as 123dd06); `--provenance <file>` writes which source gave each field.
+- **Audit.** `Simulacrum/tools/audit_enemies.cjs` runs the merge without the gate, compares every changed value with the
+  wiki (with Underframe for the 111 units only Underframe has), and classifies it. Verified: the 13-unit lab table; a census
+  read of the agent the wiki describes (the wiki InternalName agent or avatar; where the wiki gives none, the agent
+  Underframe links to the name) that is not an armour read of 200; a census curve fit of that agent; a census read
+  confirms the base level it was taken at. Result: 253 changed values, 131 verified and kept, 122 unverified and
+  reverted. `--write-gate` writes `unverified.json`, `--md` writes the audit.
+- **Magnetic break off.** The break (8 Electricity instances of max / 150) fits the low-stack reads but not the 9-stack
+  ones ((max / 15 + 1) x 0.5), so it is off by default, as on origin/main. `engage.unverifiedMagneticBreak: true` turns it
+  on (the self-tests of the break use it); the breakdown says "Magnetic break: not applied (unverified)". The Magnetic
+  shield and Overguard multiplier (x2 + 0.25 per stack, measured) stays.
+- Self-test 887 / 887: the Executioner, armour floor and Narmer curve tests now assert the kept values; new tests for the
+  break being off by default.
+
+### Unverified, not applied
+
+Each is a row in `VERIFY-AUDIT.md` and `tools/unverified.json`, and its WIKI-DIFFS.md row says what would verify it.
+
+- **Armour read at the 200 floor** (a bound): Tusk Reaver 500 (not 200), Ghoul Devourer and Lt Lech Kril 250 (not 200).
+- **Executioners**: the census read the `/Events/WFGrineerChampion*` agents, the wiki describes `GrineerChampion*`. Back
+  to the wiki: Garesh 350 / 600 / 150, Reth 250 / 350 / 75, Nok 250 / 500 / 150, Dok Thul 600 / 600 / 300 (shield 500
+  read on the event agent is held back too), Dhurnam 600 / 600 / 300, Gorth 500 / 800 / 325 (health / shield / armour).
+- **Census of another agent**: Amalgam Alkonost 650 / 300 (census 500 / 100 of AmalgamCarrusAgent), Deimos Saxum 750
+  health (census 350 of SplitterAgent), Terra Anti MOA 200 shield / 100 armour (census 0 / 0 of VenusBipedBaseAgent),
+  Narmer Glaxion MOA 60 / 300 (census 150 / 210 of the Kahl's Garrison agent).
+- **Underframe only** (no OpenWF read; armour reads of 200 are the floor): armour of the 16 Corpus Champions (50, not
+  200), the four Corpus Target dummies (50, not 75), Deimos Saxum (70), Demolisher Juggernaut (50), Thermic Raknoid,
+  Mite Raknoid, Remech Osprey (50), Oxium, Juno and Vapos Oxium Osprey (40), Gyre Hyena (50), Vay Hek Terra Frame (225),
+  Executioners Garesh / Reth / Nok / Dok Thul (wiki), Narmer Power Carrier (none); health of the Demolisher and Deimos
+  Rogue Bonewidow (1,880, not 4,500 / 3,800) and Demolisher Bonewidow shield (none, not 1,000); Remech Osprey and Terra
+  Plasmor Crewman shield (200, not 100).
+- **Unit curves inferred, not measured** (34 units): 29 Narmer units with Corpus agents or names (Corpus Tech, Detron,
+  Elite, Nullifier, Prod, Sniper and Tech Crewmen and Rangers, MOAs, Ospreys, Raknoid, Jailer, Machinist, turrets,
+  dropships) go back to the Grineer curves, and Archon Amar, Boreal and Nira (wiki records) and the Boreal and Nira
+  damageable phases to the Narmer (Grineer) health curve. Measured curves stay: Narmer Crewman, Disc MOA, Shield Osprey
+  (lab), Narmer Militant, Archon Amar (damageable phase), Penta Ranger, Sikula, Terra Auto Turret and the rest of the
+  census curve fits.
+- **Magnetic break** (above).
+- Kept although unverified, because there is nothing older to go back to: Acolyte armour 50 (Underframe; the census
+  read 200, the floor; the wiki has no armour for Acolytes).
 ## Where Simulacrum follows the game over the wiki
 
 Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
@@ -178,21 +230,18 @@ Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
   keeps rising.
 - **Bind, Marrow, Rend** (F11): Tau with a physical (IPS) mod takes the whole physical type plus
   the Tau and is neutral to every faction; the wiki gives no amount.
-- **Magnetic** (F41): shields and Overguard take x2 + 0.25 per stack (x4 at 9 stacks); a break by
-  a Magnetic proc deals Electricity on health (8 x max / 150, measured at low stacks); the wiki
-  says 3% of max per stack. At 9 stacks the lab saw larger break ticks ((max / 15 + 1) x 0.5),
-  which Simulacrum does not model yet.
+- **Magnetic** (F41): shields and Overguard take x2 + 0.25 per stack (x4 at 9 stacks). The break on
+  health is not applied (unverified, section 7).
 - **DoT +1** (F31, F36, F37): the tick keeps its "+1"; Heat, Electricity and Gas consolidate their
   live stacks into one tick with one "+1"; status damage does not multiply the "+1".
 - **Cold** (F38): +0.1 for the first stack, then +0.05; Overguard holds Cold at 4.
 - **Acolytes** (S48): 2,500 health and 1,500 shields at level 1 (wiki 5,500 / 2,500, Underframe
   3,500 / 500).
 - **Enemy stats from the census**: Thumpers x1.5 (wiki 9,000 / 12,000 / 15,000), Venus Directors
-  0 shield (wiki 1,200), Scavenger Drone 925 shield (wiki 25), Tusk Reaver armour 200 or less
-  (wiki 500), Kuva Trokarian Overguard 117 (wiki 2), Corpus Target dummies 1,200 shield (the wiki
+  0 shield (wiki 1,200), Scavenger Drone 925 shield (wiki 25), Kuva Trokarian Overguard 117 (wiki 2), Corpus Target dummies 1,200 shield (the wiki
   agrees; Underframe 400), faction corrections (Syzygy Infested, The Hyena Pack Corpus).
-- **Unit curves** (F53): the level curve follows the unit, not the faction (Narmer Corpus-type
-  units, Archon Amar, Penta Ranger, Sikula).
+- **Unit curves** (F53): the level curve follows the unit, not the faction, for the measured units
+  (Narmer Crewman, Disc MOA, Shield Osprey, Militant, Archon Amar, Penta Ranger, Sikula).
 - **Shield gate** (F52): no gate on a Grineer Lancer (not modelled as a gate in Simulacrum).
 ## Open questions
 
@@ -203,8 +252,8 @@ Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
   count against Overguard.
 - Steel Path factors were measured before Update 45.
 - Underframe-added units have no `head` or `type`; they use the faction defaults.
-- Magnetic break at high stacks: the break seed grows with stacks (9 stacks: ticks of (max / 15 + 1) x 0.5 for over 9 s); Simulacrum still uses the low-stack 8 x max / 150.
-- Executioners: the census read the `/Events/WFGrineerChampion*` agents (Underframe's link), the wiki describes the Rathuum `GrineerChampion*` agents; their health (125-400 vs the wiki's 250-600) may belong to the event variants only.
+- Magnetic break at high stacks: the break seed grows with stacks (9 stacks: ticks of (max / 15 + 1) x 0.5 for over 9 s); the low-stack 8 x max / 150 does not fit, so the break is off until one form fits every measured case.
+- Executioners: the census read the `/Events/WFGrineerChampion*` agents (Underframe's link), the wiki describes the Rathuum `GrineerChampion*` agents; their health (125-400 vs the wiki's 250-600) may belong to the event variants only. Wiki values kept until the Rathuum agents are read.
 - Faction-corrected units (Syzygy, Mutalist Cannon Battery, The Hyena Pack) keep their old curves: not measured.
 - Terra Rocket Turret has no census curve fit; it stays on the Corpus curves while the Auto Turret fitted the Grineer ones.
 - 174 U45 units the census measured that neither the wiki nor Underframe has (Tau Primes, Uriel, Circuit of Hell units) are not added.

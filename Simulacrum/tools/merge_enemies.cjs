@@ -1,6 +1,13 @@
 // Merges measured and game-export enemy stats into site/data/enemies.json.
 //
 //   node tools/merge_enemies.cjs [--underframe <data.json>] [--census <enemies-census.json>] [--out <file>]
+//                                [--gate <unverified.json> | --no-gate] [--provenance <file>]
+//
+// Verification gate (tools/unverified.json): a value that clashes with the wiki goes in only once OpenWF testing matches it.
+// Each gate entry names a record (name and faction as the wiki or Underframe has them, before any faction correction) and a
+// field (health, shield, armor, baseLevel, faction, healthGroup, shieldGroup, innateOverguard); no source may change that
+// field, so it keeps the wiki value. To apply a value once the lab has verified it, delete its entry and run the merge again.
+// --provenance writes, per record, which source gave each field (tools/audit_enemies.cjs reads it).
 //
 // Run it after convert.pl and merge_research.pl (which rebuild enemies.json from the wiki). It is re-runnable:
 // every value it changed keeps the wiki value under `wiki`, and every record it added carries `added`, so a
@@ -29,6 +36,9 @@ const scratch = path.resolve(root, '..', '..', 'Korp', '_scratch', 'damage');
 const ufFile = option('--underframe', path.join(scratch, 'underframe', 'raw', 'data.json'));
 const censusFile = option('--census', path.join(scratch, 'u45lab', 'enemies-census.json'));
 const outFile = option('--out', path.join(root, 'site', 'data', 'enemies.json'));
+const noGate = args.includes('--no-gate');
+const gateFile = option('--gate', path.join(__dirname, 'unverified.json'));
+const provFile = option('--provenance', null);
 const inFile = path.join(root, 'site', 'data', 'enemies.json');
 
 const STAT_KEYS = ['health', 'shield', 'armor', 'baseLevel'];
@@ -84,6 +94,21 @@ function unitCurves(e) {
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 let enemies = readJson(inFile);
+
+/* verification gate: name|faction|field -> entry */
+const gate = new Map();
+if (!noGate && fs.existsSync(gateFile)) for (const g of readJson(gateFile).entries || []) gate.set(lc(g.name) + '|' + lc(g.faction) + '|' + g.field, g);
+const gateUsed = new Set();
+const faction0 = new Map(); /* the faction a record had before any faction correction */
+const gated = (e, k) => {
+  const key = lc(e.name) + '|' + lc(faction0.has(e) ? faction0.get(e) : e.faction) + '|' + k;
+  if (!gate.has(key)) return false;
+  gateUsed.add(key);
+  return true;
+};
+/* provenance: record -> { field: source } (lab | census | census-floor | underframe | heuristic | kept) and the census row used */
+const prov = new Map();
+const provOf = (e) => { let p = prov.get(e); if (!p) prov.set(e, (p = {})); return p; };
 /* back to the wiki state */
 enemies = enemies.filter((e) => !e.added);
 for (const e of enemies) {
@@ -91,6 +116,7 @@ for (const e of enemies) {
   for (const k of TOOL_KEYS) delete e[k];
 }
 const wikiCount = enemies.length;
+for (const e of enemies) faction0.set(e, e.faction);
 
 const uf = fs.existsSync(ufFile) ? readJson(ufFile).dummy_presets : null;
 if (!uf) console.warn('no Underframe data at ' + ufFile + ': skipped');
@@ -105,6 +131,8 @@ const find = (name, faction) => {
 };
 const setStat = (e, k, v, from) => {
   if (v == null || !(v >= 0)) return false;
+  if (gated(e, k)) return false;
+  provOf(e)[k] = from;
   const cur = e[k] == null ? null : e[k];
   e.statsFrom = from;
   if (cur === v) return false;
@@ -128,6 +156,8 @@ if (uf) {
       if (u.base_shields > 0) e.shield = u.base_shields;
       if (u.base_armor > 0) e.armor = u.base_armor;
       enemies.push(e);
+      faction0.set(e, faction);
+      for (const k of STAT_KEYS) if (e[k] != null) provOf(e)[k] = 'underframe';
       const k = lc(name); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e);
       stats.ufAdded++;
     } else {
@@ -141,15 +171,15 @@ if (uf) {
     }
     if (agent) { e.agent = agent; ufByAgent.set(agent, e); }
     if (u.health_resistance_keyword) e.resist = u.health_resistance_keyword;
-    if (u.base_overguard > 0) e.innateOverguard = u.base_overguard;
+    if (u.base_overguard > 0 && !gated(e, 'innateOverguard')) { e.innateOverguard = u.base_overguard; provOf(e).innateOverguard = 'underframe'; }
   }
 }
 
 /* 2. census */
 const curveOf = (e, health, shield) => {
   const hg = health && CENSUS_HEALTH[health], sg = shield && CENSUS_SHIELD[shield];
-  if (hg) { if (hg !== facHealth(e.faction)) e.healthGroup = hg; else delete e.healthGroup; }
-  if (sg) { if (sg !== facShield(e.faction)) e.shieldGroup = sg; else delete e.shieldGroup; }
+  if (hg && !gated(e, 'healthGroup')) { if (hg !== facHealth(e.faction)) e.healthGroup = hg; else delete e.healthGroup; provOf(e).healthGroup = 'census'; }
+  if (sg && !gated(e, 'shieldGroup')) { if (sg !== facShield(e.faction)) e.shieldGroup = sg; else delete e.shieldGroup; provOf(e).shieldGroup = 'census'; }
 };
 if (census) {
   for (const c of Array.isArray(census) ? census : census.enemies || []) {
@@ -168,19 +198,25 @@ if (census) {
     setStat(e, 'health', c.health, 'census');
     setStat(e, 'shield', c.shield > 0 ? c.shield : (e.shield != null ? 0 : null), 'census');
     /* 200 is the read floor, so a read of 200 says only that the base is 200 or less: it lowers a larger value (Tusk Reaver 500) */
-    if (c.armor > 200 || (c.armor === 200 && e.armor > 200)) setStat(e, 'armor', c.armor, 'census');
+    if (c.armor > 200 || (c.armor === 200 && e.armor > 200)) { if (setStat(e, 'armor', c.armor, 'census') && c.armor === 200) provOf(e).armor = 'census-floor'; }
+    /* a read below the floor that equals the stored value confirms it; a read of 200 is only a bound */
+    else if (c.armor != null && c.armor !== 200 && c.armor === (e.armor || 0) && !gated(e, 'armor')) provOf(e).armor = 'census';
+    /* the census reads each unit at its base level, so it confirms the base level its stats were read at */
+    if (c.measuredAtLevel != null && c.measuredAtLevel === e.baseLevel && !gated(e, 'baseLevel')) provOf(e).baseLevel = 'census';
+    provOf(e).census = { agent: c.agent || null, avatar: c.avatar || null, others: c.others == null ? null : c.others, mismatch: !!c.mismatch, level: c.measuredAtLevel == null ? null : c.measuredAtLevel, health: c.health, shield: c.shield == null ? null : c.shield, armor: c.armor == null ? null : c.armor, overguard: c.overguard == null ? null : c.overguard };
     const newFaction = CENSUS_FACTION[c.faction];
-    if (newFaction && newFaction !== e.faction && (c.notes || []).some((x) => /^faction /.test(x))) {
+    if (newFaction && newFaction !== e.faction && (c.notes || []).some((x) => /^faction /.test(x)) && !gated(e, 'faction')) {
       /* the curves stay the old faction's unless the census fitted them: the faction sets the damage column, the curve follows the unit */
       const oldH = facHealth(e.faction), oldS = facShield(e.faction);
       if (!e.added) { e.wiki = e.wiki || {}; if (!('faction' in e.wiki)) e.wiki.faction = e.faction; }
       e.faction = newFaction;
       e.factionFrom = 'census';
-      if (!e.healthGroup && oldH !== facHealth(newFaction)) e.healthGroup = oldH;
-      if (!e.shieldGroup && oldS !== facShield(newFaction)) e.shieldGroup = oldS;
+      provOf(e).faction = 'census';
+      if (!e.healthGroup && oldH !== facHealth(newFaction)) { e.healthGroup = oldH; provOf(e).healthGroup = 'kept'; }
+      if (!e.shieldGroup && oldS !== facShield(newFaction)) { e.shieldGroup = oldS; provOf(e).shieldGroup = 'kept'; }
       stats.censusFaction++;
     }
-    if (c.overguard > 0) e.innateOverguard = c.overguard;
+    if (c.overguard > 0 && !gated(e, 'innateOverguard')) { e.innateOverguard = c.overguard; provOf(e).innateOverguard = 'census'; }
     if (c.healthType && !e.resist) e.resist = c.healthType;
     if (c.agent && !e.agent) e.agent = c.agent;
     if (c.curve) curveOf(e, c.curve.health && c.curve.health.err < 0.005 ? c.curve.health.table : null, c.curve.shield && c.curve.shield.err < 0.005 ? c.curve.shield.table : null);
@@ -194,6 +230,7 @@ for (const L of LAB) {
   if (!e && L.add) {
     e = { name: L.name, faction: L.faction, baseLevel: L.baseLevel, health: L.health, file: 'lab', added: 'lab', type: L.type };
     enemies.push(e);
+    faction0.set(e, L.faction);
     stats.labAdded++;
   }
   if (!e) { console.warn('lab record without an enemy: ' + L.name); continue; }
@@ -201,8 +238,8 @@ for (const L of LAB) {
   if (L.shield == null && e.shield > 0 && L.health != null) { /* the lab saw no shield on this unit */ }
   e.statsFrom = 'lab';
   e.agent = L.agent;
-  if (L.healthGroup) e.healthGroup = L.healthGroup;
-  if (L.shieldGroup) e.shieldGroup = L.shieldGroup;
+  if (L.healthGroup) { e.healthGroup = L.healthGroup; provOf(e).healthGroup = 'lab'; }
+  if (L.shieldGroup) { e.shieldGroup = L.shieldGroup; provOf(e).shieldGroup = 'lab'; }
   stats.labUsed++;
 }
 
@@ -210,7 +247,9 @@ for (const L of LAB) {
 for (const e of enemies) {
   if (e.healthGroup || e.shieldGroup) continue;
   const u = unitCurves(e);
-  if (u) { if (u.healthGroup !== facHealth(e.faction)) e.healthGroup = u.healthGroup; if (u.shieldGroup !== facShield(e.faction)) e.shieldGroup = u.shieldGroup; }
+  if (!u) continue;
+  if (u.healthGroup !== facHealth(e.faction) && !gated(e, 'healthGroup')) { e.healthGroup = u.healthGroup; provOf(e).healthGroup = 'heuristic'; }
+  if (u.shieldGroup !== facShield(e.faction) && !gated(e, 'shieldGroup')) { e.shieldGroup = u.shieldGroup; provOf(e).shieldGroup = 'heuristic'; }
 }
 
 /* a value that a later source put back to the wiki's is not a change */
@@ -227,6 +266,14 @@ enemies.sort(cmp);
 const seen = new Set();
 for (const e of enemies) { const k = e.name + '|' + e.faction; if (seen.has(k)) console.warn('duplicate ' + k); seen.add(k); }
 fs.writeFileSync(outFile, JSON.stringify(sortKeys(enemies)));
+if (provFile) {
+  const rows = enemies.map((e) => ({ name: e.name, faction: e.faction, faction0: faction0.get(e) || e.faction, added: e.added || null, agent: e.agent || null, statsFrom: e.statsFrom || null, wiki: e.wiki || null,
+    value: { health: e.health, shield: e.shield, armor: e.armor, baseLevel: e.baseLevel, faction: e.faction, healthGroup: e.healthGroup || null, shieldGroup: e.shieldGroup || null, innateOverguard: e.innateOverguard || null, overguard: e.overguard == null ? null : e.overguard },
+    from: prov.get(e) || {} }));
+  fs.writeFileSync(provFile, JSON.stringify(rows, null, 1));
+}
+const stale = [...gate.keys()].filter((k) => !gateUsed.has(k));
+if (gate.size) console.log('gate: ' + gate.size + ' entries, ' + gateUsed.size + ' held a value back' + (stale.length ? '; entries that matched nothing: ' + stale.join(', ') : ''));
 console.log(`enemies: ${wikiCount} from the wiki, ${enemies.length} written to ${outFile}`);
 console.log(JSON.stringify(stats));
 console.log('stats from: ' + JSON.stringify(enemies.reduce((o, e) => { const k = e.statsFrom || 'wiki'; o[k] = (o[k] || 0) + 1; return o; }, {})) + ', unit curves: ' + enemies.filter((e) => e.healthGroup || e.shieldGroup).length);

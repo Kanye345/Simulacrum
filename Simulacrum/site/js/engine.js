@@ -1144,6 +1144,7 @@ function calculate(model, opts) {
      Over a long fight the rate reaches the steady-state dotDps; a short fight only sees the procs stacked so far. */
   let ttk = 0, shotsToKill = 0, valid = true, reloadsDone = 0, killT = 0;
   const magBreaks = [];
+  const magBreakOn = (model.engage || {}).unverifiedMagneticBreak === true;
   /* what the breakdown draws: the pools after sampled shots (thinned to at most 240 points) and the moments a pool ran out */
   const timeline = { points: [], marks: [], stride: 1 };
   const HPn = sc.health, SHn = sc.shield, OGn = sc.overguard;
@@ -1293,7 +1294,9 @@ function calculate(model, opts) {
     const addBlast = (d, cnt, now) => { if (cnt > 0) addTimed({ n: cnt, h: d.h, hSh: d.h * d.shK, hOg: d.h * d.ogK, end: now + d.len }); };
     /* Magnetic break (U45 lab, FORMULAS F41): when a hit that carries a Magnetic proc empties the shields or the Overguard, the enemy takes 8 Electricity
        instances of max / 150 (3 at the break, then 1 per second for 5 s). The expected value scales them by the chance that the breaking shot carried a proc.
-       Assumed: the instances are ordinary Electricity damage (faction row, armour, Viral and vulnerability apply); the lab only saw them on an unarmoured Grineer. */
+       Assumed: the instances are ordinary Electricity damage (faction row, armour, Viral and vulnerability apply); the lab only saw them on an unarmoured Grineer.
+       Off unless engage.unverifiedMagneticBreak is true: max / 150 fits the low-stack reads (FINDINGS2) but not the 9-stack ones ((max / 15 + 1) x 0.5, FINDINGS3),
+       so it does not fit every measured case and stays out of the default result until the lab settles the form. */
     const magPer = (status.find((x) => x.type === 'Magnetic') || {}).perShot || 0;
     const eMod = typeModifier(col, 'Electricity'), eV = vulnOf('Electricity');
     const magBreak = (pool, max, now, scale) => {
@@ -1374,8 +1377,8 @@ function calculate(model, opts) {
       }
       if (frac > 0 && og <= 0 && sh <= 0) hp -= v.hp * frac;
       poolsAt(t, 'shot');
-      if (og0 > 0 && og <= 0) magBreak('Overguard', OGn, t, scale);
-      if (sh0 > 0 && sh <= 0) magBreak('shields', SHn, t, scale);
+      if (magBreakOn && og0 > 0 && og <= 0) magBreak('Overguard', OGn, t, scale);
+      if (magBreakOn && sh0 > 0 && sh <= 0) magBreak('shields', SHn, t, scale);
       record(t);
       if (og <= 0 && hp <= 1e-9) { killT = t; done = true; break; }
       if (rampEval) rampEval.add(t, scale);
@@ -1398,10 +1401,12 @@ function calculate(model, opts) {
   ttk = killT + travel;
   T(`Kill (shot by shot): ${OGn > 0 ? 'Overguard ' + n(OGn, 0) + ' -> ' : ''}${SHn > 0 ? 'shield ' + n(SHn, 0) + ' -> ' : ''}health ${n(HPn, 0)}; the first shot leaves at ${n(chargeT, 3)} s, then every ${n(interval, 3)} s${reloading ? ', and after every ' + magShots + ' shots the next waits ' + n(reloadGap, 3) + ' s for the reload' : ''}. At the steady-state debuffs (the numbers shown as damage per shot, DPS, crit tiers and damage by type) each shot deals ${n(vSel.og, 3)} to Overguard, ${n(vSel.sh, 3)} to shields, ${n(vSel.hp, 3)} to health (${n(vSel.tox, 3)} Toxin skips shields); the kill simulation builds the debuffs up shot by shot instead (see the next line). DoT ramps up: each shot that lands adds its procs' damage spread over the status duration (ticks hit Overguard and shields too; Toxin skips shields; a Heat proc refreshes every Heat stack), so the rate reaches the steady ${n(dotDps, 2)} DPS on health only after about one duration of firing. ${valid ? 'Shots fired ' + shotsToKill + ', reloads ' + reloadsDone + ', kill time ' + n(killT, 3) + ' s, travel time ' + n(travel, 3) + ' s' : 'No kill within ' + MAX_SHOTS + ' shots or ' + MAX_TIME + ' s'}. Time to kill = <code>${valid ? n(ttk, 2) + 's' : 'n/a'}</code>, shots to kill = <code>${valid ? shotsToKill : 'n/a'}</code>.${heavy ? ' Time to kill is "if combo were kept" (heavy attacks spend combo).' : ''}`);
 
-  if (magBreaks.length) {
-    T(`Magnetic break (U45 lab, FORMULAS F41): ${magBreaks.map((b) => 'the ' + b.pool + ' (max ' + n(b.max, 0) + ') break at ' + n(b.t, 3) + ' s; the breaking shot carries a Magnetic proc with chance ' + n(b.p * 100, 1) + '%, so 8 Electricity instances of max / 150 = ' + n(b.perInst, 2) + ' (3 at the break, then 1 per second for 5 s) each deal ' + n(b.health, 2) + ' to health x that chance').join('; ')}. Measured on an unarmoured Grineer: 134 per instance at 20,000 max, 1334 at 200,000, scaling with max, not current; assumed: armour, faction row, Viral and vulnerability apply as to any Electricity damage. Shields or Overguard emptied by DoT or Blast give nothing (no Magnetic proc on that hit).`);
+  if (!magBreakOn) {
+    if ((SHn > 0 || OGn > 0) && valid) T(`Magnetic break: not applied (unverified). The lab measured Electricity on health after a Magnetic proc breaks shields or Overguard, but the form does not fit every measured case: max / 150 per instance at low stacks (FINDINGS2), ticks of (max / 15 + 1) x 0.5 at 9 stacks (FINDINGS3), FORMULAS F41. The Magnetic shield and Overguard multiplier (x2 + 0.25 per stack, measured) still applies.`);
+  } else if (magBreaks.length) {
+    T(`Magnetic break (unverified, turned on by engage.unverifiedMagneticBreak; U45 lab, FORMULAS F41): ${magBreaks.map((b) => 'the ' + b.pool + ' (max ' + n(b.max, 0) + ') break at ' + n(b.t, 3) + ' s; the breaking shot carries a Magnetic proc with chance ' + n(b.p * 100, 1) + '%, so 8 Electricity instances of max / 150 = ' + n(b.perInst, 2) + ' (3 at the break, then 1 per second for 5 s) each deal ' + n(b.health, 2) + ' to health x that chance').join('; ')}. Measured on an unarmoured Grineer: 134 per instance at 20,000 max, 1334 at 200,000, scaling with max, not current; assumed: armour, faction row, Viral and vulnerability apply as to any Electricity damage. Shields or Overguard emptied by DoT or Blast give nothing (no Magnetic proc on that hit).`);
   } else if ((SHn > 0 || OGn > 0) && valid) {
-    T(`Magnetic break: none in this fight (${(status.find((x) => x.type === 'Magnetic') || {}).perShot > 0 ? 'the shields and Overguard were emptied by damage over time, not by a shot' : 'the weapon applies no Magnetic procs'}). A shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150 (U45 lab, F41).`);
+    T(`Magnetic break (unverified, turned on): none in this fight (${(status.find((x) => x.type === 'Magnetic') || {}).perShot > 0 ? 'the shields and Overguard were emptied by damage over time, not by a shot' : 'the weapon applies no Magnetic procs'}). A shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150 (U45 lab, F41).`);
   }
 
   if (rampInfo) {
@@ -1441,7 +1446,7 @@ function calculate(model, opts) {
     heavy, forcedRows, raw, rows: allRows, status, tiers, B, S, Q, Btot, BaseMult, F, fac, sepMult, kindMult, shotFactor, sepEff, coShare, CC, CCe, CD, HS, headMult, hitAvg, bodyAvg, headAvg, head,
     ms, projectiles, perShotHp, perShotSh, perShotOg, hpPerProj, burstDPS, sustDPS, effFR: eff, mode, uptime, mag, reloadTime, shotsPerMag,
     SC, scAbs, tauSC, ccAbs, cdAbs, dotDps, ttk: valid ? ttk : null, shotsToKill: valid ? shotsToKill : null,
-    enemy: sc, netArmor, DR, DM, viral, magnetic, magBreaks, timeline, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
+    enemy: sc, netArmor, DR, DM, viral, magnetic, magBreaks, magBreakOn, timeline, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
     perProjectileHealthAvg: hpPerProj * hitFactor, dotInfo, slots, secondary: sec, physUse,
     engage: { stats: engStats, dist, tgtR, spState, pattern: pat, falloff: FOd, fS, rangeM, inRange, travel, theta: hcSel.theta, thetaP: hcSel.thetaP, c: hcSel.c, p: hcSel.p, q: hcSel.q, rho, rhoBase, rhoDefault, pellets, recoilOn, hitsExp, hitScale, kohmFirst: kohmFirst ? kohmFirst.hits : null },
     stance, perShotHpC,

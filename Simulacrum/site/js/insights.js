@@ -741,9 +741,11 @@
     }
     if (en.shield > 0) notes.push('Shields take the faction column but not armor or Viral; Magnetic raises the damage to them, Toxin goes past them to health. The part of a shot the shield does not need carries on to health.');
     if (en.shield > 0 || en.overguard > 0) {
-      notes.push(res.magBreaks.length
-        ? 'Magnetic break: ' + res.magBreaks.map((b) => 'the ' + b.pool + ' break at ' + num(b.t, 2) + ' s with a ' + pct(b.p, 1) + ' chance of a Magnetic proc on that shot, which adds 8 Electricity instances of ' + num(b.perInst, 1) + ' (' + num(b.health, 1) + ' each on health)').join('; ') + '. Measured on unarmored Grineer (FORMULAS F41); armor and faction are assumed to apply.'
-        : 'Magnetic break: a shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150; none in this fight.');
+      notes.push(!res.magBreakOn
+        ? 'Magnetic break: not applied. The lab saw Electricity on health when a Magnetic proc breaks shields or Overguard, but the measured amounts do not fit one formula yet (unverified, FORMULAS F41).'
+        : res.magBreaks.length
+        ? 'Magnetic break (unverified): ' + res.magBreaks.map((b) => 'the ' + b.pool + ' break at ' + num(b.t, 2) + ' s with a ' + pct(b.p, 1) + ' chance of a Magnetic proc on that shot, which adds 8 Electricity instances of ' + num(b.perInst, 1) + ' (' + num(b.health, 1) + ' each on health)').join('; ') + '. Measured on unarmored Grineer (FORMULAS F41); armor and faction are assumed to apply.'
+        : 'Magnetic break (unverified): a shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150; none in this fight.');
     }
     return { level: en.level, rows, armor, source: src, notes };
   }
