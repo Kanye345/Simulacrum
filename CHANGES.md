@@ -3,7 +3,7 @@
 What this branch changes against `main`, and the measurements behind each change.
 The lab evidence lives in `Korp\_scratch\damage\` (FORMULAS.md, CATALOGUE.md,
 `u45lab\FINDINGS2.md`, `u45lab\XREF-sim.md`, `u45lab\vectors2.json`,
-`u45lab\enemies-census.json`). Self-test: **862 / 862** pass.
+`u45lab\FINDINGS3.md`, `u45lab\enemies-census.json`). Self-test: **884 / 884** pass.
 
 ## Commits
 
@@ -15,7 +15,10 @@ The lab evidence lives in `Korp\_scratch\damage\` (FORMULAS.md, CATALOGUE.md,
 | 7475d0b | feat: apply u45 lab rules for unit curves, magnetic break and cold cap |
 | 5c23292 | feat: merge underframe presets, lab census and lab units into enemies |
 | d307e0b | feat: show the enemy, kill timeline and level table in the breakdown |
-| (last) | chore: rebuild simulacrum app and dist |
+| 64efff4 | chore: rebuild simulacrum app and dist |
+| e2ed195 | feat: merge the final lab census and follow its engine findings |
+| 464cbc1 | chore: rebuild simulacrum app and dist with the final census |
+| (last) | docs: record the final census in changes |
 
 ## 1. Update 45 data and engine (cherry-picked: 9acc95c, d7e7fb3, 26e33da)
 
@@ -109,6 +112,88 @@ The Breakdown tab now shows, in the app's existing ledger and table style:
 - Visual check in headless Chrome of the built page (Braton Prime against a level 100 Heavy
   Gunner): the new sections render in the app's style; no page errors.
 
+## 6. Final census (e2ed195, 464cbc1)
+
+`enemies-census.json` is final (916 records, 902 with stats; `u45lab\FINDINGS3.md`). Re-running
+`merge_enemies.cjs` on it, with these changes to the merge:
+
+- **Same name, other agent.** A census row whose agent differs from the enemy's (or, for a
+  game-only row, whose faction differs, or a Steel Path `HardMode` agent) is not merged. Without
+  this, the Circuit of Hell Vor (3,400) and Gruzzling clone (1,000), the Guilt Battalyst and
+  Conculyst (500), the Steel Path Choralyst (750) and Hunhullus (120,000) overwrote the units of
+  the same name.
+- **Confirmed rows.** Rows that saw other avatars and disagree with Underframe were skipped; the
+  ones FINDINGS3 confirms across agents are now taken: every Thumper x1.5 (Tusk Thumper 13,500,
+  Bull 18,000, Doma 22,500, Narmer Bull / Doma 18,000 / 22,500), both Scavenger Drones 925 shield,
+  all three Venus Directors 0 shield, both Terra turrets 200 shield.
+- **Armour floor.** A read of 200 (the read floor) now lowers a larger value: Tusk Reaver
+  500 -> 200, Ghoul Devourer and Lt Lech Kril 250 -> 200.
+- **Factions.** Census faction corrections the app has columns for: the eight Syzygy units and
+  the Mutalist Cannon Battery become Infested, The Hyena Pack Corpus (Rangers, The Raptor, the
+  Terra turrets and Sikula were already right). Their old curves are kept unless the census
+  fitted them (the curve follows the unit).
+- **Curves.** A shield fit to the "infested" table is the Grineer shield curve (one table). New
+  unit curves: Narmer Militant (Corpus health), Penta Ranger (Grineer), Sikula (Corpus), Terra
+  Auto Turret (Grineer).
+
+Result against the previous merge: 1,035 enemies (no records added or dropped; nine renamed by
+faction). Stats from census 710 (was 456), Underframe 50 (289), wiki 262 (277), lab 13; 52 units
+on their own curves (39). 19 records changed values: Sentient Research / Vivisect Director
+shield 1,200 -> 0 (Armaments Director was already 0), Scavenger Drone and Narmer Scavenger Drone
+25 -> 925, Commandeered Trinity Prime shield 150 -> 50, Tusk Reaver armour 500 -> 200, Terra
+Auto / Rocket Turret shield 100 -> 200, Terra Oxium Osprey shield 150 -> 250, the five Thumpers
+x1.5, Ghoul Devourer and Lt Lech Kril armour 250 -> 200, and the four curve changes above. The
+merge is still re-runnable (a second run gives a byte-identical file).
+
+Engine:
+
+- **Faction case.** Faction names are compared without case (`canonFaction`), so a lower-case
+  Underframe faction (`infested`, `orokin`, `zariman`) gets its own curves instead of the default
+  (Murmur) curve. FINDINGS3: the Charger (Infested curve) and Corrupted Heavy Gunner (Orokin
+  curve) were wrong in origin/main.
+- **Status damage.** Status damage multiplies the DoT seed, not the "+1": `(seed x (1 + faction)
+  x (1 + status damage) + 1) x C x M x (1 + faction)`. Lab: +100% on Electricity or Heat gives
+  10,000 n + 5 (10,005 for one stack); the old form gave 10,010.
+- **Unit curves for Narmer.** Narmer units keep the Grineer curves only by default; Amalgam
+  Kucumatz and Narmer Militant scale on the Corpus curves and Archon Amar on the default curve
+  through their curve groups in the data (tested at level 100 against the census).
+
+Self-test 884 / 884 (22 new, numbers from FINDINGS3 and `census.jsonl` levels: Electricity and
+Heat 10,005 and 20,005, faction DoT 8,456.5, Magnetic x1.125 / x2 at 2 / 9 stacks vs 1, Charger
+6,974 / 35,298, Corrupted Heavy Gunner 167,050, Narmer Militant 50,692, Amalgam Kucumatz
+84,486 / 6,672, Archon Amar (damageable) 3,233,820, Penta Ranger 29,449, the faction
+corrections, Acolyte, Thumpers, Directors, Scavenger Drone, Executioner Gorth, Cestra Target,
+Tusk Reaver, Kuva Trokarian, and the same-name guard). Two older tests changed with the status
+damage rule: the riven Status Damage +90% test is now (100 x 1.9 + 1) / 101, and the Heat "+1"
+sharing test uses seed 1001.
+
+## Where Simulacrum follows the game over the wiki
+
+Each of these is also a row in `Korp\_scratch\damage\WIKI-DIFFS.md`.
+
+- **Blast** (F43): each proc detonates on its own 1.5 s later for 0.3 x the modded base,
+  armour-reduced, no faction; the wiki's 10-stack detonation for 3x the hit is not what hits the
+  target.
+- **Armour cap** (F48): damage reduction stops at 90% (2,700 armour); the wiki's A / (A + 300)
+  keeps rising.
+- **Bind, Marrow, Rend** (F11): Tau with a physical (IPS) mod takes the whole physical type plus
+  the Tau and is neutral to every faction; the wiki gives no amount.
+- **Magnetic** (F41): shields and Overguard take x2 + 0.25 per stack (x4 at 9 stacks); a break by
+  a Magnetic proc deals Electricity on health (8 x max / 150, measured at low stacks); the wiki
+  says 3% of max per stack. At 9 stacks the lab saw larger break ticks ((max / 15 + 1) x 0.5),
+  which Simulacrum does not model yet.
+- **DoT +1** (F31, F36, F37): the tick keeps its "+1"; Heat, Electricity and Gas consolidate their
+  live stacks into one tick with one "+1"; status damage does not multiply the "+1".
+- **Cold** (F38): +0.1 for the first stack, then +0.05; Overguard holds Cold at 4.
+- **Acolytes** (S48): 2,500 health and 1,500 shields at level 1 (wiki 5,500 / 2,500, Underframe
+  3,500 / 500).
+- **Enemy stats from the census**: Thumpers x1.5 (wiki 9,000 / 12,000 / 15,000), Venus Directors
+  0 shield (wiki 1,200), Scavenger Drone 925 shield (wiki 25), Tusk Reaver armour 200 or less
+  (wiki 500), Kuva Trokarian Overguard 117 (wiki 2), Corpus Target dummies 1,200 shield (the wiki
+  agrees; Underframe 400), faction corrections (Syzygy Infested, The Hyena Pack Corpus).
+- **Unit curves** (F53): the level curve follows the unit, not the faction (Narmer Corpus-type
+  units, Archon Amar, Penta Ranger, Sikula).
+- **Shield gate** (F52): no gate on a Grineer Lancer (not modelled as a gate in Simulacrum).
 ## Open questions
 
 - Cold cap 9 or 10 without Overguard: the lab saw at most 8 stacks.
@@ -118,10 +203,8 @@ The Breakdown tab now shows, in the app's existing ledger and table style:
   count against Overguard.
 - Steel Path factors were measured before Update 45.
 - Underframe-added units have no `head` or `type`; they use the faction defaults.
-
-## Waiting for the census
-
-`enemies-census.json` was built from a census that was still running (483 records; the
-census log had grown to 1,031 lines when this branch was finished). When it is rebuilt, run
-`node Simulacrum\tools\merge_enemies.cjs`, check the change list, run the self-test and
-rebuild the app.
+- Magnetic break at high stacks: the break seed grows with stacks (9 stacks: ticks of (max / 15 + 1) x 0.5 for over 9 s); Simulacrum still uses the low-stack 8 x max / 150.
+- Executioners: the census read the `/Events/WFGrineerChampion*` agents (Underframe's link), the wiki describes the Rathuum `GrineerChampion*` agents; their health (125-400 vs the wiki's 250-600) may belong to the event variants only.
+- Faction-corrected units (Syzygy, Mutalist Cannon Battery, The Hyena Pack) keep their old curves: not measured.
+- Terra Rocket Turret has no census curve fit; it stays on the Corpus curves while the Auto Turret fitted the Grineer ones.
+- 174 U45 units the census measured that neither the wiki nor Underframe has (Tau Primes, Uriel, Circuit of Hell units) are not added.
