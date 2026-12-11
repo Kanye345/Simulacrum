@@ -98,7 +98,7 @@ Code: `comboMultiplier` (79), `calculate` (427-430, 557-563, 687-689).
 Status chance is calculated first because some effects are derived from it.
 
 - Status chance per projectile: `SC = ((weapon SC + baseSC) x (1 + sc + scCombo x (combo - 1)) + flat) x (1 + 10% x Tau stacks)`, where flat = `scAbs` + status-vulnerability on the target. Tau stacks (max 10) multiply the rolled chance (measured, FORMULAS F29); forced procs are not rolled and are not affected. It is not capped; above 100% the whole part always procs.
-- Critical chance: `CC = (weapon CC + baseCC + derived) x (1 + cc + ccCombo x (combo - 1) + headshot-only ccWeakPoint + slide-only slideCC) x (body-hit multiplier) + ccAbs + (headshot-only ccAbsHeadshot) + Puncture stacks x 5%` (5 stacks, plus `punctureMaxStacks` extra stacks).
+- Critical chance: `CC = (weapon CC + baseCC + derived) x (1 + cc + ccCombo x (combo - 1) + headshot-only ccWeakPoint + slide-only slideCC) x (body-hit multiplier) + ccAbs + (headshot-only ccAbsHeadshot) + Puncture stacks x 5%` (5 stacks, plus `punctureMaxStacks` extra stacks). The +5% per active stack, flat after the percent mods, is measured (FINDINGS E40); the cap and duration come from the U45 data (step 16).
   - Relative: Point Strike, Critical Delay, True Steel, Primary Acuity (weak point only), Blood Rush. All add together.
   - Flat after mods: Arcane Avenger, Covenant, Cat's Eye, Puncture "Weakened".
   - `ccSet` (Crystallize crystal hit) overrides everything.
@@ -188,9 +188,10 @@ Code: engine.js (753-794).
 
 Formulas:
 
-- Procs per shot = `hits that land x SC + forced procs (+ slash on crit)`.
+- Procs per shot = `hits that land x SC + forced procs (+ slash on crit)`. The weapon data stores a shotgun's status chance per pellet: the chance for the whole shot divided by its pellets, the way the game data and PE+ list it (Hek 0.107 = 0.75 / 7). That is what the lab measured: 5 pellets at 1.0 for the shot gave about 1 proc per shot, not 5 (FINDINGS E35). Each extra pellet from multishot rolls the same per-pellet chance. Condition Overload per pellet inside one shot is not modelled (Review item 28).
 - Type shares = each type's quantized damage divided by the total (enemy immunities removed; enemy weaknesses do not change shares). `Added elements` take part.
-- Stacks on the enemy at steady state = `procs per second x duration`, capped by the stack limits (Impact 5, Puncture 5 plus `punctureMaxStacks`, Cold 10 (4 while Overguard is intact), Corrosive 10, Viral 10, Magnetic 10, Radiation 10, Gas 10, Blast 10, Tau 10). Duration = base (Slash 6 s, Impact 6 s, Puncture 10 s, Corrosive 8 s...) x (1 + status duration). Impact lasts 6 s (FORMULAS F44), not 1 s.
+- Stacks on the enemy at steady state = `procs per second x duration`, capped by the stack limits (Impact 5, Puncture 5 plus `punctureMaxStacks`, Cold 10 (4 while Overguard is intact), Corrosive 10, Viral 10, Magnetic 10, Radiation 10, Gas 10, Blast 10, Tau 10). Blast stacks only count as a status on the enemy: every Blast proc detonates on its own (step 17). Duration = base (Slash 6 s, Impact 6 s, Puncture 10 s, Corrosive 8 s...) x (1 + status duration). Impact lasts 6 s (FORMULAS F44), not 1 s.
+- Puncture: 5 stacks (plus `punctureMaxStacks` from Piercing Caliber, Bore, Auger Strike and Breach Loader) for 10 s. Taken from the U45 Puncture proc handler, `MaxStacks=5` and `Duration=10` (`_scratch\tau\openwf\pkgtext\all.txt` lines 5777416 and 5777453, with `MaxStacksWithOverguard=5` at 5777417 and the +5% crit chance per stack, `AVATAR_CRIT_CHANCE_VULNERABILITY` / `ADD`, at 5777436-5777439; FORMULAS F42). The lab agrees on the duration: the Puncture damage reduction lasted about 10 s (FINDINGS E45). The 6-7 s and 10 stacks of FINDINGS E40 were a maximum-likelihood fit of crit counts (medium confidence) that the data and E45 contradict, so they are not used.
 - In **Auto** mode these steady-state stacks are fed back into step 13 and step 8 (two passes), and the number of statuses on the enemy feeds step 2. In **Manual** you type them.
 - Forced procs (Resupply, Secondary Encumber, Arcsphere) ignore status chance. `enemyMinStacks` (Roar with Piercing Roar: 5 Puncture) raises the stacks to at least that.
 
@@ -202,7 +203,8 @@ Formula per proc: `tick = seed x (1 + faction) x C x M x (1 + faction)`, with `s
 
 - Hunter Munitions bleeds come only from crits, so their seed uses the average multiplier of a crit hit (`E[1 + t x (CD - 1) | t >= 1]`) instead of the average of all hits: 0.35 x the full crit hit (measured, FINDINGS E36).
 
-- `C = 0.35` for Slash, `0.5` for Heat, Electricity, Toxin, Gas. Blast is not a tick: `0.3 x seed x (1 + faction)` once, after 1.5 s.
+- `C = 0.35` for Slash, `0.5` for Heat, Electricity, Toxin, Gas.
+- Blast is not a tick: every proc detonates on its own `1.5 s x (1 + status duration)` after its hit, for `0.3 x seed x (1 + faction) x status damage` (faction once). It is reduced by armor like the hit, it has no extra shield multiplier, and it carries the hit's sniper combo (measured, FINDINGS E38 and E40: 450 after a 1500 hit, 600 after a 2000 hit, 276 against 500 armor, 450 into shields; two procs 0.67 s apart detonate separately). Stacks never merge into a bigger blast on the target: the game data's 10-stack and death explosion (`DeathRadialPercentBaseDamage=3`, radius 5 m, all.txt 5777015-5777016) is radial and the handler sets `RadialDamageIgnoreSelf=1` (5776994), read as: it skips the target that holds the stacks. Not measured, so assumed: the 1.5 s delay grows with status duration like other procs, and procs beyond 10 live stacks still detonate (`ExplodeAtMaxStacks=1`, 5777004). The lab weapon was pure Blast, so it cannot show whether the 30% is of the modded base S (used here, like every other proc) or of the whole hit including damage that elemental mods add.
 - `M = (1 + that element's bonus from mods and added elements) x (1 + status damage) x (1 + status damage of that type)` for Heat, Electricity, Toxin, Gas only; other types use status damage only. `statusDamageMult` buffs multiply on top.
 - Number of ticks = `6 x (1 + status duration)`. Viral multiplies health ticks; vulnerability applies once to a tick (no double dip). Slash ignores armor, other DoT is reduced by it. Gas keeps at most 10 live instances.
 - DoT is not quantized and does not use elemental/physical bonuses except the matching element.
@@ -217,6 +219,7 @@ The kill is simulated shot by shot (engine.js 868-955):
 - Each shot carries its expected damage: first Overguard, then shields (Toxin skips them), then health. Damage that is not needed for one pool carries over to the next.
 - DoT builds up: every shot that lands adds the procs of that shot, each spread evenly over its duration. The DoT rate therefore climbs toward the steady value over about one status duration, and a short fight only sees the part built so far.
 - DoT ticks follow the same pools: Overguard first (no faction row, armor or Viral; Toxin does not bypass it), then shields (Slash, Heat, Electricity, Gas and Blast hit shields with the shield multipliers, Toxin skips them), then health (FINDINGS E14, E25, E34, E40).
+- Blast: each proc is one instant hit of its detonation, 1.5 s x (1 + status duration) after the shot that applied it, on Overguard, then shields, then health (FINDINGS E38, E40). There is no 10-stack blast.
 - Heat stacks share one timer: every Heat proc refreshes all Heat stacks still burning, so with steady fire the Heat damage keeps growing (FINDINGS E36). The steady-state Heat DoT DPS shown elsewhere does not include this growth; the time to kill does.
 - Output: time to kill, shots to kill, reloads, and the trace text shown in the formula view. The limit is 1,000,000 shots or 100,000 s.
 - In Auto mode the debuffs (armor strip from Corrosive and Heat, Viral, Magnetic, Puncture and Cold crit bonuses, unique status count) build up shot by shot: baseline stacks (enemyMinStacks) from the start plus the weapon's own procs alive at that time; Heat strips 0 / 15.9 / 29.3 / 40.5 / 50% over 2 s x (1 + status duration). Manual mode keeps the typed stacks from shot 1. Damage per shot and DPS stay steady-state. See Review items 1 and 2.
@@ -381,7 +384,7 @@ A mod or arcane with a stored rank scales every effect by `(rank + 1) / (max ran
 
 Ordered by impact, high first. Each item: what the engine does, what the wiki says, the impact, a suggested decision. "(a)" differs from the wiki, "(b)" is an assumption the wiki does not state, "(c)" simplifies, "(d)" is ambiguous. Impact is for the numbers a typical build shows, not a worst case.
 
-Count: **5 high, 11 medium, 10 low (26 items).**
+Count: **5 high, 12 medium, 11 low (28 items).** Items 27 and 28 (added 2026-12-10) are at the end.
 
 ### HIGH
 
@@ -436,6 +439,7 @@ Impact: medium. Heat damage with Petrify +50% and Magus Accelerant +65%: wiki `1
 Decision: put `vuln:Heat` from those three sources into the additive group for that type. Vast Untime, Hakchum and Finisher vulnerabilities are not in the additive list and stay multiplicative.
 
 **7. (c) Blast only deals its 1.5-second expiry hit; detonation is missing.**
+REPLACED (2026-12-10) by the lab measurement: every Blast proc detonates on its own 1.5 s after its hit for 30% of that hit, armor-reduced like the hit, with no shield multiplier and with the sniper combo (FINDINGS E38, E40). The 10-stack detonation below is removed: the data's 10-stack and death explosion is radial and skips the target holding the stacks (`RadialDamageIgnoreSelf=1`). `blastDetonation` is gone; steady state is one detonation per proc, and the kill simulation fires each proc's detonation at its own time. See step 17.
 FIXED (2026-12-09): Blast now detonates: 10 live stacks combine into one blast of 3 x the sum of their damage, applied to the target (the two wiki pages disagree on whether the main target takes it; the trace says so). Steady state uses the expected share of procs that end in a detonation (`blastDetonation`, Poisson procs assumed); the kill simulation tracks live Blast stacks, expiry hits (0.3 x) and detonations over time. A death detonation does not change the kill time and is not counted.
 
 Engine: one `0.3 x seed x (1 + faction)` per proc; no detonation (engine.js 834, 840).
@@ -560,6 +564,22 @@ FIXED (2026-12-09): Conditions whose text says headshot, head shot or weak point
 
 Engine: conditions other than aim, heavy, slam and slide are row switches. They are not tied to the Hit location setting, so ticking a headshot-only buff without choosing Head does nothing wrong, but the user must set both. Exceptions: `ccWeakPoint` and `ccAbsHeadshot` follow the Hit location automatically.
 Impact: low. Decision: link "on headshot / weak point" conditions to Hit location.
+
+### Added 2026-12-10 (lab findings that are not modelled)
+
+**27. (c) MEDIUM. Enemy shield gating: a shield-breaking hit passes its whole overflow to health on every enemy.**
+Engine: damage left over when the shields break goes to health in full, for every enemy (kill simulation).
+Lab (FINDINGS E16, E16b): units whose damage controller has `EnableShieldGating=1` pass only 5% of the overflow of a shield-breaking body hit; a head hit passes the hit minus the shields (an extra -100 on the Corpus Crewman and Techrot). Later hits are full; there is no invulnerability window. Grineer, Techrot and Amalgams do not gate.
+Why not modelled: `site/data/enemies.json` has no gating flag. The flag sits in the client's damage-controller metadata, PE+ does not export it, and it is inherited through controller parents that the metadata dump does not record (E16b: Fusion Moa, Anti Moa and the Detron Crewman gate without the flag in their own file; the Corpus melee crewman does not). A faction rule ("Corpus gates") would be wrong for the measured exceptions.
+Impact: one breaking body hit against a gating unit loses up to 95% of its overflow. High for one-shot burst against shielded Corpus infantry and robots, low for sustained fire.
+Decision: add a per-enemy flag once a list resolved through the parent chain exists.
+
+**28. (c) LOW. Condition Overload per pellet inside one shot.**
+Engine: every pellet of a shot uses the number of statuses on the enemy before the shot.
+Lab (FINDINGS E35): the pellets of one shot are applied one after another; once an early pellet procs, the later pellets of the same shot get the Condition Overload bonus for it, and their bleeds snapshot the boosted damage (5 pellets, CO +100%: 9000 = 1000 + 4 x 2000).
+Why not modelled: the gain depends on which statuses are already on the enemy (only a new type counts), which neither Manual mode (a typed count) nor the Auto estimate (expected stacks) knows; and every pellet would need its own modded base S, which also sets the quantization scale.
+Impact: shotguns with Condition Overload or Galvanized mods, mostly on the first shots against a clean target; small once the statuses are up.
+Decision: keep; the status trace names it when a multi-pellet attack has a per-status bonus.
 
 ---
 

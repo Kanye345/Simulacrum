@@ -128,7 +128,7 @@
       }
     }
     const stackNote = manual ? 'Stacks: as you entered them (Manual).' : 'Stacks are steady-state at sustained fire (Auto); the time to kill builds them up shot by shot.';
-    const note = `${stackNote} Chance per hit is the status chance times the type’s share. Slash, Heat, Toxin and Electricity DoTs have no practical cap. The DoT seed is assumed (separate multipliers count, headshot and heavy-attack multipliers do not). Blast: an expiring stack deals 0.3 x its hit, 10 live stacks detonate for 3 x their sum; the table shows the expected mix. Total DoT DPS on health ${fixed(r.dotDps, 1)}.${r.immune.length ? ` Immune: ${r.immune.join(', ')}.` : ''}`;
+    const note = `${stackNote} Chance per hit is the status chance times the type’s share. Slash, Heat, Toxin and Electricity DoTs have no practical cap. The DoT seed is assumed (separate multipliers count, headshot and heavy-attack multipliers do not). Blast: every proc detonates on its own when it ends, for 0.3 x its hit after armor; stacks never merge into a bigger blast on the target. Total DoT DPS on health ${fixed(r.dotDps, 1)}.${r.immune.length ? ` Immune: ${r.immune.join(', ')}.` : ''}`;
     return `<section class="section">
       ${heading('Status')}
       <p class="note">${esc(`Status chance ${fmtNum(r.SC * 100, 1)}% per hit`)}</p>

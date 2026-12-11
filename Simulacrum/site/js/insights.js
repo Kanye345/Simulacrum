@@ -356,7 +356,7 @@
         : list(dotTypes) + ' procs tick on health' + (dotTypes.includes('Slash') ? ', Slash ignores armor' : '');
     const dotDetail = [];
     for (const s of dots) {
-      dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once') + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
+      dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ' + (s.type === 'Blast' ? 'detonates once for ' + num(s.tick) + ' after ' + num(s.duration, 1) + ' s' : 'ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once')) + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
     }
     if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
     dotDetail.push('The DPS here is on the health pool, on top of the sustained DPS. In the time to kill the ticks also hit Overguard and shields (Toxin skips shields), and every Heat proc refreshes all Heat stacks.');
