@@ -777,23 +777,23 @@ function selfTest() {
     add('CalcIgnoresReload: reloads are not counted, uptime 1', 1, tw({ weapon: { name: 'Test', slot: 'primary', magazine: 2, reload: 2, calcIgnoresReload: true } }).uptime, 1e-9);
     add('CalcIgnoresReload: the trace names the wiki flag', true, /CalcIgnoresReload/.test(tw({ weapon: { name: 'Test', slot: 'primary', magazine: 2, reload: 2, calcIgnoresReload: true } }).trace.join('\n')));
     add('Data: Lanka carries CalcIgnoresFireRate with fire rate 1; Epitaph and Epitaph Prime carry CalcIgnoresReload', true, (() => { const l = IDX.weapon.get('primary|Lanka'), e1 = IDX.weapon.get('secondary|Epitaph'), e2 = IDX.weapon.get('secondary|Epitaph Prime'); return !!(l && l.calcIgnoresFireRate && l.attacks.every((a) => a.fireRate === 1) && e1 && e1.calcIgnoresReload && e2 && e2.calcIgnoresReload); })());
-    /* Update 45 Bind, Marrow and Rend: an equipped Impact/Puncture/Slash mod + an equipped Tau mod (the amount formula is provisional) */
+    /* Update 45 Bind, Marrow and Rend: an equipped Impact/Puncture/Slash mod + an equipped Tau mod take all of that physical type plus the Tau (measured, FORMULAS F11) */
     const mP = (t, v) => ({ stat: 'physical:' + t, value: v, k: 1, fromMod: true, label: t + ' mod' });
     const mT = (v) => ({ stat: 'element:Tau', value: v, k: 1, fromMod: true, label: 'Tau mod' });
     const rowOf = (r, t) => r.raw.find((x) => x.type === t);
     const bd = run({ attack: { damage: { Impact: 100 } }, effects: [mP('Impact', 0.6), mT(0.9)] });
-    add('Bind: Impact mod 60% + Tau mod 90% on S = 100 gives Bind 100 x (0.6 + 0.9)', 150, rowOf(bd, 'Bind') ? rowOf(bd, 'Bind').value : null, 1e-9);
-    add('Bind: the consumed Impact mod does not scale the weapon\u2019s own Impact (100, not 160)', 100, rowOf(bd, 'Impact') ? rowOf(bd, 'Impact').value : null, 1e-9);
+    add('Bind: Impact 100 with an Impact mod 60% and a Tau mod 90% gives Bind 100 x 1.6 + 100 x 0.9 = 250', 250, rowOf(bd, 'Bind') ? rowOf(bd, 'Bind').value : null, 1e-9);
+    add('Bind: all of the Impact goes into Bind (no Impact row left)', false, !!rowOf(bd, 'Impact'));
     add('Bind: no Tau row (the consumed Tau does not appear as Tau)', false, !!rowOf(bd, 'Tau'));
-    add('Bind: the trace names the wiki pages and says the amount formula is provisional', true, /Bind formed \(Update 45 wiki pages[^)]*amount is provisional/.test(bd.trace.join('\n')));
-    add('Bind: damage by type follows TYPE_ORDER (Bind after Tau, before True)', 'Impact|Bind', bd.raw.map((x) => x.type).join('|'));
+    add('Bind: the trace says the amount is measured and shows both parts', true, /Bind formed \(Update 45; amount measured[^]*= 160 \+ [^]*= 90, so Bind/.test(bd.trace.join('\n')));
+    add('Bind: damage by type is Bind alone', 'Bind', bd.raw.map((x) => x.type).join('|'));
     const mr = run({ attack: { damage: { Puncture: 100 } }, effects: [mT(0.9), mP('Puncture', 0.5)] });
-    add('Marrow: Puncture mod + Tau mod (the order of the slots does not matter) = S x (0.5 + 0.9)', 140, rowOf(mr, 'Marrow') ? rowOf(mr, 'Marrow').value : null, 1e-9);
+    add('Marrow: Puncture mod + Tau mod (the order of the slots does not matter) = 100 x 1.5 + 100 x 0.9', 240, rowOf(mr, 'Marrow') ? rowOf(mr, 'Marrow').value : null, 1e-9);
     const rd2 = run({ attack: { damage: { Slash: 100 } }, effects: [mP('Slash', 0.5), mT(0.5), mP('Slash', 0.25), mT(0.25)] });
-    add('Rend: further mods of the same physical type and further Tau mods add into it: 100 x (0.75 + 0.75)', 150, rowOf(rd2, 'Rend') ? rowOf(rd2, 'Rend').value : null, 1e-9);
+    add('Rend: further mods of the same physical type and further Tau mods add into it: 100 x 1.75 + 100 x 0.75', 250, rowOf(rd2, 'Rend') ? rowOf(rd2, 'Rend').value : null, 1e-9);
     const mix = run({ attack: { damage: { Impact: 50, Puncture: 50 } }, effects: [mP('Impact', 0.5), mP('Puncture', 0.5), mT(0.5)] });
     add('Bind pairs with the first physical mod only: the Puncture mod keeps its normal effect (50 x 1.5 = 75)', 75, rowOf(mix, 'Puncture') ? rowOf(mix, 'Puncture').value : null, 1e-9);
-    add('Bind pairs with the first physical mod only: Bind = 100 x (0.5 + 0.5), the weapon\u2019s Impact stays 50', '100|50', [rowOf(mix, 'Bind').value, rowOf(mix, 'Impact').value].join('|'), 1e-9);
+    add('Bind pairs with the first physical mod only: Bind = 50 x 1.5 + 100 x 0.5 = 125, no Impact row', '125|false', [rowOf(mix, 'Bind').value, !!rowOf(mix, 'Impact')].join('|'));
     const neg = run({ attack: { damage: { Impact: 100 } }, effects: [mP('Impact', -0.3), mT(0.9)] });
     add('A negative physical value (riven negative) never combines: no Bind, Impact x0.7, Tau 90', '70|90|false', [rowOf(neg, 'Impact').value, rowOf(neg, 'Tau').value, !!rowOf(neg, 'Bind')].join('|'), 1e-9);
     const tauOnly = run({ attack: { damage: { Impact: 100 } }, effects: [mT(0.9)] });
@@ -811,7 +811,7 @@ function selfTest() {
     add('Bind is x1 against every column (Sump Dazannah, Sentient, Anarchs)', '1|1|1', ['Sump Dazannah', 'Sentient', 'Anarchs'].map((c) => run({ attack: { damage: { Impact: 100 } }, effects: [mP('Impact', 0.6), mT(0.9)], enemy: { column: c } }).rows.find((x) => x.type === 'Bind').mod).join('|'));
     add('Status caps: Rend 10, Marrow 8, Bind 10 (patch notes)', '10|8|10', [STATUS_MAX.Rend, STATUS_MAX.Marrow, STATUS_MAX.Bind].join('|'));
     const bindSt = run({ attack: { damage: { Impact: 100 }, sc: 0.5 }, effects: [mP('Impact', 0.6), mT(0.9)] }), bindS = bindSt.status.find((x) => x.type === 'Bind');
-    add('Bind: a proc share like any other type (150 of 250) and no DoT', '0.6|true', [bindS ? bindS.weight.toFixed(1) : 'none', !!bindS && bindS.tick == null].join('|'));
+    add('Bind: a proc share like any other type (all 250 of 250) and no DoT', '1.0|true', [bindS ? bindS.weight.toFixed(1) : 'none', !!bindS && bindS.tick == null].join('|'));
     /* Update 45 batch 2: rules the wiki and the patch notes confirm */
     const hasTrace = (r, re) => re.test(r.trace.join('\n'));
     const noPhys = run({ attack: { damage: { Tau: 100 } }, effects: [mP('Impact', 0.6), mT(0.9)] });
@@ -820,7 +820,7 @@ function selfTest() {
     const beamBind = run({ weapon: beamW, attack: { shotType: 'Hit-Scan', damage: { Impact: 100 } }, effects: [mP('Impact', 0.6), mT(0.9)] });
     add('Beam weapons are excluded from combining into Bind: no Bind, Impact 160, Tau 90, the trace says why', 'false|160|90|true', [!!rowOf(beamBind, 'Bind'), rowOf(beamBind, 'Impact').value, rowOf(beamBind, 'Tau').value, hasTrace(beamBind, /beam weapons are excluded/)].join('|'));
     const nonBeam = run({ weapon: Object.assign({}, beamW, { name: 'Test Rifle', tags: [] }), attack: { shotType: 'Hit-Scan', damage: { Impact: 100 } }, effects: [mP('Impact', 0.6), mT(0.9)] });
-    add('A hit-scan weapon that is not a beam still forms Bind (150)', 150, rowOf(nonBeam, 'Bind') ? rowOf(nonBeam, 'Bind').value : null, 1e-9);
+    add('A hit-scan weapon that is not a beam still forms Bind (250)', 250, rowOf(nonBeam, 'Bind') ? rowOf(nonBeam, 'Bind').value : null, 1e-9);
     const aoeBind = run({ attack: { shotType: 'AoE', damage: { Impact: 100 } }, effects: [mP('Impact', 0.6), mT(0.9)] });
     add('Area (AoE) attacks make no Bind (area damage causes Tau instead): no Bind, Impact 160, Tau 90', 'false|160|90|true', [!!rowOf(aoeBind, 'Bind'), rowOf(aoeBind, 'Impact').value, rowOf(aoeBind, 'Tau').value, hasTrace(aoeBind, /area damage causes Tau damage instead/)].join('|'));
     const bindMax = run({ attack: { damage: { Impact: 100 }, sc: 5, fr: 20 }, effects: [mP('Impact', 0.6), mT(0.9)] }).status.find((x) => x.type === 'Bind');
@@ -1546,6 +1546,17 @@ function selfTest() {
     add('punctureMaxStacks is a known stat with a label', true, knownStat('punctureMaxStacks') && statLabel('punctureMaxStacks') !== 'punctureMaxStacks');
     add('Tau Sentient: Cold x1.5, Electricity x1.5, Toxin x0.5', '1.5|1.5|0.5', ['Cold', 'Electricity', 'Toxin'].map((t) => typeModifier('Tau Sentient', t)).join('|'));
     add('Dazannah: Impact x1.5, Tau x1.5, Radiation x0.5', '1.5|1.5|0.5', ['Impact', 'Tau', 'Radiation'].map((t) => typeModifier('Dazannah', t)).join('|'));
+    const tauFx = (phys) => [{ stat: 'physical:' + phys, value: 0.25, k: 1, label: 'IPS', fromMod: true }, { stat: 'element:Tau', value: 0.15, k: 1, label: 'Sensate', fromMod: true }];
+    add('U45 lab: Impact 1000 + Tau mod on a Grineer stays Impact x1.5 + Tau: 1656.25', 1656.25, calc({ attack: { damage: { Impact: 1000 } }, enemy: { column: 'Grineer', faction: 'Grineer' }, effects: [tauFx('Impact')[1]] }).perShotHp, 1e-6);
+    add('U45 lab: Impact 1000 + Rupture + Tau mod on a Grineer is all Bind, neutral: 1406.25', 1406.25, calc({ attack: { damage: { Impact: 1000 } }, enemy: { column: 'Grineer', faction: 'Grineer' }, effects: tauFx('Impact') }).perShotHp, 1e-6);
+    add('U45 lab: Slash 1000 + Sawtooth + Tau mod on a Dazannah is all Rend, neutral: 1406.25', 1406.25, calc({ attack: { damage: { Slash: 1000 } }, enemy: { column: 'Dazannah', faction: 'Dazannah' }, effects: tauFx('Slash') }).perShotHp, 1e-6);
+    add('U45 lab: Slash 1000 + Tau mod on a Dazannah: Tau x1.5 = 1234.375', 1234.375, calc({ attack: { damage: { Slash: 1000 } }, enemy: { column: 'Dazannah', faction: 'Dazannah' }, effects: [tauFx('Slash')[1]] }).perShotHp, 1e-6);
+    const ipsFx = (t) => ({ stat: 'physical:' + t, value: 0.25, k: 1, label: t + ' mod', fromMod: true });
+    const u45blast = calc({ attack: { damage: { Impact: 1000 }, sc: 1, cc: 0 }, enemy: { column: 'Grineer', faction: 'Grineer' }, effects: [{ stat: 'element:Cold', value: 0.15, k: 1 }, { stat: 'element:Heat', value: 0.15, k: 1 }] });
+    add('U45 lab: Impact 1000 + Cryo + Hellfire on a Grineer: hit 1812.5, each Blast proc detonates for 300 (0.3 x the modded base)', '1812.5|300', [u45blast.perShotHp, (u45blast.status.find((s) => s.type === 'Blast') || {}).tick].map((x) => Math.round(x * 1000) / 1000).join('|'));
+    const corpus = { column: 'Corpus', faction: 'Corpus' };
+    add('U45: the first IPS mod picks the combination; Sawtooth first: Rend 781.25 + Puncture 625 x1.5 on Corpus', 1718.75, calc({ attack: { damage: { Puncture: 500, Slash: 500 } }, enemy: corpus, effects: [ipsFx('Slash'), ipsFx('Puncture'), tauFx('Slash')[1]] }).perShotHp, 1e-6);
+    add('U45: Piercing first: Marrow 781.25 (no Puncture x1.5) + Slash 625 on Corpus', 1406.25, calc({ attack: { damage: { Puncture: 500, Slash: 500 } }, enemy: corpus, effects: [ipsFx('Puncture'), ipsFx('Slash'), tauFx('Slash')[1]] }).perShotHp, 1e-6);
     add('Tau Sentient Cold hit: 100 x 1.5', 150, calc({ attack: { damage: { Cold: 100 } }, enemy: { column: 'Tau Sentient', faction: 'Tau Sentient' } }).perShotHp, 1e-9);
     add('Tau Sentient and Dazannah are other names for the Fornax Drowners and Sump Dazannah columns', 'Fornax Drowners|Sump Dazannah|true', [canonFaction('Tau Sentient'), canonFaction('Dazannah'), COLUMNS.includes('Fornax Drowners') && COLUMNS.includes('Sump Dazannah')].join('|'));
     const kin = [{ stat: 'faction:Sentient', value: 0.33, k: 1, label: 'Kinbound' }, { stat: 'faction:Tau Sentient', value: 0.33, k: 1, label: 'Kinbound' }];

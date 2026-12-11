@@ -12,11 +12,11 @@ const COMBINED = {
   Magnetic: ['Cold', 'Electricity'], Viral: ['Cold', 'Toxin'], Corrosive: ['Electricity', 'Toxin']
 };
 /* Bind, Marrow and Rend (Update 45, wiki Damage/Bind_Damage, Damage/Marrow_Damage, Damage/Rend_Damage, Module:DamageTypes/data, Update 45 patch notes): the "secondary physical damage types" Impact + Tau, Puncture + Tau
-   and Slash + Tau. Rules the wiki and the patch notes confirm: they are made only by an equipped Impact, Puncture or Slash mod together with a Tau mod; the weapon must have base physical damage ("Weapons such as the Haalvu and Grimoire
+   and Slash + Tau. They are made only by an equipped Impact, Puncture or Slash mod together with a Tau mod; the weapon must have base physical damage ("Weapons such as the Haalvu and Grimoire
    do not have any base physical damage so IPS Mods will not affect them"); beam weapons are excluded from combining into Bind altogether; Bind procs only come with direct damage (area damage causes Tau damage instead), so no
-   Bind on area attacks; Bind stacks up to 10, Marrow up to 8, Rend up to 10. Still not documented: the AMOUNT formula of the combination (provisional: S x (physical mod bonus + Tau mod bonus), like an elemental mod) and the
-   rest of the announced Impact, Puncture and Slash mod rework (only Primed Heavy Trauma, +275%, has a value on the wiki). Riven Impact, Puncture and Slash bonuses were multiplied by 1.5 in the game: riven values are typed in
-   from the game, so nothing changes here. */
+   Bind on area attacks; Bind stacks up to 10, Marrow up to 8, Rend up to 10. Amount (measured on the Update 45 client, FORMULAS F11): the combination takes ALL of that physical type (the weapon's own, scaled by
+   its mods) plus the Tau from mods, and is neutral to every faction (Impact 1000 + Rupture + Tau mod on a Grineer: 1406, no x1.5 on the Impact; Slash 1000 + Sawtooth Clip + Tau mod on a Dazannah: 1406, no x1.5 on the Tau).
+   Marrow was not measured and is assumed to follow Bind and Rend. Riven Impact, Puncture and Slash bonuses were multiplied by 1.5 in the game: riven values are typed in from the game, so nothing changes here. */
 const SECONDARY_PHYS = { Impact: 'Bind', Puncture: 'Marrow', Slash: 'Rend' };
 const TYPE_ORDER = ['Impact', 'Puncture', 'Slash', 'Cold', 'Electricity', 'Heat', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral', 'Void', 'Tau', 'Bind', 'Marrow', 'Rend', 'True'];
 const COLUMNS = ['Tenno', 'Grineer', 'Kuva Grineer', 'Corpus', 'Corpus Amalgam', 'Infested', 'Infested Deimos', 'Orokin', 'Sentient', 'Narmer', 'The Murmur', 'Zariman', 'Scaldra', 'Techrot', 'Anarchs', 'Fornax Drowners', 'Sump Dazannah'];
@@ -642,7 +642,7 @@ function calculate(model, opts) {
   /* Bind / Marrow / Rend (Update 45): wiki "can only be acquired by using both an Impact damage mod and a Tau damage mod; it does not combine with a weapon's base damage types".
      Only effects of equipped MODS take part (fromMod: slots, rivens, augments); buff, arcane, ability, innate and progenitor elements and the weapon's own base types never form them.
      In slot order the first mod Tau entry pairs with the first positive mod physical entry; further mods of that same physical type and further Tau mods add into the combination, like a repeated element.
-     Other physical mods keep their normal effect, negative physical values (riven negatives) never combine. Like elemental mods the combination takes the full modded base: S x (consumed physical + consumed Tau bonuses): the amount formula is not documented (provisional).
+     Other physical mods keep their normal effect, negative physical values (riven negatives) never combine. Amount (measured, Update 45 client): all of that physical type, the weapon's own scaled by its physical mods, plus S x the Tau mod bonuses.
      No combination (the IPS mod and the Tau mod keep their normal effects) when the attack has no base Impact, Puncture or Slash damage (wiki and patch notes: Haalvu, Grimoire), for beam attacks (Bind page: beams are excluded from combining into Bind altogether)
      and for area (AoE) attacks (Bind page: Bind procs are applied with direct damage only, area damage causes Tau damage instead). */
   const physUse = Object.assign({}, B.phys);   // physical bonuses that still scale the weapon's own physical types
@@ -659,15 +659,16 @@ function calculate(model, opts) {
   if (modTau.length && modIPS.length && !secBlock) {
     const pt = modIPS[0].type, used = modIPS.filter((p) => p.type === pt);
     const physSum = sum(used.map((p) => p.v)), tauSum = sum(modTau.map((e) => e.v));
-    physUse[pt] -= physSum;
-    sec = { type: SECONDARY_PHYS[pt], phys: pt, physSum, tauSum, amount: S * (physSum + tauSum), physLabels: used.map((p) => p.label || 'mod'), tauLabels: modTau.map((e) => e.label || 'mod') };
+    sec = { type: SECONDARY_PHYS[pt], phys: pt, physSum, tauSum, physAmt: 0, tauAmt: S * tauSum, amount: S * tauSum, physLabels: used.map((p) => p.label || 'mod'), tauLabels: modTau.map((e) => e.label || 'mod') };
   }
   for (const t of PHYS) {
     if (!(Bt[t] > 0)) continue;
     const physFac = Math.max(0, 1 + physUse[t]);
     if (physFac <= 0) { removedPhys.push(t + ' is removed by ' + n(physUse[t] * 100) + '% (below -100%)'); continue; }
+    if (sec && t === sec.phys) { sec.physAmt = Bt[t] * gFlat * Ffac * physFac; continue; }
     raw.push({ type: t, value: Bt[t] * gFlat * Ffac * physFac, base: Bt[t] * gFlat, mods: physUse[t] });
   }
+  if (sec) sec.amount = sec.physAmt + sec.tauAmt;
   if (removedPhys.length) T(removedPhys.join('; ') + '.');
   const modEntries = B.elem.filter((e) => !(sec && e.fromMod && e.type === 'Tau' && e.v > 0)).map((e) => ({ type: e.type, amount: S * e.v }));
   const innateEntries = [];
@@ -683,7 +684,7 @@ function calculate(model, opts) {
   T(`Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last)${combos.length ? ': ' + combos.join('; ') : ' (no combinations formed)'}. Elemental bonuses use the full modded base: each point of bonus adds S = ${n(S)}.${B.elemAdd.length ? ' Added elements (' + B.elemAdd.map((e) => e.type).join(', ') + ') are separate types and never combine.' : ''}`);
 
   if (secBlock) T(`No Bind, Marrow or Rend: ${secBlock} (Update 45 wiki Damage/Bind_Damage and patch notes), so the equipped physical and Tau mods keep their normal effects.`);
-  if (sec) T(`${sec.type} formed (Update 45 wiki pages Damage/Bind_Damage, Damage/Marrow_Damage, Damage/Rend_Damage and Module:DamageTypes/data; the amount formula is not documented yet, so the amount is provisional): ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} (${sec.physLabels.join(', ')}) ${n(sec.physSum * 100)}% + Tau mod${sec.tauLabels.length === 1 ? '' : 's'} (${sec.tauLabels.join(', ')}) ${n(sec.tauSum * 100)}% = ${sec.type} S x ${n((sec.physSum + sec.tauSum) * 100)}% = <code>${n(sec.amount, 3)}</code>. The consumed ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} no longer scale${sec.physLabels.length === 1 ? 's' : ''} the weapon's own ${sec.phys}, the consumed Tau does not appear as Tau, and ${sec.type} does not combine with the weapon's base damage types. Only equipped mods form it (not buffs, arcanes, abilities, innate or progenitor elements). No faction modifiers are listed for it: x1 against every column.`);
+  if (sec) T(`${sec.type} formed (Update 45; amount measured on the Update 45 client, FORMULAS F11${sec.type === 'Marrow' ? ', Marrow itself not measured and assumed to follow Bind and Rend' : ''}): all of the weapon's ${sec.phys} after its ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} (${sec.physLabels.join(', ')}, ${n(sec.physSum * 100)}%) = ${n(sec.physAmt, 3)} + Tau mod${sec.tauLabels.length === 1 ? '' : 's'} (${sec.tauLabels.join(', ')}) S x ${n(sec.tauSum * 100)}% = ${n(sec.tauAmt, 3)}, so ${sec.type} = <code>${n(sec.amount, 3)}</code>. No ${sec.phys} and no Tau from mods remain as their own types. Only equipped mods form it (not buffs, arcanes, abilities, innate or progenitor elements). No faction modifiers are listed for it: x1 against every column.`);
 
   /* 4 quantization */
   const quant = C.quantize !== false;
@@ -1098,7 +1099,8 @@ function calculate(model, opts) {
       hpTick = acc / s.perShot;
       tick = hpTick / (mod * armorMul * (1 + viral) * vulnOf(t) || 1);
     }
-    /* Blast: one detonation per proc, 0.3 x the proc's own hit after armor, at the end of the proc (FINDINGS E38, E40). The game data's 10-stack and death
+    /* Blast: one detonation per proc, 0.3 x the seed (the modded base, not the hit's elements or faction bonus on other types) after armor, at the end
+       of the proc (FINDINGS E38, E40; U45 lab: Impact 1000 + Cryo + Hellfire hit a Grineer for 1813 and each Blast proc detonated for 300). The game data's 10-stack and death
        explosion (DeathRadialPercentBaseDamage 3) is radial with RadialDamageIgnoreSelf=1, so it never hits the target that holds the stacks. */
     const per = hpTick * ticks;
     if (t === 'Blast') s.blastH = hpTick;

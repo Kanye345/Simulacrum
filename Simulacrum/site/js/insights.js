@@ -155,7 +155,7 @@
     modsDetail.push('Modded base: ' + num(base2, 2) + ' × ' + num(res.BaseMult, 4) + ' = ' + num(res.S, 2) + (Math.abs(modsFactor - res.BaseMult) > 1e-6 ? ' (the per-status bonus is added on top of the original damage)' : '') + '.');
 
     /* 3 elements and physical types */
-    const sec = res.secondary;   // Bind, Marrow or Rend formed from an equipped physical mod and Tau mod (Update 45, provisional)
+    const sec = res.secondary;   // Bind, Marrow or Rend formed from an equipped physical mod and Tau mod (Update 45, measured)
     const physNow = res.physUse || B.phys;   // physical bonuses left for the weapon's own types
     const modSum = (t) => sum(B.elem.filter((e) => e.type === t && !(sec && e.fromMod && t === 'Tau' && e.v > 0)).map((e) => e.v));
     const elemName = (t) => t + (modSum(t) ? ' ' + signedPct(modSum(t)) : ' (innate)');
@@ -164,9 +164,9 @@
       if (s.parts.length === 2) elemParts.push(s.type + ' from ' + s.parts.map(elemName).join(' and '));
       else elemParts.push(elemName(s.type));
     }
-    if (sec) elemParts.push(sec.type + ' from ' + sec.phys + ' ' + signedPct(sec.physSum) + ' and Tau ' + signedPct(sec.tauSum) + ' (amount formula provisional)');
+    if (sec) elemParts.push(sec.type + ' from all the ' + sec.phys + ' (mods ' + signedPct(sec.physSum) + ') and Tau ' + signedPct(sec.tauSum) + ', neutral to every faction');
     for (const e of B.elemAdd) elemParts.push((e.label ? e.label + ' ' : '') + e.type + ' ' + signedPct(e.v) + ' added');
-    for (const t of Object.keys(physNow)) if (physNow[t]) elemParts.push(t + ' ' + signedPct(physNow[t]));
+    for (const t of Object.keys(physNow)) if (physNow[t] && !(sec && t === sec.phys)) elemParts.push(t + ' ' + signedPct(physNow[t]));
     const elemDetail = [];
     const combos = res.slots.filter((s) => s.parts.length === 2).map((s) => s.parts.join(' + ') + ' = ' + s.type);
     if (combos.length) elemDetail.push('Elements combine in slot order: ' + list(combos) + '.');
