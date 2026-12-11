@@ -1,0 +1,5 @@
+# Setups and their checksums are published on GitHub Releases, not committed.
+Simulacrum/dist/Simulacrum-setup-*.exe
+Simulacrum/dist/Simulacrum-setup-*.exe.sha256
+# Test screenshots
+_shots/

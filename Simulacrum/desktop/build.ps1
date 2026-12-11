@@ -1,8 +1,10 @@
 # Builds dist\Simulacrum\ : icon, launcher exe, single-file offline page (img\ beside it), install/uninstall scripts.
-# Re-runnable:  powershell -NoProfile -ExecutionPolicy Bypass -File desktop\build.ps1
+# Re-runnable:  powershell -NoProfile -ExecutionPolicy Bypass -File desktop\build.ps1 [-Installer] [-Version X.Y.Z]
+#               -Installer also writes dist\Simulacrum-setup-<version>.exe (installer.nsi, needs NSIS);
+#               -Version builds another version than version.txt (for testing the update path).
 # Page only:    powershell -NoProfile -ExecutionPolicy Bypass -File desktop\build.ps1 -PageOnly <folder>
 #               writes <folder>\index.html and <folder>\img\ and touches nothing else (no exe, no dist).
-param([string]$PageOnly = '')
+param([string]$PageOnly = '', [switch]$Installer, [string]$Version = '')
 $ErrorActionPreference = 'Stop'
 $name = 'Simulacrum'
 $wd = Split-Path -Parent $PSScriptRoot
@@ -79,6 +81,11 @@ if ($PageOnly) {
   return
 }
 
+# One version for everything: desktop\version.txt (X.Y.Z). -Version overrides it for a test build.
+if (-not $Version) { $Version = ([System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'version.txt'))).Trim() }
+if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw ('version must be X.Y.Z, got "' + $Version + '"') }
+Write-Host ($name + ' ' + $Version)
+
 $out = Join-Path $wd ('dist\' + $name)
 $app = Join-Path $out 'app'
 # A running copy of the app locks its files: deleting the old build would stop halfway and leave it broken.
@@ -122,8 +129,31 @@ $exe = Join-Path $out ($name + '.exe')
 $wv = Join-Path $PSScriptRoot 'webview2'
 $wvFiles = 'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll', 'WebView2Loader.dll'
 foreach ($f in $wvFiles) { if (-not (Test-Path -LiteralPath (Join-Path $wv $f))) { throw ('missing desktopwebview2' + $f) } }
-& $csc /nologo /target:winexe /platform:x64 /optimize+ ('/win32icon:' + (Join-Path $out 'app.ico')) ('/win32manifest:' + (Join-Path $PSScriptRoot 'app.manifest')) ('/out:' + $exe) /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.dll /reference:System.Core.dll ('/reference:' + (Join-Path $wv 'Microsoft.Web.WebView2.Core.dll')) ('/reference:' + (Join-Path $wv 'Microsoft.Web.WebView2.WinForms.dll')) (Join-Path $PSScriptRoot 'Launcher.cs')
-if ($LASTEXITCODE -ne 0) { throw 'csc failed' }
+# The version goes into the exe's file properties (assembly attributes), the code (AppVersion.Text) and the manifest.
+$gen = Join-Path ([System.IO.Path]::GetTempPath()) ('simulacrum-build-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force -Path $gen | Out-Null
+try {
+  $versionCs = Join-Path $gen 'Version.cs'
+  $code = @"
+using System.Reflection;
+[assembly: AssemblyTitle("$name")]
+[assembly: AssemblyDescription("$name, a damage calculator for Warframe")]
+[assembly: AssemblyProduct("$name")]
+[assembly: AssemblyCompany("Kanye345")]
+[assembly: AssemblyCopyright("Kanye345")]
+[assembly: AssemblyVersion("$Version.0")]
+[assembly: AssemblyFileVersion("$Version.0")]
+[assembly: AssemblyInformationalVersion("$Version")]
+internal static class AppVersion { public const string Text = "$Version"; }
+"@
+  [System.IO.File]::WriteAllText($versionCs, $code, $utf8)
+  $manifest = Join-Path $gen 'app.manifest'
+  $manifestText = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'app.manifest'), $utf8)
+  $manifestText = [regex]::Replace($manifestText, '(<assemblyIdentity version=")[^"]*(")', '${1}' + $Version + '.0${2}')
+  [System.IO.File]::WriteAllText($manifest, $manifestText, $utf8)
+  & $csc /nologo /target:winexe /platform:x64 /optimize+ ('/win32icon:' + (Join-Path $out 'app.ico')) ('/win32manifest:' + $manifest) ('/out:' + $exe) /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll ('/reference:' + (Join-Path $wv 'Microsoft.Web.WebView2.Core.dll')) ('/reference:' + (Join-Path $wv 'Microsoft.Web.WebView2.WinForms.dll')) (Join-Path $PSScriptRoot 'Launcher.cs') $versionCs
+  if ($LASTEXITCODE -ne 0) { throw 'csc failed' }
+} finally { Remove-Item -LiteralPath $gen -Recurse -Force -ErrorAction SilentlyContinue }
 foreach ($f in $wvFiles) { Copy-Item -LiteralPath (Join-Path $wv $f) -Destination $out -Force }
 
 # 3. single-file page with img\ beside it
@@ -138,3 +168,26 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'uninstall.ps1') -Destination $o
 Write-Host ''
 Write-Host ('Built ' + $out)
 Get-ChildItem -LiteralPath $out -Recurse -File | ForEach-Object { '{0,12:N0}  {1}' -f $_.Length, $_.FullName.Substring($out.Length + 1) }
+
+# 5. the setup, dist\Simulacrum-setup-<version>.exe (NSIS, per user)
+if ($Installer) {
+  Write-Host ''
+  Write-Host '[5] Setup'
+  $makensis = $null
+  $onPath = Get-Command makensis.exe -ErrorAction SilentlyContinue
+  if ($onPath) { $makensis = $onPath.Source }
+  else {
+    $candidates = @()
+    if (${env:ProgramFiles(x86)}) { $candidates += Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe' }
+    if ($env:ProgramFiles) { $candidates += Join-Path $env:ProgramFiles 'NSIS\makensis.exe' }
+    # Tauri keeps a copy of NSIS here when it has built an app on this machine.
+    $candidates += Join-Path $env:LOCALAPPDATA 'tauri\NSIS\makensis.exe'
+    foreach ($c in $candidates) { if (Test-Path -LiteralPath $c) { $makensis = $c; break } }
+  }
+  if (-not $makensis) { throw 'makensis.exe not found: install NSIS (nsis.sourceforge.io) or put makensis on PATH' }
+  $setup = Join-Path $wd ('dist\' + $name + '-setup-' + $Version + '.exe')
+  if (Test-Path -LiteralPath $setup) { Remove-Item -LiteralPath $setup -Force }
+  & $makensis /V2 /INPUTCHARSET UTF8 ('/DVERSION=' + $Version) ('/DSRCDIR=' + $out) ('/DOUTFILE=' + $setup) (Join-Path $PSScriptRoot 'installer.nsi')
+  if ($LASTEXITCODE -ne 0) { throw 'makensis failed' }
+  Write-Host ('Built ' + $setup + ' (' + ('{0:N0}' -f (Get-Item -LiteralPath $setup).Length) + ' bytes)')
+}
