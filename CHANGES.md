@@ -20,7 +20,9 @@ OpenWF testing are held back by the verification gate (section 7, `VERIFY-AUDIT.
 | e2ed195 | feat: merge the final lab census and follow its engine findings |
 | 464cbc1 | chore: rebuild simulacrum app and dist with the final census |
 | 123dd06 | docs: record the final census in changes |
-| (gate) | fix: hold back enemy values and the magnetic break that openwf has not verified |
+| cb5275e | fix: hold back enemy values and the magnetic break that openwf has not verified |
+| f636f00 | chore: rebuild simulacrum app and dist with the verification gate |
+| (last) | docs: record the verification gate commits in changes |
 
 ## 1. Update 45 data and engine (cherry-picked: 9acc95c, d7e7fb3, 26e33da)
 
@@ -169,7 +171,7 @@ Tusk Reaver, Kuva Trokarian, and the same-name guard). Two older tests changed w
 damage rule: the riven Status Damage +90% test is now (100 x 1.9 + 1) / 101, and the Heat "+1"
 sharing test uses seed 1001.
 
-## 7. Verification gate
+## 7. Verification gate (cb5275e, f636f00)
 
 Rule (user, 2026-12-11): a value that clashes with the wiki or any other source goes into Simulacrum only once OpenWF
 testing matches it. A reading that is only a bound (armour read at the 200 floor), a test of a different unit or variant,
