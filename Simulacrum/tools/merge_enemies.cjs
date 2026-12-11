@@ -32,7 +32,7 @@ const outFile = option('--out', path.join(root, 'site', 'data', 'enemies.json'))
 const inFile = path.join(root, 'site', 'data', 'enemies.json');
 
 const STAT_KEYS = ['health', 'shield', 'armor', 'baseLevel'];
-const TOOL_KEYS = ['agent', 'statsFrom', 'wiki', 'resist', 'healthGroup', 'shieldGroup', 'innateOverguard', 'added'];
+const TOOL_KEYS = ['agent', 'statsFrom', 'wiki', 'resist', 'healthGroup', 'shieldGroup', 'innateOverguard', 'added', 'factionFrom'];
 const lc = (s) => String(s || '').toLowerCase();
 
 /* Update 45 lab measurements (u45lab/vectors2.json u45-level-*, FINDINGS2 section 1, XREF-sim). */
@@ -55,7 +55,17 @@ const LAB = [
 const UF_FACTION = { zariman: 'Zariman', infested: 'Infested', orokin: 'Orokin', 'Spectral Thrax': 'Zariman' };
 /* census curve tables (build-census.cjs) to the app's curve groups */
 const CENSUS_HEALTH = { default: 'murmur', grineer: 'grineer', corpus: 'corpus', infested: 'infested', orokin: 'corrupted', techrot: 'techrot' };
-const CENSUS_SHIELD = { default: 'grineer', grineer: 'grineer', corpus: 'corpus', orokin: 'corrupted', techrot: 'techrot' };
+/* grineer, infested and default are one shield table (FINDINGS3 section 1), so a fit to "infested" is the Grineer shield curve */
+const CENSUS_SHIELD = { default: 'grineer', grineer: 'grineer', infested: 'grineer', corpus: 'corpus', orokin: 'corrupted', techrot: 'techrot' };
+/* census faction names the app knows, for faction corrections (Infestation is the game's name for Infested) */
+const CENSUS_FACTION = { Infested: 'Infested', Infestation: 'Infested', Corpus: 'Corpus', Grineer: 'Grineer' };
+/* other census spellings, only to compare factions on a name match */
+const CENSUS_FACTION_NAME = Object.assign({ Anarch: 'Anarchs', OrokinEmpire: 'Orokin' }, CENSUS_FACTION);
+/* Census rows that saw other avatars (others > 0) and disagree with Underframe are normally skipped (a wrong pick is possible).
+   These agents are taken anyway because FINDINGS3 confirms the value across several agents: every Thumper is Underframe x1.5,
+   both Scavenger Drones read 925 shield, all three Venus Directors 0 shield, both Terra turrets 200 shield, and the faction
+   reads of Sikula, the Syzygy (Nokko Colony) units, Rangers, The Raptor and The Hyena Pack. */
+const CENSUS_CONFIRMED = /\/Thumper\/Thumper(Med|Large)?Agent$|\/Narmer\/NarmerThumper(Med|Large)Agent$|\/(PNWNarmer)?VacuumDroneAgent$|\/Venus\/Commanders\/VenusCommander\w+Agent$|\/Venus\/VenusAutoTurretAgent(Rocket)?$|\/Water\/Grineer\/WaterMineDrone$|\/NokkoColony\/Agents\/NokkoInf\w+Agent$|\/CrewMan\/JetCorpus\w*NavAgent$|\/Vip\/RaptorPack$|\/Vip\/Hyena\/HyenaPack$/;
 /* the app's faction curves (engine.js healthGroup / shieldGroup), to store a unit group only where it differs */
 const FACTION_HEALTH = { Grineer: 'grineer', 'Kuva Grineer': 'grineer', Scaldra: 'grineer', Narmer: 'grineer', Corpus: 'corpus', 'Corpus Amalgam': 'corpus', Infested: 'infested', 'Infested Deimos': 'infested', Orokin: 'corrupted', Dazannah: 'corrupted', 'Sump Dazannah': 'corrupted', Techrot: 'techrot' };
 const FACTION_SHIELD = { Corpus: 'corpus', 'Corpus Amalgam': 'corpus', Orokin: 'corrupted', Anarchs: 'corrupted', Dazannah: 'corrupted', 'Sump Dazannah': 'corrupted', Techrot: 'techrot' };
@@ -103,7 +113,7 @@ const setStat = (e, k, v, from) => {
   e.statsFrom = from;
   return true;
 };
-const stats = { ufMatched: 0, ufAdded: 0, ufChanged: 0, censusUsed: 0, censusSkipped: 0, labUsed: 0, labAdded: 0 };
+const stats = { ufMatched: 0, ufAdded: 0, ufChanged: 0, censusUsed: 0, censusSkipped: 0, censusOtherAgent: 0, censusFaction: 0, labUsed: 0, labAdded: 0 };
 
 /* 3. Underframe */
 const ufByAgent = new Map();
@@ -138,22 +148,38 @@ if (uf) {
 /* 2. census */
 const curveOf = (e, health, shield) => {
   const hg = health && CENSUS_HEALTH[health], sg = shield && CENSUS_SHIELD[shield];
-  if (hg && hg !== facHealth(e.faction)) e.healthGroup = hg;
-  if (sg && sg !== facShield(e.faction)) e.shieldGroup = sg;
+  if (hg) { if (hg !== facHealth(e.faction)) e.healthGroup = hg; else delete e.healthGroup; }
+  if (sg) { if (sg !== facShield(e.faction)) e.shieldGroup = sg; else delete e.shieldGroup; }
 };
 if (census) {
   for (const c of Array.isArray(census) ? census : census.enemies || []) {
     /* 50,000,000 is the lab's own invulnerable health (the player and some scripted units), not a base value */
     if (c.err || c.health == null || !(c.health > 0) || c.health >= 1e7) { stats.censusSkipped++; continue; }
-    const e = (c.agent && ufByAgent.get(c.agent)) || find(c.name, UF_FACTION[c.ufFaction] || c.ufFaction || c.faction);
+    const byAgent = c.agent && ufByAgent.get(c.agent);
+    const e = byAgent || find(c.name, UF_FACTION[c.ufFaction] || c.ufFaction || c.faction);
     if (!e) { stats.censusSkipped++; continue; }
-    const trusted = c.others === 0 || !c.mismatch;
+    /* a name match to another agent is a different unit with the same name (Circuit of Hell Vor and Gruzzling, the Guilt Battalyst,
+       the Steel Path Choralyst and Hunhullus); a game-only row matched by name must also agree on the faction and not be a Steel Path (HardMode) variant */
+    if (!byAgent && ((e.agent && c.agent && e.agent !== c.agent) || /HardMode/.test(c.agent || '') || (!c.ufFaction && lc(CENSUS_FACTION_NAME[c.faction] || c.faction) !== lc(e.faction)))) { stats.censusOtherAgent++; continue; }
+    const trusted = c.others === 0 || !c.mismatch || CENSUS_CONFIRMED.test(c.agent || '');
     if (!trusted || c.eximus) { stats.censusSkipped++; continue; }
     const atBase = c.measuredAtLevel == null || c.measuredAtLevel <= (c.baseLevel || e.baseLevel || 1);
     if (!atBase) { stats.censusSkipped++; continue; }
     setStat(e, 'health', c.health, 'census');
     setStat(e, 'shield', c.shield > 0 ? c.shield : (e.shield != null ? 0 : null), 'census');
-    if (c.armor > 200) setStat(e, 'armor', c.armor, 'census');
+    /* 200 is the read floor, so a read of 200 says only that the base is 200 or less: it lowers a larger value (Tusk Reaver 500) */
+    if (c.armor > 200 || (c.armor === 200 && e.armor > 200)) setStat(e, 'armor', c.armor, 'census');
+    const newFaction = CENSUS_FACTION[c.faction];
+    if (newFaction && newFaction !== e.faction && (c.notes || []).some((x) => /^faction /.test(x))) {
+      /* the curves stay the old faction's unless the census fitted them: the faction sets the damage column, the curve follows the unit */
+      const oldH = facHealth(e.faction), oldS = facShield(e.faction);
+      if (!e.added) { e.wiki = e.wiki || {}; if (!('faction' in e.wiki)) e.wiki.faction = e.faction; }
+      e.faction = newFaction;
+      e.factionFrom = 'census';
+      if (!e.healthGroup && oldH !== facHealth(newFaction)) e.healthGroup = oldH;
+      if (!e.shieldGroup && oldS !== facShield(newFaction)) e.shieldGroup = oldS;
+      stats.censusFaction++;
+    }
     if (c.overguard > 0) e.innateOverguard = c.overguard;
     if (c.healthType && !e.resist) e.resist = c.healthType;
     if (c.agent && !e.agent) e.agent = c.agent;

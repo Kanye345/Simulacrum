@@ -199,7 +199,7 @@ function selfTest() {
     const r = calculate(testModel({ attack: { damage: { Slash: 100 }, sc: 1 }, effects: rivenEffects(rows, false) }));
     return r.status.find((s) => s.type === 'Slash').tick;
   };
-  add('A riven with Status Damage +90% raises a DoT tick by x1.9', 1.9, rvTick([{ stat: 'statusDamage', val: 90 }]) / rvTick([]), 1e-9);
+  add('A riven with Status Damage +90% raises the DoT seed by x1.9 but not the +1: (100 x 1.9 + 1) / (100 + 1)', 191 / 101, rvTick([{ stat: 'statusDamage', val: 90 }]) / rvTick([]), 1e-9);
   add('Riven faction damage is entered as the multiplier: x1.45 is +45%', 0.45, rivenEffects([{ stat: 'faction:Grineer', val: 1.45 }], false)[0].value, 1e-9);
   add('Riven values can be negative: -40% critical chance', -0.4, rivenEffects([{ stat: 'cc', val: -40 }], false)[0].value, 1e-9);
   add('Melee-only riven traits do not apply to a gun, gun-only ones do not apply to melee', '0,0', [rivenEffects([{ stat: 'finisherDamage', val: 50 }], false).length, rivenEffects([{ stat: 'ms', val: 50 }], true).length].join(','));
@@ -982,7 +982,7 @@ function selfTest() {
     add('Gas: the stacks shown stop at 10', 10, gasS(gas10).stacks, 1e-9);
     const heatS = (r) => r.status.find((s) => s.type === 'Heat'), heatH10 = dotRun(1e12), heatH1 = tw({ weapon: { name: 'Test', slot: 'primary', magazine: 0, reload: 0 }, attack: { damage: { Heat: 1 }, sc: 1, fr: 1, ms: 1, trigger: 'Auto' }, enemy: dotEnemy(1e12), effects: [{ stat: 'statusDamage', value: 1000, k: 1 }] });
     add('Heat is not capped: 10 procs per second are 10 x the procs of 1, and the DoT DPS is damage per proc x procs per second (no cap factor)', '10|true', (heatS(heatH10).perSec / heatS(heatH1).perSec) + '|' + (Math.abs(heatH10.dotDps - heatS(heatH10).dotPerProc * heatS(heatH10).perSec) < 1e-6 * heatH10.dotDps));
-    add('Heat: the consolidated "+1" is shared, so with seed 1 the DoT DPS of 10 procs per second is 10 x (1 + 1/60) / (1 + 1/6) of that of 1 proc per second', 10 * (1 + 1 / 60) / (1 + 1 / 6), heatH10.dotDps / heatH1.dotDps, 1e-9);
+    add('Heat: the consolidated "+1" is shared, so with seed 1 and status damage x1001 (seed 1001; the mod does not multiply the +1) the DoT DPS of 10 procs per second is 10 x (1001 + 1/60) / (1001 + 1/6) of that of 1 proc per second', 10 * (1001 + 1 / 60) / (1001 + 1 / 6), heatH10.dotDps / heatH1.dotDps, 1e-9);
     const gasLongH = (gasRun(10).sustDPS + gas10.dotDps) * 2000, gasLong = gasRun(10, gasLongH);
     add('Gas in the kill: a long fight approaches the capped steady state (within 1%)', true, Math.abs(gasLong.ttk / (gasLongH / (gas10.sustDPS + gas10.dotDps)) - 1) < 0.01);
     /* debuff build-up in the kill simulation (Auto mode: model.enemy.auto = true; the stacks given are the steady state the page feeds back) */
@@ -1536,6 +1536,16 @@ function selfTest() {
     add('Tau stacks leave forced procs alone: 1 forced Slash per hit', 1, calc({ attack: { damage: { Slash: 100 }, sc: 0, forced: ['Slash'] }, enemy: { stacks: { tau: 10 } } }).status.find((s) => s.type === 'Slash').perShot, 1e-12);
     add('DoT tick keeps the +1 (lab: bleeds 701 and 823, Electricity 5005): Slash seed 1000 = 0.35 x 1001', 350.35, dotTick({ type: 'Slash', seedBase: 1000, faction: 0 }), 1e-9);
     add('Golden build gold1 bleed: 0.35 x (1150 x 2.4006 x 1.05 + 1) x 1.05 = 1065.6 (measured 1066)', 0.35 * (1150 * Q2 * 1.2 * 1.05 + 1) * 1.05, dotTick({ type: 'Slash', seedBase: 1150 * Q2 * 1.2, faction: 0.05 }), 1e-9);
+    /* U45 lab census and weapon tests (u45lab FINDINGS3, census.jsonl levels 1 / 50 / 100) */
+    add('FINDINGS3 status damage: +100% on Electricity 1000 seed, +900% Electricity: 1 stack ticks 10,005 (the mod does not multiply the +1; 10,010 if it did)', 10005, dotTick({ type: 'Electricity', seedBase: 1000, faction: 0, elemBonus: 9, statusDamage: 1 }), 1e-9);
+    add('FINDINGS3 status damage: 2 live Electricity stacks share one +1: 10,000 n + 5 = 20,005', 20005, 2 * dotTick({ type: 'Electricity', seedBase: 1000, faction: 0, elemBonus: 9, statusDamage: 1, plusOne: 0.5 }), 1e-9);
+    add('FINDINGS3 status damage on Heat: 10,005 per stack as on Electricity', 10005, dotTick({ type: 'Heat', seedBase: 1000, faction: 0, elemBonus: 9, statusDamage: 1 }), 1e-9);
+    add('FINDINGS3 DoT x faction still matches: +30% faction, +900% Electricity on a 1000 seed ticks 8,457 (0.5 x 10 x (1300 + 1) x 1.3)', 8456.5, dotTick({ type: 'Electricity', seedBase: 1000, faction: 0.3, elemBonus: 9 }), 1e-9);
+    add('FINDINGS3 F41 Magnetic on shields: x2 at 1 stack, +0.25 per stack (21,000 / 23,625 / 42,000 at 1 / 2 / 9 stacks)', '1.125|2', [1, 2, 9].map((k) => calc({ enemy: { shield: 1e7, stacks: { magnetic: k } } }).perShotSh).map((x, i, a) => x / a[0]).slice(1).map((x) => Math.round(x * 1e6) / 1e6).join('|'));
+    add('Faction names are compared without case: infested, orokin, zariman, narmer', 'Infested|Orokin|Zariman|Narmer|Fornax Drowners', ['infested', 'orokin', 'zariman', 'NARMER', 'tau sentient'].map(canonFaction).join('|'));
+    add('Lower-case Underframe factions take their own curves: infested -> infested, orokin -> corrupted (not the Murmur default)', 'infested|corrupted', [healthGroup('infested'), healthGroup('orokin')].join('|'));
+    add('FINDINGS3 census: Charger (faction infested, 80 health) at level 50 / 100: 6,974 / 35,298', '6974|35298', [50, 100].map((L) => Math.round(scaleEnemy({ faction: 'infested', baseLevel: 1, health: 80 }, { level: L }).health)).join('|'));
+    add('FINDINGS3 census: Corrupted Heavy Gunner (faction orokin, 700 health, base level 8) at level 100: 167,050', 167050, scaleEnemy({ faction: 'orokin', baseLevel: 8, health: 700, armor: 500 }, { level: 100 }).health, 167050 * 5e-4);
     add('Armor above 2700 stays at 90% damage reduction (3000 and 100000 armor)', '0.9|0.9', [armorReduction(3000), armorReduction(100000)].join('|'));
     add('Anarchs use the Murmur health curve', 'murmur', healthGroup('Anarchs'));
     add('Anarch at level 100 has the health of a Murmur unit with the same base', scaleEnemy({ faction: 'The Murmur', baseLevel: 1, health: 175 }, { level: 100 }).health, scaleEnemy({ faction: 'Anarchs', baseLevel: 1, health: 175 }, { level: 100 }).health, 1e-9);
@@ -1716,6 +1726,21 @@ function selfTest() {
       add('Data: Underframe faction spellings are folded into the app\'s (no zariman, infested, orokin or Spectral Thrax faction)', '', DATA.enemies.filter((e) => ['zariman', 'infested', 'orokin', 'Spectral Thrax'].includes(e.faction)).map((e) => e.name).join(', '));
       add('Innate Overguard (Thrax): base x the Overguard curve without Eximus, none when the field is absent', '15|0', [scaleEnemy({ faction: 'Zariman', baseLevel: 1, health: 100, innateOverguard: 15 }, { level: 1 }).overguard, scaleEnemy({ faction: 'Zariman', baseLevel: 1, health: 100 }, { level: 1 }).overguard].join('|'));
       add('Data: Thrax Centurion has innate Overguard', true, (enOf('Thrax Centurion|Zariman') || {}).innateOverguard > 0);
+      /* final lab census (u45lab enemies-census.json, FINDINGS3): levels 1 / 50 / 100 from census.jsonl */
+      const lvl = (k, L) => { const r = atL(k, L); return r ? Math.round(r.health) + '|' + Math.round(r.shield) : 'missing'; };
+      add('Data FINDINGS3: Narmer Militant (faction Narmer) is on the Corpus health curve: 50,692 at level 100', '50692|0', lvl('Narmer Militant|Narmer', 100));
+      add('Data FINDINGS3: Amalgam Kucumatz (a Narmer unit) on the Corpus curves: 84,486 health, 6,672 shield at level 100', '84486|6672', lvl('Amalgam Kucumatz|Corpus Amalgam', 100));
+      add('Data FINDINGS3: Archon Amar (damageable phase) on the default curve: 3,233,820 at level 100', 3233820, (atL('Archon Amar (damageable phase)|Narmer', 100) || {}).health, 3233820 * 5e-4);
+      add('Data FINDINGS3: Charger and Corrupted Heavy Gunner at level 100: 35,298 and 167,050', true, (() => { const a = atL('Charger|Infested', 100), b = atL('Corrupted Heavy Gunner|Orokin', 100); return !!a && !!b && Math.abs(a.health - 35298) < 20 && Math.abs(b.health - 167050) < 90; })());
+      add('Data FINDINGS3: Penta Ranger health on the Grineer curve: 29,449 at level 100', 29449, (atL('Penta Ranger|Corpus', 100) || {}).health, 29449 * 5e-4);
+      add('Data FINDINGS3 factions: Syzygy units Infested; Ranger, Penta Ranger, The Raptor and The Hyena Pack Corpus', '', ['Syzygy Prod Crewman|Infested', 'Syzygy Attack Drone|Infested', 'Ranger|Corpus', 'Penta Ranger|Corpus', 'The Raptor|Corpus', 'The Hyena Pack|Corpus'].filter((k) => !enOf(k)).join(', '));
+      add('Data FINDINGS3: a faction correction keeps the old curves unless the census fitted them (Syzygy on the Corpus curves)', 'corpus|corpus', (() => { const e = enOf('Syzygy Prod Crewman|Infested'); return e ? e.healthGroup + '|' + e.shieldGroup : 'missing'; })());
+      add('Data FINDINGS3 census: Acolyte 2,500 health, 1,500 shield (Underframe 3,500 / 500)', '2500|1500', (() => { const e = enOf('Acolyte|Zariman'); return e ? e.health + '|' + e.shield : 'missing'; })());
+      add('Data FINDINGS3 census: Thumpers 1.5 x Underframe: Tusk Thumper 13,500, Bull 18,000, Doma 22,500, Narmer Doma 22,500', '13500|18000|22500|22500', ['Tusk Thumper|Grineer', 'Tusk Thumper Bull|Grineer', 'Tusk Thumper Doma|Grineer', 'Narmer Thumper Doma|Narmer'].map((k) => (enOf(k) || {}).health).join('|'));
+      add('Data FINDINGS3 census: Scavenger Drone 925 shield, Vivisect / Armaments / Sentient Research Director 0 shield', '925|0|0|0', ['Scavenger Drone|Corpus', 'Vivisect Director|Corpus', 'Armaments Director|Corpus', 'Sentient Research Director|Corpus'].map((k) => (enOf(k) || {}).shield).join('|'));
+      add('Data FINDINGS3 census: Executioner Gorth 250 health, 800 shield; Corpus Cestra Target 1,200 shield', '250|800|1200', [(enOf('Executioner Gorth|Grineer') || {}).health, (enOf('Executioner Gorth|Grineer') || {}).shield, (enOf('Corpus Cestra Target|Corpus') || {}).shield].join('|'));
+      add('Data FINDINGS3 census: Tusk Reaver armour read 200 replaces 500; Kuva Trokarian innate Overguard 117', '200|117', [(enOf('Tusk Reaver|Grineer') || {}).armor, (enOf('Kuva Trokarian|Kuva Grineer') || {}).innateOverguard].join('|'));
+      add('Data: a census row of another agent with the same name is not merged (Battalyst 1,150, not the Guilt Battalyst 500; Gruzzling 5,000)', '1150|5000', [(enOf('Battalyst|Sentient') || {}).health, (enOf('Gruzzling|The Murmur') || {}).health].join('|'));
     }
     const soldato = DATA.enemies.find((e) => e.name === 'Drowner Soldato' && e.faction === 'Tau Sentient');
     add('U45 data: Drowner Soldato is a Tau Sentient', true, !!soldato);
