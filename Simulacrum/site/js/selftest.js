@@ -468,13 +468,14 @@ function selfTest() {
     add('Override placeholder is the headline at the caster strength: 65', '65', fmtNum(100 * headlineShown(roar, headlineOf(roar, 'Braton Prime', {}), {}, testCtx({ strength: 1.3 }))));
     const sonarO = IDX.entry.get('debuff-banshee-sonar');
     if (sonarO) add('Override on a scalesWhole headline (Sonar) at 130% strength: typed vulnerability comes out as typed', 5, sumStat(xp(sonarO, Object.assign(stFor(sonarO, {}), { ov: 500 }), 1.3), 'vuln'), 1e-9);
-    /* Blast: 10 live stacks detonate for 3 x the sum of their damage */
+    /* Blast (FINDINGS E38, E40): every proc detonates on its own for 0.3 x its hit; stacks never merge into a blast on the target */
     const blastRun = (fr, health) => calculate(testModel({ attack: { damage: { Impact: 100 }, fr, sc: 0 }, enemy: { health: health || 1e6 }, effects: [{ stat: 'forcedProc:Blast', value: 1, k: 1 }] }));
-    add('Blast steady state: at a high proc rate every proc is worth 10 expiry hits (3 x H against 0.3 x H)', 10, blastRun(100).status.find((s) => s.type === 'Blast').dotPerProc / blastRun(0.1).status.find((s) => s.type === 'Blast').dotPerProc, 1e-6);
-    add('Blast detonation chance: 100 procs/s for 1.5 s always reaches 10 stacks, 0.1 procs/s almost never', true, blastDetonation(100, 1.5).q > 0.999999 && blastDetonation(0.1, 1.5).q < 1e-9);
+    add('E38 Blast: a proc is worth 0.3 x its hit at any proc rate (30 of a 100 hit at 100 and at 0.1 procs/s)', '30|30', [blastRun(100), blastRun(0.1)].map((r) => fmtNum(r.status.find((s) => s.type === 'Blast').dotPerProc, 6)).join('|'));
     const bk = blastRun(100, 2000);
-    add('Blast kill: the 10th stack detonates for 3 x 10 x 100 = 3000 on top of 1000 of direct hits: dead on shot 10, not 20', 10, bk.shotsToKill);
-    add('Blast kill: the trace names the detonation and the wiki disagreement', true, bk.trace.some((t) => /detonate/.test(t) && /disagree/.test(t)));
+    add('E38 Blast kill: no 10-stack blast on the target, so 100 hits at 100/s against 2000 health need 20 shots (the detonations come 1.5 s later)', 20, bk.shotsToKill);
+    const bk1 = blastRun(1, 2000);
+    add('E38 Blast kill at 1 shot/s against 2000 health: 15 hits of 100 + 14 detonations of 30 by 14.5 s = 1920, so the 16th shot at 15 s kills', '16|15', bk1.shotsToKill + '|' + fmtNum(bk1.ttk, 6));
+    add('E38 Blast: the trace says every proc detonates on its own and cites the measurement', true, bk.trace.some((t) => /detonates on its own/.test(t) && /E38/.test(t)));
     /* conditions that say headshot or weak point follow Hit location */
     add('condKind: headshot and weak point texts are the head kind, kills of other kinds are not', 'head,head,head,head,null,null', ['On Headshot', 'On Weak Point Hit', 'On Headshot Kill', 'On Weakpoint kill', 'On Kill', 'Non-weak point hits'].map((t) => condKind(t) || 'null').join(','));
     const hsBuff = testEntry({ conditional: true, condition: 'On Headshot', effects: [{ stat: 'base', value: 0.5 }] });
@@ -1257,9 +1258,12 @@ function selfTest() {
     const hc1 = (xh) => calculate(testModel({ attack: { cc: 1, cd: 2, extraHeadshot: xh }, cond: { hit: 'head' } }));
     add('F7 a 1x head weapon (extraHeadshot -2): head average = 1 x (1 + 1 x (CD - 1))', quantCD(2), hc1(-2).headAvg, 1e-9);
     add('F7 a normal weapon: head average = 3 x (1 + (2 CD - 1))', 3 * 2 * quantCD(2), hc1(0).headAvg, 1e-9);
-    /* F9: Blast tick has faction twice */
+    /* Blast detonation: 0.3 x modded base, no faction (lab U45, FORMULAS F43, vectors u45-blast, u45-blast-armor900) */
     const bl = calculate(testModel({ attack: { damage: { Impact: 100 }, sc: 1 }, effects: [{ stat: 'element:Heat', value: 1, k: 1 }, { stat: 'element:Cold', value: 1, k: 1 }, { stat: 'faction', value: 0.55, k: 1 }] })).status.find((s) => s.type === 'Blast');
-    add('F9 Blast tick = 0.3 x S x (1 + faction)^2 (S = 100)', 0.3 * 100 * 1.55 * 1.55, bl.tick, 1e-9);
+    add('F43 Blast detonation = 0.3 x S with no faction bonus (S = 100, Bane +55%)', 30, bl.tick, 1e-9);
+    const blG = (armor) => calculate(testModel({ attack: { damage: { Impact: 1000 }, sc: 0 }, enemy: { column: 'Grineer', faction: 'Grineer', armor }, effects: [{ stat: 'element:Cold', value: 0.15, k: 1 }, { stat: 'element:Heat', value: 0.15, k: 1 }, { stat: 'forcedProc:Blast', value: 1, k: 1 }] }));
+    add('u45-blast: Impact 1000 + Cryo Rounds + Hellfire r0 on a Grineer: hit 1813 (1500 + 312.5 Blast), detonation 300', '1813|300', (() => { const r = blG(0); return Math.round(r.perShotHp) + '|' + Math.round(r.status.find((s) => s.type === 'Blast').tick); })());
+    add('u45-blast-armor900: the same at 900 armour: hit 871, detonation 144', '871|144', (() => { const r = blG(900); return Math.round(r.perShotHp) + '|' + Math.round(r.status.find((s) => s.type === 'Blast').tick); })());
     /* F10 */
     const vigE = testEntry({ id: 'set-vigilante', name: 'Vigilante Set Bonus', source: 'set', setOf: 'Vigilante', maxStacks: 6, scaling: 'stacks', stackLabel: 'set mods equipped from this set', effects: [{ stat: 'critTierUp', value: 0.05 }] });
     const vigK = (cnt, st) => testExpand([[vigE, st || {}]], testCtx({ setCounts: { Vigilante: cnt } }))[0].value;
@@ -1565,6 +1569,32 @@ function selfTest() {
     const snTick = (x) => calc({ weapon: snW, attack: { damage: { Slash: 100 }, forced: ['Slash'] }, engage: { sniperCombo: x } }).status.find((s) => s.type === 'Slash').tick;
     add('Sniper combo carries into the procs: the bleed seed doubles at combo x2 (the +1 is not scaled)', 2, (snTick(2) / 0.35 - 1) / (snTick(1) / 0.35 - 1), 1e-9);
     add('Settings: sniper combo default x1.5, in FIELDS', '1.5|true', [defaultState().eng.sniper, !!FIELDS['eng.sniper']].join('|'));
+    /* Blast on the lab's Vectis rig (FINDINGS E38, E40): pure Blast 1000, status 1.0, sniper combo */
+    const blastS = (o) => calc(Object.assign({ weapon: snW, attack: { damage: { Blast: 1000 }, sc: 1 }, engage: { sniperCombo: 1.5 } }, o || {}));
+    const blastOf = (r) => r.status.find((s) => s.type === 'Blast');
+    const bs15 = blastS();
+    add('E38 Blast with sniper combo x1.5: hit 1500, detonation 450 (30% of that hit)', '1500|450', fmtNum(bs15.perShotHp, 6) + '|' + fmtNum(blastOf(bs15).tick, 6));
+    add('E38 Blast with sniper combo x2: hit 2000, detonation 600', '2000|600', (() => { const r = blastS({ engage: { sniperCombo: 2 } }); return fmtNum(r.perShotHp, 6) + '|' + fmtNum(blastOf(r).tick, 6); })());
+    const dm500 = 1 - 0.9 * Math.sqrt(500 / 2700);
+    const bsA = blastS({ enemy: { armor: 500 } });
+    add('E40 Blast against 500 armor: hit 1500 x 0.6127 = 919.1 (measured 919)', 1500 * dm500, bsA.perShotHp, 1e-9);
+    add('E40 Blast against 500 armor: detonation 450 x 0.6127 = 275.7 (measured 276), reduced like the hit', 450 * dm500, blastOf(bsA).tick, 1e-9);
+    const bsS = blastS({ enemy: { shield: 1e6 } });
+    add('E40 Blast against shields: the detonation puts 450 into shields, the same as on health (no shield multiplier)', 450, blastOf(bsS).tick * blastOf(bsS).shK, 1e-9);
+    add('E40 Blast against shields with 500 armor: still 450 on shields (armor only reduces health damage)', 450, (() => { const b = blastOf(blastS({ enemy: { shield: 1e6, armor: 500 } })); return b.tick * b.shK; })(), 1e-9);
+    /* Puncture (FINDINGS E40, E45; FORMULAS F42 from the U45 proc handler) */
+    add('E40 Puncture: +5% flat crit chance per active stack, 2 stacks on a 0% crit weapon give 10%', 0.1, calc({ enemy: { stacks: { puncture: 2 } } }).CC, 1e-12);
+    add('E40 Puncture crit chance is flat after the percent mods: 20% x (1 + 150%) + 3 x 5% = 65%', 0.65, calc({ attack: { cc: 0.2, cd: 2 }, enemy: { stacks: { puncture: 3 } }, effects: [{ stat: 'cc', value: 1.5, k: 1 }] }).CC, 1e-12);
+    add('F42 U45 data: Puncture lasts 10 s (Duration=10, E45 measured about 10 s; E40 fitted 6-7 s) and holds 5 stacks (MaxStacks=5; E40 fitted 10)', '10|5', [STATUS_DURATION.Puncture, STATUS_MAX.Puncture].join('|'));
+    add('F42 Puncture at 10 procs/s: the 100 procs of a 10 s window are held to 5 stacks', 5, calc({ attack: { damage: { Puncture: 100 }, sc: 1, fr: 10 } }).status.find((s) => s.type === 'Puncture').stacks, 1e-12);
+    const puncGap = (gap) => calc({ weapon: { name: 'Test', slot: 'primary', isMelee: false, isBow: false, magazine: 1, reload: gap }, attack: { damage: { Puncture: 100 }, cc: 0.2, cd: 2, sc: 1, fr: 1 }, enemy: { auto: true, health: 1e5 } }, { sampleAt: [0, gap] }).ramp.samples.map((x) => fmtNum(x.cc * 100, 3)).join('|');
+    add('F42/E45 Puncture lasts 10 s in the kill simulation: a shot 9 s after the first still sees 1 stack (20% + 5%), a shot 11 s after sees none', '20|25 / 20|20', puncGap(9) + ' / ' + puncGap(11));
+    /* Pellets (FINDINGS E35): the status chance of the shot is split over its pellets; the weapon data already stores the per-pellet chance */
+    const pelW = { name: 'Test', slot: 'primary', class: 'Shotgun', isMelee: false, isBow: false, magazine: 0, reload: 0 };
+    const pel = (ms, sc) => calc({ weapon: pelW, attack: { damage: { Slash: 1000 }, ms, sc } });
+    add('E35 pellets: 5 pellets, status 1.0 for the shot (0.2 per pellet in the data): 1.0 Slash proc per shot, not 5 (measured 0.99 when all 5 land)', 1, pel(5, 1 / 5).status.find((s) => s.type === 'Slash').perShot, 1e-12);
+    add('E35 pellets: 7 pellets, status 0.5 for the shot (0.5 / 7 per pellet): 0.5 procs per shot (measured 0.54 when all 7 land)', 0.5, pel(7, 0.5 / 7).status.find((s) => s.type === 'Slash').perShot, 1e-12);
+    add('E35 pellets: the status trace says the chance is per pellet and that Condition Overload per pellet is not modelled', true, (() => { const tr = calc({ weapon: pelW, attack: { damage: { Slash: 1000 }, ms: 5, sc: 0.2 }, effects: [{ stat: 'coPerStatus', value: 1, co: true, k: 1 }] }).trace.join('\n'); return /per pellet/.test(tr) && /E35/.test(tr) && /Not modelled: later pellets/.test(tr); })());
   }
 
   /* ---- Update 45 weapons and enemies from research/u45-extra.json ---- */
@@ -1587,6 +1617,8 @@ function selfTest() {
     }
     const vo = IDX.weapon.get('primary|Vondar'), voA = vo ? attackModels(vo)[0] : null;
     add('U45 data: Vondar normal attack is 128 per pellet (102.4 Impact, 25.6 Puncture), 6 pellets', '128|6', voA ? [Object.values(voA.damage).reduce((s, v) => s + v, 0), voA.ms].join('|') : '');
+    const scShot = (k) => { const w = IDX.weapon.get(k), a = w ? attackModels(w)[0] : null; return a ? (a.sc * a.ms).toFixed(3) : ''; };
+    add('E35 data: shotgun status chance is stored per pellet: Hek 0.107 x 7, Sobek 0.162 x 5, Strun 0.05 x 12 = 0.749, 0.810, 0.600 for the shot', '0.749|0.810|0.600', ['primary|Hek', 'primary|Sobek', 'primary|Strun'].map(scShot).join('|'));
     const newEn = DATA.enemies.filter((e) => e.faction === 'Tau Sentient' || e.faction === 'Dazannah');
     add('U45 data: 27 Tau Sentient and Dazannah enemies', 27, newEn.length);
     add('U45 data: each uses its own damage column (the Bloom Drone takes neutral damage)', '', newEn.filter((e) => enemyFromData(e).column !== (e.name === 'Bloom Drone' ? 'Tenno' : canonFaction(e.faction))).map((e) => e.name).join(', '));
