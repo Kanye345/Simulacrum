@@ -90,18 +90,33 @@ for my $a (@$audit) {
   my $nm = $a->{notModelled} && @{ $a->{notModelled} } ? $a->{notModelled} : undef;
   my $m = $byname{ $a->{name} };
   if ($m) {
+    # an audited effect replaces the parsed one of the same stat and condition: keep the heavyX2 / bowX2 flags the parse read from the card
+    # ("(x2 for Heavy Attacks)", "(x2 for Bows)") unless the audit sets the flag itself (Galvanized Steel and Amalgam Ripkas True Steel lost heavyX2 this way)
+    for my $x (@$eff) {
+      for my $flag (qw(heavyX2 bowX2)) {
+        next if exists $x->{$flag};
+        my ($y) = grep { $_->{stat} eq $x->{stat} && ($_->{$flag}) && (($_->{condition} // '') eq ($x->{condition} // '')) } @{ $m->{effects} || [] };
+        next unless $y;
+        $x->{$flag} = JSON::PP::true;
+        print "audit entry $a->{name}: kept $flag on the $x->{stat} effect from the parsed card text\n";
+      }
+    }
     $m->{effects} = $eff;
+    $m->{modSet} = $a->{mod}{modSet} if $a->{mod} && defined $a->{mod}{modSet};      # a piece of a mod set (Vigilante Supplies)
     delete $m->{unparsed};
     $m->{notModelled} = $nm if $nm;
     $m->{rarity} = $a->{rarity} if !defined $m->{rarity} && defined $a->{rarity};
+    $m->{desc} = $a->{mod}{desc} if $a->{mod} && defined $a->{mod}{desc};          # card text of a mod whose Lua description is out of date (Primed Heavy Trauma)
     $n_replaced++;
   } else {
     my $g = $a->{group} // '';
     if ($g eq 'Aura' || $g eq 'Robotic' || $g =~ /^Necramech/) { push @skipped, $a->{name}; next }     # auras live in buffs.json; no Necramech weapons in the data
     my $ap = $a->{appliesTo} || [];
     my ($first) = grep { $APPLY_TYPE{$_} } @$ap;
-    if (!$first) { push @skipped, $a->{name}; next }
-    my $o = { name => $a->{name}, type => $APPLY_TYPE{$first}, desc => $a->{description}, effects => $eff, source => 'research' };
+    my $card = $a->{mod} || {};                                                          # optional "mod": the card fields of a mod the Lua module lacks (type, maxRank, drain, polarity, modSet, desc)
+    if (!$first && !$card->{type}) { push @skipped, $a->{name}; next }
+    my $o = { name => $a->{name}, type => ($card->{type} // $APPLY_TYPE{$first}), desc => ($card->{desc} // $a->{description}), effects => $eff, source => 'research' };
+    $o->{$_} = $card->{$_} for grep { defined $card->{$_} } qw(maxRank drain polarity modSet);
     if ($g =~ /^(.+?) \((?:Shotgun|Pistol|Rifle|Bow|Sniper Rifle)\)$/) {                 # augment named by weapon, not flagged in the Lua
       my @w = weapons_for($1);
       if (!@w) { push @skipped, $a->{name}; next }
@@ -118,6 +133,16 @@ for my $a (@$audit) {
   }
 }
 print "audit entries not added as mods (aura/robotic/no weapon scope): ", join(', ', @skipped), "\n" if @skipped;
+# Pieces of the Vigilante and Gladiator sets that are weapon mods: the research set entries carry modSet, the mod gets it (state.js equippedSets counts the equipped pieces).
+# The set entries themselves are dropped below as duplicates of the weapon mods.
+{
+  my $oth = load("$RES/other.json"); my $n_set = 0;
+  for my $e (@$oth) {
+    next unless defined $e->{modSet} && $byname{ $e->{name} };
+    $byname{ $e->{name} }{modSet} = $e->{modSet}; $n_set++;
+  }
+  print "modSet written to $n_set weapon mods from research/other.json\n";
+}
 # Flawed mods are not wanted anywhere (class Flawed or a name starting with "Flawed ")
 my $n_flawed = scalar grep { ($_->{class} // '') eq 'Flawed' || $_->{name} =~ /^Flawed / } @$mods;
 @$mods = grep { !(($_->{class} // '') eq 'Flawed' || $_->{name} =~ /^Flawed /) } @$mods;
@@ -167,9 +192,24 @@ sub check_augments {
   }
 }
 
+# Boolean flags are JSON booleans. Some research files carry the strings "JSON::PP::true", "JSON::PP::false" (a writer that printed the object) or "T" (subsumable, variable): fixed here, counted in $FIXED_BOOLS.
+my $FIXED_BOOLS = 0;
+sub fix_bools {
+  my ($v, $key) = @_;
+  if (ref $v eq 'HASH')  { $v->{$_} = fix_bools($v->{$_}, $_) for keys %$v; return $v }
+  if (ref $v eq 'ARRAY') { $_ = fix_bools($_, $key) for @$v; return $v }
+  if (defined $v && !ref $v) {
+    if ($v eq 'JSON::PP::true')  { $FIXED_BOOLS++; return JSON::PP::true }
+    if ($v eq 'JSON::PP::false') { $FIXED_BOOLS++; return JSON::PP::false }
+    if ($v eq 'T' && defined $key && $key =~ /^(?:subsumable|variable)$/) { $FIXED_BOOLS++; return JSON::PP::true }
+  }
+  return $v;
+}
+
 sub tidy {
   my $e = shift;
   my %c = %$e;
+  fix_bools(\%c);
   delete $c{variantsRaw}; delete $c{changes};   # research-only fields
   # replaces lists the old ids an entry took over (and its own id): kept as formerIds, without its own id
   my @former = grep { $_ ne $e->{id} } @{ delete($c{replaces}) || [] };
@@ -208,6 +248,7 @@ for my $e (@buffs) {
   }
 }
 print "buffs: dropped $dupe entries that duplicate weapon mods in mods.json\n";
+print "warning: $FIXED_BOOLS boolean strings in the research files were converted to JSON booleans (fix the research source)\n" if $FIXED_BOOLS;
 dump_json("$DATA/buffs.json", \@buffs);
 my %bs; $bs{ $_->{source} }++ for @buffs;
 print "buffs by source: ", join(', ', map { "$_=$bs{$_}" } sort keys %bs), "\n";

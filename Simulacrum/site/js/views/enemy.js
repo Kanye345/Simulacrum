@@ -52,7 +52,7 @@
   function standingNote(info) {
     if (!info.statuses.length) return 'Your weapon puts no status on the enemy.';
     const parts = ['Average stacks while you keep firing.'];
-    if (info.blocked) parts.push('Overguard is intact, so none of them applies.');
+    if (info.ogUp) parts.push('Overguard is up: statuses still land (crowd control is ignored), and Cold is held to ' + info.coldCap + ' stacks.');
     parts.push(info.count
       ? `${info.count} status ${plural(info.count, 'type counts', 'types count')} as standing: ${info.standing.join(', ')}.`
       : 'No status type counts as standing.');
@@ -144,7 +144,7 @@
           </div>
           <div class="form__row">
             ${field('Extra weak point bonus', 'enemy.weak', '', { step: 0.1 })}
-            ${toggle('Overguard intact (blocks status)', e.ogIntact, { action: 'field', key: 'enemy.ogIntact', attrs: { 'data-path': 'enemy.ogIntact' } })}
+            ${toggle('Overguard up (crowd control ignored, Cold max 4)', e.ogIntact, { action: 'field', key: 'enemy.ogIntact', attrs: { 'data-path': 'enemy.ogIntact' } })}
             ${toggle('Headshots can crit', e.headCrits, { action: 'field', key: 'enemy.headCrits', attrs: { 'data-path': 'enemy.headCrits' } })}
           </div>
         </div>
@@ -165,7 +165,7 @@
     if (level.steelPath) notes.push('Steel Path adds 100 levels and multiplies health and shields by 2.5.');
     if (level.eximus) {
       const own = pools.filter((p) => p.eximusBase != null).map((p) => `${p.label.toLowerCase()} ${fixed(p.eximusBase, 0)}`);
-      notes.push(own.length ? `Eximus starts from its own base ${own.join(' and ')}.` : 'Eximus gets Overguard, which is not part of the base stats.');
+      notes.push(own.length ? `Eximus base at level ${level.effective}: ${own.join(' and ')}.` : 'Eximus gets Overguard, which is not part of the base stats.');
     }
     return `<section class="panel">
         ${heading('At level ' + level.effective)}

@@ -304,7 +304,7 @@
     "effects" : [
       {
         "cap" : 1,
-        "capScales" : "JSON::PP::false",
+        "capScales" : false,
         "stat" : "armorStrip",
         "value" : 0.25
       }
@@ -552,7 +552,7 @@
     "effects" : [
       {
         "cap" : 2,
-        "capScales" : "JSON::PP::true",
+        "capScales" : true,
         "stat" : "elementAdd:Corrosive",
         "value" : 2
       },
@@ -869,7 +869,19 @@
     "appliesTo" : [
       "all"
     ],
-    "augments" : [],
+    "augments" : [
+      {
+        "description" : "On Melee Kill, Inaros sacrifices 2% Max Health to gain 20% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed.",
+        "key" : "undying-rampage",
+        "name" : "Undying Rampage",
+        "notModelled" : [
+          "Source: Update 45 patch notes (no wiki page or data yet, checked 2026-12-10). Whether the 20% Melee Damage stacks per kill and how long it lasts is not stated: modelled as one 20% bonus while the condition is on.",
+          "The 2% Max Health sacrifice and the revive meter refill are not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : null
+      }
+    ],
     "changes" : [
       "new entry (info only unless effects listed)"
     ],
@@ -879,6 +891,16 @@
       {
         "stat" : "info",
         "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "undying-rampage",
+        "condition" : "On Melee Kill",
+        "scaling" : "none",
+        "stat" : "base",
+        "value" : 0.2
       }
     ],
     "group" : "Inaros",
@@ -1235,7 +1257,7 @@
       },
       {
         "cap" : 1.5,
-        "capScales" : "JSON::PP::false",
+        "capScales" : false,
         "stat" : "strength",
         "value" : 0.25,
         "when" : {
@@ -1302,7 +1324,19 @@
     "appliesTo" : [
       "all"
     ],
-    "augments" : [],
+    "augments" : [
+      {
+        "description" : "Glory on High kills add 10% Melee Heat Damage for 25s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 10%.",
+        "key" : "blazing-glory",
+        "name" : "Blazing Glory",
+        "notModelled" : [
+          "Source: Update 45 patch notes (no wiki page or data yet, checked 2026-12-10). Whether the 10% Melee Heat Damage stacks per kill is not stated: modelled as one 10% bonus.",
+          "The Glory Fire Rate part (+10% per buffed Melee kill) is for the Glory exalted weapon: not modelled."
+        ],
+        "weaponEffect" : true,
+        "wiki" : null
+      }
+    ],
     "changes" : [
       "new info entry for the ability"
     ],
@@ -1312,6 +1346,16 @@
       {
         "stat" : "info",
         "value" : null
+      },
+      {
+        "appliesTo" : [
+          "melee"
+        ],
+        "aug" : "blazing-glory",
+        "condition" : "After Glory on High ends (25s), after a Glory on High kill; ends when Melee is used",
+        "scaling" : "none",
+        "stat" : "element:Heat",
+        "value" : 0.1
       }
     ],
     "group" : "Jade",

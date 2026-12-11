@@ -986,14 +986,15 @@
          "secondary"
       ],
       "chance" : 0.6,
+      "chanceUnranked" : 0.1,
       "condition" : "On Secondary Weak Point Kill (direct damage/Gas/Electricity): 60% chance",
       "conditional" : true,
-      "description" : "On Pistol Weak Point Kill: 60% chance for Infinite Ammo for 12s",
+      "description" : "On Pistol Weak Point Kill: 60% (10% at Unranked) chance for Infinite Ammo for 12s",
       "duration" : 12,
       "effects" : [
          {
-            "note" : "Infinite Ammo; not a numeric efficiency on wiki",
-            "stat" : "ammoEfficiency",
+            "note" : "Infinite Ammo for the duration (not scaled by rank); the rank scales the chance",
+            "stat" : "infiniteAmmo",
             "value" : 1
          }
       ],
@@ -1004,7 +1005,7 @@
       "maxStacks" : null,
       "name" : "Arcane Pistoleer",
       "notModelled" : [
-         "Infinite ammo modelled as 100% ammo efficiency; buff then also works on primary/heavy weapons but not special weapons.",
+         "Hotfix 44.1.3: Infinite Ammo, not an ammo efficiency. The chance is 10% at Unranked and 60% at rank 5 (chanceUnranked = chance at rank 0, linear in between); the effect itself does not scale. Buff then also works on primary/heavy weapons but not special weapons.",
          "stacking not stated on wiki"
       ],
       "scaling" : "none",
@@ -2820,11 +2821,13 @@
          },
          {
             "flat" : true,
-            "stat" : "weakPoint",
+            "rankMaxOnly" : true,
+            "stat" : "headshotMult",
             "value" : 0.3
          },
          {
             "flat" : true,
+            "rankMaxOnly" : true,
             "stat" : "recoil",
             "value" : -0.5
          }
@@ -2888,6 +2891,7 @@
          },
          {
             "flat" : true,
+            "rankMaxOnly" : true,
             "stat" : "comboDuration",
             "value" : 7.5
          }
@@ -2980,6 +2984,7 @@
          },
          {
             "flat" : true,
+            "rankMaxOnly" : true,
             "stat" : "reload",
             "value" : 0.3
          }
@@ -3069,6 +3074,9 @@
             "value" : null
          }
       ],
+      "excludes" : [
+         "battery"
+      ],
       "group" : "Primary",
       "helminth" : false,
       "id" : "arcane-primary-primary-plated-round",
@@ -3076,7 +3084,7 @@
       "maxStacks" : null,
       "name" : "Primary Plated Round",
       "notModelled" : [
-         "Value depends on magazine size: max bonus at full reload = 15*sqrt(5*MagazineSize) percent (e.g. 40 rounds = 212%). Partial reloads are scaled by rounds loaded/magazine size. Does nothing on bows; not on battery weapons."
+         "Value depends on magazine size: max bonus at full reload = 15*sqrt(5*MagazineSize) percent (e.g. 40 rounds = 212%). Partial reloads are scaled by rounds loaded/magazine size. Does nothing on bows. Not equippable on battery weapons (reload style Regenerate: Haalvu, Flux Rifle, Basmu, ...): excluded since Update 45 (patch notes fix), the entry is hidden for them (token \"battery\")."
       ],
       "scaling" : "none",
       "source" : "arcane",
@@ -3258,11 +3266,13 @@
          },
          {
             "flat" : true,
-            "stat" : "weakPoint",
+            "rankMaxOnly" : true,
+            "stat" : "headshotMult",
             "value" : 0.3
          },
          {
             "flat" : true,
+            "rankMaxOnly" : true,
             "stat" : "recoil",
             "value" : -0.5
          }
@@ -3296,6 +3306,7 @@
          },
          {
             "flat" : true,
+            "rankMaxOnly" : true,
             "stat" : "comboDuration",
             "value" : 7.5
          }
@@ -3481,6 +3492,7 @@
          },
          {
             "flat" : true,
+            "rankMaxOnly" : true,
             "stat" : "reload",
             "value" : 0.3
          }
@@ -3510,10 +3522,12 @@
       "duration" : 30,
       "effects" : [
          {
+            "comboScale" : "full",
             "stat" : "cc",
             "value" : 0.2
          },
          {
+            "comboScale" : "full",
             "stat" : "cd",
             "value" : 0.2
          }
@@ -4184,5 +4198,370 @@
       "target" : "self",
       "variants" : null,
       "wiki" : "https://wiki.warframe.com/w/Zid-An_Uskos"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "While you have Overguard (consumes 18 Overguard per hit)",
+      "conditional" : true,
+      "description" : "Requires Secondary Arcane Adapter. Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard (rank 5; unranked: 3 Overguard).",
+      "effects" : [
+         {
+            "stat" : "flatBase",
+            "value" : 36
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-dauntless",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Dauntless",
+      "notModelled" : [
+         "Source: in-game arcane text (Update 45); no wiki page yet. 200% of 18 consumed Overguard = +36 base damage per hit, stored as flatBase (added before mods). Overguard drain and running out of Overguard are not modelled.",
+         "stacking not stated"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : "Pellet hits (3 pellets at rank 5) on and off weak points",
+      "conditional" : true,
+      "description" : "Requires Primary Arcane Adapter. Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s. Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s (rank 5; unranked: 8 pellets).",
+      "duration" : 4,
+      "effects" : [
+         {
+            "condition" : "After a weak point hit with 3 pellets (4s): non-weak point status chance",
+            "conditional" : true,
+            "stat" : "sc",
+            "value" : 2
+         },
+         {
+            "condition" : "After a non-weak point hit with 3 pellets (4s): weak point damage",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 2
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "arcane-shotgun-shotgun-chipflip",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Shotgun Chipflip",
+      "notModelled" : [
+         "Source: in-game arcane text (Update 45); no wiki page yet.",
+         "The status chance bonus is for non-weak point hits only: the calculator applies it to the chosen hit location, so switch it on only for body hits. Weak point damage stored as weakPoint like Pain Points.",
+         "stacking not stated"
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "chance" : 0.15,
+      "condition" : "On Melee Hit: 15% chance, while Combo Count is below 5x",
+      "conditional" : true,
+      "description" : "Requires Melee Arcane Adapter. On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x (rank 5; unranked: 2).",
+      "effects" : [
+         {
+            "stat" : "forcedProc:Random",
+            "value" : 1.05
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-scourge",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Scourge",
+      "notModelled" : [
+         "Source: in-game arcane text (Update 45); no wiki page yet. 15% x 7 = 1.05 random statuses per hit on average; random forced statuses are not modelled by the engine (listed in the trace).",
+         "Only while Combo Count is below 5x."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "When Health is Above 1000: Convert Health into Energy (rank 0 to 5: 1 to 6 energy per second; the health drain is fixed at 9 per second). +1 Arcane Revive.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-transposition",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Transposition",
+      "notModelled" : [
+         "Wiki page Arcane_Transposition (checked 2026-12-10): rank 0 to 5 = 1 to 6 energy per second, health drain fixed at 9 per second (earlier in-game text: 6/s at rank 5). Health to energy conversion and revive only: no weapon damage effect."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Transposition"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "On Player Invisible upon damaging Overguard (24s)",
+      "conditional" : true,
+      "description" : "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds.",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 3
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-darkshot",
+      "maxStacks" : null,
+      "name" : "Primary Darkshot",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Stored as cc (modded critical chance, additive with Point Strike); the bucket is assumed. Invisibility and Overguard conditions are not modelled."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Energy Pickup (Cold) / On Health Pickup (Heat), 20s",
+      "conditional" : true,
+      "description" : "On Energy Pickup: +24% Weapon Cold Damage. Stacks up to 10x, for 20s. On Health Pickup: +24% Weapon Heat Damage. Stacks up to 10x, for 20s.",
+      "duration" : 20,
+      "effects" : [
+         {
+            "condition" : "On Energy Pickup (20s)",
+            "conditional" : true,
+            "maxStacks" : 10,
+            "stackLabel" : "energy pickups",
+            "stat" : "element:Cold",
+            "value" : 0.24
+         },
+         {
+            "condition" : "On Health Pickup (20s)",
+            "conditional" : true,
+            "maxStacks" : 10,
+            "stackLabel" : "health pickups",
+            "stat" : "element:Heat",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-thermodynamic",
+      "maxStacks" : null,
+      "name" : "Arcane Thermodynamic",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). The patch notes write both \"Thermodynamic\" and \"Thermodynamics\"; the name used here is Arcane Thermodynamic. Weapon Cold / Heat Damage is stored as element:Cold / element:Heat (combines with other elements like mods); the bucket is assumed. Rank and whether the two stacks run separately are not stated."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : "On Ability Blast Damage (5s)",
+      "conditional" : true,
+      "description" : "On Ability Blast Damage: Companion Weapon Damage increased by 300% for 5s.",
+      "duration" : 5,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-rapport",
+      "maxStacks" : null,
+      "name" : "Arcane Rapport",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). The damage bucket is assumed: additive base damage like Serration (stat base)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Ability Slash Damage (6s)",
+      "conditional" : true,
+      "description" : "On Ability Slash Damage: +12% Health Regeneration for 6s.",
+      "duration" : 6,
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-excision",
+      "maxStacks" : null,
+      "name" : "Arcane Excision",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). No weapon damage effect. Health regeneration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Ability Cold Status (7s)",
+      "conditional" : true,
+      "description" : "On Ability Cold Status: +60% Ability Damage on targets affected by Cold Status for 7s.",
+      "duration" : 7,
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-glacier",
+      "maxStacks" : null,
+      "name" : "Arcane Glacier",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). No weapon damage effect. Ability damage only (the calculator models weapons)."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "While Exalted Weapon is equipped",
+      "conditional" : true,
+      "description" : "While Exalted Weapon is equipped: Set Damage Reduction to 70%. Ignores other sources of Damage Reduction.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-barricade",
+      "maxStacks" : null,
+      "name" : "Arcane Barricade",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). No weapon damage effect. Damage reduction only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Energy Pickup",
+      "conditional" : true,
+      "description" : "On Energy Pickup: Increases max Energy by 12, max 600.",
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-investment",
+      "maxStacks" : null,
+      "name" : "Arcane Investment",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). No weapon damage effect. Maximum energy only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Void Sling",
+      "conditional" : true,
+      "description" : "On Void Sling: Each enemy passed through deals Damage equal to 6% of max Health per stack of Impact Status on the victim to other enemies within 15m.",
+      "effects" : [],
+      "group" : "Operator",
+      "helminth" : false,
+      "id" : "arcane-operator-magus-phase",
+      "maxStacks" : null,
+      "name" : "Magus Phase",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Operator Void Sling area damage (6% of max Health per Impact stack, 15m): not a weapon damage effect, not modelled."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "On Shield Break (3s)",
+      "conditional" : true,
+      "description" : "On Shield Break: For 3s, Weak Point kills restore +48% of max Shields.",
+      "duration" : 3,
+      "effects" : [],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-targe",
+      "maxStacks" : null,
+      "name" : "Secondary Targe",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). No weapon damage effect. Shield restoration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
    }
 ]

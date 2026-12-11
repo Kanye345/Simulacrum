@@ -1517,6 +1517,69 @@
   },
   "Zodiac Shred": {
    "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingDualStatSlashStatusRifleMod.jpg!00_82wYz57VYY66ePMlxDG1dA"
+  },
+  "Blazing Glory": {
+   "url": "https://wiki.warframe.com/images/BlazingGloryMod.png?4a5db"
+  },
+  "Caustic Ammo Chain": {
+   "url": "https://wiki.warframe.com/images/CausticAmmoChainMod.png?4a5db"
+  },
+  "Caustic Edge": {
+   "url": "https://wiki.warframe.com/images/CausticEdgeMod.png?4a5db"
+  },
+  "Caustic Furor": {
+   "url": "https://wiki.warframe.com/images/CausticFurorMod.png?4a5db"
+  },
+  "Caustic Ravage": {
+   "url": "https://wiki.warframe.com/images/CausticRavageMod.png?4a5db"
+  },
+  "Caustic Reach": {
+   "url": "https://wiki.warframe.com/images/CausticReachMod.png?4a5db"
+  },
+  "Caustic Scope": {
+   "url": "https://wiki.warframe.com/images/CausticScopeMod.png?cea74"
+  },
+  "Caustic Trigger": {
+   "url": "https://wiki.warframe.com/images/CausticTriggerMod.png?cea74"
+  },
+  "Crack Shot": {
+   "url": "https://wiki.warframe.com/images/CrackShotMod.png?cea74"
+  },
+  "Death Sender": {
+   "url": "https://wiki.warframe.com/images/DeathSenderMod.png?cea74"
+  },
+  "Elemental Focus": {
+   "url": "https://wiki.warframe.com/images/ElementalFocusMod.png?d54b8"
+  },
+  "Exploitation": {
+   "url": "https://wiki.warframe.com/images/ExploitationMod.png?cea74"
+  },
+  "Final Mercy": {
+   "url": "https://wiki.warframe.com/images/FinalMercyMod.png?cea74"
+  },
+  "Focus Fire": {
+   "url": "https://wiki.warframe.com/images/FocusFireMod.png?cea74"
+  },
+  "Kinbound Gunslinger": {
+   "url": "https://wiki.warframe.com/images/KinboundGunslingerMod.png?d1e59"
+  },
+  "Kinbound Hornet Strike": {
+   "url": "https://wiki.warframe.com/images/KinboundHornetStrikeMod.png?d1e59"
+  },
+  "Overkill": {
+   "url": "https://wiki.warframe.com/images/OverkillMod.png?d54b8"
+  },
+  "Point Attraction": {
+   "url": "https://wiki.warframe.com/images/PointAttractionMod.png?d54b8"
+  },
+  "Sensate Barrel": {
+   "url": "https://wiki.warframe.com/images/SensateBarrelMod.png?d54b8"
+  },
+  "Sensate Edge": {
+   "url": "https://wiki.warframe.com/images/SensateEdgeMod.png?d54b8"
+  },
+  "Undying Rampage": {
+   "url": "https://wiki.warframe.com/images/UndyingRampageMod.png?d54b8"
   }
  },
  "weapon": {
@@ -3520,6 +3583,12 @@
   },
   "Zymos": {
    "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/InfUziWeapon.png!00_F7tCCtXjf5LY+RoqRkbNoA"
+  },
+  "Rauta Prime": {
+   "url": "https://wiki.warframe.com/images/RautaPrime.png?8def1"
+  },
+  "Vitrica Prime": {
+   "url": "https://wiki.warframe.com/images/VitricaPrime.png?d7853"
   }
  },
  "enemy": {

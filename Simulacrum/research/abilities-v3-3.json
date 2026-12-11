@@ -1144,7 +1144,18 @@
       "primary",
       "secondary"
     ],
-    "augments" : [],
+    "augments" : [
+      {
+        "description" : "Augment of Redline: affects Redline's arcing bolts (Update 45 patch notes list it as an ability-bolt augment).",
+        "key" : "redline-barrage",
+        "name" : "Redline Barrage",
+        "notModelled" : [
+          "Source: Update 45 patch notes (no wiki page or data yet, checked 2026-12-10). Ability bolts only; no weapon effect."
+        ],
+        "weaponEffect" : false,
+        "wiki" : null
+      }
+    ],
     "changes" : [],
     "condition" : "Scales with battery level while Redline is active",
     "conditional" : true,

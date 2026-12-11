@@ -11,9 +11,10 @@ const STAT_LABEL = {
   cd: 'Critical damage', baseCD: 'Base critical damage', cdAbs: 'Critical damage (flat)', cdMult: 'Critical damage', critTierUp: 'Chance to raise a crit by one tier',
   sc: 'Status chance', baseSC: 'Base status chance', scAbs: 'Status chance (flat)', scCombo: 'Status chance per combo multiplier above 1', statusVuln: 'Status chance against the target',
   statusDuration: 'Status duration', statusDamage: 'Status damage', slashOnCrit: 'Chance to apply Slash on crit',
-  ms: 'Multishot', fr: 'Fire rate / attack speed', attackSpeed: 'Attack speed', reload: 'Reload speed', mag: 'Magazine', magFlat: 'Magazine (flat rounds)',
+  ms: 'Multishot', msBase: 'Base multishot (flat, added before the multishot mods)', multishotShotFlat: 'Flat damage of each extra multishot projectile', infiniteAmmo: 'Infinite ammo', frLock: 'Fire rate cannot be modified',
+  baseNonCrit: 'Damage on non-critical hits', comboDurationPct: 'Combo duration (percent)', fr: 'Fire rate / attack speed', attackSpeed: 'Attack speed', reload: 'Reload speed', mag: 'Magazine', magFlat: 'Magazine (flat rounds)',
   chargeRate: 'Charge rate', windUpSpeed: 'Heavy attack wind-up speed', ammoEfficiency: 'Ammo efficiency', punchThrough: 'Punch through',
-  weakPoint: 'Headshot multiplier', headshotMult: 'Headshot damage', combo: 'Combo multiplier', initialCombo: 'Initial combo', comboDuration: 'Combo duration',
+  weakPoint: 'Weak point damage (x1.5 on heads)', headshotMult: 'Headshot damage', combo: 'Combo multiplier', initialCombo: 'Initial combo', comboDuration: 'Combo duration',
   heavyEfficiency: 'Heavy attack efficiency', heavyDamage: 'Heavy attack damage', slamDamage: 'Slam damage', finisherDamage: 'Finisher damage',
   coPerStatus: 'Damage per status type', vuln: 'Damage vulnerability (multiplicative)', vulnAdd: 'Damage vulnerability (additive)',
   armorStrip: 'Armor removed', armorStripFlat: 'Armor removed (flat)', corrosionMaxStacks: 'Extra Corrosive stacks', strength: 'Ability strength', strengthMult: 'Ability strength (multiplier)', strengthSelf: 'Ability strength (this ability only)',
@@ -21,7 +22,9 @@ const STAT_LABEL = {
   accuracy: 'Accuracy (less spread)', projSpeed: 'Projectile speed', blastRadius: 'Blast radius',
   recoil: 'Weapon recoil (less reticle drift)', beamRange: 'Beam range (flat metres)', beamRangePct: 'Beam range'
 };
-const NON_PCT = new Set(['flatBase', 'magFlat', 'initialCombo', 'punchThrough', 'comboDuration', 'baseCD', 'cdAbs', 'cdMult', 'ccBodyshotMult', 'combo', 'armorStripFlat', 'corrosionMaxStacks', 'weakPoint', 'beamRange']);
+const NON_PCT = new Set(['flatBase', 'magFlat', 'initialCombo', 'punchThrough', 'comboDuration', 'baseCD', 'cdAbs', 'cdMult', 'ccBodyshotMult', 'combo', 'armorStripFlat', 'corrosionMaxStacks', 'weakPoint', 'beamRange', 'msBase', 'multishotShotFlat', 'infiniteAmmo', 'frLock']);
+/* NON_PCT stats that are multipliers: shown as xN (King's Gambit: x0). */
+const MULT_STATS = new Set(['cdMult', 'ccBodyshotMult']);
 function statLabel(s) {
   if (s.startsWith('physical:')) return s.slice(9) + ' damage';
   if (s.startsWith('elementAdd:')) return s.slice(11) + ' damage (added, never combines)';
@@ -48,10 +51,14 @@ function descText(raw) {
 }
 /* Shown as a plain number (not a percent): the NON_PCT stats and the enemy stack minimums. */
 function isPct(stat) { return !(NON_PCT.has(stat) || String(stat).indexOf('enemyMinStacks:') === 0); }
-function fmtStatValue(stat, v) {
+/* e (optional): the effect itself; an effect with set: true sets the value instead of adding to it (Overhand: "set to 20%"). */
+function fmtStatValue(stat, v, e) {
   if (v == null || !isFinite(v)) return '?';
-  if (stat === 'cdMult') return 'x' + fmtNum(v);
+  if (MULT_STATS.has(stat)) return 'x' + fmtNum(v);
   if (stat === 'beamRange') return (v > 0 ? '+' : '') + fmtNum(v) + ' m';
+  if (stat === 'infiniteAmmo') return v > 0 ? 'on' : 'off';
+  if (stat === 'frLock') return v > 0 ? 'locked' : 'off';
+  if (e && e.set) return 'set to ' + (isPct(stat) ? fmtNum(v * 100) + '%' : fmtNum(v));
   if (!isPct(stat)) return (v > 0 ? '+' : '') + fmtNum(v);
   if (stat === 'ccSet') return fmtNum(v * 100) + '%';
   if (stat === 'mult') return 'x' + fmtNum(1 + v, 3);
@@ -84,6 +91,7 @@ function weaponTokens(w) {
     if (cls === 'Pistol') t.add('pistol');
   }
   if (tags.indexOf('BEAM') >= 0) t.add('beam');
+  if (w.reloadStyle === 'Regenerate') t.add('battery');   // battery weapons (Haalvu, Flux Rifle, ...): Primary Plated Round cannot be equipped on them (Update 45)
   return t;
 }
 function weaponInfo(w) {
@@ -143,10 +151,16 @@ function effectFits(e, tokens) {
 }
 
 /* ---------- entry analysis and expansion ---------- */
-const COND_KINDS = ['aim', 'heavy', 'slam', 'slide', 'head'];
+const COND_KINDS = ['aim', 'heavy', 'slam', 'slide', 'head', 'aimhead'];
+const WEAK_RE = /head\s?shot|weak\s?-?point/;
+const NOT_WEAK_RE = /non-?\s?weak|not a weak|double on weak/;
 function condKind(text, key) {
   if (key && COND_KINDS.indexOf(key) >= 0) return key;
   const s = String(text || '').toLowerCase();
+  /* Compound "On Weak Point Hit, while aiming" / "On Weak Point Kill, while aiming" (Galvanized Scope, Crosshairs; Update 44.0 weak point standardization): needs Aiming AND a weak point hit.
+     Hit location Head stands for the weak point hit; the condition's own tick says "a weak point hit has landed". "aim gliding" has no auto kind; "On Ability Cast ... while aiming" (Catalyzer Link: condKey aim) is plain aim. */
+  if (/glid/.test(s)) return null;   // "aim gliding" is aiming while airborne: a compound condition, a manual tick like "While airborne"
+  if (/\baim/.test(s) && WEAK_RE.test(s) && !NOT_WEAK_RE.test(s)) return 'aimhead';
   if (/\baim/.test(s)) return 'aim';
   if (/heavy attack/.test(s)) return 'heavy';
   if (/slam/.test(s)) return 'slam';
@@ -154,15 +168,16 @@ function condKind(text, key) {
   if (/head\s?shot|weak\s?-?point/.test(s) && !/non-?\s?weak|not a weak|double on weak/.test(s)) return 'head';   // "On Headshot", "On Weak Point Hit", "Headshot kill": on while Hit location is Head
   return null;
 }
-const AUTO_LABEL = { aim: 'the Aiming toggle', heavy: 'heavy attacks', slam: 'slam attacks', slide: 'slide attacks', head: 'Hit location Head' };
+const AUTO_LABEL = { aim: 'the Aiming toggle', heavy: 'heavy attacks', slam: 'slam attacks', slide: 'slide attacks', head: 'Hit location Head', aimhead: 'Aiming together with Hit location Head' };
 const NO_STRENGTH_SCALE = new Set(['strength', 'strengthMult', 'strengthSelf']);
 /* Describes how an entry's effects are gated: condition toggles, stack inputs, extra inputs. Cached on the entry. */
+function isCondOverload(e, entry) { return e.stat === 'coPerStatus' && !!(e.co || (entry && entry.name === 'Condition Overload')); }
 function analyze(entry) {
   if (entry._an) return entry._an;
   const effs = entry.effects || [];
   /* An augment never changes how the base effects are gated: only effects without `aug` decide perEff. */
   const perEff = effs.some((e) => e && !e.aug && (e.condition || e.conditional === true || e.maxStacks != null));
-  const an = { perEff, fx: [], conds: [], stacks: [], head: null, hasRL: false, hasPerStatus: false, hasPunc: false, derived: false, info: false };
+  const an = { perEff, fx: [], conds: [], stacks: [], head: null, setMax: 1, hasRL: false, hasPerStatus: false, hasPunc: false, derived: false, info: false };
   const condSeen = new Map(), stackSeen = new Map();
   /* Records which augment an item of conds or stacks belongs to: aug is the first key, augs all of them; a use by a base effect makes it a base item. */
   const own = (seen, list, id, item, aug) => {
@@ -174,9 +189,11 @@ function analyze(entry) {
   effs.forEach((e, j) => {
     if (!e) return;
     if (e.stat === 'info') { an.info = true; return; }
+    if (e.setLevel > an.setMax) an.setMax = e.setLevel;
     const aug = e.aug || null;
     let cond = null;
-    if (e.stat !== 'coPerStatus') {
+    /* Condition Overload (and Cull the Weak, flagged co) counts every status with no condition or stacks; the Galvanized mods keep their "On Kill" condition and kill stacks (Galvanized Aptitude: stacks up to 2x). */
+    if (!isCondOverload(e, entry)) {
       if (aug) cond = e.condition ? e.condition : null;
       else if (perEff) cond = e.condition ? e.condition : (e.conditional === true ? (entry.condition || 'Conditional') : null);
       else cond = entry.conditional === true ? (entry.condition || 'Conditional') : null;
@@ -184,7 +201,7 @@ function analyze(entry) {
     const kind = cond ? condKind(cond, e.condKey) : null;
     if (cond) own(condSeen, an.conds, cond, { text: cond, kind }, aug);
     let stack = null;
-    const noStack = e.flat || e.perStatusType || e.perPunctureStatus || e.stat === 'coPerStatus' || (e.value == null && e.perMeterRadiusLost != null);
+    const noStack = e.flat || e.perStatusType || e.perPunctureStatus || isCondOverload(e, entry) || (e.value == null && e.perMeterRadiusLost != null);
     if (!noStack) {
       if (e.maxStacks != null) stack = { label: e.stackLabel || 'stacks', max: e.maxStacks, def: null };
       else if (e.perUnit) stack = { label: String(e.perUnit), max: null, def: 1 };
@@ -192,7 +209,8 @@ function analyze(entry) {
       else if (!aug && !perEff && (entry.maxStacks != null || entry.scaling === 'stacks') && !(e.scaling === 'none' || e.scaling === 'duration' || e.scaling === 'range')) stack = { label: entry.stackLabel || 'stacks', max: entry.maxStacks != null ? entry.maxStacks : null, def: null };
       if (stack) {
         stack.key = 'k:' + stack.label + '|' + stack.max;
-        if (stack.def == null) stack.def = (stack.max == null || entry.source === 'aura' || entry.source === 'shard') ? 1 : stack.max;
+        /* a set bonus (setOf): the typed stacks count the Warframe pieces of the set, default 0; the equipped weapon pieces are added in expandEntry */
+        if (stack.def == null) stack.def = entry.setOf ? 0 : (stack.max == null || entry.source === 'aura' || entry.source === 'shard') ? 1 : stack.max;
         stack = own(stackSeen, an.stacks, stack.key, stack, aug);
       }
     }
@@ -254,6 +272,10 @@ function effScaling(e, entry) { return e.scaling || entry.scaling; }
 function strengthScaled(e, entry, stat) {
   if (NO_STRENGTH_SCALE.has(stat) || stat.indexOf('forcedProc:') === 0) return false;
   return effScaling(e, entry) === 'strength' || (!e.scaling && entry.alsoScalesWith === 'strength');
+}
+/* A buff of a strength-type stat (Provoke, Symphony of Mercy, Brightbonnet) is scaled by the caster's strength when it carries its own cap or says scaling: 'strength' (the cap is then reached at the stated strength). Parasitic Link and Arcane Crepuscular stay fixed. */
+function strengthBuffScaled(e, entry, stat) {
+  return stat === 'strength' && (e.cap != null || e.scaling === 'strength');
 }
 /* Does any effect that applies with the chosen options scale with ability strength? */
 function hasStrengthEffect(entry, st) {
@@ -358,6 +380,8 @@ function auraParts(entry, st, ctx, n) {
   return { k, label: bits.join(' + ') };
 }
 function condActive(kind, text, st, ctx) {
+  /* aimhead: Aiming AND (a weak point hit: Hit location Head, or the condition's own tick) */
+  if (kind === 'aimhead') return !!(ctx.aim && (ctx.head || (st && st.c && st.c[text])));
   if (kind && ctx[kind]) return true;
   return !!(st && st.c && st.c[text]);
 }
@@ -368,6 +392,8 @@ function expandEntry(entry, st, ctx) {
   const s = st || {};
   const strength = casterStrength(entry, s, ctx);
   const label = entry.name;
+  /* Mod sets (Kinbound, Update 45): effects with setLevel n apply only while n mods of the entry.modSet are equipped (at most the highest level the mod lists). One mod alone is level 1. */
+  const setLevel = entry.modSet ? clamp((ctx.setCounts && ctx.setCounts[entry.modSet]) || 1, 1, an.setMax) : 1;
   if (entry.incarnonFormStats && s.on && ctx.isMelee) {
     for (const f of entry.incarnonFormStats) if (typeof f.value === 'number') out.push({ stat: f.stat, value: f.value, k: 1, label: label + ' (Incarnon Form)' });
   }
@@ -391,12 +417,16 @@ function expandEntry(entry, st, ctx) {
   for (const fx of an.fx) {
     const e = fx.e;
     if (!effectFits(e, ctx.tokens)) continue;
+    if (e.setLevel != null && e.setLevel !== setLevel) continue;
     if (!whenOk(e, entry, s)) continue;
     const mode = e.mode || entry.mode || 'both';
     if (mode === 'incarnon' && !ctx.incarn) continue;
     if (mode === 'normal' && ctx.incarn) continue;
     if (fx.cond && !condActive(fx.kind, fx.cond, s, ctx)) continue;
     if (e.aoeRadiusM != null && /other enemies/i.test(e.note || '')) continue;
+    /* rankMaxOnly (arcane rank-5 passives: Deadhead, Merciless, Dexterity): the effect counts only at max rank, at full value; infiniteAmmo is never rank-scaled (Hotfix 44.1.3: only its chance is) */
+    if (e.rankMaxOnly && rf < 1) continue;
+    const rfE = (e.rankMaxOnly || e.stat === 'infiniteAmmo') ? 1 : rf;
     const stat = resolveStat(e.stat, entry, s);
     let v = null, special = null;
     if (e.formula && /punctureShare/.test(e.formula)) { special = 'doughty'; v = 1; }
@@ -411,18 +441,26 @@ function expandEntry(entry, st, ctx) {
     else if (e.perPunctureStatus) k = clamp(ctx.punctureStacks || 0, 0, 5);
     else if (fx.stack) {
       k = stackCount(fx.stack, s);
+      /* Vigilante / Gladiator set bonus: equipped weapon pieces of that set + the typed Warframe pieces, at most the set size */
+      if (entry.setOf) k = Math.min(fx.stack.max != null ? fx.stack.max : 6, ((ctx.setCounts && ctx.setCounts[entry.setOf]) || 0) + k);
       if (isAura(entry)) { const ap = auraParts(entry, s, ctx, k); k = ap.k; auraLab = ap.label; }
     }
     let m = 1, sf = 1;
     if (strengthScaled(e, entry, stat)) { m *= strength; sf = strength; }
-    if (effScaling(e, entry) === 'combo' && stat !== 'ccCombo' && stat !== 'scCombo' && stat !== 'initialCombo') m *= Math.max(0, (ctx.comboMult || 1) - 1);
+    else if (strengthBuffScaled(e, entry, stat)) {
+      /* a buff that raises Ability Strength is itself scaled by the CASTER's strength before its cap (Provoke: "the 50% cap is reached at 250% Ability Strength"): an ally's typed strength, or your own strength without this entry's own contribution */
+      ctx.sbUsed = true;
+      m *= s.who === 'ally' ? strength : Math.max(0, strength - ((ctx.ownStrength && ctx.ownStrength[entry.id]) || 0));
+    }
+    /* combo-scaled effects (Secondary Outburst, Tandem Bond) use the player's combo multiplier on every weapon: value x (combo - 1), or value x combo with comboScale 'full' (Outburst: 12x = +240%) */
+    if (effScaling(e, entry) === 'combo' && stat !== 'ccCombo' && stat !== 'scCombo' && stat !== 'initialCombo') m *= e.comboScale === 'full' ? Math.max(0, ctx.comboMult || 1) : Math.max(0, (ctx.comboMult || 1) - 1);
     /* An augment effect follows the Amount slider only when it says so itself (variable: true: Rousing Plunder, Ballistic Bullseye, Champion's Blessing);
        a value override scales only the effects of the same group as the value it overrides (the base, or that one augment). */
     const fvE = e.aug && !e.variable ? 1 : fv;
     const ovfE = (e.aug || null) === ((hl && hl.e.aug) || null) ? ovf : 1;
-    let val = v * k * m * fvE * ovfE * rf;
+    let val = v * k * m * fvE * ovfE * rfE;
     /* scalesWhole: Ability Strength multiplies the whole factor 1 + value, not only the bonus (Sonar: 5x at 100%, 6.5x at 130%) */
-    if (e.scalesWhole && sf !== 1) val = (1 + v * k * fvE * ovfE * rf) * sf - 1;
+    if (e.scalesWhole && sf !== 1) val = (1 + v * k * fvE * ovfE * rfE) * sf - 1;
     if (ovMult && e === hl.e) val = Number(s.ov) - 1;   /* typed in-game multiplier: the final per-pad value */
     if (e.incarnonMultiplier && ctx.incarn) val *= e.incarnonMultiplier;
     if (e.cap != null && !e.derivedFrom && !special) {
@@ -437,6 +475,7 @@ function expandEntry(entry, st, ctx) {
       val = Math.pow(1 + val, pads) - 1;
     }
     const o = Object.assign({}, e, { stat, value: val, k: 1, label: lab });
+    if (stat === 'armorStrip' && entry.id === 'aura-aura-corrosive-projection') o.cpAura = true;   // counted with the Enemy view's field toward the 4-copy limit
     if (special) o.special = special;
     if (!e.co && entry.name === 'Condition Overload') o.co = true;
     out.push(o);
@@ -483,7 +522,7 @@ function summarize(entry, weaponName, st, ctx) {
     if (v == null && e.value == null && e.perMeterRadiusLost != null) txt = lab + ' ' + fmtStatValue(stat, e.perMeterRadiusLost) + ' per metre of radius lost';
     else if (v == null && e.formula) txt = lab + ' (depends on the weapon, see wiki)';
     else if (v == null) txt = lab + ' (value depends on the weapon variant)';
-    else txt = lab + ' ' + fmtStatValue(stat, v);
+    else txt = lab + ' ' + fmtStatValue(stat, v, e);
     if (stat === 'mult' && entry.overrideAs === 'multiplier' && v != null) txt = lab + ' x' + fmtMult2(1 + v);
     if (e.perStatusType) txt += ' per status type';
     if (e.derivedFrom) txt += ' of the ' + (e.derivedFrom === 'critChance' ? 'crit chance' : 'status chance') + (e.cap != null ? ' (max ' + fmtStatValue(stat, e.cap) + ')' : '');
@@ -513,11 +552,11 @@ function wikiHref(u) {
 /* ---------- mod collection helpers ---------- */
 const MOD_CATS = [['all', 'All'], ['damage', 'Damage'], ['crit', 'Crit'], ['status', 'Status'], ['element', 'Elemental'], ['ms', 'Multishot'], ['speed', 'Speed'], ['faction', 'Faction'], ['exilus', 'Exilus'], ['augment', 'Augments']];
 const CAT_STATS = {
-  damage: ['base', 'flatBase', 'mult', 'heavyDamage', 'slamDamage', 'finisherDamage', 'coPerStatus', 'extraHit'],
+  damage: ['base', 'baseNonCrit', 'flatBase', 'mult', 'heavyDamage', 'slamDamage', 'finisherDamage', 'coPerStatus', 'extraHit'],
   crit: ['cc', 'baseCC', 'ccAbs', 'ccAbsHeadshot', 'ccCombo', 'ccWeakPoint', 'slideCC', 'cd', 'baseCD', 'cdAbs', 'cdMult', 'weakPoint', 'critTierUp', 'headshotMult'],
   status: ['sc', 'baseSC', 'scAbs', 'scCombo', 'statusDuration', 'statusDamage', 'slashOnCrit', 'forcedProc'],
-  ms: ['ms', 'multishotShotMult'],
-  speed: ['fr', 'attackSpeed', 'reload', 'chargeRate', 'mag', 'magFlat', 'ammoEfficiency', 'comboDuration', 'windUpSpeed', 'initialCombo', 'accuracy', 'projSpeed', 'blastRadius', 'recoil', 'beamRange', 'beamRangePct']
+  ms: ['ms', 'msBase', 'multishotShotMult', 'multishotShotFlat'],
+  speed: ['fr', 'attackSpeed', 'reload', 'chargeRate', 'mag', 'magFlat', 'ammoEfficiency', 'infiniteAmmo', 'frLock', 'comboDuration', 'comboDurationPct', 'windUpSpeed', 'initialCombo', 'accuracy', 'projSpeed', 'blastRadius', 'recoil', 'beamRange', 'beamRangePct']
 };
 function modCats(m) {
   if (m._cats) return m._cats;
@@ -578,7 +617,8 @@ const RIVEN_DEFS = (function () {
   for (const t of ['Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral']) add('element:' + t, t + ' Damage (spliced)', 'element:' + t, '%', 'both');
   add('slideCC', 'Critical Chance for Slide Attack', 'slideCC', '%', 'melee');
   add('finisherDamage', 'Finisher Damage', 'finisherDamage', '%', 'melee');
-  add('heavyDamage', 'Melee Damage on Heavy Attack (spliced)', 'heavyDamage', '%', 'melee');
+  /* Melee page: "Melee Damage on Heavy Attack ... is additive with damage bonuses from mods like Pressure Point": a base bonus, only on heavy attacks (heavy slams count). */
+  add('heavyDamage', 'Melee Damage on Heavy Attack (spliced)', 'base', '%', 'melee', { heavyOnly: true });
   add('slamDamage', 'Slam Attack Damage (spliced)', 'slamDamage', '%', 'melee');
   add('heavyEfficiency', 'Heavy Attack Efficiency', 'heavyEfficiency', '%', 'melee');
   add('windUpSpeed', 'Heavy Attack Wind Up Speed (spliced)', 'windUpSpeed', '%', 'melee');
@@ -600,12 +640,13 @@ function rivenOptionsFor(isMelee, col) {
 }
 function rivenDef(id, isMelee) { return rivenOptions(isMelee).find((x) => x.id === id) || null; }
 /* Riven rows [{stat: id, val}] to engine effects. Negative values are allowed; traits that do not exist for this weapon type are ignored. */
-function rivenEffects(rows, isMelee) {
+function rivenEffects(rows, isMelee, ctx) {
   const out = [];
   for (const r of rows || []) {
     const def = rivenDef(r.stat, isMelee);
     const v = Number(r.val);
     if (!def || def.stat === 'info' || !isFinite(v) || !v) continue;
+    if (def.heavyOnly && !(ctx && ctx.heavy)) continue;
     const value = def.unit === '%' ? v / 100 : def.unit === 'x' ? v - 1 : v;
     const e = { stat: def.stat, value, k: 1, label: 'Riven' };
     if (def.bowX2) e.bowX2 = true;
@@ -666,6 +707,7 @@ function attackModels(w) {
     name: a.name || 'Attack', damage: a.damage || {}, cc: a.critChance || 0, cd: a.critMultiplier || 1, sc: a.statusChance || 0,
     fr: a.fireRate || first.fireRate || 1, ms: a.multishot || 1, trigger: a.trigger || w.trigger || '', chargeTime: a.chargeTime || 0,
     burstCount: a.burstCount || 0, burstDelay: a.burstDelay || 0, forced: a.forcedProcs || [], ammoCost: a.ammoCost || 0,
+    reload: a.reload || 0, reloadDelay: a.reloadDelay || 0, reloadRate: a.reloadRate || 0, accuracy: a.accuracy || 0,
     extraHeadshot: a.extraHeadshot || 0, incarnonCharges: a.incarnonCharges || 0, shotType: a.shotType || '',
     falloff: a.falloff || null, punchThrough: a.punchThrough || 0, explosionDelay: a.explosionDelay || 0, range: a.range || 0, minSpread: a.minSpread != null ? a.minSpread : null, maxSpread: a.maxSpread != null ? a.maxSpread : null, shotSpeed: a.shotSpeed || 0,
     kind: /heavy/i.test(a.name || '') ? 'heavy' : 'normal', derived: false
@@ -753,7 +795,7 @@ const CUSTOM_BUCKETS = [
   ['base', 'Base damage (+%)'], ['faction', 'Faction damage (+%)'], ['mult', 'Separate multiplier (+%, multiplicative)'],
   ['cc', 'Critical chance (+%)'], ['ccAbs', 'Absolute critical chance (+%)'], ['cd', 'Critical damage (+%)'], ['sc', 'Status chance (+%)'],
   ['ms', 'Multishot (+%)'], ['fr', 'Fire rate (+%)'], ['reload', 'Reload speed (+%)'], ['mag', 'Magazine (+%)'], ['statusDuration', 'Status duration (+%)'],
-  ['weakPoint', 'Headshot multiplier (+x, as %)'],
+  ['weakPoint', 'Weak point damage (+x, as %; x1.5 on heads)'],
   ['physical:Impact', 'Impact (+%)'], ['physical:Puncture', 'Puncture (+%)'], ['physical:Slash', 'Slash (+%)'],
   ['element:Heat', 'Heat (+%)'], ['element:Cold', 'Cold (+%)'], ['element:Electricity', 'Electricity (+%)'], ['element:Toxin', 'Toxin (+%)'],
   ['element:Blast', 'Blast (+%)'], ['element:Corrosive', 'Corrosive (+%)'], ['element:Gas', 'Gas (+%)'], ['element:Magnetic', 'Magnetic (+%)'],

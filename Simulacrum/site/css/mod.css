@@ -30,6 +30,15 @@
     text-align: center;
   }
 
+  /* Bind, Marrow, Rend: the wiki icon as a picture (cards.js WIKI_SIGNS) */
+  .sign--pic {
+    min-width: 0;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    object-fit: contain;
+  }
+
   .pips {
     display: flex;
     gap: var(--gap-hair);

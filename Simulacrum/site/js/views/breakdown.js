@@ -88,7 +88,7 @@
       const name = x.tier <= 0 ? 'No crit' : 'Tier ' + x.tier + (x.tier >= 4 ? '!' : '');
       return [esc(name), esc(fixed(x.prob * 100, 2) + '%'), esc(fixed(x.body, 3)), `<span class="crit" data-tier="${tier}">${esc(fmtBig(r.hpPerProj * x.body * mult))}</span>`, esc(fixed(x.head, 3)), `<span class="crit" data-tier="${tier}">${esc(fmtBig(r.hpPerProj * x.head * mult))}</span>`];
     });
-    const note = `Crit chance ${fmtNum(r.CC * 100, 2)}%, crit damage x${fmtNum(r.CD, 3)}. Average multiplier x${fmtNum(r.bodyAvg, 3)} body, x${fmtNum(r.headAvg, 3)} head (head multiplier ${fmtNum(r.HS, 2)}).${r.B.critTierUp ? ` Tier-up chance ${fmtNum(r.B.critTierUp * 100)}% is included in the tiers above.` : ''} Damage columns are per shot against the selected pools’ health.`;
+    const note = `Crit chance ${fmtNum(r.CC * 100, 2)}%, crit damage x${fmtNum(r.CD, 3)}. Average multiplier x${fmtNum(r.bodyAvg, 3)} body, x${fmtNum(r.headAvg, 3)} head (head multiplier ${fmtNum(r.headMult, 2)}).${r.B.critTierUp ? ` Tier-up chance ${fmtNum(r.B.critTierUp * 100)}% is included in the tiers above.` : ''} Damage columns are per shot against the selected pools’ health.`;
     return `<section class="section">
       ${heading('Critical tiers')}
       ${table(['Tier', 'Chance', 'Body ×', 'Body damage', 'Head ×', 'Head damage'], rows, 1)}
@@ -108,7 +108,7 @@
   }
 
   /* The cap of a status type's stacks, or null where there is none. */
-  const stackCap = (type, r) => (STATUS_MAX[type] ? STATUS_MAX[type] + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : 0) : null);
+  const stackCap = (type, r) => (STATUS_MAX[type] ? (type === 'Cold' ? r.coldCap : STATUS_MAX[type]) + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : 0) : null);   // Cold: res.coldCap (4 while Overguard is up)
 
   function statusSection(r, m) {
     const manual = S.enemy.dmode === 'manual';
@@ -128,7 +128,7 @@
       }
     }
     const stackNote = manual ? 'Stacks: as you entered them (Manual).' : 'Stacks are steady-state at sustained fire (Auto); the time to kill builds them up shot by shot.';
-    const note = `${stackNote} Chance per hit is the status chance times the type’s share. Slash, Heat, Toxin and Electricity DoTs have no practical cap. The DoT seed is assumed (separate multipliers count, headshot and heavy-attack multipliers do not). Blast: an expiring stack deals 0.3 x its hit, 10 live stacks detonate for 3 x their sum; the table shows the expected mix. Total DoT DPS on health ${fixed(r.dotDps, 1)}.${r.immune.length ? ` Immune: ${r.immune.join(', ')}.` : ''}`;
+    const note = `${stackNote} Chance per hit is the status chance times the type’s share. Slash, Heat, Toxin and Electricity DoTs have no practical cap. The DoT seed takes the head multiplier on a head hit (wiki: body-part multipliers count); separate multipliers count, and whether the 2x headshot-crit bonus counts is assumed (it does not here); heavy-attack multipliers do not. The "+1" of a tick counts once per tick for Heat, Electricity and Gas (their stacks are consolidated) and once per stack for Slash and Toxin. Blast: an expiring stack deals 0.3 x its hit, 10 live stacks detonate for 3 x their sum; the table shows the expected mix. Total DoT DPS on health ${fixed(r.dotDps, 1)}.${r.immune.length ? ` Immune: ${r.immune.join(', ')}.` : ''}`;
     return `<section class="section">
       ${heading('Status')}
       <p class="note">${esc(`Status chance ${fmtNum(r.SC * 100, 1)}% per hit`)}</p>

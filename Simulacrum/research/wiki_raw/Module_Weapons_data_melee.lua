@@ -18576,6 +18576,88 @@ return {
 		WindUp = 1.1,
 		_TooltipAttackDisplay = 1 
 	},
+	["Vitrica Prime"] = {
+		Attacks = {
+			{
+				AttackIndex = 1,
+				AttackName = "Normal Attack",
+				CritChance = 0.23,
+				CritMultiplier = 3.0,
+				Damage = { Impact = 108.9, Puncture = 108.9, Slash = 145.2 },
+				FireRate = 0.833,
+				IsSilent = true,
+				StatusChance = 0.43 
+			},
+			{
+				AttackIndex = 2,
+				AttackName = "Glass Explosion",
+				CritChance = 0.23,
+				CritMultiplier = 3.0,
+				Damage = { Impact = 299.7, Puncture = 299.7, Slash = 399.6 },
+				Falloff = { EndRange = 6, Reduction = 0.9, StartRange = 0 },
+				FireRate = 0.833,
+				IsSilent = true,
+				Range = 6,
+				ShotType = "AoE",
+				StatusChance = 0.43 
+			},
+			{
+				AttackIndex = 3,
+				AttackName = "Slam Attack",
+				CritChance = 0.23,
+				CritMultiplier = 3.0,
+				Damage = { Impact = 726 },
+				Falloff = { EndRange = 8, Reduction = 0.5, StartRange = 0 },
+				FireRate = 0.833,
+				ForcedProcs = { "Impact" },
+				IsSilent = true,
+				Range = 8,
+				ShotType = "AoE",
+				StatusChance = 0.5 
+			},
+			{
+				AttackIndex = 4,
+				AttackName = "Heavy Slam Attack",
+				CritChance = 0.23,
+				CritMultiplier = 3.0,
+				Damage = { Impact = 1089 },
+				Falloff = { EndRange = 9, Reduction = 0.3, StartRange = 0 },
+				FireRate = 0.833,
+				ForcedProcs = {  },
+				IsSilent = true,
+				Range = 9,
+				ShotType = "AoE",
+				StatusChance = 0.5 
+			} 
+		},
+		BlockAngle = 60,
+		Class = "Heavy Blade",
+		ComboDur = 10,
+		CompatibilityTags = { "HEAVY_BLADE_STANCE" },
+		Conclave = false,
+		Disposition = 1.2,
+		Family = "Vitrica",
+		GripType = "MELEE_ONE_HAND",
+		FollowThrough = 0.6,
+		HeavyAttack = 2178,
+		Image = "VitricaPrime.png",
+		InternalName = "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
+		Introduced = "45",
+		Link = "Vitrica Prime",
+		Mastery = 17,
+		MaxRank = 30,
+		MeleeRange = 2.9,
+		Name = "Vitrica",
+		Polarities = { "Madurai", "Madurai", "Vazarin" },
+		SellPrice = 5000,
+		SlideAttack = 726,
+		Slot = "Melee",
+		StancePolarity = "Vazarin",
+		SweepRadius = 0.2,
+		Traits = { "Orokin", "Prime" },
+		WindUp = 1.1,
+		_TooltipAttackDisplay = 1 
+	},
 	Volnus = {
 		Attacks = {
 			{

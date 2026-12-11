@@ -2159,6 +2159,681 @@
   },
   "other-temporal-archimedea-peely-pix-xl-frosty": {
    "url": "https://wiki.warframe.com/images/Sticker12.png"
+  },
+  "ability-ash-smoke-screen": {
+   "url": "https://wiki.warframe.com/images/SmokeScreenIcon%28xWhite%29.png?70e0f"
+  },
+  "passive-ash-passive-bleed": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ash.png!00_cSA7QDlPciC88gEa2uhekQ"
+  },
+  "ability-atlas-tectonics": {
+   "url": "https://wiki.warframe.com/images/TectonicsIcon%28xWhite%29.png?a8e9d"
+  },
+  "ability-atlas-rumblers": {
+   "url": "https://wiki.warframe.com/images/RumblersIcon%28xWhite%29.png?5036a"
+  },
+  "passive-atlas-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Atlas.png!00_Nj7Et1j3wLsXoMfj1Iy3kg"
+  },
+  "ability-banshee-silence": {
+   "url": "https://wiki.warframe.com/images/SilenceIcon%28xWhite%29.png?a56dc"
+  },
+  "ability-banshee-sound-quake": {
+   "url": "https://wiki.warframe.com/images/SoundQuakeIcon%28xWhite%29.png?1f3b1"
+  },
+  "ability-baruuk-elude": {
+   "url": "https://wiki.warframe.com/images/EludeIcon%28xWhite%29.png?cefc8"
+  },
+  "ability-baruuk-serene-storm": {
+   "url": "https://wiki.warframe.com/images/SereneStormIcon%28xWhite%29.png?5d8d0"
+  },
+  "passive-baruuk-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Pacifist.png!00_GrZBtcYbzR3D1ves4OqfYQ"
+  },
+  "ability-caliban-razor-gyre": {
+   "url": "https://wiki.warframe.com/images/RazorGyreIcon%28xWhite%29.png?db129"
+  },
+  "ability-caliban-lethal-progeny": {
+   "url": "https://wiki.warframe.com/images/LethalProgenyIcon%28xWhite%29.png?094e7"
+  },
+  "passive-chroma-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Chroma.png!00_0zqVAyI8G0Pz6AAVSkoDSA"
+  },
+  "ability-citrine-fractured-blast": {
+   "url": "https://wiki.warframe.com/images/FracturedBlastIcon%28xWhite%29.png?f049c"
+  },
+  "ability-citrine-preserving-shell": {
+   "url": "https://wiki.warframe.com/images/PreservingShellIcon%28xWhite%29.png?77a59"
+  },
+  "passive-citrine-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Citrine.png!00_xzmBPA-+F8fG5ocAKQzb8w"
+  },
+  "passive-cyte-09-passive-practiced-aim": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Frumentarius.png!00_Lt-OWCJmlmOI45Nr0MJ3IA"
+  },
+  "ability-cyte-09-evade": {
+   "url": "https://wiki.warframe.com/images/EvadeIcon%28xWhite%29.png?b7244"
+  },
+  "passive-dagath-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Dagath.png!00_ahMYHdAn-d7zDKPliKq6AQ"
+  },
+  "debuff-dagath-wyrd-scythes": {
+   "url": "https://wiki.warframe.com/images/WyrdScythesIcon%28xWhite%29.png?2f745"
+  },
+  "ability-dante-noctua": {
+   "url": "https://wiki.warframe.com/images/NoctuaIcon%28xWhite%29.png?3cf7d"
+  },
+  "ability-dante-light-verse": {
+   "url": "https://wiki.warframe.com/images/LightVerseIcon%28xWhite%29.png?11809"
+  },
+  "ability-dante-dark-verse": {
+   "url": "https://wiki.warframe.com/images/DarkVerseIcon%28xWhite%29.png?3e3b7"
+  },
+  "passive-ember-passive-heat-strength": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ember.png!00_af6TVvBndMK+16wcN64jxg"
+  },
+  "ability-ember-fire-blast": {
+   "url": "https://wiki.warframe.com/images/FireBlastIcon%28xWhite%29.png?b66cb"
+  },
+  "ability-ember-inferno": {
+   "url": "https://wiki.warframe.com/images/InfernoIcon%28xWhite%29.png?83966"
+  },
+  "passive-equinox-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Equinox.png!00_vXyvjpXSy-+Uv2SFhlBFVA"
+  },
+  "ability-equinox-rest-and-rage": {
+   "url": "https://wiki.warframe.com/images/RestRageIcon%28xWhite%29.png?1a9d7"
+  },
+  "ability-equinox-mend-and-maim": {
+   "url": "https://wiki.warframe.com/images/MendMaimIcon%28xWhite%29.png?91803"
+  },
+  "passive-excalibur-passive-swordsmanship": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Excalibur.png!00_rogoG1Uk9x46s7X-HwTx1A"
+  },
+  "ability-excalibur-radial-blind": {
+   "url": "https://wiki.warframe.com/images/RadialBlindIcon%28xWhite%29.png?aa2bf"
+  },
+  "ability-excalibur-exalted-blade": {
+   "url": "https://wiki.warframe.com/images/ExaltedBladeIcon%28xWhite%29.png?9b2ea"
+  },
+  "ability-excalibur-umbra-slash-dash": {
+   "url": "https://wiki.warframe.com/images/SlashDashIcon%28xWhite%29.png?d1c9a"
+  },
+  "ability-excalibur-umbra-radial-howl": {
+   "url": "https://wiki.warframe.com/images/RadialHowlIcon%28xWhite%29.png?79a4a"
+  },
+  "ability-excalibur-umbra-radial-javelin": {
+   "url": "https://wiki.warframe.com/images/RadialJavelinIcon%28xWhite%29.png?83bfc"
+  },
+  "ability-excalibur-umbra-exalted-blade": {
+   "url": "https://wiki.warframe.com/images/ExaltedBladeIcon%28xWhite%29.png?9b2ea"
+  },
+  "ability-follie-forced-perspective": {
+   "url": "https://wiki.warframe.com/images/ForcedPerspectiveIcon%28xWhite%29.png?78c91"
+  },
+  "ability-follie-shadowgraph": {
+   "url": "https://wiki.warframe.com/images/ShadowgraphIcon%28xWhite%29.png?cd493"
+  },
+  "ability-follie-self-portrait": {
+   "url": "https://wiki.warframe.com/images/SelfPortraitIcon%28xWhite%29.png?67a6f"
+  },
+  "ability-frost-freeze": {
+   "url": "https://wiki.warframe.com/images/FreezeIcon%28xWhite%29.png?73b01"
+  },
+  "ability-frost-snow-globe": {
+   "url": "https://wiki.warframe.com/images/SnowGlobeIcon%28xWhite%29.png?22394"
+  },
+  "passive-frost-fortifying-freeze": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Frost.png!00_PrBX6XKzMB45xQGYbdLTYw"
+  },
+  "debuff-gara-shattered-lash": {
+   "url": "https://wiki.warframe.com/images/ShatteredLashIcon%28xWhite%29.png?e8c79"
+  },
+  "ability-gara-spectrorage": {
+   "url": "https://wiki.warframe.com/images/SpectrorageIcon%28xWhite%29.png?0d18a"
+  },
+  "passive-gara-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gara.png!00_zeGHUukANpO8YiJC8DQ1cA"
+  },
+  "ability-garuda-dread-mirror": {
+   "url": "https://wiki.warframe.com/images/DreadMirrorIcon%28xWhite%29.png?607bf"
+  },
+  "ability-garuda-blood-altar": {
+   "url": "https://wiki.warframe.com/images/BloodAltarIcon%28xWhite%29.png?dfd73"
+  },
+  "ability-garuda-bloodletting": {
+   "url": "https://wiki.warframe.com/images/BloodlettingIcon%28xWhite%29.png?8a0d6"
+  },
+  "passive-garuda-passive-deaths-gate": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Garuda.png!00_-rEK8422w08R8O0HCU0ccg"
+  },
+  "ability-gauss-mach-rush": {
+   "url": "https://wiki.warframe.com/images/MachRushIcon%28xWhite%29.png?e361b"
+  },
+  "ability-gauss-thermal-sunder": {
+   "url": "https://wiki.warframe.com/images/ThermalSunderIcon%28xWhite%29.png?6eaf6"
+  },
+  "passive-gauss-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gauss.png!00_-c2p4CkQ1H4i7RMiGBxX5w"
+  },
+  "passive-grendel-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Grendel.png!00_Hp-EPePTWkLNeAIrUZxs4g"
+  },
+  "ability-gyre-arcsphere": {
+   "url": "https://wiki.warframe.com/images/ArcsphereIcon%28xWhite%29.png?54500"
+  },
+  "ability-gyre-coil-horizon": {
+   "url": "https://wiki.warframe.com/images/CoilHorizonIcon%28xWhite%29.png?7a4a4"
+  },
+  "passive-gyre-passive-electric-critical-chance": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Gyre.png!00_qX6OoqF+qkbI9n8Tu0ZWfw"
+  },
+  "ability-harrow-condemn": {
+   "url": "https://wiki.warframe.com/images/CondemnIcon%28xWhite%29.png?f93c4"
+  },
+  "passive-harrow-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Harrow.png!00_ErIAW5misvCmr9a27RCAqA"
+  },
+  "ability-hildryn-balefire": {
+   "url": "https://wiki.warframe.com/images/BalefireIcon%28xWhite%29.png?6e9e4"
+  },
+  "ability-hildryn-pillage": {
+   "url": "https://wiki.warframe.com/images/PillageIcon%28xWhite%29.png?6e9e4"
+  },
+  "ability-hildryn-haven": {
+   "url": "https://wiki.warframe.com/images/HavenIcon%28xWhite%29.png?6e9e4"
+  },
+  "ability-hildryn-aegis-storm": {
+   "url": "https://wiki.warframe.com/images/AegisStormIcon%28xWhite%29.png?6e9e4"
+  },
+  "passive-hydroid-passive-corrosive-vulnerability": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Hydroid.png!00_Qy6Uw38gSkyHOL0-g0lF3Q"
+  },
+  "ability-inaros-desiccation": {
+   "url": "https://wiki.warframe.com/images/DesiccationIcon%28xWhite%29.png?be6b8"
+  },
+  "ability-inaros-scarab-shell": {
+   "url": "https://wiki.warframe.com/images/ScarabShellIcon%28xWhite%29.png?d745a"
+  },
+  "passive-inaros-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Inaros.png!00_saYdrUEL1X-MtlfENJBlCw"
+  },
+  "ability-ivara-artemis-bow": {
+   "url": "https://wiki.warframe.com/images/ArtemisBowIcon%28xWhite%29.png?bd5d1"
+  },
+  "passive-ivara-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ivara.png!00_N33ft6QQh5IH4NGEAsJ38g"
+  },
+  "ability-jade-lights-judgment": {
+   "url": "https://wiki.warframe.com/images/Light%27sJudgmentIcon%28xWhite%29.png?3a7e9"
+  },
+  "ability-jade-glory-on-high": {
+   "url": "https://wiki.warframe.com/images/GloryOnHighIcon%28xWhite%29.png?51d4e"
+  },
+  "passive-jade-passive-judgments": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Jade.png!00_wVqsFXwhLYkBZ2qEBMy3Lg"
+  },
+  "ability-khora-strangledome": {
+   "url": "https://wiki.warframe.com/images/StrangledomeIcon%28xWhite%29.png?02b4c"
+  },
+  "passive-khora-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Khora.png!00_+mABK7VMNIbOt6Q9+Sg5Xw"
+  },
+  "passive-koumei-passive-five-fates-random-statuses": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Koumei.png!00_-NDjFdEA7ztzYkdGe0ws8A"
+  },
+  "ability-koumei-omamori": {
+   "url": "https://wiki.warframe.com/images/OmamoriIcon%28xWhite%29.png?1a7cf"
+  },
+  "passive-kullervo-passive-heavy-attack-efficiency": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/PaxDuviricus.png!00_ul-L1Z-Qq-Vp9vIV12yA7A"
+  },
+  "ability-lavos-ophidian-bite": {
+   "url": "https://wiki.warframe.com/images/OphidianBiteIcon%28xWhite%29.png?596a1"
+  },
+  "ability-lavos-vial-rush": {
+   "url": "https://wiki.warframe.com/images/VialRushIcon%28xWhite%29.png?b253c"
+  },
+  "ability-lavos-transmutation-probe": {
+   "url": "https://wiki.warframe.com/images/TransmutationProbeIcon%28xWhite%29.png?a210b"
+  },
+  "ability-lavos-catalyze": {
+   "url": "https://wiki.warframe.com/images/CatalyzeIcon%28xWhite%29.png?65abc"
+  },
+  "ability-limbo-banish": {
+   "url": "https://wiki.warframe.com/images/BanishIcon%28xWhite%29.png?93e9e"
+  },
+  "ability-limbo-stasis": {
+   "url": "https://wiki.warframe.com/images/StasisIcon%28xWhite%29.png?93e9e"
+  },
+  "ability-limbo-rift-surge": {
+   "url": "https://wiki.warframe.com/images/RiftSurgeIcon%28xWhite%29.png?3e720"
+  },
+  "ability-limbo-cataclysm": {
+   "url": "https://wiki.warframe.com/images/CataclysmIcon%28xWhite%29.png?93e9e"
+  },
+  "ability-loki-decoy": {
+   "url": "https://wiki.warframe.com/images/DecoyIcon%28xWhite%29.png?c59ff"
+  },
+  "ability-loki-invisibility": {
+   "url": "https://wiki.warframe.com/images/InvisibilityIcon%28xWhite%29.png?7114e"
+  },
+  "ability-loki-switch-teleport": {
+   "url": "https://wiki.warframe.com/images/SwitchTeleportIcon%28xWhite%29.png?48bd7"
+  },
+  "ability-loki-radial-disarm": {
+   "url": "https://wiki.warframe.com/images/RadialDisarmIcon%28xWhite%29.png?aab71"
+  },
+  "passive-mag-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mag.png!00_FHYuEBaKGBmvlcXoL3q0Rg"
+  },
+  "ability-mag-pull": {
+   "url": "https://wiki.warframe.com/images/PullIcon%28xWhite%29.png?e5a68"
+  },
+  "passive-mesa-passive-sidearm-proficiency-fire-rate": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mesa.png!00_1joZeE-z65hzxA+TDAO2wg"
+  },
+  "passive-mesa-passive-sidearm-proficiency-reload": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mesa.png!00_1joZeE-z65hzxA+TDAO2wg"
+  },
+  "ability-mesa-shatter-shield": {
+   "url": "https://wiki.warframe.com/images/ShatterShieldIcon%28xWhite%29.png?90ab8"
+  },
+  "ability-mesa-peacemaker": {
+   "url": "https://wiki.warframe.com/images/PeacemakerIcon%28xWhite%29.png?c342f"
+  },
+  "passive-mirage-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Mirage.png!00_Q++JHeT3JpPq1xrO97yTzw"
+  },
+  "ability-mirage-hall-of-mirrors": {
+   "url": "https://wiki.warframe.com/images/HallOfMirrorsIcon%28xWhite%29.png?62ac6"
+  },
+  "ability-mirage-sleight-of-hand": {
+   "url": "https://wiki.warframe.com/images/SleightOfHandIcon%28xWhite%29.png?47d11"
+  },
+  "ability-mirage-prism": {
+   "url": "https://wiki.warframe.com/images/PrismIcon%28xWhite%29.png?62ac6"
+  },
+  "passive-narin-passive-sangodae": {
+   "url": "https://wiki.warframe.com/images/Narin_Thumb.png"
+  },
+  "debuff-narin-neote": {
+   "url": "https://wiki.warframe.com/images/Neote%28xWhite%29.png?9e3d6"
+  },
+  "ability-narin-naraemagi": {
+   "url": "https://wiki.warframe.com/images/Naraemagi%28xWhite%29.png?7b2f8"
+  },
+  "debuff-narin-hakchum": {
+   "url": "https://wiki.warframe.com/images/Hakchum%28xWhite%29.png?81336"
+  },
+  "debuff-narin-nurinarim-armor": {
+   "url": "https://wiki.warframe.com/images/Nurinarim%28xWhite%29.png?55af6"
+  },
+  "ability-narin-nurinarim-receives-universal-buffs": {
+   "url": "https://wiki.warframe.com/images/Nurinarim%28xWhite%29.png?55af6"
+  },
+  "passive-nekros-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nekros.png!00_U73NVhyEiKegTN2zwbxwHw"
+  },
+  "ability-nekros-desecrate": {
+   "url": "https://wiki.warframe.com/images/DesecrateIcon%28xWhite%29.png?911dd"
+  },
+  "ability-nekros-shadows-of-the-dead": {
+   "url": "https://wiki.warframe.com/images/ShadowsOfTheDeadIcon%28xWhite%29.png?249b0"
+  },
+  "passive-nezha-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nezha.png!00_7TVcGOlnC8itqIAsAXwG+Q"
+  },
+  "ability-nezha-fire-walker": {
+   "url": "https://wiki.warframe.com/images/FireWalkerIcon%28xWhite%29.png?8a439"
+  },
+  "ability-nezha-divine-spears": {
+   "url": "https://wiki.warframe.com/images/DivineSpearsIcon%28xWhite%29.png?99453"
+  },
+  "passive-nidus-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nidus.png!00_b-8eMNT9a+s0o7cgFVsDyg"
+  },
+  "ability-nidus-virulence": {
+   "url": "https://wiki.warframe.com/images/VirulenceIcon%28xWhite%29.png?dbbb9"
+  },
+  "ability-nidus-larva": {
+   "url": "https://wiki.warframe.com/images/LarvaIcon%28xWhite%29.png?7fcf1"
+  },
+  "ability-nidus-ravenous": {
+   "url": "https://wiki.warframe.com/images/RavenousIcon%28xWhite%29.png?63e8b"
+  },
+  "passive-nokko-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nokko.png!00_c01urp2Lr2AfbFsAezY7hQ"
+  },
+  "ability-nokko-reroot": {
+   "url": "https://wiki.warframe.com/images/RerootIcon%28xWhite%29.png?e845e"
+  },
+  "passive-nova-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nova.png!00_5wi+1lIJLVkGnt8AZutijw"
+  },
+  "ability-nova-antimatter-drop": {
+   "url": "https://wiki.warframe.com/images/AntimatterDropIcon%28xWhite%29.png?1c029"
+  },
+  "ability-nova-wormhole": {
+   "url": "https://wiki.warframe.com/images/WormholeIcon%28xWhite%29.png?3df6a"
+  },
+  "passive-nyx-passive-thrive-in-chaos": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Nyx.png!00_SUoMwFYrxmCuZ8BBe2ml4Q"
+  },
+  "ability-nyx-chaos": {
+   "url": "https://wiki.warframe.com/images/ChaosIcon%28xWhite%29.png?efbd9"
+  },
+  "passive-oberon-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Oberon.png!00_JjbFtOx3xeQYOLzcIiRzTA"
+  },
+  "ability-oberon-smite": {
+   "url": "https://wiki.warframe.com/images/SmiteIcon%28xWhite%29.png?0e5b5"
+  },
+  "ability-oberon-renewal": {
+   "url": "https://wiki.warframe.com/images/RenewalIcon%28xWhite%29.png?f6d8d"
+  },
+  "passive-octavia-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Octavia.png!00_fAUTEhyM+ICMmYqVNadvpw"
+  },
+  "ability-octavia-mallet": {
+   "url": "https://wiki.warframe.com/images/MalletIcon%28xWhite%29.png?a7094"
+  },
+  "ability-octavia-resonator": {
+   "url": "https://wiki.warframe.com/images/ResonatorIcon%28xWhite%29.png?8d3ea"
+  },
+  "passive-oraxia-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Oraxia.png!00_PzJf4P5fC+-qQBN--wG1oQ"
+  },
+  "ability-oraxia-mercys-kiss": {
+   "url": "https://wiki.warframe.com/images/Mercy%27sKissIcon%28xWhite%29.png?70621"
+  },
+  "passive-protea-passive-every-4th-cast": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Odalisk.png!00_+yG0BMQX81K5tkQ66lHabg"
+  },
+  "ability-protea-dispensary": {
+   "url": "https://wiki.warframe.com/images/DispensaryIcon%28xWhite%29.png?2232b"
+  },
+  "ability-qorvex-chyrinka-pillar": {
+   "url": "https://wiki.warframe.com/images/ChyrinkaPillarIcon%28xWhite%29.png?e7ed4"
+  },
+  "ability-qorvex-disometric-guard": {
+   "url": "https://wiki.warframe.com/images/DisometricGuardIcon%28xWhite%29.png?2588b"
+  },
+  "ability-qorvex-crucible-blast": {
+   "url": "https://wiki.warframe.com/images/CrucibleBlastIcon%28xWhite%29.png?b2e56"
+  },
+  "passive-revenant-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Revenant.png!00_z1m8G4HXZsdUhDm2Gn-aYQ"
+  },
+  "ability-revenant-mesmer-skin": {
+   "url": "https://wiki.warframe.com/images/MesmerSkinIcon%28xWhite%29.png?bc1d6"
+  },
+  "ability-revenant-reave": {
+   "url": "https://wiki.warframe.com/images/ReaveIcon%28xWhite%29.png?925cd"
+  },
+  "ability-revenant-danse-macabre": {
+   "url": "https://wiki.warframe.com/images/DanseMacabreIcon%28xWhite%29.png?856fa"
+  },
+  "ability-rhino-rhino-charge": {
+   "url": "https://wiki.warframe.com/images/RhinoChargeIcon%28xWhite%29.png?70f66"
+  },
+  "ability-rhino-iron-skin": {
+   "url": "https://wiki.warframe.com/images/IronSkinIcon%28xWhite%29.png?bff73"
+  },
+  "ability-rhino-rhino-stomp": {
+   "url": "https://wiki.warframe.com/images/RhinoStompIcon%28xWhite%29.png?a8911"
+  },
+  "passive-rhino-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Rhino.png!00_fUgJNigwzECHlEI-h9bWLg"
+  },
+  "ability-saryn-spores": {
+   "url": "https://wiki.warframe.com/images/SporesIcon%28xWhite%29.png?8a984"
+  },
+  "ability-saryn-molt": {
+   "url": "https://wiki.warframe.com/images/MoltIcon%28xWhite%29.png?18256"
+  },
+  "ability-saryn-miasma": {
+   "url": "https://wiki.warframe.com/images/MiasmaIcon%28xWhite%29.png?be7a7"
+  },
+  "passive-saryn-passive-status-duration": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Saryn.png!00_aTUW4RQGey5JEhUVrvRRQQ"
+  },
+  "ability-sevagoth-sow": {
+   "url": "https://wiki.warframe.com/images/SowIcon%28xWhite%29.png?bec39"
+  },
+  "ability-sevagoth-gloom": {
+   "url": "https://wiki.warframe.com/images/GloomIcon%28xWhite%29.png?0a142"
+  },
+  "ability-sevagoth-exalted-shadow": {
+   "url": "https://wiki.warframe.com/images/ExaltedShadowIcon%28xWhite%29.png?6896b"
+  },
+  "ability-sevagoth-shadow-embrace": {
+   "url": "https://wiki.warframe.com/images/EmbraceIcon%28xWhite%29.png?26899"
+  },
+  "ability-sevagoth-shadow-consume": {
+   "url": "https://wiki.warframe.com/images/ConsumeIcon%28xWhite%29.png?90573"
+  },
+  "debuff-sevagoth-deaths-harvest": {
+   "url": "https://wiki.warframe.com/images/Death%27sHarvestIcon%28xWhite%29.png?11dfc"
+  },
+  "ability-sevagoth-shadow-reunite": {
+   "url": "https://wiki.warframe.com/images/ReuniteIcon%28xWhite%29.png?6b77c"
+  },
+  "ability-sirius-coronal-ejection": {
+   "url": "https://wiki.warframe.com/images/CoronalEjectionIcon%28xWhite%29.png?1aeb9"
+  },
+  "ability-orion-astral-shell": {
+   "url": "https://wiki.warframe.com/images/AstralShellIcon%28xWhite%29.png?8fa9e"
+  },
+  "ability-sirius-lights-sanctuary": {
+   "url": "https://wiki.warframe.com/images/Light%27sSanctuaryIcon%28xWhite%29.png?92674"
+  },
+  "ability-sirius-orion-celestial-clash": {
+   "url": "https://wiki.warframe.com/images/CelestialClashIcon%28xWhite%29.png?e2e34"
+  },
+  "ability-stalker-teleport": {
+   "url": "https://wiki.warframe.com/images/TeleportIcon%28xWhite%29.png?29c78"
+  },
+  "ability-stalker-marked": {
+   "url": "https://wiki.warframe.com/images/MarkedIcon%28xWhite%29.png?896c4"
+  },
+  "ability-stalker-smoke-screen": {
+   "url": "https://wiki.warframe.com/images/SmokeScreenIcon%28xWhite%29.png?70e0f"
+  },
+  "ability-stalker-punishment": {
+   "url": "https://wiki.warframe.com/images/PunishmentIcon%28xWhite%29.png?fd714"
+  },
+  "ability-styanax-rally-point": {
+   "url": "https://wiki.warframe.com/images/RallyPointIcon%28xWhite%29.png?0ad21"
+  },
+  "passive-styanax-passive-hoplite": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Styanax.png!00_5uud8jd1-B8kPxm7AD8dTw"
+  },
+  "ability-temple-exalted-solo": {
+   "url": "https://wiki.warframe.com/images/ExaltedSoloIcon%28xWhite%29.png?20c86"
+  },
+  "passive-temple-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Temple.png!00_u7OaI4+y2l2MSzLqaORcpg"
+  },
+  "passive-titania-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Titania.png!00_zkJT1q2bgvS1S+AZNZUKLA"
+  },
+  "ability-titania-spellbind": {
+   "url": "https://wiki.warframe.com/images/SpellbindIcon%28xWhite%29.png?34b7b"
+  },
+  "ability-titania-lantern": {
+   "url": "https://wiki.warframe.com/images/LanternIcon%28xWhite%29.png?0554f"
+  },
+  "ability-titania-razorwing": {
+   "url": "https://wiki.warframe.com/images/RazorwingIcon%28xWhite%29.png?eee7e"
+  },
+  "passive-trinity-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Trinity.png!00_c2te8APgKgtbKTgZdiFiOg"
+  },
+  "ability-trinity-well-of-life": {
+   "url": "https://wiki.warframe.com/images/WellOfLifeIcon%28xWhite%29.png?b5298"
+  },
+  "ability-trinity-energy-vampire": {
+   "url": "https://wiki.warframe.com/images/EnergyVampireIcon%28xWhite%29.png?58d62"
+  },
+  "ability-trinity-blessing": {
+   "url": "https://wiki.warframe.com/images/BlessingIcon%28xWhite%29.png?3e720"
+  },
+  "ability-uriel-infernalis": {
+   "url": "https://wiki.warframe.com/images/InfernalisIcon%28xWhite%29.png?3c84c"
+  },
+  "ability-uriel-remedium": {
+   "url": "https://wiki.warframe.com/images/RemediumIcon%28xWhite%29.png?1905e"
+  },
+  "ability-uriel-brimstone": {
+   "url": "https://wiki.warframe.com/images/BrimstoneIcon%28xWhite%29.png?13f87"
+  },
+  "passive-valkyr-passive-rage": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Valkyr.png!00_ATEsw2Va6suN12ximV0gbw"
+  },
+  "ability-valkyr-rip-line": {
+   "url": "https://wiki.warframe.com/images/RipLineIcon%28xWhite%29.png?43ae2"
+  },
+  "ability-valkyr-hysteria": {
+   "url": "https://wiki.warframe.com/images/HysteriaIcon%28xWhite%29.png?ac4cb"
+  },
+  "passive-vauban-passive-incapacitated-damage": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Vauban.png!00_x0Lfyaf1+i2h6XaWJXxumQ"
+  },
+  "ability-vauban-tesla-nervos": {
+   "url": "https://wiki.warframe.com/images/TeslaNervosIcon%28xWhite%29.png?bb9a7"
+  },
+  "ability-vauban-photon-strike": {
+   "url": "https://wiki.warframe.com/images/PhotonStrikeIcon%28xWhite%29.png?24d54"
+  },
+  "passive-volt-passive-static-discharge": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Volt.png!00_NFbM6393XHXjHpCIDm0Qyw"
+  },
+  "ability-volt-shock": {
+   "url": "https://wiki.warframe.com/images/ShockIcon%28xWhite%29.png?cb9e0"
+  },
+  "ability-volt-discharge": {
+   "url": "https://wiki.warframe.com/images/DischargeIcon%28xWhite%29.png?dc971"
+  },
+  "passive-voruna-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Voruna.png!00_D2I-EQ4Za6HwugMUtb4tww"
+  },
+  "ability-voruna-lycaths-hunt": {
+   "url": "https://wiki.warframe.com/images/Lycath%27sHuntIcon%28xWhite%29.png?662b8"
+  },
+  "ability-voruna-lycaths-hunt-passive": {
+   "url": "https://wiki.warframe.com/images/Lycath%27sHuntIcon%28xWhite%29.png?662b8"
+  },
+  "ability-wisp-wil-o-wisp": {
+   "url": "https://wiki.warframe.com/images/Wil-O-WispIcon%28xWhite%29.png?76cbd"
+  },
+  "ability-wisp-breach-surge": {
+   "url": "https://wiki.warframe.com/images/BreachSurgeIcon%28xWhite%29.png?6dd95"
+  },
+  "passive-wisp-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wisp.png!00_SAJh+LA4ecYoKGZ1Jw8nVQ"
+  },
+  "ability-wukong-cloud-walker": {
+   "url": "https://wiki.warframe.com/images/CloudWalkerIcon%28xWhite%29.png?f19d3"
+  },
+  "ability-wukong-defy": {
+   "url": "https://wiki.warframe.com/images/DefyIcon%28xWhite%29.png?a89c6"
+  },
+  "ability-wukong-primal-fury": {
+   "url": "https://wiki.warframe.com/images/PrimalFuryIcon%28xWhite%29.png?0c7cf"
+  },
+  "passive-wukong-primal-forces": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Wukong.png!00_93YwaNREDt0yT6HMtyvYow"
+  },
+  "ability-xaku-grasp-of-lohk": {
+   "url": "https://wiki.warframe.com/images/GraspOfLohkIcon%28xWhite%29.png?0d4b8"
+  },
+  "passive-xaku-passive": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/BrokenFrame.png!00_FqwcoYz5PuvfDjkFRLff8A"
+  },
+  "ability-yareli-merulina": {
+   "url": "https://wiki.warframe.com/images/MerulinaIcon%28xWhite%29.png?92772"
+  },
+  "ability-yareli-aquablades": {
+   "url": "https://wiki.warframe.com/images/AquabladesIcon%28xWhite%29.png?04871"
+  },
+  "ability-yareli-riptide": {
+   "url": "https://wiki.warframe.com/images/RiptideIcon%28xWhite%29.png?2cfe0"
+  },
+  "ability-zephyr-tail-wind": {
+   "url": "https://wiki.warframe.com/images/TailWindIcon%28xWhite%29.png?1c478"
+  },
+  "ability-zephyr-turbulence": {
+   "url": "https://wiki.warframe.com/images/TurbulenceIcon%28xWhite%29.png?3327e"
+  },
+  "passive-zephyr-passive-airborne-critical-chance": {
+   "url": "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Zephyr.png!00_rjNAK4-rth0kgak8s6Pbig"
+  },
+  "ability-helminth-empower": {
+   "url": "https://wiki.warframe.com/images/EmpowerIcon%28xWhite%29.png?b5731"
+  },
+  "ability-helminth-energized-munitions": {
+   "url": "https://wiki.warframe.com/images/EnergizedMunitionsIcon%28xWhite%29.png?27119"
+  },
+  "ability-helminth-expedite-suffering": {
+   "url": "https://wiki.warframe.com/images/ExpediteSufferingIcon%28xWhite%29.png?bfca2"
+  },
+  "ability-helminth-marked-for-death": {
+   "url": "https://wiki.warframe.com/images/MarkedForDeathIcon%28xWhite%29.png?9ddc8"
+  },
+  "ability-helminth-sickening-pulse": {
+   "url": "https://wiki.warframe.com/images/SickeningPulseIcon%28xWhite%29.png?112a8"
+  },
+  "invigoration-helminth-invigoration": {
+   "url": "https://wiki.warframe.com/images/HelminthInvigorationSegment.png?911fa"
+  },
+  "debuff-atomicycle-atomi-barrage": {
+   "url": "https://wiki.warframe.com/images/AtomiBarrageIcon%28xWhite%29.png?5f759"
+  },
+  "passive-banshee-passive-puncture-on-cast": {
+   "url": "https://wiki.warframe.com/images/Banshee_Thumb.png?1f779"
+  },
+  "passive-caliban-passive": {
+   "url": "https://wiki.warframe.com/images/Caliban_Thumb.png?c916e"
+  },
+  "passive-dante-chroniclers-mark": {
+   "url": "https://wiki.warframe.com/images/Dante_Thumb.png?c0761"
+  },
+  "passive-excalibur-umbra-passive-swordsmanship": {
+   "url": "https://wiki.warframe.com/images/ExcaliburUmbra_Thumb.png?73c5c"
+  },
+  "passive-follie-inkblot": {
+   "url": "https://wiki.warframe.com/images/Follie_Thumb.png?3674b"
+  },
+  "passive-hildryn-passive": {
+   "url": "https://wiki.warframe.com/images/Hildryn_Thumb.png?f6fc3"
+  },
+  "passive-lavos-passive-valence-block-status-duration": {
+   "url": "https://wiki.warframe.com/images/Lavos_Thumb.png?8996d"
+  },
+  "passive-limbo-passive": {
+   "url": "https://wiki.warframe.com/images/Limbo_Thumb.png?5b51a"
+  },
+  "passive-loki-passive": {
+   "url": "https://wiki.warframe.com/images/Loki_Thumb.png?35af7"
+  },
+  "passive-qorvex-passive-core-exposure": {
+   "url": "https://wiki.warframe.com/images/Qorvex_Thumb.png?815ba"
+  },
+  "passive-sevagoth-passive": {
+   "url": "https://wiki.warframe.com/images/Sevagoth_Thumb.png?6863b"
+  },
+  "passive-sirius-orion-passive": {
+   "url": "https://wiki.warframe.com/images/Sirius_Thumb.png?2accb"
+  },
+  "passive-stalker-passive-unaware-critical-chance": {
+   "url": "https://wiki.warframe.com/images/Stalker_Thumb.png?74815"
+  },
+  "passive-uriel-passive-vythelas-runes": {
+   "url": "https://wiki.warframe.com/images/Uriel_Thumb.png?08d7b"
+  },
+  "passive-yareli-passive-moving-secondary-crit": {
+   "url": "https://wiki.warframe.com/images/Yareli_Thumb.png?a9e7b"
   }
  },
  "group": {
@@ -2859,6 +3534,54 @@
   },
   "other|Kuva/Tenet/Coda": {
    "url": "https://wiki.warframe.com/images/KuvaKohm.png"
+  },
+  "ability|Banshee": {
+   "url": "https://wiki.warframe.com/images/Banshee_Thumb.png?1f779"
+  },
+  "ability|Caliban": {
+   "url": "https://wiki.warframe.com/images/Caliban_Thumb.png?c916e"
+  },
+  "ability|Dante": {
+   "url": "https://wiki.warframe.com/images/Dante_Thumb.png?c0761"
+  },
+  "ability|Excalibur Umbra": {
+   "url": "https://wiki.warframe.com/images/ExcaliburUmbra_Thumb.png?73c5c"
+  },
+  "ability|Follie": {
+   "url": "https://wiki.warframe.com/images/Follie_Thumb.png?3674b"
+  },
+  "ability|Hildryn": {
+   "url": "https://wiki.warframe.com/images/Hildryn_Thumb.png?f6fc3"
+  },
+  "ability|Lavos": {
+   "url": "https://wiki.warframe.com/images/Lavos_Thumb.png?8996d"
+  },
+  "ability|Limbo": {
+   "url": "https://wiki.warframe.com/images/Limbo_Thumb.png?5b51a"
+  },
+  "ability|Loki": {
+   "url": "https://wiki.warframe.com/images/Loki_Thumb.png?35af7"
+  },
+  "ability|Qorvex": {
+   "url": "https://wiki.warframe.com/images/Qorvex_Thumb.png?815ba"
+  },
+  "ability|Sevagoth": {
+   "url": "https://wiki.warframe.com/images/Sevagoth_Thumb.png?6863b"
+  },
+  "ability|Sirius & Orion": {
+   "url": "https://wiki.warframe.com/images/Sirius_Thumb.png?2accb"
+  },
+  "ability|Stalker": {
+   "url": "https://wiki.warframe.com/images/Stalker_Thumb.png?74815"
+  },
+  "ability|Uriel": {
+   "url": "https://wiki.warframe.com/images/Uriel_Thumb.png?08d7b"
+  },
+  "ability|Yareli": {
+   "url": "https://wiki.warframe.com/images/Yareli_Thumb.png?a9e7b"
+  },
+  "ability|Helminth": {
+   "url": "https://wiki.warframe.com/images/HelminthIcon%28xWhite%29.png"
   }
  }
 }

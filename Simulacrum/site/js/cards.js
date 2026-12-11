@@ -29,9 +29,20 @@ const DAMAGE_SIGNS = {
   radiation: '\u{2622}'
 };
 
+/* Bind, Marrow and Rend (Update 45) have no glyph in the font: the wiki icons (white on transparent, 365 x 365) are shown as pictures, loaded like the other wiki pictures.
+   A picture that fails to load is dropped by ui.js (onError, brokenArt) and the type keeps its name. */
+const WIKI_SIGNS = {
+  bind: 'https://wiki.warframe.com/images/IconBind%28xWhite%29.png?9c2c3',
+  marrow: 'https://wiki.warframe.com/images/IconMarrow%28xWhite%29.png?72112',
+  rend: 'https://wiki.warframe.com/images/IconRend%28xWhite%29.png?020af'
+};
+
 /* The sign of a damage type in the colour the bars use for it; nothing where the game's font has none. */
 function sign(type) {
-  const character = DAMAGE_SIGNS[String(type).toLowerCase().split(' ')[0]];
+  const key = String(type).toLowerCase().split(' ')[0];
+  const url = WIKI_SIGNS[key];
+  if (url) return brokenArt.has(url) ? '' : `<img class="sign sign--pic" src="${esc(url)}" width="16" height="16" alt="" loading="lazy">`;
+  const character = DAMAGE_SIGNS[key];
   return character ? `<i class="wfic sign" style="${typeHue(type)}" aria-hidden="true">${character}</i>` : '';
 }
 
@@ -87,7 +98,8 @@ function scaleRankText(text, rank, maxRank, values) {
     if (/\b(?:up to|max(?:imum)?)\s*[x×]?$/i.test(before) || /^\s*(?:stacks?|times|hits|kills|enemies|targets)\b/i.test(after)) return m;
     if (after[0] === '%') return shown(n);
     if (/^[x×](?![A-Za-z])/.test(after)) return /[+\-\u2212]$/.test(before) ? shown(n) : m;
-    if (/(?:^|[^A-Za-z])[x×]$/.test(before)) return shown(n);
+    /* a multiplier "x1.55" scales its part above 1: 1 + (x - 1) x factor (Primed Bane of Grineer rank 0 = x1.05), not x times the factor */
+    if (/(?:^|[^A-Za-z])[x×]$/.test(before)) return n >= 1 ? String(Math.round((1 + (n - 1) * factor) * 100) / 100) : shown(n);
     return flats.some((v) => Math.abs(v - n) < 1e-6) ? shown(n) : m;
   });
 }

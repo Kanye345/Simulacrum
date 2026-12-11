@@ -22,7 +22,7 @@
       "maxStacks" : null,
       "name" : "Pistol Acuity",
       "notModelled" : [
-         "Multishot cannot be modified: equipping the mod resets weapon multishot to its default, ignoring every other multishot bonus including negative ones (wiki). Weak point bonus is applied at 1.5x on weak points that are also headshots and at 1.0x on non-head weak points: headshot multiplier = 3 + 1.5*3.5 = 8.25x."
+         "Multishot cannot be modified: equipping the mod resets weapon multishot to its default, ignoring every other multishot bonus including negative ones (wiki). Weak point bonus is applied at 1.5x on weak points that are also headshots (modelled: the app only has the head) and at 1.0x on non-head weak points: headshot multiplier = 3 + 1.5*3.5 = 8.25x."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -57,7 +57,7 @@
       "maxStacks" : null,
       "name" : "Primary Acuity",
       "notModelled" : [
-         "Multishot cannot be modified: equipping the mod resets weapon multishot to its default, ignoring every other multishot bonus including negative ones (wiki). Weak point bonus is applied at 1.5x on weak points that are also headshots and at 1.0x on non-head weak points: headshot multiplier = 3 + 1.5*3.5 = 8.25x."
+         "Multishot cannot be modified: equipping the mod resets weapon multishot to its default, ignoring every other multishot bonus including negative ones (wiki). Weak point bonus is applied at 1.5x on weak points that are also headshots (modelled: the app only has the head) and at 1.0x on non-head weak points: headshot multiplier = 3 + 1.5*3.5 = 8.25x."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -78,7 +78,7 @@
          {
             "condition" : "On Heavy Attack",
             "conditional" : true,
-            "stat" : "heavyDamage",
+            "stat" : "base",
             "value" : 1.2
          }
       ],
@@ -88,7 +88,7 @@
       "maxStacks" : null,
       "name" : "Killing Blow",
       "notModelled" : [
-         "+60% Heavy Attack wind up speed not modelled. Wiki: damage bonus is additive to Pressure Point and similar mods. Does not raise a thrown Glaive's direct damage, only its mid-air explosion."
+         "+60% Heavy Attack wind up speed not modelled. Wiki Melee page: Melee Damage on Heavy Attack is additive with damage bonuses from mods like Pressure Point (stat base, gated to heavy attacks). Does not raise a thrown Glaive's direct damage, only its mid-air explosion."
       ],
       "rarity" : "Uncommon",
       "scaling" : "none",
@@ -916,6 +916,7 @@
       "description" : "+110% Critical Chance (x2 for Heavy Attacks) On Melee Kill: +30% Critical Damage for 20s. Stacks up to 4x.",
       "effects" : [
          {
+            "heavyX2" : true,
             "stat" : "cc",
             "value" : 1.1
          },
@@ -933,9 +934,7 @@
       "id" : "mod-melee-galvanized-steel",
       "maxStacks" : 4,
       "name" : "Galvanized Steel",
-      "notModelled" : [
-         "Crit chance is x2 for Heavy Attacks."
-      ],
+      "notModelled" : [],
       "rarity" : "Rare",
       "scaling" : "stacks",
       "source" : "mod",
@@ -3167,6 +3166,9 @@
       "helminth" : false,
       "id" : "mod-primary-vigilante-supplies",
       "maxStacks" : null,
+      "mod" : {
+         "modSet" : "Vigilante"
+      },
       "name" : "Vigilante Supplies",
       "notModelled" : [
          "Ammo capacity / pickup conversion only; no damage effect. Wiki/Description: Converts Secondary ammo pickups to 30% of Ammo Pick Up."
@@ -3319,7 +3321,7 @@
       "description" : "+75% to Headshot Multiplier +3% Life Steal on Nikanas 60% chance to pickup used arrows.",
       "effects" : [
          {
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 0.75
          }
       ],
@@ -3414,6 +3416,7 @@
       "description" : "+187% Critical Chance (x2 for Heavy Attacks) +20% Reload Speed on Shotguns +100% Gore Chance",
       "effects" : [
          {
+            "heavyX2" : true,
             "stat" : "cc",
             "value" : 1.87
          },
@@ -3431,7 +3434,7 @@
       "maxStacks" : null,
       "name" : "Amalgam Ripkas True Steel",
       "notModelled" : [
-         "Crit chance is x2 for Heavy Attacks. +20% reload speed applies to equipped Shotguns. +100% Gore chance not modelled."
+         "+20% reload speed applies to equipped Shotguns. +100% Gore chance not modelled."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -3626,14 +3629,24 @@
       "condition" : null,
       "conditional" : false,
       "description" : "On Headshot: 40% chance for Infinite Ammo for 2s",
-      "effects" : [],
+      "effects" : [
+         {
+            "chance" : 0.4,
+            "chanceUnranked" : 0.1,
+            "condition" : "On Headshot",
+            "conditional" : true,
+            "duration" : 2,
+            "stat" : "infiniteAmmo",
+            "value" : 1
+         }
+      ],
       "group" : "Grakata (Rifle)",
       "helminth" : false,
       "id" : "mod-grakata-rifle-brain-storm",
       "maxStacks" : null,
       "name" : "Brain Storm",
       "notModelled" : [
-         "Infinite ammo chance on headshot; no damage effect."
+         "Hotfix 44.1.3: 40% chance (10% at Unranked) for Infinite Ammo for 2s (0.5s at Unranked) on headshot. Modelled as infiniteAmmo with that chance; the chance scales with rank, the duration is not scaled."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -4568,7 +4581,7 @@
       "description" : "+105% Headshot Damage -45% Bodyshot Damage",
       "effects" : [
          {
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 1.05
          }
       ],
@@ -4917,14 +4930,24 @@
       "condition" : null,
       "conditional" : false,
       "description" : "On Headshot: 40% chance for Infinite Ammo for 2s",
-      "effects" : [],
+      "effects" : [
+         {
+            "chance" : 0.4,
+            "chanceUnranked" : 0.1,
+            "condition" : "On Headshot",
+            "conditional" : true,
+            "duration" : 2,
+            "stat" : "infiniteAmmo",
+            "value" : 1
+         }
+      ],
       "group" : "Viper (Pistol)",
       "helminth" : false,
       "id" : "mod-viper-pistol-skull-shots",
       "maxStacks" : null,
       "name" : "Skull Shots",
       "notModelled" : [
-         "Infinite ammo chance on headshot; no damage effect."
+         "Hotfix 44.1.3: 40% chance (10% at Unranked) for Infinite Ammo for 2s (0.5s at Unranked) on headshot. Modelled as infiniteAmmo with that chance; the chance scales with rank, the duration is not scaled."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -5036,7 +5059,7 @@
       "description" : "+40 Magazine Capacity +1 'Truth'",
       "effects" : [
          {
-            "stat" : "mag",
+            "stat" : "magFlat",
             "value" : 40
          }
       ],
@@ -5927,5 +5950,700 @@
       "target" : "self",
       "variants" : null,
       "wiki" : "https://wiki.warframe.com/w/Mending_Shot"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+180% Weak Point Damage, +60% Toxin (Dual Stat, max rank 5).",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.8
+         },
+         {
+            "stat" : "element:Toxin",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-overkill",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+180% Weak Point Damage\r\n+60% <DT_POISON_COLOR>Toxin",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Madurai",
+         "type" : "Shotgun"
+      },
+      "name" : "Overkill",
+      "notModelled" : [
+         "Source: wiki page Overkill (checked 2026-12-10); the mod is not in Module:Mods/data yet, so it is added from this audit file. Cost 6 at rank 0 to 11 at rank 5 (drain 6, max rank 5), Madurai, Rare, Dual Stat."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Overkill"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Set Level 1: +220% Damage, x1.33 Damage to Sentients. Set Level 2 (both Kinbound mods): +275% Damage, x1.70 Damage to Sentients.",
+      "effects" : [
+         {
+            "setLevel" : 1,
+            "stat" : "base",
+            "value" : 2.2
+         },
+         {
+            "setLevel" : 1,
+            "stat" : "faction:Sentient",
+            "value" : 0.33
+         },
+         {
+            "setLevel" : 2,
+            "stat" : "base",
+            "value" : 2.75
+         },
+         {
+            "setLevel" : 2,
+            "stat" : "faction:Sentient",
+            "value" : 0.7
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-kinbound-hornet-strike",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+220% Damage\r\nx1.33 Damage to Sentients\r\nSet Level 2: +275% Damage, x1.70 Damage to Sentients",
+         "drain" : 6,
+         "maxRank" : 10,
+         "modSet" : "Kinbound",
+         "polarity" : "Umbra",
+         "type" : "Pistol"
+      },
+      "name" : "Kinbound Hornet Strike",
+      "notModelled" : [
+         "Source: wiki pages Kinbound Hornet Strike / Kinbound Gunslinger (checked 2026-12-10), rank 10 tables; the mods are not in Module:Mods/data yet, so they are added from this audit file. Cost 6 at rank 0 to 16 at rank 10 (drain 6, max rank 10), Umbra polarity; rarity is not stated (left unset). Set Level 1 is this mod alone, Set Level 2 is both Kinbound mods equipped: the effects carry setLevel 1 / 2 and the calculator counts the equipped Kinbound mods (modSet). Lower ranks scale linearly like every mod (the pages give rank 10 only). The wiki lists the Sentient damage multiplier on each mod: with both equipped the two multipliers are summed as faction damage (x1.70 each, +0.70 + 0.70); whether the game applies it once per set is not stated. Applies to Sentients, Fornax Drowners included (bane group)."
+      ],
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Kinbound_Hornet_Strike"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Set Level 1: +132% Fire Rate, x1.33 Damage to Sentients. Set Level 2 (both Kinbound mods): +165% Fire Rate, x1.70 Damage to Sentients.",
+      "effects" : [
+         {
+            "setLevel" : 1,
+            "stat" : "fr",
+            "value" : 1.32
+         },
+         {
+            "setLevel" : 1,
+            "stat" : "faction:Sentient",
+            "value" : 0.33
+         },
+         {
+            "setLevel" : 2,
+            "stat" : "fr",
+            "value" : 1.65
+         },
+         {
+            "setLevel" : 2,
+            "stat" : "faction:Sentient",
+            "value" : 0.7
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-kinbound-gunslinger",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+132% Fire Rate\r\nx1.33 Damage to Sentients\r\nSet Level 2: +165% Fire Rate, x1.70 Damage to Sentients",
+         "drain" : 6,
+         "maxRank" : 10,
+         "modSet" : "Kinbound",
+         "polarity" : "Umbra",
+         "type" : "Pistol"
+      },
+      "name" : "Kinbound Gunslinger",
+      "notModelled" : [
+         "Source: wiki pages Kinbound Hornet Strike / Kinbound Gunslinger (checked 2026-12-10), rank 10 tables; the mods are not in Module:Mods/data yet, so they are added from this audit file. Cost 6 at rank 0 to 16 at rank 10 (drain 6, max rank 10), Umbra polarity; rarity is not stated (left unset). Set Level 1 is this mod alone, Set Level 2 is both Kinbound mods equipped: the effects carry setLevel 1 / 2 and the calculator counts the equipped Kinbound mods (modSet). Lower ranks scale linearly like every mod (the pages give rank 10 only). The wiki lists the Sentient damage multiplier on each mod: with both equipped the two multipliers are summed as faction damage (x1.70 each, +0.70 + 0.70); whether the game applies it once per set is not stated. Applies to Sentients, Fornax Drowners included (bane group)."
+      ],
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Kinbound_Gunslinger"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+275% Impact (rank 10, +25% per rank).",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 2.75
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-primed-heavy-trauma",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+275% <DT_IMPACT_COLOR>Impact"
+      },
+      "name" : "Primed Heavy Trauma",
+      "notModelled" : [
+         "Wiki page Primed Heavy Trauma (checked 2026-12-10): +275% Impact at rank 10 since Update 45 (was +165%); Module:Mods/data still has the old value, so this audit entry overrides its effect and text. It is the only Impact/Puncture/Slash rework value the wiki has so far: the rest of the rework is not documented yet."
+      ],
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Heavy_Trauma"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+120% Tau Damage",
+      "effects" : [
+         {
+            "stat" : "element:Tau",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-sensate-edge",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+120% <DT_SENTIENT_COLOR>Tau Damage",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Naramon",
+         "type" : "Archmelee"
+      },
+      "name" : "Sensate Edge",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 6, max rank 5, Naramon, Uncommon assumed from Sensate Rounds."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+120% Tau Damage",
+      "effects" : [
+         {
+            "stat" : "element:Tau",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-sensate-barrel",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+120% <DT_SENTIENT_COLOR>Tau Damage",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Naramon",
+         "type" : "Archgun"
+      },
+      "name" : "Sensate Barrel",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 6, max rank 5, Naramon, Uncommon assumed from Sensate Rounds."
+      ],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+180% Weak Point Damage, +60% Electricity",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.8
+         },
+         {
+            "stat" : "element:Electricity",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-focus-fire",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+180% Weak Point Damage\r\n+60% <DT_ELECTRICITY_COLOR>Electricity",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Madurai",
+         "type" : "Rifle"
+      },
+      "name" : "Focus Fire",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Cost, max rank, polarity and rarity (drain 6, rank 5, Madurai, Rare) assumed from Overkill."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+180% Weak Point Damage, +60% Cold",
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.8
+         },
+         {
+            "stat" : "element:Cold",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-crack-shot",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+180% Weak Point Damage\r\n+60% <DT_FREEZE_COLOR>Cold",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Madurai",
+         "type" : "Pistol"
+      },
+      "name" : "Crack Shot",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Cost, max rank, polarity and rarity (drain 6, rank 5, Madurai, Rare) assumed from Overkill."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : "Enemy open to a Mercy Kill",
+      "conditional" : true,
+      "description" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "effects" : [
+         {
+            "condition" : "Enemy open to a Mercy Kill",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-exploitation",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Madurai",
+         "type" : "Rifle"
+      },
+      "name" : "Exploitation",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Cost, max rank, polarity and rarity (drain 6, rank 5, Madurai, Rare) assumed from Overkill. Whether the bonus is the same at every rank and whether it needs a weak point hit is not stated; it is the weak point multiplier bonus (weakPoint), switched on with the condition."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : "Enemy open to a Mercy Kill",
+      "conditional" : true,
+      "description" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "effects" : [
+         {
+            "condition" : "Enemy open to a Mercy Kill",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-death-sender",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Madurai",
+         "type" : "Shotgun"
+      },
+      "name" : "Death Sender",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Cost, max rank, polarity and rarity (drain 6, rank 5, Madurai, Rare) assumed from Overkill. Whether the bonus is the same at every rank and whether it needs a weak point hit is not stated; it is the weak point multiplier bonus (weakPoint), switched on with the condition."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "Enemy open to a Mercy Kill",
+      "conditional" : true,
+      "description" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "effects" : [
+         {
+            "condition" : "Enemy open to a Mercy Kill",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-final-mercy",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+         "drain" : 6,
+         "maxRank" : 5,
+         "polarity" : "Madurai",
+         "type" : "Pistol"
+      },
+      "name" : "Final Mercy",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Cost, max rank, polarity and rarity (drain 6, rank 5, Madurai, Rare) assumed from Overkill. Whether the bonus is the same at every rank and whether it needs a weak point hit is not stated; it is the weak point multiplier bonus (weakPoint), switched on with the condition."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Corrosive, +40% Critical Chance",
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         },
+         {
+            "stat" : "cc",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-caustic-scope",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+40% Critical Chance",
+         "drain" : 4,
+         "maxRank" : 3,
+         "polarity" : "Madurai",
+         "type" : "Pistol"
+      },
+      "name" : "Caustic Scope",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 4, max rank 3, Madurai, Rare assumed from Caustic Trigger."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Corrosive, +1 Range",
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-caustic-reach",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+1 Range",
+         "drain" : 4,
+         "maxRank" : 3,
+         "polarity" : "Madurai",
+         "type" : "Melee"
+      },
+      "name" : "Caustic Reach",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 4, max rank 3, Madurai, Rare assumed from Caustic Trigger. +1 Range has no damage effect and is not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Corrosive, +10% Attack Speed (Claws, beast companion)",
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         },
+         {
+            "stat" : "fr",
+            "value" : 0.1
+         }
+      ],
+      "group" : "Claws",
+      "helminth" : false,
+      "id" : "mod-claws-caustic-furor",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+10% Attack Speed",
+         "drain" : 4,
+         "maxRank" : 3,
+         "polarity" : "Madurai",
+         "type" : "Claws"
+      },
+      "name" : "Caustic Furor",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 4, max rank 3, Madurai, Rare assumed from Caustic Trigger. Attack speed is stored as fr, like the other attack speed mods."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Corrosive, +40% Melee Damage",
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         },
+         {
+            "stat" : "base",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-caustic-edge",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+40% Melee Damage",
+         "drain" : 4,
+         "maxRank" : 3,
+         "polarity" : "Madurai",
+         "type" : "Archmelee"
+      },
+      "name" : "Caustic Edge",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 4, max rank 3, Madurai, Rare assumed from Caustic Trigger."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% Corrosive, +40% Ammo Maximum",
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-caustic-ammo-chain",
+      "maxStacks" : null,
+      "mod" : {
+         "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+40% Ammo Maximum",
+         "drain" : 4,
+         "maxRank" : 3,
+         "polarity" : "Madurai",
+         "type" : "Archgun"
+      },
+      "name" : "Caustic Ammo Chain",
+      "notModelled" : [
+         "Source: Update 45 patch notes (https://wiki.warframe.com/w/Update_45:_Tau, revision of 2026-12-10); no wiki page or data yet (checked 2026-12-10). Drain 4, max rank 3, Madurai, Rare assumed from Caustic Trigger. +40% Ammo Maximum has no damage effect and is not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : null
+   },
+   {
+      "appliesTo" : [
+         "sniper",
+         "primary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "+60% to Headshot Multiplier",
+      "effects" : [
+         {
+            "conditional" : false,
+            "stat" : "headshotMult",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Sniper",
+      "helminth" : false,
+      "id" : "mod-sniper-target-acquired",
+      "maxStacks" : null,
+      "name" : "Target Acquired",
+      "notModelled" : [
+         "Headshot damage bonus: it joins the headshot damage group (1 + sum, multiplies the head multiplier), additive with Primary Deadhead and the scope bonus (wiki Target Acquired). The sniper scope bonus itself is not modelled."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Target_Acquired"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : "Final shot in the magazine; base magazine of 6 or higher",
+      "conditional" : true,
+      "description" : "+200% Bonus Damage on final shot. Requires Magazine 6 or higher.",
+      "effects" : [
+         {
+            "condition" : "final shot in Magazine",
+            "conditional" : true,
+            "stat" : "mult",
+            "value" : 2
+         }
+      ],
+      "group" : "Synth Set",
+      "helminth" : false,
+      "id" : "mod-pistol-synth-charge",
+      "maxStacks" : null,
+      "name" : "Synth Charge",
+      "notModelled" : [
+         "Wiki Synth Charge: \"Damage stacks multiplicatively with Hornet Strike\" (value 2 = x3, a separate multiplier). Also affects area damage. Requires a base magazine of 6 or higher; no effect on continuous weapons, exalted weapons or Incarnon modes."
+      ],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Synth_Charge"
    }
 ]

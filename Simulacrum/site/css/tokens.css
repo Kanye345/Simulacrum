@@ -67,6 +67,10 @@
   --dt-viral: #d1578c;
   --dt-void: #8fd3d0;
   --dt-tau: #d7c5a3;
+  /* Bind, Marrow, Rend (Update 45): no official colours yet; each is a blend of its physical type and Tau (provisional) */
+  --dt-bind: #b3b4b2;
+  --dt-marrow: #d1b787;
+  --dt-rend: #d99b7f;
 
   /* Type */
   --font-sans: "Noto Sans", "Segoe UI", system-ui, sans-serif;

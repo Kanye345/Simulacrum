@@ -3496,7 +3496,7 @@
       "description" : "+2 Base Multishot.",
       "effects" : [
          {
-            "stat" : "ms",
+            "stat" : "msBase",
             "value" : 2
          }
       ],
@@ -3552,8 +3552,8 @@
       "appliesTo" : [
          "primary"
       ],
-      "condition" : null,
-      "conditional" : false,
+      "condition" : "On final magazine burst",
+      "conditional" : true,
       "description" : "Increase Base Damage by +42. +5 Base Multishot on final magazine burst. | Wiki notes: Multishot bonus is added before mods, and is thus multiplied by multishot bonuses. Multishot bonus does not affect the Incarnon form.",
       "effects" : [
          {
@@ -3561,7 +3561,9 @@
             "value" : 42
          },
          {
-            "stat" : "ms",
+            "condition" : "On final magazine burst",
+            "conditional" : true,
+            "stat" : "msBase",
             "value" : 5
          }
       ],
@@ -9314,7 +9316,7 @@
       "effects" : [
          {
             "effectNote" : "wiki: Headshot Damage bonus; additive with other headshot multiplier bonuses",
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 0.5
          }
       ],
@@ -10188,7 +10190,7 @@
       "effects" : [
          {
             "effectNote" : "wiki: Headshot Damage bonus; additive with other headshot multiplier bonuses",
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 1
          }
       ],
@@ -10511,7 +10513,7 @@
             "condition" : "On Equip",
             "duration" : 4,
             "effectNote" : "wiki: Headshot Damage bonus; additive with other headshot multiplier bonuses",
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 1
          }
       ],
@@ -11053,7 +11055,7 @@
             "value" : 57
          },
          {
-            "stat" : "multishotShotMult",
+            "stat" : "multishotShotFlat",
             "value" : 20
          }
       ],
@@ -12594,7 +12596,7 @@
             "condition" : "On Consecutive Weakpoint Hits",
             "effectNote" : "wiki: Headshot Damage bonus; additive with other headshot multiplier bonuses",
             "maxStacks" : 4,
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 0.3
          }
       ],
@@ -13391,7 +13393,7 @@
             "condition" : "On 2 headshots within 2 seconds",
             "duration" : 8,
             "effectNote" : "wiki: Headshot Damage bonus; additive with other headshot multiplier bonuses",
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 0.5
          }
       ],
@@ -15638,7 +15640,7 @@
          {
             "condition" : "On Firing",
             "maxStacks" : 5,
-            "stat" : "ms",
+            "stat" : "msBase",
             "value" : 0.05
          }
       ],
@@ -17677,13 +17679,17 @@
       "appliesTo" : [
          "secondary"
       ],
-      "condition" : null,
-      "conditional" : false,
+      "condition" : "On Headshot",
+      "conditional" : true,
       "description" : "On Headshot: Infinite Ammo for 2s. | Wiki notes: Does not apply to Incarnon Form.",
+      "duration" : 2,
       "effects" : [
          {
-            "stat" : "info",
-            "value" : null
+            "condition" : "On Headshot",
+            "conditional" : true,
+            "duration" : 2,
+            "stat" : "infiniteAmmo",
+            "value" : 1
          }
       ],
       "evolution" : 4,
@@ -17693,9 +17699,7 @@
       "maxStacks" : null,
       "mode" : "normal",
       "name" : "Reaper's Plenty",
-      "notModelled" : [
-         "On Headshot: Infinite Ammo for 2s."
-      ],
+      "notModelled" : [],
       "scaling" : "none",
       "source" : "incarnon",
       "stackLabel" : null,
@@ -17940,7 +17944,7 @@
       "effects" : [
          {
             "effectNote" : "wiki: Headshot Damage bonus; additive with other headshot multiplier bonuses",
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 0.25
          }
       ],
