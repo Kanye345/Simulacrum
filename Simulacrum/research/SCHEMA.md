@@ -4,6 +4,9 @@ Each research agent writes one JSON file in this folder: an array of entries, on
 It also writes a notes file (`<name>-notes.md`) that lists every wiki page checked, every source found,
 and why any source was left out. All values come from wiki.warframe.com (raw wikitext via `?action=raw`,
 or its Lua data modules). Never guess a value: if the wiki does not give it, say so in `notModelled`.
+Exception: Update 45 values the wiki does not have yet come from the game's own data (DE Public Export, U45 type dump);
+`research/u45-notes.md` lists them. Mod audit entries may then carry the in-game text in `desc` (it replaces the wiki text)
+and, for mods the wiki lacks, `polarity`, `drain` and `maxRank`.
 
 ## Entry
 
@@ -121,6 +124,7 @@ Enemy debuffs (target `enemy`)
 - `vuln:<Type>`: multiplicative, only for one damage type (Vast Untime Void, Hakchum).
 - `armorStrip`: percent of total armor removed (fraction). `armorStripFlat`: flat armor removed.
 - `statusVuln`: increased status chance against the target. `corrosionMaxStacks`: added max Corrosion stacks.
+- `punctureMaxStacks`: added max Puncture stacks (a count, e.g. 1; U45 Piercing Caliber, Bore, Auger Strike, Breach Loader). Default cap 5.
 
 Ability strength (so ability buffs scale)
 - `strength`: ability strength bonus (fraction, additive with Intensify).

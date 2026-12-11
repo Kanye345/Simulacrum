@@ -17,12 +17,12 @@ const STAT_LABEL = {
   weakPoint: 'Weak point damage (x1.5 on heads)', headshotMult: 'Headshot damage', combo: 'Combo multiplier', initialCombo: 'Initial combo', comboDuration: 'Combo duration',
   heavyEfficiency: 'Heavy attack efficiency', heavyDamage: 'Heavy attack damage', slamDamage: 'Slam damage', finisherDamage: 'Finisher damage',
   coPerStatus: 'Damage per status type', vuln: 'Damage vulnerability (multiplicative)', vulnAdd: 'Damage vulnerability (additive)',
-  armorStrip: 'Armor removed', armorStripFlat: 'Armor removed (flat)', corrosionMaxStacks: 'Extra Corrosive stacks', strength: 'Ability strength', strengthMult: 'Ability strength (multiplier)', strengthSelf: 'Ability strength (this ability only)',
+  armorStrip: 'Armor removed', armorStripFlat: 'Armor removed (flat)', corrosionMaxStacks: 'Extra Corrosive stacks', punctureMaxStacks: 'Extra Puncture stacks', strength: 'Ability strength', strengthMult: 'Ability strength (multiplier)', strengthSelf: 'Ability strength (this ability only)',
   abilityDamage: 'Ability damage', info: 'Info', ccSet: 'Critical chance set to (ignores all other modifiers)', statusDamageMult: 'Status damage multiplier (every DoT tick)',
   accuracy: 'Accuracy (less spread)', projSpeed: 'Projectile speed', blastRadius: 'Blast radius',
   recoil: 'Weapon recoil (less reticle drift)', beamRange: 'Beam range (flat metres)', beamRangePct: 'Beam range'
 };
-const NON_PCT = new Set(['flatBase', 'magFlat', 'initialCombo', 'punchThrough', 'comboDuration', 'baseCD', 'cdAbs', 'cdMult', 'ccBodyshotMult', 'combo', 'armorStripFlat', 'corrosionMaxStacks', 'weakPoint', 'beamRange', 'msBase', 'multishotShotFlat', 'infiniteAmmo', 'frLock']);
+const NON_PCT = new Set(['flatBase', 'magFlat', 'initialCombo', 'punchThrough', 'comboDuration', 'baseCD', 'cdAbs', 'cdMult', 'ccBodyshotMult', 'combo', 'armorStripFlat', 'corrosionMaxStacks', 'punctureMaxStacks', 'weakPoint', 'beamRange', 'msBase', 'multishotShotFlat', 'infiniteAmmo', 'frLock']);
 /* NON_PCT stats that are multipliers: shown as xN (King's Gambit: x0). */
 const MULT_STATS = new Set(['cdMult', 'ccBodyshotMult']);
 function statLabel(s) {

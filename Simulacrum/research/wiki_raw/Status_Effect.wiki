@@ -226,10 +226,135 @@ When a weapon achieves a status chance '''higher than 100%''', each hit may appl
 A specific status type shown at 100% status chance, when hovering over a weapon’s shown Status in the Arsenal, does not guarantee that status effect. An example of this would be a weapon that has 200% Status with only Heat and Impact status effects as possible options can still trigger two heat or two impact status effects regardless of their relative status chance values.
 
 If a single attack hits multiple enemies, each enemy gets their own status roll to determine if they will receive a status effect from the attack and which status effect they will receive.
-===Status Vulnerability===
-'''Status Vulnerability''' increases the Status Chance received from all other status effects. This means that if an enemy or player has Status Vulnerability, they will be more susceptible to status effects applied by weapons and abilities. The increase can stack with other sources of Status Chance, potentially leading to very high proc rates.
 
-==Damage Distribution==
+===Sources of Status Chance===
+{{#tag:tabber|
+{{!}}-{{!}}Rifle=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+CatalyzerLinkMod.png|link=Catalyzer Link|{{M|Catalyzer Link}}
+GalvanizedAptitudeMod.png|link=Galvanized Aptitude|{{M|Galvanized Aptitude}}
+HammerShotMod.png|link=Hammer Shot|{{M|Hammer Shot}}
+HighVoltageMod.png|link=High Voltage|{{M|High Voltage}}
+MalignantForceMod.png|link=Malignant Force|{{M|Malignant Force}}
+ProtonJetMod.png|link=Proton Jet|{{M|Proton Jet}}
+RifleAptitudeMod.png|link=Rifle Aptitude|{{M|Rifle Aptitude}}
+RimeRoundsMod.png|link=Rime Rounds|{{M|Rime Rounds}}
+ThermiteRoundsMod.png|link=Thermite Rounds|{{M|Thermite Rounds}}
+CrimsonArchonShard.png|link=Crimson Archon Shard|{{Resource|Crimson Archon Shard}}|alt=Crimson Archon Shard
+</gallery>
+
+{{!}}-{{!}}Shotgun=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+FrigidBlastMod.png|link=Frigid Blast|{{M|Frigid Blast}}
+GalvanizedSavvyMod.png|link=Galvanized Savvy|{{M|Galvanized Savvy}}
+MotusSetupMod.png|link=Motus Setup|{{M|Motus Setup}}
+Nano-ApplicatorMod.png|link=Nano-Applicator|{{M|Nano-Applicator}}
+ScatteringInfernoMod.png|link=Scattering Inferno|{{M|Scattering Inferno}}
+ShellShockMod.png|link=Shell Shock|{{M|Shell Shock}}
+ShotgunSavvyMod.png|link=Shotgun Savvy|{{M|Shotgun Savvy}}
+ToxicBarrageMod.png|link=Toxic Barrage|{{M|Toxic Barrage}}
+CrimsonArchonShard.png|link=Crimson Archon Shard|{{Resource|Crimson Archon Shard}}|alt=Crimson Archon Shard
+</gallery>
+
+{{!}}-{{!}}Pistol=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+CarnisStingerMod.png|link=Carnis Stinger|{{M|Carnis Stinger}}
+EmbeddedCatalyzerMod.png|link=Embedded Catalyzer|{{M|Embedded Catalyzer}}
+FrostbiteMod.png|link=Frostbite|{{M|Frostbite}}
+GalvanizedShotMod.png|link=Galvanized Shot|{{M|Galvanized Shot}}
+JoltMod.png|link=Jolt|{{M|Jolt}}
+JugulusSpinesMod.png|link=Jugulus Spines|{{M|Jugulus Spines}}
+PistolPestilenceMod.png|link=Pistol Pestilence|{{M|Pistol Pestilence}}
+SaxumSpittleMod.png|link=Saxum Spittle|{{M|Saxum Spittle}}
+ScorchMod.png|link=Scorch (Mod)|{{M|Scorch}}
+StunningSpeedMod.png|link=Stunning Speed|{{M|Stunning Speed}}
+SureShotMod.png|link=Sure Shot|{{M|Sure Shot}}
+</gallery>
+
+{{!}}-{{!}}Melee=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+Condition'sPerfectionMod.png|link=Condition's Perfection|{{M|Condition's Perfection}}
+CarnisMandibleMod.png|link=Carnis Mandible|{{M|Carnis Mandible}}
+DriftingContactMod.png|link=Drifting Contact|{{M|Drifting Contact}}
+EnduringAfflictionMod.png|link=Enduring Affliction|{{M|Enduring Affliction}}
+GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}
+JugulusBarbsMod.png|link=Jugulus Barbs|{{M|Jugulus Barbs}}
+MeleeProwessMod.png|link=Melee Prowess|{{M|Melee Prowess}}
+Nira'sContemptMod.png|link=Nira's Contempt|{{M|Nira's Contempt}}
+ProtonSnapMod.png|link=Proton Snap|{{M|Proton Snap}}
+SaxumThoraxMod.png|link=Saxum Thorax|{{M|Saxum Thorax}}
+ViciousFrostMod.png|link=Vicious Frost|{{M|Vicious Frost}}
+VirulentScourgeMod.png|link=Virulent Scourge|{{M|Virulent Scourge}}
+VolcanicEdgeMod.png|link=Volcanic Edge|{{M|Volcanic Edge}}
+VoltaicStrikeMod.png|link=Voltaic Strike|{{M|Voltaic Strike}}
+WeepingWoundsMod.png|link=Weeping Wounds|{{M|Weeping Wounds}}
+</gallery>
+
+{{!}}-{{!}}Weapon Augments=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+BioticRoundsMod.png|link=Biotic Rounds|{{M|Biotic Rounds}}
+FluxOverdriveMod.png|link=Flux Overdrive|{{M|Flux Overdrive}}|alt=Flux Overdrive
+Bhisaj-BalMod.png|link=Bhisaj-Bal|{{M|Bhisaj-Bal}}|alt=Bhisaj-Bal
+ClipDelegationMod.png|link=Clip Delegation|{{M|Clip Delegation}}|alt=Clip Delegation
+DreadfulKillshotMod.png|link=Dreadful Killshot|{{M|Dreadful Killshot}}|alt=Dreadful Killshot
+EfficientBeamsMod.png|link=Efficient Beams|{{M|Efficient Beams}}|alt=Efficient Beams
+EntropyBurstMod.png|link=Entropy Burst|{{M|Entropy Burst}}|alt=Entropy Burst
+NapalmGrenadesMod.png|link=Napalm Grenades|{{M|Napalm Grenades}}|alt=Napalm Grenades
+VolatileVariantMod.png|link=Volatile Variant|{{M|Volatile Variant}}|alt=Volatile Variant
+LeadedGasMod.png|link=Leaded Gas|{{M|Leaded Gas}}|alt=Leaded Gas
+SentientSurgeMod.png|link=Sentient Surge|{{M|Sentient Surge}}|alt=Sentient Surge
+GleamingBlightMod.png|link=Gleaming Blight|{{M|Gleaming Blight}}|alt=Gleaming Blight
+</gallery>
+
+{{!}}-{{!}}Exalted Weapon=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+ChromaticBladeMod.png|link=Chromatic Blade|{{M|Chromatic Blade}}
+ReactiveStormMod.png|link=Reactive Storm|{{M|Reactive Storm}}
+</gallery>
+
+{{!}}-{{!}}Archgun=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+ChargedBulletsMod.png|link=Charged Bullets|{{M|Charged Bullets}}
+ContaminationCasingMod.png|link=Contamination Casing|{{M|Contamination Casing}}
+HypothermicShellMod.png|link=Hypothermic Shell|{{M|Hypothermic Shell}}
+MagmaChamberMod.png|link=Magma Chamber|{{M|Magma Chamber}}
+MarkedTargetMod.png|link=Marked Target|{{M|Marked Target}}
+ModifiedMunitionsMod.png|link=Modified Munitions|{{M|Modified Munitions}}
+</gallery>
+
+{{!}}-{{!}}Archmelee=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+CryoCoatingMod.png|link=Cryo Coating|{{M|Cryo Coating}}
+InfectiousInjectionMod.png|link=Infectious Injection|{{M|Infectious Injection}}
+IonInfusionMod.png|link=Ion Infusion|{{M|Ion Infusion}}
+SuddenImpactMod.png|link=Sudden Impact|{{M|Sudden Impact}}
+SearingSteelMod.png|link=Searing Steel|{{M|Searing Steel}}
+</gallery>
+
+{{!}}-{{!}}Abilities=
+<div class="tabber-borderless">
+{{#tag:tabber|
+Citrine=
+{{:Prismatic Gem}}
+}}
+</div>
+{{!}}-{{!}}
+}}
+
+===Status Vulnerability===
+'''Status Vulnerability''' is a negative condition that causes all incoming damage to apply Status Chance at an increased rate. Status vulnerability is a multiplicative bonus to Status Chance, potentially resulting in very high status infliction rates.
+
+The primary source of Status Vulnerability is the {{D|Tau}} status effect, which causes its victim to receive +10% per stack, up to a maximum of +100% Status Vulnerability. 
+
+Ex: a weapon with 40% base status chance and a maxed {{M|Rifle Aptitude}} and {{M|Hammer Shot}} will have a modded status chance of 108%. When this weapon hits an enemy affected by 4 {{D|Tau}} stacks, the 40% Status Vulnerability increases the odds of inflicting a status effect to 151.2%.
+
+Sources of {{D|Tau}} damage include all of {{WF|Caliban}}'s abilities and summons, {{Weapon|Haalvu}}, and the buff received from the {{Resource|Vomval Trumpet}} in [[Deepmines]]. 
+
+Paragrimms created by {{WF|Dante}}'s {{A|Final Verse}} when casting Pageflight also inflict Status Vulnerability.
+
+Guaranteed status effects (e.g. abilities like {{A|Freeze}}, weapon forced procs) have no interaction with status vulnerability. 
+
+===Damage Distribution===
 Status effect procs will occur in proportion to the amount of base damage dealt by each of the present damage types on the weapon. For example, an unmodded {{Weapon|Strun}}'s highest physical damage type is {{D|Impact}}, thus it inflicts mostly Knockback procs.
 
 Increasing the physical or elemental damage of a weapon does not increase the duration of the associated proc (e.g. enemies won't be confused longer if {{D|Radiation}} damage is increased).
@@ -262,237 +387,10 @@ For example, if a weapon's damage is composed of 20 {{D|Impact}}, 5 {{D|Puncture
 |45.45%
 |}
 
-=== Status Immunity Interactions ===
-Proc type chances are not altered by enemy resistances or weaknesses to the damage components used in their computation; however, they are modified by enemy status immunities. When an attack procs a status effect on an enemy which is immune to a particular proc type, the respective damage type is excluded from proc type chance calculations for status effects on that enemy.
-
-For example, if the weapon outlined above were used against an enemy with Corrosion status immunity (regardless of whether that enemy is also immune to {{D|Corrosive}} damage), the chances for the individual damage types to proc would change to the following values:
-{| class="wikitable"
-! style="width:25%;"|
-! style="width:12.5%;"| Impact
-! style="width:12.5%;"| Puncture
-! style="width:12.5%;"| Slash
-! style="width:12.5%;"| Heat
-! style="width:12.5%;"| Corrosive
-|- align="center"
-! Damage
-|20
-|5
-|10
-|25
-|50
-|- align="center"
-! Proc Type Chance
-|33.33%
-|8.33%
-|16.67%
-|41.67%
-|N/A
-|}
-
-==DoT Damage Scaling==
-{{Main|Damage over Time}}
-{{#lsth:Damage over Time|DoT Damage Scaling}}
-
-==Status Duration==
-{{UpdateMe|Negative Duration Table is outdated.}}
-Status effects have a duration over which they apply to their target, and some of them even deal [[Damage over Time]]. A status effect's duration can be increased or decreased with mods that affect status duration (e.g. {{M|Lasting Sting}}).
-
-Damage-dealing status effects will benefit from modifiers on [[Enemy Body Parts|headshots]] and [[Critical Hit|critical hits]].
-
-{| class="wikitable"
-!Damage Type
-!Default Duration
-!Increased Duration Status Effects
-|-
-| {{D|Stagger}}
-| 6 seconds
-| Increases duration of status, but does not increase duration of stagger animation. 
-|-
-| {{D|Weakened}}
-| 10 seconds
-| Increases duration of weakened status. 
-|-
-| {{D|Bleed}}
-| 6 seconds
-| Increases DoT duration. 
-|-
-| {{D|Freeze}}<br>{{D|Freeze|Frozen}}
-| 6 seconds<br>3 seconds
-| Increases slow duration. <br> Increases duration of fully frozen status and subsequent {{D|Cold}} status. 
-|-
-| {{D|Tesla Chain}}
-| 6 seconds
-| Increases DoT duration. Stun duration is unaffected.
-|-
-| {{D|Ignite}}
-| 6 seconds 
-| Increases DoT duration. Ramp up and ramp down times for armor strip lengthened.  
-|-
-| {{D|Poison}}
-| 6 seconds
-| Increases DoT duration. 
-|-
-| {{D|Detonate}}
-| 1.5 seconds
-| Increases fuse duration, delaying detonation. 
-|-
-| {{D|Corrosion}}
-| 8 seconds
-| Increases armor strip duration.
-|-
-| {{D|Gas Cloud}}
-| 6 seconds
-| Increases gas cloud's duration.
-|-
-| {{D|Disrupt}}
-| 6 seconds
-| Increases duration of shield vulnerability and negation of shield regen. Subsequent {{D|Electricity}} proc on shield break has increased DoT duration with the stun unaffected.
-|-
-| {{D|Confusion}}
-| 12 seconds
-| Increases status and enemy damage bonus duration.
-|-
-| {{D|Virus}}
-| 6 seconds
-| Increases damage vulnerability duration.
-|}
-
-===Negative Status Duration===
-Damage duration can be '''negative''' (over -100% duration through [[Riven Mods]]). This causes all proc effects which have a duration or deal damage over time to be nullified. All instant procs or those who deal instant damage occur. The following table shows this in more detail:
-{{CustomCollapsible|Negative Status Duration Effects|NegativeDuration}}
-{| class="wikitable"
-|-
-! Damage Type
-! Nullified Effect
-! Occurs Normally
-|-
-! {{D|Impact}}
-| Stagger
-| -
-|-
-! {{D|Puncture}}
-| Weakened
-| -
-|-
-! {{D|Slash}}
-| Bleed
-| -
-|-
-! {{D|Cold}}
-| Freeze
-| -
-|-
-! {{D|Electricity}}
-| Stun
-| Tesla Chain
-|-
-! {{D|Heat}}
-| Ignite
-| ''Panic animation occurs (but no flame)''
-|-
-! {{D|Toxin}}
-| Poison
-| -
-|-
-! {{D|Blast}}
-| -
-| Effect expiry damage to target. Explosion occurs only if the triggering hit kills.
-|-
-! {{D|Corrosive}}
-| Corrosion
-| -
-|-
-! {{D|Gas}}
-| Toxin Cloud
-| -
-|-
-! {{D|Magnetic}}
-| Increased shield damage
-| ''Visual effects''
-|-
-! {{D|Radiation}}
-| Confusion
-| -
-|-
-! {{D|Viral}}
-| Increased health damage
-| ''Visual effects''
-|-
-|}
-{{CustomCollapsible/End}}
-
-<small>''Note: The information above is based on this [https://forums.warframe.com/topic/722745-negative-status-duration-and-procs-riven-mod/?do=findComment&comment=8678964 forum post from EDFScout] and may need further confirmation. Non-consistent observations as mentioned in the post have been changed to the more likely effect, i.e. for impact stagger should not appear, but knockback, and for electricity stun should not be triggered.''</small>
-
-==Status Damage==
-{{Main|Damage over Time}}
-{{D|Slash}}, {{D|Heat}}, {{D|Toxin}}, {{D|Electricity}}, and {{D|Gas}} all deal [[Damage over Time]]. They have a base duration of '''6''' seconds, during which they will deal a tick of damage for every second that the effect is active. Area of effect statuses ({{D|Electricity}} and {{D|Gas}}) will always start dealing damage ticks the moment it is procced on an enemy, while single target status effects ({{D|Slash}}, {{D|Heat}}, {{D|Toxin}}) will have a '''1''' second delay before dealing their damage ticks. The table below illustrates this mechanic.
-
-{| class="wikitable"
-|+ Damage Tick and Proc Duration
-|-
-! colspan=2 | Time From Initial Proc
-| 0s || 1s || 2s || 3s || 4s || 5s || 6s 
-|-
-! rowspan=5 style="writing-mode: sideways-lr; white-space: nowrap; min-width: 20px;" | Damage Tick Occurred?
-! {{D|Slash}}
-| ❌ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ 
-|-
-! {{D|Heat}}
-| ❌ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ 
-|-
-! {{D|Toxin}}
-| ❌ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ 
-|-
-! {{D|Electricity}}
-| ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ❌ 
-|-
-! {{D|Gas}}
-| ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ❌ 
-|-
-|}
-
-Status Damage itself is any damage dealt through a Status Effect tick ({{D|Slash}}, {{D|Heat}}, {{D|Toxin}}, {{D|Electricity}}, {{D|Gas}}, and {{D|Blast}}). Sources of Status Damage bonuses are multiplicative to other damage bonuses and additive to other sources of Status Damage bonuses.
-*Stacks multiplicatively with bonuses like Faction Multipliers: {{M|Bane of Grineer}} and {{A|Roar}}
-*Stacks additively with other Status Damage bonuses: {{Resource|Emerald Archon Shard}} stacks additively with [[Elementalist Mods]]
-==== <big>Sources of Status Damage</big> ====
-<gallery>
-Ash.png|link=Ash|{{WF|Ash}}|alt=Ash
-Boreal'sContemptMod.png|link=Boreal's Contempt|{{M|Boreal's Contempt}}|alt=Boreal's Contempt
-BurningHateMod.png|link=Burning Hate|{{M|Burning Hate}}|alt=Burning Hate
-ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Conductive Sphere
-EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}|alt=Emerald Archon Shard
-EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
-GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}|alt=Galvanized Elementalist
-MeleeElementalistMod.png|link=Melee Elementalist|{{M|Melee Elementalist}}|alt=Melee Elementalist
-PistolElementalistMod.png|link=Pistol Elementalist|{{M|Pistol Elementalist}}|alt=Pistol Elementalist
-ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
-RifleElementalistMod.png|link=Rifle Elementalist|{{M|Rifle Elementalist}}|alt=Rifle Elementalist
-ShotgunElementalistMod.png|link=Shotgun Elementalist|{{M|Shotgun Elementalist}}|alt=Shotgun Elementalist
-File:RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#General_Traits|Riven Splicer]]<br />90% Status Damage as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
-</gallery>
-*{{Resource|Emerald Archon Shard}} only gives {{D|Toxin}} Status Damage.
-*{{WF|Ash}} only gives {{D|Slash}} Status Damage.
-*{{M|Conductive Sphere}} only gives {{D|Electricity}} Status Damage.
-
-==Forced Procs==
-{{UpdateMe}}
-{{Community}}
-Forced Procs<ref>Despite not being formally used in-game, internally the developers do use the term to refer to guaranteed procs independent from chance</ref> are status effects that are guaranteed to occur regardless of the status chance and damage distribution of the weapon. They are independent from normally occurring procs which can also take place alongside forced procs.
-
-Note that this is not the same as having 100% status chance.
-
-For melee weapons, information about forced procs on [[Stance#Melee_Combos|light attack combos]] can be viewed on Stance pages. For example, the [[Claws (Melee)|Claws]] Stance mod {{M|Malicious Raptor}} in its Neutral Combo applies both {{D|Bleed}} and {{D|Knockback}} on its first two attacks, and then {{D|Lifted}} followed by {{D|Knockdown}} on its third attack. 
-
-Heavy attacks, aerial attacks, and [[Finisher|finishers]] can also sometimes apply forced procs. These are stanceless moves, meaning their properties are determined by weapon type rather than stance, and will be the same for all weapons of that type. For example, all slides and aerial attacks of [[Scythe]]-type weapons will apply {{D|Knockback}}, and all heavy attacks will apply {{D|Bleed}} and {{D|Knockback}}.
-
-Attacks that apply a forced proc are also capable of inflicting a regular status effect. 
-
-Forced procs have negative interactions with some Warframe abilities such as Zephyr's {{A|Tornado}} where forced procs do not apply to enemies caught within the tornadoes, and instead apply to the tornadoes themselves which can then proc the Status Effect the tornadoes are effected with.
-
-==Multishot==
+===Multishot===
 When firing multiple pellets in a single attack, the status chance on a listed weapon in the Arsenal is the probability that each pellet will individually proc. For example, the {{Weapon|Strun Wraith}} displays a 12% status chance, so each of its ten pellets has a 12% chance to individually proc.
 
-===Average Procs===
+====Average Procs====
 When you might apply more than one kind of status effect, or the applied effect is one which benefits from multiple applications in the same shot (e.g. {{D|Corrosive}} procs), it is helpful to know the average quantity of status effects triggered per shot (i.e. from a single click of the fire button). This value can be determined with the following formula:
 
 {{MathText|Average Number of Procs Per Shot {{eql}} Multishot {{mul}} (Number of Forced Procs + Status Chance per Projectile)}}
@@ -570,7 +468,7 @@ A table with example values to display the relation of status chance and multish
 | 16
 |}
 
-===Continuous Weapons===
+====Continuous Weapons====
 Despite [[Continuous Weapon]]s firing only one beam after adding multishot (with damage instances merged), it will still proc status effects as if more than one projectile was visually present. This means that multishot benefits the average status chance of continuous weapons like any other weapon.
 
 <!-- Out of date as of U27.2
@@ -585,151 +483,532 @@ The values given by this formula will be different from the '''Status Chance''' 
 
 Together, the values given by '''Average Amount per Shot''' and '''At-least-one Chance''' formulas give a helpful profile of the weapon's ability to apply status effects.
 -->
+=== Status Immunity Interactions ===
+Proc type chances are not altered by enemy resistances or weaknesses to the damage components used in their computation; however, they are modified by enemy status immunities. When an attack procs a status effect on an enemy which is immune to a particular proc type, the respective damage type is excluded from proc type chance calculations for status effects on that enemy.
 
-==Status Mods and Effects==
-Status chance mods affect the base status chance of the weapon, i.e. the status chance value displayed in the Codex that is the probability, for the unmodded weapon, that ''each'' projectile will inflict a status effect.
+For example, if the weapon outlined above were used against an enemy with Corrosion status immunity (regardless of whether that enemy is also immune to {{D|Corrosive}} damage), the chances for the individual damage types to proc would change to the following values:
+{| class="wikitable"
+! style="width:25%;"|
+! style="width:12.5%;"| Impact
+! style="width:12.5%;"| Puncture
+! style="width:12.5%;"| Slash
+! style="width:12.5%;"| Heat
+! style="width:12.5%;"| Corrosive
+|- align="center"
+! Damage
+|20
+|5
+|10
+|25
+|50
+|- align="center"
+! Proc Type Chance
+|33.33%
+|8.33%
+|16.67%
+|41.67%
+|N/A
+|}
 
-===Status Chance===
-{{#tag:tabber|
-{{!}}-{{!}}Rifle=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-CatalyzerLinkMod.png|link=Catalyzer Link|{{M|Catalyzer Link}}
-GalvanizedAptitudeMod.png|link=Galvanized Aptitude|{{M|Galvanized Aptitude}}
-HammerShotMod.png|link=Hammer Shot|{{M|Hammer Shot}}
-HighVoltageMod.png|link=High Voltage|{{M|High Voltage}}
-MalignantForceMod.png|link=Malignant Force|{{M|Malignant Force}}
-ProtonJetMod.png|link=Proton Jet|{{M|Proton Jet}}
-RifleAptitudeMod.png|link=Rifle Aptitude|{{M|Rifle Aptitude}}
-RimeRoundsMod.png|link=Rime Rounds|{{M|Rime Rounds}}
-ThermiteRoundsMod.png|link=Thermite Rounds|{{M|Thermite Rounds}}
-CrimsonArchonShard.png|link=Crimson Archon Shard|{{Resource|Crimson Archon Shard}}|alt=Crimson Archon Shard
-</gallery>
+==Status Damage==
+Status Damage is an offensive stat that increases damage dealt by Status Effects, and is multiplicative to other damage bonuses.
 
-{{!}}-{{!}}Shotgun=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-FrigidBlastMod.png|link=Frigid Blast|{{M|Frigid Blast}}
-GalvanizedSavvyMod.png|link=Galvanized Savvy|{{M|Galvanized Savvy}}
-MotusSetupMod.png|link=Motus Setup|{{M|Motus Setup}}
-Nano-ApplicatorMod.png|link=Nano-Applicator|{{M|Nano-Applicator}}
-ScatteringInfernoMod.png|link=Scattering Inferno|{{M|Scattering Inferno}}
-ShellShockMod.png|link=Shell Shock|{{M|Shell Shock}}
-ShotgunSavvyMod.png|link=Shotgun Savvy|{{M|Shotgun Savvy}}
-ToxicBarrageMod.png|link=Toxic Barrage|{{M|Toxic Barrage}}
-CrimsonArchonShard.png|link=Crimson Archon Shard|{{Resource|Crimson Archon Shard}}|alt=Crimson Archon Shard
-</gallery>
+For example: a weapon that deals '''100''' damage and inflicts {{D|Electricity}} procs normally deals '''50''' damage per {{D|Electricity}} tick. If the weapon had {{M|Rifle Elementalist}} installed, its {{D|Electricity}} procs would deal '''95''' damage per tick instead. 
 
-{{!}}-{{!}}Pistol=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-CarnisStingerMod.png|link=Carnis Stinger|{{M|Carnis Stinger}}
-EmbeddedCatalyzerMod.png|link=Embedded Catalyzer|{{M|Embedded Catalyzer}}
-FrostbiteMod.png|link=Frostbite|{{M|Frostbite}}
-GalvanizedShotMod.png|link=Galvanized Shot|{{M|Galvanized Shot}}
-JoltMod.png|link=Jolt|{{M|Jolt}}
-JugulusSpinesMod.png|link=Jugulus Spines|{{M|Jugulus Spines}}
-PistolPestilenceMod.png|link=Pistol Pestilence|{{M|Pistol Pestilence}}
-SaxumSpittleMod.png|link=Saxum Spittle|{{M|Saxum Spittle}}
-ScorchMod.png|link=Scorch (Mod)|{{M|Scorch}}
-StunningSpeedMod.png|link=Stunning Speed|{{M|Stunning Speed}}
-SureShotMod.png|link=Sure Shot|{{M|Sure Shot}}
-</gallery>
+While weapon mods that grant Status Damage normally apply to all types of damage-dealing status effects, some specific sources only apply to a given type of status effect (ex: {{Resource|Emerald Archon Shard}} only increases {{D|Toxin}} proc damage). 
 
-{{!}}-{{!}}Melee=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-CarnisMandibleMod.png|link=Carnis Mandible|{{M|Carnis Mandible}}
-DriftingContactMod.png|link=Drifting Contact|{{M|Drifting Contact}}
-EnduringAfflictionMod.png|link=Enduring Affliction|{{M|Enduring Affliction}}
-GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}
-JugulusBarbsMod.png|link=Jugulus Barbs|{{M|Jugulus Barbs}}
-MeleeProwessMod.png|link=Melee Prowess|{{M|Melee Prowess}}
-Nira'sContemptMod.png|link=Nira's Contempt|{{M|Nira's Contempt}}
-ProtonSnapMod.png|link=Proton Snap|{{M|Proton Snap}}
-SaxumThoraxMod.png|link=Saxum Thorax|{{M|Saxum Thorax}}
-ViciousFrostMod.png|link=Vicious Frost|{{M|Vicious Frost}}
-VirulentScourgeMod.png|link=Virulent Scourge|{{M|Virulent Scourge}}
-VolcanicEdgeMod.png|link=Volcanic Edge|{{M|Volcanic Edge}}
-VoltaicStrikeMod.png|link=Voltaic Strike|{{M|Voltaic Strike}}
-WeepingWoundsMod.png|link=Weeping Wounds|{{M|Weeping Wounds}}
-</gallery>
-
-{{!}}-{{!}}Exalted Weapon=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-ChromaticBladeMod.png|link=Chromatic Blade|{{M|Chromatic Blade}}
-ReactiveStormMod.png|link=Reactive Storm|{{M|Reactive Storm}}
-</gallery>
-
-{{!}}-{{!}}Archgun=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-ChargedBulletsMod.png|link=Charged Bullets|{{M|Charged Bullets}}
-ContaminationCasingMod.png|link=Contamination Casing|{{M|Contamination Casing}}
-HypothermicShellMod.png|link=Hypothermic Shell|{{M|Hypothermic Shell}}
-MagmaChamberMod.png|link=Magma Chamber|{{M|Magma Chamber}}
-MarkedTargetMod.png|link=Marked Target|{{M|Marked Target}}
-ModifiedMunitionsMod.png|link=Modified Munitions|{{M|Modified Munitions}}
-</gallery>
-
-{{!}}-{{!}}Archmelee=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-CryoCoatingMod.png|link=Cryo Coating|{{M|Cryo Coating}}
-InfectiousInjectionMod.png|link=Infectious Injection|{{M|Infectious Injection}}
-IonInfusionMod.png|link=Ion Infusion|{{M|Ion Infusion}}
-SuddenImpactMod.png|link=Sudden Impact|{{M|Sudden Impact}}
-SearingSteelMod.png|link=Searing Steel|{{M|Searing Steel}}
-</gallery>
-}}
-
-===Status Damage===
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-Ash_Thumb.png|link=Ash/Abilities|{{WF|Ash}}'s Passive|alt=Ash
+==== <big>Sources of Status Damage</big> ====
+<gallery>
+RifleElementalistMod.png|link=Rifle Elementalist|{{M|Rifle Elementalist}}|alt=Rifle Elementalist
+GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}|alt=Galvanized Elementalist
+ShotgunElementalistMod.png|link=Shotgun Elementalist|{{M|Shotgun Elementalist}}|alt=Shotgun Elementalist
+PistolElementalistMod.png|link=Pistol Elementalist|{{M|Pistol Elementalist}}|alt=Pistol Elementalist
+MeleeElementalistMod.png|link=Melee Elementalist|{{M|Melee Elementalist}}|alt=Melee Elementalist
+ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
+EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
 Boreal'sContemptMod.png|link=Boreal's Contempt|{{M|Boreal's Contempt}}|alt=Boreal's Contempt
 BurningHateMod.png|link=Burning Hate|{{M|Burning Hate}}|alt=Burning Hate
 ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Conductive Sphere
-EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}|alt=Emerald Archon Shard
-EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
-GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}|alt=Galvanized Elementalist
-ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
-MeleeElementalistMod.png|link=Melee Elementalist|{{M|Melee Elementalist}}|alt=Melee Elementalist
-PistolElementalistMod.png|link=Pistol Elementalist|{{M|Pistol Elementalist}}|alt=Pistol Elementalist
-RifleElementalistMod.png|link=Rifle Elementalist|{{M|Rifle Elementalist}}|alt=Rifle Elementalist
-ShotgunElementalistMod.png|link=Shotgun Elementalist|{{M|Shotgun Elementalist}}|alt=Shotgun Elementalist
+Ash.png|link=Ash|{{WF|Ash}}'s passive<br>{{D|Slash}} only|alt=Ash
+EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}<br>{{D|Toxin}} only|alt=Emerald Archon Shard
+File:RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#General_Traits|Riven Splicer]]<br />90% Status Damage as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
+</gallery>
+*{{Resource|Emerald Archon Shard}} only gives {{D|Toxin}} Status Damage.
+*{{WF|Ash}} only gives {{D|Slash}} Status Damage.
+*{{M|Conductive Sphere}} only gives {{D|Electricity}} Status Damage.
+
+===Status Damage Scaling===
+{{Main|Damage over Time}}
+{{#lsth:Damage over Time|DoT Damage Scaling}}
+
+==Status Duration==
+Status Duration is an offensive stat that increases the duration of inflicted status effects. Below is a table listing the default duration of status effects, and how increased duration changes those effects. 
+
+Increasing the duration of {{D|Blast}} status effects does not increase damage dealt, and increasing the duration of {{D|Stagger}} does not increase the amount of time enemies spent staggered. 
+
+Damage-over-time status effects ({{D|Slash|icon=only}}, {{D|Heat|icon=only}}, {{D|Toxin|icon=only}}, {{D|Electricity|icon=only}}, {{D|Gas|icon=only}}) all have a base duration of '''6''' seconds. Status duration increases the amount of total damage dealt, but does not increase damage per second.
+{| class="wikitable"
+!Damage Type
+!Default Duration
+!Increased Duration Status Effects
+|-
+| {{D|Stagger}}
+| 6 seconds
+| Increases duration of status effect appearing on enemy health bar, but does not increase length of staggered animation. 
+|-
+| {{D|Weakened}}
+| 10 seconds
+| Increases duration of weakened status. 
+|-
+| {{D|Bleed}}
+| 6 seconds
+| Increases DoT duration. 
+|-
+| {{D|Freeze}}<br>{{D|Freeze|Frozen}}
+| 6 seconds<br>3 seconds
+| Increases slow duration. <br> Increases duration of fully frozen status and subsequent {{D|Cold}} status. 
+|-
+| {{D|Tesla Chain}}
+| 6 seconds
+| Increases DoT duration. Stun duration is unaffected.
+|-
+| {{D|Ignite}}
+| 6 seconds 
+| Increases DoT duration. Ramp up and ramp down times for armor strip lengthened.  
+|-
+| {{D|Poison}}
+| 6 seconds
+| Increases DoT duration. 
+|-
+| {{D|Detonate}}
+| 1.5 seconds
+| Increases fuse duration, delaying detonation. 
+|-
+| {{D|Corrosion}}
+| 8 seconds
+| Increases armor strip duration.
+|-
+| {{D|Gas Cloud}}
+| 6 seconds
+| Increases gas cloud's duration.
+|-
+| {{D|Disrupt}}
+| 6 seconds
+| Increases duration of shield vulnerability and negation of shield regen. Subsequent {{D|Electricity}} proc on shield break has increased DoT duration with the stun unaffected.
+|-
+| {{D|Confusion}}
+| 12 seconds
+| Increases status and enemy damage bonus duration.
+|-
+| {{D|Virus}}
+| 6 seconds
+| Increases damage vulnerability duration.
+|}
+
+Area of effect statuses ({{D|Electricity}} and {{D|Gas}}) will always start dealing damage ticks the moment it is procced on an enemy, while single target status effects ({{D|Slash}}, {{D|Heat}}, {{D|Toxin}}) will have a '''1''' second delay before dealing their damage ticks. The table below illustrates this mechanic.
+
+{| class="wikitable"
+|+ Damage Tick and Proc Duration
+|-
+! colspan=2 | Time From Initial Proc
+| 0s || 1s || 2s || 3s || 4s || 5s || 6s 
+|-
+! rowspan=5 style="writing-mode: sideways-lr; white-space: nowrap; min-width: 20px;" | Damage Tick Occurred?
+! {{D|Slash}}
+| ❌ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ 
+|-
+! {{D|Heat}}
+| ❌ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ 
+|-
+! {{D|Toxin}}
+| ❌ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ 
+|-
+! {{D|Electricity}}
+| ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ❌ 
+|-
+! {{D|Gas}}
+| ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ✔️ || ❌ 
+|-
+|}
+
+As a defensive measure, {{M|Rapid Resilience}} can be equipped to lower the duration of negative status effects on Warframes. 
+
+===Sources of Status Duration===
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+ContinuousMiseryMod.png|link=Continuous Misery|{{M|Continuous Misery}}|alt=Continuous Misery
+HunterTrackMod.png|link=Hunter Track|{{M|Hunter Track}}|alt=Hunter Track
+LingeringTormentMod.png|link=Lingering Torment|{{M|Lingering Torment}}|alt=Lingering Torment
+AugurSeekerMod.png|link=Augur Seeker|{{M|Augur Seeker}}|alt=Augur Seeker
+PerpetualAgonyMod.png|link=Perpetual Agony|{{M|Perpetual Agony}}|alt=Perpetual Agony
+LastingStingMod.png|link=Lasting Sting|{{M|Lasting Sting}}|alt=Lasting Sting
+RapidResilienceMod.png|link=Rapid Resilience|{{M|Rapid Resilience}}|alt=Rapid Resilience
+FrenziedPostureMod.png|link=Frenzied Posture|{{M|Frenzied Posture}}|alt=Frenzied Posture
+Bubonico.png|link=Bubonico|{{Weapon|Bubonico}}'s alt fire explosion (+9s pre-mods)|alt=Bubonico
+ToxicSequenceMod.png|link=Toxic Sequence|{{M|Toxic Sequence}}|alt=Toxic Sequence
+Lavos_Thumb.png|link=Lavos/Abilities|{{WF|Lavos}}'s Passive|alt=Lavos
+Saryn_Thumb.png|link=Saryn/Abilities|{{WF|Saryn}}'s Passive|alt=Saryn
+PrismaticGemModx256.png|link=Prismatic Gem|{{WF|Citrine}}'s {{A|Prismatic Gem}}|alt=Prismatic Gem
 </gallery>
 
-===Status Duration===
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-AugurSeekerMod.png|link=Augur Seeker|{{M|Augur Seeker}}|alt=Augur Seeker
-Bubonico.png|link=Bubonico|{{Weapon|Bubonico}}'s alt fire explosion (+9s pre-mods)|alt=Bubonico
-ContinuousMiseryMod.png|link=Continuous Misery|{{M|Continuous Misery}}|alt=Continuous Misery
-FrenziedPostureMod.png|link=Frenzied Posture|{{M|Frenzied Posture}}|alt=Frenzied Posture
-HunterTrackMod.png|link=Hunter Track|{{M|Hunter Track}}|alt=Hunter Track
-LastingStingMod.png|link=Lasting Sting|{{M|Lasting Sting}}|alt=Lasting Sting
-Lavos_Thumb.png|link=Lavos/Abilities|{{WF|Lavos}}'s Passive|alt=Lavos
-LingeringTormentMod.png|link=Lingering Torment|{{M|Lingering Torment}}|alt=Lingering Torment
-PerpetualAgonyMod.png|link=Perpetual Agony|{{M|Perpetual Agony}}|alt=Perpetual Agony
-RapidResilienceMod.png|link=Rapid Resilience|{{M|Rapid Resilience}}|alt=Rapid Resilience
-Saryn_Thumb.png|link=Saryn/Abilities|{{WF|Saryn}}'s Passive|alt=Saryn
-ToxicSequenceMod.png|link=Toxic Sequence|{{M|Toxic Sequence}}|alt=Toxic Sequence
+==Guaranteed Status Effect==
+Status effects that are not applied through weapon damage do not have to roll status chance, meaning that they are guaranted to apply if their conditions are met. There are many sources of guaranteed status effects, including Warframe and [[companion]] abilities, unique weapon effects, melee weapon [[Stance Mods|stance mods]], [[Arcane Enhancements]], [[Syndicate Radial Effects|radial effects]] of [[Syndicate]] mods and weapons, mods like {{M|Hunter Munitions}}, [[parkour]] mods like {{M|Firewalker}}, and others.
+
+When the source of a guaranteed status effect is a weapon or stance mod, it is sometimes called a "forced proc".
+
+===Sources of Guaranteed Procs===
+<div class="tabber-borderless">
+{{#tag:tabber|
+Abilities=
+<div class="tabber-borderless">
+{{#tag:tabber|
+Cyte-09=
+{{:Resupply}}
+{{!}}-{{!}}
+
+Saryn=
+{{:Toxic Lash}}
+{{!}}-{{!}}
+
+Voruna=
+{{:Shroud of Dynar}}
+}}
+</div>
+{{!}}-{{!}}
+
+Weapon Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+HunterMunitionsMod.png|link=Hunter Munitions|{{M|Hunter Munitions}}|alt=Hunter Munitions
+InternalBleedingMod.png|link=Internal Bleeding|{{M|Internal Bleeding}}|alt=Internal Bleeding
+MagneticWeltMod.png|link=Magnetic Welt|{{M|Magnetic Welt}}|alt=Magnetic Welt
+ShiveringContagionMod.png|link=Shivering Contagion|{{M|Shivering Contagion}}|alt=Shivering Contagion
+HemorrhageMod.png|link=Hemorrhage|{{M|Hemorrhage}}|alt=Hemorrhage
+NapalmGrenadesMod.png|link=Napalm Grenades|{{M|Napalm Grenades}}|alt=Napalm Grenades
+PrototypeShockCoilsMod.png|link=Prototype Shock Coils|{{M|Prototype Shock Coils}}|alt=Prototype Shock Coils
+StaticDischargeMod.png|link=Static Discharge|{{M|Static Discharge}}|alt=Static Discharge
+AmalgamFuraxBodyCountMod.png|link=Amalgam Furax Body Count|{{M|Amalgam Furax Body Count}}|alt=Amalgam Furax Body Count
+EntropyDetonationMod.png|link=Entropy Detonation|{{M|Entropy Detonation}}|alt=Entropy Detonation
 </gallery>
+{{!}}-{{!}}
+
+Warframe Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+ArchonContinuityMod.png|link=Archon Continuity|{{M|Archon Continuity}}|alt=Archon Continuity
+ArchonVitalityMod.png|link=Archon Vitality|{{M|Archon Vitality}}|alt=Archon Vitality
+BatteringManeuverMod.png|link=Battering Maneuver|{{M|Battering Maneuver}}|alt=Battering Maneuver
+PiercingStepMod.png|link=Piercing Step|{{M|Piercing Step}}|alt=Piercing Step
+RendingTurnMod.png|link=Rending Turn|{{M|Rending Turn}}|alt=Rending Turn
+IceSpringMod.png|link=Ice Spring|{{M|Ice Spring}}|alt=Ice Spring
+FirewalkerMod.png|link=Firewalker|{{M|Firewalker}}|alt=Firewalker
+ToxicFlightMod.png|link=Toxic Flight|{{M|Toxic Flight}}|alt=Toxic Flight
+LightningDashMod.png|link=Lightning Dash|{{M|Lightning Dash}}|alt=Lightning Dash
+GaleKickMod.png|link=Gale Kick|{{M|Gale Kick}}|alt=Gale Kick
+</gallery>
+{{!}}-{{!}}
+
+
+Augment Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+IronShrapnelMod.png|link=Iron Shrapnel|{{M|Iron Shrapnel}}|alt=Iron Shrapnel
+PiercingRoarMod.png|link=Piercing Roar|{{M|Piercing Roar}}|alt=Piercing Roar
+VexingRetaliationMod.png|link=Vexing Retaliation|{{M|Vexing Retaliation}}|alt=Vexing Retaliation
+NegationArmorMod.png|link=Negation Armor|{{M|Negation Armor}}|alt=Negation Armor
+BlazingPillageMod.png|link=Blazing Pillage|{{M|Blazing Pillage}}|alt=Blazing Pillage
+CataclysmicGateMod.png|link=Cataclysmic Gate|{{M|Cataclysmic Gate}}|alt=Cataclysmic Gate
+NeutronStarMod.png|link=Neutron Star|{{M|Neutron Star}}|alt=Neutron Star
+IceWaveImpedanceMod.png|link=Ice Wave Impedance|{{M|Ice Wave Impedance}}|alt=Ice Wave Impedance
+Brood'sOversurgeMod.png|link=Brood's Oversurge|{{M|Brood's Oversurge}}|alt=Brood's Oversurge
+ShockingSpeedMod.png|link=Shocking Speed|{{M|Shocking Speed}}|alt=Shocking Speed
+LarvaBurstMod.png|link=Larva Burst|{{M|Larva Burst}}|alt=Larva Burst
+VolatileRecompenseMod.png|link=Volatile Recompense|{{M|Volatile Recompense}}|alt=Volatile Recompense
+GaseousQuakeMod.png|link=Gaseous Quake|{{M|Gaseous Quake}}|alt=Gaseous Quake
+GastroMod.png|link=Gastro|{{M|Gastro}}|alt=Gastro
+IrradiatingDisarmMod.png|link=Irradiating Disarm|{{M|Irradiating Disarm}}|alt=Irradiating Disarm
+HallowedEruptionMod.png|link=Hallowed Eruption|{{M|Hallowed Eruption}}|alt=Hallowed Eruption
+PacifyingBoltsMod.png|link=Pacifying Bolts|{{M|Pacifying Bolts}}|alt=Pacifying Bolts
+ViralTempestMod.png|link=Viral Tempest|{{M|Viral Tempest}}|alt=Viral Tempest
+</gallery>
+{{!}}-{{!}}
+
+Companions=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+AerialBondMod.png|link=Aerial Bond|{{M|Aerial Bond}}|alt=Aerial Bond
+CoolantLeakMod.png|link=Coolant Leak|{{M|Coolant Leak}}|alt=Coolant Leak
+ManifoldBondMod.png|link=Manifold Bond|{{M|Manifold Bond}}|alt=Manifold Bond
+ElectroPulseMod.png|link=Electro Pulse|{{M|Electro Pulse}}|alt=Electro Pulse
+RepoAuditMod.png|link=Repo Audit|{{M|Repo Audit}}|alt=Repo Audit
+FocusedProspectusMod.png|link=Focused Prospectus|{{M|Focused Prospectus}}|alt=Focused Prospectus
+BalancedPostureMod.png|link=Balanced Posture|{{M|Balanced Posture}}|alt=Balanced Posture
+ProtectorPostureMod.png|link=Protector Posture|{{M|Protector Posture}}|alt=Protector Posture
+BellRingerMod.png|link=Bell Ringer|{{M|Bell Ringer}}|alt=Bell Ringer
+MagneticStrikeMod.png|link=Magnetic Strike|{{M|Magnetic Strike}}|alt=Magnetic Strike
+AcidicSpittleMod.png|link=Acidic Spittle|{{M|Acidic Spittle}}<br>{{D|Blind}}|alt=Acidic Spittle
+EndoparasiticVectorMod.png|link=Endoparasitic Vector|{{M|Endoparasitic Vector}}|alt=Endoparasitic Vector
+CrescentChargeMod.png|link=Crescent Charge|{{M|Crescent Charge}}|alt=Crescent Charge
+PanzerDevolutionMod.png|link=Panzer Devolution|{{M|Panzer Devolution}}|alt=Panzer Devolution
+</gallery>
+{{!}}-{{!}}
+
+Arcanes=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+ArcaneEruption.png|link=Arcane Eruption|{{Arcane|Arcane Eruption}}|alt=Arcane Eruption
+ArcaneTruculence.png|link=Arcane Truculence|{{Arcane|Arcane Truculence}}|alt=Arcane Truculence
+PrimaryDebilitate.png|link=Primary Debilitate|{{Arcane|Primary Debilitate}}|alt=Primary Debilitate
+SecondaryCryogenic.png|link=Secondary Cryogenic|{{Arcane|Secondary Cryogenic}}|alt=Secondary Cryogenic
+SecondaryEncumber.png|link=Secondary Encumber|{{Arcane|Secondary Encumber}}|alt=Secondary Encumber
+MeleeAfflictions.png|link=Melee Afflictions|{{Arcane|Melee Afflictions}}|alt=Melee Afflictions
+MeleeCareen.png|link=Melee Careen|{{Arcane|Melee Careen}}|alt=Melee Careen
+MeleeInfluence.png|link=Melee Influence|{{Arcane|Melee Influence}}|alt=Melee Influence
+</gallery>
+{{!}}-{{!}}
+
+Syndicate=
+<div class="tabber-borderless">
+{{#tag:tabber|
+Justice=
+{{Faction|Steel Meridian}} [[Justice]] effects inflict {{D|Blast}} status.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+VaykorMarelok.png|link=Vaykor Marelok|{{Weapon|Vaykor Marelok}}|alt=Vaykor Marelok
+VaykorHek.png|link=Vaykor Hek|{{Weapon|Vaykor Hek}}|alt=Vaykor Hek
+JusticeBladesMod.png|link=Justice Blades|{{M|Justice Blades}}|alt=Justice Blades
+NeutralizingJusticeMod.png|link=Neutralizing Justice|{{M|Neutralizing Justice}}|alt=Neutralizing Justice
+ScatteredJusticeMod.png|link=Scattered Justice|{{M|Scattered Justice}}|alt=Scattered Justice
+ShatteringJusticeMod.png|link=Shattering Justice|{{M|Shattering Justice}}|alt=Shattering Justice
+</gallery>
+{{!}}-{{!}}
+
+Truth=
+{{Faction|Arbiters of Hexis}} [[Truth]] effects inflict {{D|Gas}} status.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+TelosAkbolto.png|link=Telos Akbolto|{{Weapon|Telos Akbolto}}|alt=Telos Akbolto
+TelosBoltor.png|link=Telos Boltor|{{Weapon|Telos Boltor}}|alt=Telos Boltor
+BladeofTruthMod.png|link=Blade of Truth|{{M|Blade of Truth}}|alt=Blade of Truth
+GildedTruthMod.png|link=Gilded Truth|{{M|Gilded Truth}}|alt=Gilded Truth
+StingingTruthMod.png|link=Stinging Truth|{{M|Stinging Truth}}|alt=Stinging Truth
+Truth'sFlameMod.png|link=Truth's Flame|{{M|Truth's Flame}}|alt=Truth's Flame
+</gallery>
+{{!}}-{{!}}
+
+Entropy=
+{{Faction|Cephalon Suda}} [[Truth]] effects inflict {{D|Magnetic}} status.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+SynoidGammacor.png|link=Synoid Gammacor|{{Weapon|Synoid Gammacor}}|alt=Synoid Gammacor
+SynoidSimulor.png|link=Synoid Simulor|{{Weapon|Synoid Simulor}}|alt=Synoid Simulor
+EntropyBurstMod.png|link=Entropy Burst|{{M|Entropy Burst}}|alt=Entropy Burst
+EntropyDetonationMod.png|link=Entropy Detonation|{{M|Entropy Detonation}}|alt=Entropy Detonation
+EntropyFlightMod.png|link=Entropy Flight|{{M|Entropy Flight}}|alt=Entropy Flight
+EntropySpikeMod.png|link=Entropy Spike|{{M|Entropy Spike}}|alt=Entropy Spike
+</gallery>
+{{!}}-{{!}}
+
+Sequence=
+{{Faction|The Perrin Sequence}} [[Truth]] effects inflict {{D|Radiation}} status.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+SecuraDualCestra.png|link=Secura Dual Cestra|{{Weapon|Secura Dual Cestra}}|alt=Secura Dual Cestra
+SecuraPenta.png|link=Secura Penta|{{Weapon|Secura Penta}}|alt=Secura Penta
+SecuraLecta.png|link=Secura Lecta|{{Weapon|Secura Lecta}}|alt=Secura Lecta
+DeadlySequenceMod.png|link=Deadly Sequence|{{M|Deadly Sequence}}|alt=Deadly Sequence
+SequenceBurnMod.png|link=Sequence Burn|{{M|Sequence Burn}}|alt=Sequence Burn
+ToxicSequenceMod.png|link=Toxic Sequence|{{M|Toxic Sequence}}|alt=Toxic Sequence
+VoltageSequenceMod.png|link=Voltage Sequence|{{M|Voltage Sequence}}|alt=Voltage Sequence
+</gallery>
+{{!}}-{{!}}
+
+Blight=
+{{Faction|Red Veil}} [[Blight]] effects inflict {{D|Viral}} status.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+RaktaBallistica.png|link=Rakta Ballistica|{{Weapon|Rakta Ballistica}}|alt=Rakta Ballistica
+RaktaCernos.png|link=Rakta Cernos|{{Weapon|Rakta Cernos}}|alt=Rakta Cernos
+ErodingBlightMod.png|link=Eroding Blight|{{M|Eroding Blight}}|alt=Eroding Blight
+GleamingBlightMod.png|link=Gleaming Blight|{{M|Gleaming Blight}}|alt=Gleaming Blight
+StockpiledBlightMod.png|link=Stockpiled Blight|{{M|Stockpiled Blight}}|alt=Stockpiled Blight
+ToxicBlightMod.png|link=Toxic Blight|{{M|Toxic Blight}}|alt=Toxic Blight
+</gallery>
+{{!}}-{{!}}
+
+Purity=
+{{Faction|New Loka}} [[Purity]] effects inflict {{D|Corrosive}} status.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+SanctiCastanas.png|link=Sancti Castanas|{{Weapon|Sancti Castanas}}|alt=Sancti Castanas
+SanctiTigris.png|link=Sancti Tigris|{{Weapon|Sancti Tigris}}|alt=Sancti Tigris
+BrightPurityMod.png|link=Bright Purity|{{M|Bright Purity}}|alt=Bright Purity
+DisarmingPurityMod.png|link=Disarming Purity|{{M|Disarming Purity}}|alt=Disarming Purity
+LastingPurityMod.png|link=Lasting Purity|{{M|Lasting Purity}}|alt=Lasting Purity
+WindsofPurityMod.png|link=Winds of Purity|{{M|Winds of Purity}}|alt=Winds of Purity
+</gallery>
+}}
+</div>
+}}
+</div>
+;Status-Inflicting Abilities
+This list includes only abilities that apply status effects that correspond to elemental or physical damage types. Effects like {{D|Ragdoll}} and {{D|Silence}} are not included.
+
+{{CustomCollapsible|Ability Status Effects|StatusAbilities}}
+{{Transclude|Warframes Comparison/Ability Status Effects}}
+{{CustomCollapsible/End}}
+
+===Forced Procs===
+{{UpdateMe}}
+{{Community}}
+The term "Forced Proc"<ref>Despite not being formally used in-game, internally the developers do use the term to refer to guaranteed procs independent from chance</ref> is used to refer to status effects inflicted by weapons that are guaranteed to occur regardless of the status chance and damage distribution of the weapon. They are independent from normally occurring procs which can also take place alongside forced procs.
+
+Note that this is not the same as having 100% status chance. For example, {{Weapon|Jat Kittag}}'s slam attack has 100% status chance for {{D|Blast}}. However, this occurs as the main form of damage for the slam attack, rather than being added onto it, and can be altered with mods to status chance, unlike true forced procs. 
+
+The source of forced procs is often from unique weapon effects, such as {{Weapon|Acrid}}'s forced {{D|Toxin}} effect and {{Weapon|Pathocyst}}'s forced {{D|Viral}} explosion, or from Warframe weapon buff abilities, such as {{A|Toxic Lash}} and {{A|Resupply}}.
+
+Melee [[Stance|stance mods]], which add four combos to a melee weapon's set of animations, can also be a source of forced procs. Stance pages list the melee damage multiplier and any forced procs for the combos added to the weapon, which occur regardless of which specific weapon uses that stance. 
+
+*For example, the [[Claws (Melee)|Claws]] Stance mod {{M|Malicious Raptor}} in its Neutral Combo applies both {{D|Bleed}} and {{D|Knockback}} on its first two attacks, and then {{D|Lifted}} followed by {{D|Knockdown}} on its third attack.
+
+Heavy attacks, aerial attacks, and [[Finisher|finishers]] can also sometimes apply forced procs. These types of attacks will be the same for all weapons of that type, regardless of stance. For example, all slides and aerial attacks of [[Scythe]]-type weapons will apply {{D|Knockback}}, and all heavy attacks will apply {{D|Bleed}} and {{D|Knockback}}.
+
+Attacks that apply a forced proc are also capable of inflicting a regular status effect. For example, a heavy attack from a {{Weapon|Nikana}} will inflict forced {{D|Slash}} proc, and also rolls for a regular status effect.
+
+Forced procs occur regardless of the elemental damage distribution of the weapon itself, and forced procs and cannot be combined. 
+
+Warframe abilities sometimes have negative interactions with forced procs. For example, when using Zephyr's {{A|Tornado}}, forced procs are not applied to enemies caught within the tornadoes, instead applying to the tornadoes themselves. 
+
+====Weapons with Guaranteed Procs====
+(Does not include {{D|Stagger}}, {{D|Knockdown}} or {{D|Lifted}} procs.)
+<div class="tabber-borderless">
+{{#tag:tabber|
+Primary=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+Evensong.png|link=Evensong|{{Weapon|Evensong}}<br>{{D|Puncture}} on direct hits and explosions|alt=Evensong
+Harpak.png|link=Harpak|{{Weapon|Harpak}}<br>{{D|Puncture}} alt-fire|alt=Harpak
+AfentisPrime.png|link=Afentis Prime|{{Weapon|Afentis Prime}}<br>{{D|Heat}} primary fire explosion|alt=Afentis Prime
+GorgonIncarnonGenesis.png|link=Gorgon Incarnon Genesis|{{Resource|Gorgon Incarnon Genesis}}<br>{{D|Heat}} Incarnon Mode|alt=Gorgon Incarnon Genesis
+Lenz.png|link=Lenz|{{Weapon|Lenz}} ({{Weapon|Prisma Lenz|Prisma}})<br>{{D|Cold}} initial explosion|alt=Lenz
+Lizzie.png|link=Lizzie|{{Weapon|Lizzie}}<br>{{D|Cold|icon=only}}, {{D|Corrosive|icon=only}}, {{D|Magnetic|icon=only}}, {{D|Viral|icon=only}} on cast|alt=Lizzie
+Neutralizer.png|link=Neutralizer|{{Weapon|Neutralizer}}<br>{{D|Cold}} alt-fire|alt=Neutralizer
+VectisIncarnonGenesis.png|link=Vectis Incarnon Genesis|{{Resource|Vectis Incarnon Genesis}}<br>{{D|Cold}} Incarnon Mode|alt=Vectis Incarnon Genesis
+Simulor.png|link=Simulor|{{Weapon|Simulor}} ({{Weapon|Synoid Simulor|Synoid}})<br>{{D|Electricity}} alt-fire explosion|alt=Simulor
+SybarisIncarnonGenesis.png|link=Sybaris Incarnon Genesis|{{Resource|Sybaris Incarnon Genesis}}<br>{{D|Blast}} Incarnon Mode|alt=Sybaris Incarnon Genesis
+EFV-5Jupiter.png|link=EFV-5 Jupiter|{{Weapon|EFV-5 Jupiter}}<br>{{D|Corrosive}} alt-fire|alt=EFV-5 Jupiter
+CodaBassocyst.png|link=Coda Bassocyst|{{Weapon|Coda Bassocyst}}<br>{{D|Magnetic}} alt-fire|alt=Coda Bassocyst
+</gallery>
+{{!}}-{{!}}
+
+Secondary=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+Talons.png|link=Talons|{{Weapon|Talons}}<br>{{D|Puncture|icon=only}}, {{D|Ragdoll|icon=only}} detonation|alt=Talons
+Hystrix.png|link=Hystrix|{{Weapon|Hystrix}} ({{Weapon|Hystrix Prime|Prime}})<br>{{D|Heat|icon=only}}, {{D|Cold|icon=only}}, {{D|Electricity|icon=only}}, {{D|Toxin|icon=only}} primary fire|alt=Hystrix
+Onos.png|link=Onos|{{Weapon|Onos}}<br>{{D|Heat}} Incarnon mode charge attack|alt=Onos
+Acrid.png|link=Acrid|{{Weapon|Acrid}}<br>{{D|Toxin}} primary fire|alt=Acrid
+Aksondol.png|link=Aksondol|{{Weapon|Aksondol}}<br>{{D|Cold}} AoE on reload|alt=Aksondol
+GammacorIncarnonGenesis.png|link=Gammacor Incarnon Genesis|{{Resource|Gammacor Incarnon Genesis}}<br>{{D|Cold}} Incarnon mode|alt=Gammacor Incarnon Genesis
+Epitaph.png|link=Epitaph|{{Weapon|Epitaph}} ({{Weapon|Epitaph Prime|Prime}})<br>{{D|Cold}} uncharged primary fire|alt=Epitaph
+EpitaphPrime.png|link=Epitaph Prime|{{Weapon|Epitaph Prime}}<br>{{D|Cold}} charged shot|alt=Epitaph Prime
+Grimoire.png|link=Grimoire|{{Weapon|Grimoire}}<br>{{D|Electricity}} alt-fire|alt=Grimoire
+Castanas.png|link=Castanas|{{Weapon|Harpak}} ({{Weapon|Sancti Castanas|Sancti}})<br>{{D|Electricity}} detonation|alt=Castanas
+Sonicor.png|link=Sonicor|{{Weapon|Sonicor}}<br>{{D|Ragdoll}} primary fire|alt=Sonicor
+</gallery>
+{{!}}-{{!}}
+
+Melee=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+AnkuIncarnonGenesis.png|link=Anku Incarnon Genesis|{{Resource|Anku Incarnon Genesis}}<br>{{D|Slash}} Incarnon form slide attack|alt=Anku Incarnon Genesis
+BoIncarnonGenesis.png|link=Bo Incarnon Genesis|{{Resource|Bo Incarnon Genesis}}<br>{{D|Slash}} resulting from {{D|Impact}} procs|alt=Bo Incarnon Genesis
+DestrezaIncarnonGenesis.png|link=Destreza Incarnon Genesis|{{Resource|Destreza Incarnon Genesis}}<br>{{D|Slash}} Incarnon mode heavy projectiles|alt=Destreza Incarnon Genesis
+FuraxIncarnonGenesis.png|link=Furax Incarnon Genesis|{{Resource|Furax Incarnon Genesis}}<br>{{D|Slash}} resulting from {{D|Impact}} procs|alt=Furax Incarnon Genesis
+MagistarIncarnonGenesis.png|link=Magistar Incarnon Genesis|{{Resource|Magistar Incarnon Genesis}}<br>{{D|Slash}} resulting from {{D|Impact}} procs|alt=Magistar Incarnon Genesis
+Cerata.png|link=Glaive Prime|{{Weapon|Glaive Prime}}<br>{{D|Slash}} throw recall explosion|alt=Glaive Prime
+PangolinSword.png|link=Pangolin Sword|{{Weapon|Pangolin Sword}} ({{Weapon|Pangolin Prime|Prime}})<br>{{D|Slash}} slam attack|alt=Pangolin Sword
+Quassus.png|link=Quassus|{{Weapon|Quassus}} ({{Weapon|Quassus Prime}})<br>{{D|Slash}} heavy projectiles|alt=Quassus
+CeramicDaggerIncarnonGenesis.png|link=Ceramic Dagger Incarnon Genesis|{{Resource|Ceramic Dagger Incarnon Genesis}}<br>{{D|Heat}} Incarnon mode heavy projectiles|alt=Ceramic Dagger Incarnon Genesis
+HeatDagger.png|link=Heat Dagger|{{Weapon|Heat Dagger}}<br>{{D|Heat}} slam attack|alt=Heat Dagger
+HeatSword.png|link=Heat Sword|{{Weapon|Heat Sword}}<br>{{D|Heat}} slam attack|alt=Heat Sword
+DualHeatSwords.png|link=Dual Heat Swords|{{Weapon|Dual Heat Swords}}<br>{{D|Heat}} slam attack|alt=Dual Heat Swords
+OkinaIncarnonGenesis.png|link=Okina Incarnon Genesis|{{Resource|Okina Incarnon Genesis}}<br>{{D|Cold}} Incarnon mode heavy projectiles|alt=Okina Incarnon Genesis
+Orvius.png|link=Orvius|{{Weapon|Orvius}}<br>{{D|Cold}} throw recall explosion|alt=Orvius
+Amphis.png|link=Amphis|{{Weapon|Amphis}}<br>{{D|Electricity}} slam attack|alt=Amphis
+Falcor.png|link=Falcor|{{Weapon|Falcor}}<br>{{D|Electricity}} throw recall explosion|alt=Falcor
+Obex.png|link=Obex|{{Weapon|Obex}} ({{Weapon|Prisma Obex|Prisma}})<br>{{D|Electricity}} slam attack|alt=Obex
+PlasmaSword.png|link=Plasma Sword|{{Weapon|Plasma Sword}}<br>{{D|Electricity}} slam attack|alt=Plasma Sword
+Rumblejack.png|link=Rumblejack|[[Rumblejack]]<br>{{D|Electricity}} finisher|alt=Rumblejack
+Xoris.png|link=Xoris|{{Weapon|Xoris}}<br>{{D|Electricity}} throw recall explosion|alt=Xoris
+Cerata.png|link=Cerata|{{Weapon|Cerata}}<br>{{D|Toxin}} throw recall explosion|alt=Cerata
+Mire.png|link=Mire|{{Weapon|Mire}} ({{Weapon|Coda Mire|Coda}})<br>{{D|Toxin}} normal and heavy slam attack|alt=Mire
+DarkSword.png|link=Dark Sword|{{Weapon|Dark Sword}}<br>{{D|Toxin}} heavy slam attack|alt=Dark Sword
+Spinnerex.png|link=Spinnerex|{{Weapon|Spinnerex}}<br>Enemy {{D|Toxin}} death explosion|alt=Spinnerex
+Purgator1.png|link=Purgator 1|{{Weapon|Purgator 1}}<br>Enemy {{D|Gas}} death explosion|alt=Purgator 1
+EtherSword.png|link=Ether Sword|{{Weapon|Ether Sword}}<br>{{D|Radiation}} slam attack|alt=Ether Sword
+Pathocyst.png|link=Pathocyst|{{Weapon|Pathocyst}} ({{Weapon|Coda Pathocyst|Coda}})<br>{{D|Viral}} throw recall explosion|alt=Pathocyst
+Kestrel.png|link=Kestrel|{{Weapon|Kestrel}} ({{Weapon|Kestrel Prime|Prime}})<br>{{D|Ragdoll}} throw recall explosion|alt=Kestrel
+</gallery>
+{{!}}-{{!}}
+
+Melee Finishers=
+Weapons in the following categories inflict status effects on ground [[Finisher]] attacks.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+Ghoulsaw.png|link=Assault Saw|[[Assault Saw]]<br>{{D|Slash}} ground finisher|alt=Assault Saw
+Mios.png|link=Blade and Whip|[[Blade and Whip]]<br>{{D|Slash}} ground finisher|alt=Blade and Whip
+DarkDagger.png|link=Dagger|[[Dagger]]<br>{{D|Slash}} ground finisher|alt=Dagger
+Fang.png|link=Dual Daggers|[[Dual Daggers]]<br>{{D|Slash}} ground finisher|alt=Dual Daggers
+Sun%26Moon.png|link=Dual Nikanas|[[Dual Nikanas]]<br>{{D|Slash}} ground finisher|alt=Dual Nikanas
+DualSkana.png|link=Dual Swords|[[Dual Swords]]<br>{{D|Slash}} ground finisher|alt=Dual Swords
+Glaive.png|link=Glaive (Weapon Type)|[[Glaive (Weapon Type)]]<br>{{D|Slash}} ground finisher|alt=Glaive (Weapon Type)
+Redeemer.png|link=Gunblade|[[Gunblade]]<br>{{D|Blast}} ground finisher|alt=Gunblade
+Scindo.png|link=Heavy Blade|[[Heavy Blade]]<br>{{D|Slash}} ground finisher|alt=Heavy Blade
+Hespar.png|link=Heavy Scythe|[[Heavy Scythe]]<br>{{D|Slash}} ground finisher|alt=Heavy Scythe
+Machete.png|link=Machete (Weapon Type)|[[Machete (Weapon Type)]]<br>{{D|Slash}} ground finisher|alt=Machete (Weapon Type)
+Nikana.png|link=Nikana (Weapon Type)|[[Nikana (Weapon Type)]]<br>{{D|Slash}} ground finisher|alt=Nikana (Weapon Type)
+Orthos.png|link=Polearm|[[Polearm]]<br>{{D|Slash}} ground finisher|alt=Polearm
+Destreza.png|link=Rapier|[[Rapier]]<br>{{D|Slash}} ground finisher<br>(also on standing finishers)|alt=Rapier
+Hate.png|link=Scythe|[[Scythe]]<br>{{D|Slash}} ground finisher|alt=Scythe
+Skana.png|link=Sword|[[Sword]]<br>{{D|Slash}} ground finisher|alt=Sword
+Ack%26Brunt.png|link=Sword and Shield|[[Sword and Shield]]<br>{{D|Slash}} ground finisher|alt=Sword and Shield
+Tatsu.png|link=Two-Handed Nikana|[[Two-Handed Nikana]]<br>{{D|Slash}} ground finisher|alt=Two-Handed Nikana
+Gunsen.png|link=Warfan|[[Warfan]]<br>{{D|Slash}} ground finisher|alt=Warfan
+</gallery>
+{{!}}-{{!}}
+
+Melee Heavy Attacks=
+Weapons in the following categories inflict status effects on [[Heavy Attack]]s.
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+Ghoulsaw.png|link=Assault Saw|[[Assault Saw]]<br>{{D|Slash}} heavy attack|alt=Assault Saw
+Vinquibus.png|link=Bayonet|[[Bayonet]]<br>{{D|Puncture}} heavy attack|alt=Bayonet
+Venka.png|link=Claws (Melee)|[[Claws (Melee)]]<br>{{D|Slash}} heavy attack|alt=Claws (Melee)
+DarkDagger.png|link=Dagger|[[Dagger]]<br>{{D|Slash}} heavy attack|alt=Dagger
+Fang.png|link=Dual Daggers|[[Dual Daggers]]<br>{{D|Slash}} heavy attack|alt=Dual Daggers
+Sun%26Moon.png|link=Dual Nikanas|[[Dual Nikanas]]<br>{{D|Slash}} heavy attack|alt=Dual Nikanas
+Hespar.png|link=Heavy Scythe|[[Heavy Scythe]]<br>{{D|Slash}} heavy attack|alt=Heavy Scythe
+Machete.png|link=Machete (Weapon Type)|[[Machete (Weapon Type)]]<br>{{D|Slash}} heavy attack|alt=Machete (Weapon Type)
+Nikana.png|link=Nikana (Weapon Type)|[[Nikana (Weapon Type)]]<br>{{D|Slash}} heavy attack|alt=Nikana (Weapon Type)
+Destreza.png|link=Rapier|[[Rapier]]<br>{{D|Slash}} heavy attack|alt=Rapier
+Hate.png|link=Scythe|[[Scythe]]<br>{{D|Slash}} heavy attack|alt=Scythe
+Kogake.png|link=Sparring|[[Sparring]]<br>{{D|Slash}} heavy attack|alt=Sparring
+Kronen.png|link=Tonfa|[[Tonfa]]<br>{{D|Slash}} heavy attack|alt=Tonfa
+Tatsu.png|link=Two-Handed Nikana|[[Two-Handed Nikana]]<br>{{D|Slash}} heavy attack|alt=Two-Handed Nikana
+Gunsen.png|link=Warfan|[[Warfan]]<br>{{D|Slash}} heavy attack|alt=Warfan
+Scoliac.png|link=Whip|[[Whip]]<br>{{D|Slash}} heavy attack|alt=Whip
+</gallery>
+{{!}}-{{!}}
+
+Companion Weapons=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+Cryotra.png|link=Cryotra|{{Weapon|Cryotra}}<br>{{D|Cold}}|alt=Cryotra
+Stinger.png|link=Stinger|{{Weapon|Stinger}}<br>{{D|Toxin}}|alt=Stinger
+</gallery>
+{{!}}-{{!}}
+}}
+</div>
 
 ===Status Spread ===
+Another type of guaranteed status effect occurs when an ability, arcane, or weapon causes status effects to spread from one enemy to another, or from the Warframe to the enemy. 
+
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-ContagiousBondMod.png|link=Contagious Bond|{{M|Contagious Bond}}|alt=Contagious Bond
-divineRetributionMod.png|link=Divine Retribution|{{M|Divine Retribution}}|alt=Divine Retribution
-fangsofRaksh.png|link=Fangs of Raksh|{{A|Fangs of Raksh}}|alt=Fangs of Raksh
-mechaEmpoweredMod.png|link=Mecha Empowered|{{M|Mecha Empowered}}|alt=Mecha Empowered
-mechaOverdriveMod.png|link=Mecha Overdrive|{{M|Mecha Overdrive}}|alt=Mecha Overdrive
-mechaPulseMod.png|link=Mecha Pulse|{{M|Mecha Pulse}}|alt=Mecha Pulse
-mechaRechargeMod.png|link=Mecha Recharge|{{M|Mecha Recharge}}|alt=Mecha Recharge
-secondaryIrradiate.png|link=Secondary irradiate|{{Arcane|Secondary Irradiate}}|alt=Secondary Irradiate
 ShiveringContagionMod.png|link=Shivering Contagion|{{M|Shivering Contagion}}|alt=Shivering Contagion
-stormofUkko.png|link=Storm of Ukko|{{A|Storm of Ukko}}|alt=Storm of Ukko
+meleeInfluence.png|link=Melee Influence|{{Arcane|Melee Influence}}|alt=Melee Influence
+ContagiousBondMod.png|link=Contagious Bond|{{M|Contagious Bond}}|alt=Contagious Bond
+mechaOverdriveMod.png|link=Mecha Set|[[File:MechaSetIcon.png|x20px]] [[Mecha Set]]|alt=Mecha Set
+divineRetributionMod.png|link=Divine Retribution|{{M|Divine Retribution}}|alt=Divine Retribution
+LinkModx256.png|link=Link|{{WF|Trinity}}'s<br>{{A|Link}}|alt=Link
+fangsofRaksh.png|link=Fangs of Raksh|{{WF|Voruna}}'s<br>{{A|Fangs of Raksh}}|alt=Fangs of Raksh
+stormofUkko.png|link=Storm of Ukko|{{WF|Kullervo}}'s<br>{{A|Storm of Ukko}}|alt=Storm of Ukko
+DecreeCloseContagion.png|link=Close Contagion|[[Close Contagion]]<br>([[Duviri]] decree)|alt=Close Contagion
 </gallery>
 
-{{Ver/Lu|29.5}}
-
-==List of Ability Status Effects==
-Most Frames can make use of status effects via abilities.
-This list does not include CC status effects like {{D|Ragdoll}} for example.
-{{Transclude|Warframes Comparison/Ability Status Effects|mw-collapsed}}
-
+Also note {{Arcane|Secondary Irradiate}}, which does not have guaranteed status spread, but is capable of inflicting status effects by spreading weapon damage, similar to weapons like {{Weapon|Nukor}}.
 
 ==Status Immunity==
 Players can achieve temporary total status immunity by equipping the below mods or using these abilities. For immunity towards individual status effects, please navigate towards the respective damage type page. Status immunity prevents new status effects from being applied to players, but does not remove existing status effects.

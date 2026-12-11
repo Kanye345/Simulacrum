@@ -108,7 +108,7 @@
   }
 
   /* The cap of a status type's stacks, or null where there is none. */
-  const stackCap = (type, r) => (STATUS_MAX[type] ? (type === 'Cold' ? r.coldCap : STATUS_MAX[type]) + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : 0) : null);   // Cold: res.coldCap (4 while Overguard is up)
+  const stackCap = (type, r) => (STATUS_MAX[type] ? (type === 'Cold' ? r.coldCap : STATUS_MAX[type]) + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : type === 'Puncture' ? r.B.punctureMaxStacks || 0 : 0) : null);   // Cold: res.coldCap (4 while Overguard is up)
 
   function statusSection(r, m) {
     const manual = S.enemy.dmode === 'manual';

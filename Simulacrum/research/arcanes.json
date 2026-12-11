@@ -4206,6 +4206,7 @@
       "condition" : "While you have Overguard (consumes 18 Overguard per hit)",
       "conditional" : true,
       "description" : "Requires Secondary Arcane Adapter. Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard (rank 5; unranked: 3 Overguard).",
+      "duration" : null,
       "effects" : [
          {
             "stat" : "flatBase",
@@ -4227,7 +4228,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Dauntless"
    },
    {
       "appliesTo" : [
@@ -4267,7 +4268,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Shotgun_Chipflip"
    },
    {
       "appliesTo" : [
@@ -4277,6 +4278,7 @@
       "condition" : "On Melee Hit: 15% chance, while Combo Count is below 5x",
       "conditional" : true,
       "description" : "Requires Melee Arcane Adapter. On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x (rank 5; unranked: 2).",
+      "duration" : null,
       "effects" : [
          {
             "stat" : "forcedProc:Random",
@@ -4298,7 +4300,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Melee_Scourge"
    },
    {
       "appliesTo" : [
@@ -4307,6 +4309,7 @@
       "condition" : null,
       "conditional" : false,
       "description" : "When Health is Above 1000: Convert Health into Energy (rank 0 to 5: 1 to 6 energy per second; the health drain is fixed at 9 per second). +1 Arcane Revive.",
+      "duration" : null,
       "effects" : [],
       "group" : "Warframe",
       "helminth" : false,
@@ -4341,6 +4344,7 @@
       "group" : "Primary",
       "helminth" : false,
       "id" : "arcane-primary-primary-darkshot",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Primary Darkshot",
       "notModelled" : [
@@ -4349,9 +4353,10 @@
       "scaling" : "none",
       "source" : "arcane",
       "stackLabel" : null,
+      "stacking" : "Assumed additive with critical chance mods (Point Strike).",
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Primary_Darkshot"
    },
    {
       "appliesTo" : [
@@ -4382,6 +4387,7 @@
       "group" : "Warframe",
       "helminth" : false,
       "id" : "arcane-warframe-arcane-thermodynamic",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Arcane Thermodynamic",
       "notModelled" : [
@@ -4392,7 +4398,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Thermodynamic"
    },
    {
       "appliesTo" : [
@@ -4411,6 +4417,7 @@
       "group" : "Warframe",
       "helminth" : false,
       "id" : "arcane-warframe-arcane-rapport",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Arcane Rapport",
       "notModelled" : [
@@ -4419,9 +4426,10 @@
       "scaling" : "none",
       "source" : "arcane",
       "stackLabel" : null,
+      "stacking" : "Assumed additive with base damage mods.",
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Rapport"
    },
    {
       "appliesTo" : [
@@ -4435,6 +4443,7 @@
       "group" : "Warframe",
       "helminth" : false,
       "id" : "arcane-warframe-arcane-excision",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Arcane Excision",
       "notModelled" : [
@@ -4445,7 +4454,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Excision"
    },
    {
       "appliesTo" : [
@@ -4459,6 +4468,7 @@
       "group" : "Warframe",
       "helminth" : false,
       "id" : "arcane-warframe-arcane-glacier",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Arcane Glacier",
       "notModelled" : [
@@ -4469,7 +4479,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Glacier"
    },
    {
       "appliesTo" : [
@@ -4478,10 +4488,12 @@
       "condition" : "While Exalted Weapon is equipped",
       "conditional" : true,
       "description" : "While Exalted Weapon is equipped: Set Damage Reduction to 70%. Ignores other sources of Damage Reduction.",
+      "duration" : null,
       "effects" : [],
       "group" : "Warframe",
       "helminth" : false,
       "id" : "arcane-warframe-arcane-barricade",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Arcane Barricade",
       "notModelled" : [
@@ -4492,7 +4504,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Barricade"
    },
    {
       "appliesTo" : [
@@ -4501,10 +4513,12 @@
       "condition" : "On Energy Pickup",
       "conditional" : true,
       "description" : "On Energy Pickup: Increases max Energy by 12, max 600.",
+      "duration" : null,
       "effects" : [],
       "group" : "Warframe",
       "helminth" : false,
       "id" : "arcane-warframe-arcane-investment",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Arcane Investment",
       "notModelled" : [
@@ -4515,7 +4529,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Investment"
    },
    {
       "appliesTo" : [
@@ -4524,10 +4538,12 @@
       "condition" : "On Void Sling",
       "conditional" : true,
       "description" : "On Void Sling: Each enemy passed through deals Damage equal to 6% of max Health per stack of Impact Status on the victim to other enemies within 15m.",
+      "duration" : null,
       "effects" : [],
       "group" : "Operator",
       "helminth" : false,
       "id" : "arcane-operator-magus-phase",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Magus Phase",
       "notModelled" : [
@@ -4538,7 +4554,7 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Magus_Phase"
    },
    {
       "appliesTo" : [
@@ -4552,6 +4568,7 @@
       "group" : "Secondary",
       "helminth" : false,
       "id" : "arcane-secondary-secondary-targe",
+      "maxRank" : 5,
       "maxStacks" : null,
       "name" : "Secondary Targe",
       "notModelled" : [
@@ -4562,6 +4579,6 @@
       "stackLabel" : null,
       "target" : "self",
       "variants" : null,
-      "wiki" : null
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Targe"
    }
 ]

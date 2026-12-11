@@ -223,7 +223,7 @@
       const abs = contrib(res, 'ccAbs').concat(res.head ? contrib(res, 'ccAbsHeadshot') : []);
       for (const c of abs) s += ' + ' + c.label + ' ' + pct(c.v);
       const stacksP = appliedStacks(model, res, 'Puncture');
-      const punct = res.isAoE ? 0 : punctureCCBonus(stacksP);
+      const punct = res.isAoE ? 0 : punctureCCBonus(stacksP, B.punctureMaxStacks);
       if (punct) s += ' + ' + pct(punct) + ' from ' + stacksP + ' Puncture stacks';
       critCheck.CC = Math.max(0, (A_cc + sum(baseItems.map((c) => c.v))) * (1 + sum(relItems.map((c) => c.v))) * body + sum(abs.map((c) => c.v)) + punct);
       return 'Chance: ' + s + ' = ' + pct(res.CC, 2) + '.';
@@ -403,7 +403,7 @@
       dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once') + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
     }
     if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
-    dotDetail.push('It is counted on the health pool only, on top of the sustained DPS.');
+    dotDetail.push('The DPS here is on the health pool, on top of the sustained DPS. In the time to kill the ticks also hit Overguard and shields (Toxin skips shields), and every Heat proc refreshes all Heat stacks.');
 
     /* pools */
     const toxHp = sum(res.rows.filter((r) => r.type === 'Toxin').map((r) => r.health));
@@ -680,7 +680,7 @@
       else if (t === 'Magnetic') { inert = false; parts.push(res.magnetic > 0 ? 'Damage to shields and Overguard ' + times(1 + res.magnetic) : 'Raises the damage to shields and Overguard from the first full stack'); }
       else if (t === 'Corrosive') { inert = false; parts.push(corr > 0 ? 'Strips ' + pct(corr, 1) + ' of the armor' : 'Strips armor from the first full stack'); }
       else if (t === 'Cold') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : res.cdAbs > 0 ? 'Critical multiplier +' + num(res.cdAbs, 2) : 'Raises the critical multiplier from the first full stack'); if (res.ogUp) parts.push('held to ' + res.coldCap + ' stacks while Overguard lasts'); }
-      else if (t === 'Puncture') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : applied > 0 ? '+' + pct(punctureCCBonus(applied)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
+      else if (t === 'Puncture') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : applied > 0 ? '+' + pct(punctureCCBonus(applied, B.punctureMaxStacks)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
       else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? 'Status chance x' + num(res.tauSC, 2) + ' (multiplicative, +10% per stack; forced procs unchanged)' : 'Multiplies the status chance by 10% per stack from the first full stack'); }
       else if (t === 'Bind') parts.push('Pull-in of nearby enemies on death: not modelled (Update 45, no numbers beyond 5 m)');
       else if (t === 'Marrow') parts.push('Damage redirection onto the afflicted enemy: not modelled (Update 45)');
