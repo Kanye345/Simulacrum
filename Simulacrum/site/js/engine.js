@@ -12,11 +12,11 @@ const COMBINED = {
   Magnetic: ['Cold', 'Electricity'], Viral: ['Cold', 'Toxin'], Corrosive: ['Electricity', 'Toxin']
 };
 /* Bind, Marrow and Rend (Update 45, wiki Damage/Bind_Damage, Damage/Marrow_Damage, Damage/Rend_Damage, Module:DamageTypes/data, Update 45 patch notes): the "secondary physical damage types" Impact + Tau, Puncture + Tau
-   and Slash + Tau. Rules the wiki and the patch notes confirm: they are made only by an equipped Impact, Puncture or Slash mod together with a Tau mod; the weapon must have base physical damage ("Weapons such as the Haalvu and Grimoire
+   and Slash + Tau. They are made only by an equipped Impact, Puncture or Slash mod together with a Tau mod; the weapon must have base physical damage ("Weapons such as the Haalvu and Grimoire
    do not have any base physical damage so IPS Mods will not affect them"); beam weapons are excluded from combining into Bind altogether; Bind procs only come with direct damage (area damage causes Tau damage instead), so no
-   Bind on area attacks; Bind stacks up to 10, Marrow up to 8, Rend up to 10. Still not documented: the AMOUNT formula of the combination (provisional: S x (physical mod bonus + Tau mod bonus), like an elemental mod) and the
-   rest of the announced Impact, Puncture and Slash mod rework (only Primed Heavy Trauma, +275%, has a value on the wiki). Riven Impact, Puncture and Slash bonuses were multiplied by 1.5 in the game: riven values are typed in
-   from the game, so nothing changes here. */
+   Bind on area attacks; Bind stacks up to 10, Marrow up to 8, Rend up to 10. Amount (measured on the Update 45 client, FORMULAS F11): the combination takes ALL of that physical type (the weapon's own, scaled by
+   its mods) plus the Tau from mods, and is neutral to every faction (Impact 1000 + Rupture + Tau mod on a Grineer: 1406, no x1.5 on the Impact; Slash 1000 + Sawtooth Clip + Tau mod on a Dazannah: 1406, no x1.5 on the Tau).
+   Marrow was not measured and is assumed to follow Bind and Rend. Riven Impact, Puncture and Slash bonuses were multiplied by 1.5 in the game: riven values are typed in from the game, so nothing changes here. */
 const SECONDARY_PHYS = { Impact: 'Bind', Puncture: 'Marrow', Slash: 'Rend' };
 const TYPE_ORDER = ['Impact', 'Puncture', 'Slash', 'Cold', 'Electricity', 'Heat', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic', 'Radiation', 'Viral', 'Void', 'Tau', 'Bind', 'Marrow', 'Rend', 'True'];
 const COLUMNS = ['Tenno', 'Grineer', 'Kuva Grineer', 'Corpus', 'Corpus Amalgam', 'Infested', 'Infested Deimos', 'Orokin', 'Sentient', 'Narmer', 'The Murmur', 'Zariman', 'Scaldra', 'Techrot', 'Anarchs', 'Fornax Drowners', 'Sump Dazannah'];
@@ -44,12 +44,24 @@ const TYPE_MOD_TABLE = {
    Sump Dazannah are an Anarchs sub-faction (mirrors the Anarchs health and shield group, no bane group). Bind, Marrow and Rend list no faction modifiers on the wiki, so they are x1 against every column. */
 const STATUS_DURATION = { Impact: 6, Puncture: 10, Slash: 6, Cold: 6, Electricity: 6, Heat: 6, Toxin: 6, Blast: 1.5, Corrosive: 8, Gas: 6, Magnetic: 6, Radiation: 12, Viral: 6, Void: 3, Tau: 8,
   Bind: 6, Marrow: 6, Rend: 6 };   // Bind, Marrow, Rend: placeholder 6 s (the default), the duration is not stated on the wiki
-/* Stack caps (wiki Status Effect and damage type pages): Impact and Puncture 5; Cold, Corrosive, Viral, Magnetic, Radiation, Gas
-   and Tau 10; Blast detonates at 10; Rend 10, Marrow 8 (Update 45). Slash, Toxin, Electricity and Heat damage instances stack without limit; Void does not stack. */
+/* Stack caps (wiki Status Effect and damage type pages): Impact and Puncture 5 (the U45 Puncture handler: MaxStacks=5, Duration=10); Cold, Corrosive, Viral, Magnetic,
+   Radiation, Gas and Tau 10; Blast holds 10 stacks, which only count as a status on the enemy: every Blast proc detonates on its own (see the DoT step); Rend 10, Marrow 8 (Update 45).
+   Slash, Toxin, Electricity and Heat damage instances stack without limit; Void does not stack. */
 const STATUS_MAX = { Impact: 5, Puncture: 5, Cold: 10, Corrosive: 10, Viral: 10, Magnetic: 10, Radiation: 10, Gas: 10, Blast: 10, Tau: 10,
   Bind: 10, Marrow: 8, Rend: 10 };   // Update 45: Bind stacks up to 10 (patch notes), Marrow "50% at 8 stacks from one enemy", Rend "10 stacks max"
 /* DoT types whose damage instances are capped: Gas, "up to 10 instances ... any instances after the 10th will replace the oldest" (wiki Gas Damage). */
 const DOT_INSTANCE_CAP = { Gas: 10 };
+/* Other names for the Update 45 columns (Update 45 data and some wiki pages say "Tau Sentient" and "Dazannah"). */
+const FACTION_ALIAS = { 'Tau Sentient': 'Fornax Drowners', 'Tau Sentients': 'Fornax Drowners', 'Dazannah': 'Sump Dazannah' };
+/* Faction names compared without case: the game export (Underframe) spells some in lower case (infested, orokin, zariman), which would
+   otherwise miss their curves and fall to the default (Murmur) curve (U45 lab census, FINDINGS3: Charger, Corrupted Heavy Gunner). */
+const FACTION_BY_LC = (() => {
+  const m = {};
+  for (const f of COLUMNS) m[f.toLowerCase()] = f;
+  for (const k of Object.keys(FACTION_ALIAS)) m[k.toLowerCase()] = FACTION_ALIAS[k];
+  return m;
+})();
+const canonFaction = (f) => FACTION_ALIAS[f] || (typeof f === 'string' && FACTION_BY_LC[f.toLowerCase()]) || f;
 const BANE_GROUP = { 'Grineer': 'Grineer', 'Kuva Grineer': 'Grineer', 'Corpus': 'Corpus', 'Corpus Amalgam': 'Corpus', 'Infested': 'Infested', 'Infested Deimos': 'Infested', 'Orokin': 'Orokin', 'Sentient': 'Sentient', 'Fornax Drowners': 'Sentient', 'The Murmur': 'The Murmur', 'Scaldra': 'Scaldra', 'Techrot': 'Techrot' };
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -147,20 +159,8 @@ function critTable(cc, cd, hs, headCrits, up) {
 }
 /* Cold: +0.1 crit multiplier for the first stack, +0.05 per further stack; the +1.0 at 10 stacks is the frozen state (it lasts only 3 seconds, wiki). */
 function coldCritBonus(stacks) { const s = Math.floor(stacks || 0); if (s <= 0) return 0; if (s >= 10) return 1; return 0.1 + 0.05 * (s - 1); }
-/* Blast (wiki Damage Calculation): a stack that expires on its own deals 0.3 x its hit H; 10 live stacks combine into one blast of 3 x the sum of their H.
-   Steady state with Poisson procs (rate perSec, each alive dur seconds): a stack that starts on an empty target reaches 10 when 9 more procs land before it expires,
-   chance p = P(Poisson(perSec x dur) >= 9). A detonation uses 10 procs, a failed start uses 1, so q = share of procs consumed by detonations = 10p / (10p + 1 - p) (assumed).
-   Per proc the expected damage is H x (0.3 x (1 - q) + 3 x q), that is the expiry hit x factor, factor = 1 + 9q. */
-function blastDetonation(perSec, dur) {
-  const m = perSec * dur;
-  if (!(m > 0)) return { p: 0, q: 0, factor: 1, detPerSec: 0 };
-  let term = Math.exp(-m), cdf = 0;
-  for (let k = 0; k < 9; k++) { cdf += term; term *= m / (k + 1); }
-  const p = clamp(1 - cdf, 0, 1);
-  const q = 10 * p / (10 * p + 1 - p);
-  return { p, q, factor: 1 + 9 * q, detPerSec: perSec * q / 10 };
-}
-function punctureCCBonus(stacks) { return 0.05 * clamp(Math.floor(stacks || 0), 0, 5); }
+/* Puncture: +5% critical chance per active stack, flat after the percent mods (measured, FINDINGS E40); 5 stacks plus any extra max stacks (punctureMaxStacks). */
+function punctureCCBonus(stacks, extra) { return 0.05 * clamp(Math.floor(stacks || 0), 0, 5 + Math.max(0, Math.floor(extra || 0))); }
 function viralBonus(stacks) { const s = clamp(Math.floor(stacks || 0), 0, 10); return s <= 0 ? 0 : 1 + 0.25 * (s - 1); }
 /* Corrosive: 26% for the first stack, +6% per stack, 80% at 10 stacks. Extra max stacks (Archon Emerald, Hydroid) lift the cap to 100%. */
 function corrosiveStrip(stacks, extra) {
@@ -185,9 +185,9 @@ function heatRampStrip(dt, statusDuration) {
 }
 function armorReduction(net) {
   if (!(net > 0)) return 0;
-  return net <= 2700 ? 0.9 * Math.sqrt(net / 2700) : net / (net + 300);
+  return 0.9 * Math.sqrt(Math.min(net, 2700) / 2700);
 }
-function typeModifier(column, type) { const t = TYPE_MOD_TABLE[type]; const v = t ? t[column] : 0; return v === 1 ? 1.5 : v === -1 ? 0.5 : 1; }
+function typeModifier(column, type) { const t = TYPE_MOD_TABLE[type]; const v = t ? t[canonFaction(column)] : 0; return v === 1 ? 1.5 : v === -1 ? 0.5 : 1; }
 
 /* Enemy level scaling (wiki Enemy Level Scaling, rev 2026-12-08): smoothstep between two endpoint curves, every step rounded to binary32 in the wiki's own order:
    t = clamp(f32(f32(q - L) / f32(U - L)), 0, 1); g_i = f32(f32(C_i) x f32(q^E_i)); mult = f32(f32(f32(f32(f32(g2 - g1) x f32(3 - f32(2t))) x f32(t x t)) + g1) + 1).
@@ -213,18 +213,20 @@ const SHIELD_CURVES = {
   techrot: [[0.02, 1.76], [3.5, 0.76]]
 };
 const ARMOR_CURVE = [[0.005, 1.75], [0.4, 0.75]];
+/* Health curve groups. Anarchs follow the Murmur health curve (measured, FINDINGS E15); Sump Dazannah follow the Corrupted
+   curves and Fornax Drowners (Tau Sentients) the Murmur health and Grineer shield curves (Update 45 lab, FINDINGS2). */
 function healthGroup(f) {
-  switch (f) {
+  switch (canonFaction(f)) {
     case 'Grineer': case 'Kuva Grineer': case 'Scaldra': case 'Narmer': return 'grineer';
     case 'Corpus': case 'Corpus Amalgam': return 'corpus';
     case 'Infested': case 'Infested Deimos': return 'infested';
-    case 'Orokin': case 'Anarchs': case 'Sump Dazannah': return 'corrupted';
+    case 'Orokin': case 'Sump Dazannah': return 'corrupted';
     case 'Techrot': return 'techrot';
-    default: return 'murmur';   // also Sentient and Fornax Drowners (a Sentient sub-faction)
+    default: return 'murmur';   // also Sentient, Fornax Drowners (a Sentient sub-faction) and Anarchs
   }
 }
 function shieldGroup(f) {
-  switch (f) {
+  switch (canonFaction(f)) {
     case 'Corpus': case 'Corpus Amalgam': return 'corpus';
     case 'Orokin': case 'Anarchs': case 'Sump Dazannah': return 'corrupted';
     case 'Techrot': return 'techrot';
@@ -248,11 +250,15 @@ function overguardMult(level) {
   const q = Math.max(0, level - 1);
   return smoothMult([0.0015, 4], [260, 0.9], q, 45, 50);
 }
-/* en: {faction, baseLevel, health, shield, armor, eximusHealth, eximusShield, overguard}; o: {level, steelPath, eximus} */
+/* en: {faction, baseLevel, health, shield, armor, eximusHealth, eximusShield, overguard, healthGroup?, shieldGroup?}; o: {level, steelPath, eximus}.
+   healthGroup / shieldGroup name the unit's own curves where they differ from its faction's: the curve follows the unit, not the faction it fights for
+   (U45 lab, FINDINGS2 / XREF-sim: Narmer MOAs, Ospreys and Crewmen scale on the Corpus curves, Narmer Grineer units on the Grineer curves). */
 function scaleEnemy(en, o) {
   const level = (o.level || 1) + (o.steelPath ? 100 : 0);
   const q = Math.max(0, level - (en.baseLevel || 1));
-  const hc = HEALTH_CURVES[healthGroup(en.faction)], sc = SHIELD_CURVES[shieldGroup(en.faction)];
+  const hGroup = en.healthGroup && HEALTH_CURVES[en.healthGroup] ? en.healthGroup : healthGroup(en.faction);
+  const sGroup = en.shieldGroup && SHIELD_CURVES[en.shieldGroup] ? en.shieldGroup : shieldGroup(en.faction);
+  const hc = HEALTH_CURVES[hGroup], sc = SHIELD_CURVES[sGroup];
   const hm = smoothMult(hc[0], hc[1], q, 70, 80), sm = smoothMult(sc[0], sc[1], q, 70, 80), am = smoothMult(ARMOR_CURVE[0], ARMOR_CURVE[1], q, 70, 80);
   const baseHealth = o.eximus ? (en.eximusHealth != null ? en.eximusHealth : en.health) : en.health;
   const baseShield = o.eximus ? (en.eximusShield != null ? en.eximusShield : en.shield) : en.shield;
@@ -264,18 +270,21 @@ function scaleEnemy(en, o) {
   const armor = (en.armor || 0) > 0 ? clamp(f32(f32(en.armor) * am), 200, 2700) : 0;
   let ogMult = 0, overguard = 0;
   if (o.eximus) { ogMult = overguardMult(level); overguard = f32(f32(en.overguard != null ? en.overguard : en.eximusOverguard != null ? en.eximusOverguard : 12) * ogMult); }
-  return { level, q, health, shield, armor, overguard, healthMult: hm, shieldMult: sm, armorMult: am, ogMult, baseHealth: bh, baseShield: bs, spMult: sp };
+  /* Overguard a unit has without being Eximus (Thrax, Scaldra Dedicant: base from the game export / lab census); assumed to scale on the same Overguard curve */
+  else if (en.innateOverguard > 0) { ogMult = overguardMult(level); overguard = f32(f32(en.innateOverguard) * ogMult); }
+  return { level, q, health, shield, armor, overguard, healthMult: hm, shieldMult: sm, armorMult: am, ogMult, baseHealth: bh, baseShield: bs, spMult: sp, healthGroup: hGroup, shieldGroup: sGroup };
 }
 
 /* DoT tick for one proc. seedBase is the hit damage before faction; faction is applied inside the seed and again in M.
+   Status damage (WEAPON_PROC_DAMAGE) multiplies the seed, not the "+1" (U45 lab, FINDINGS3: +100% on Electricity and Heat gives 10,000 n + 5,
+   so one stack ticks 10,005 = (1000 x 2 + 1) x 0.5 x 10, not (1000 + 1) x 0.5 x 10 x 2 = 10,010).
    plusOne is this proc's share of the "+1" of the tick (default 1: one whole "+1" per proc, as Slash and Toxin stacks tick on their own, wiki Damage/Calculation Damage Over Time).
    Heat, Electricity and Gas add all their live stacks into ONE tick whose accumulator starts at 1, so the "+1" is counted once per tick, not once per stack: the caller passes 1 / n. */
 function dotTick(o) {
   const f = o.faction || 0, type = o.type;
-  const seed = o.seedBase * (1 + f);
+  const seed = o.seedBase * (1 + f) * (1 + (o.statusDamage || 0));
   const C = type === 'Slash' ? 0.35 : 0.5;
-  let M = (type === 'Heat' || type === 'Electricity' || type === 'Toxin' || type === 'Gas') ? 1 + (o.elemBonus || 0) : 1;
-  M *= (1 + (o.statusDamage || 0));
+  const M = (type === 'Heat' || type === 'Electricity' || type === 'Toxin' || type === 'Gas') ? 1 + (o.elemBonus || 0) : 1;
   return (seed + (o.plusOne != null ? o.plusOne : 1)) * C * M * (1 + f);
 }
 /* Weak point damage bonuses (Primary Acuity, Seek, ...) are added to the weak point multiplier at 1.0x on a non-head weak point and at 1.5x when the weak point is the head
@@ -295,7 +304,7 @@ const SUM_STATS = [
   'baseSC', 'sc', 'scAbs', 'scCombo', 'statusVuln', 'statusDuration', 'statusDamage', 'slashOnCrit',
   'ms', 'msBase', 'multishotShotMult', 'multishotShotFlat', 'fr', 'attackSpeed', 'reload', 'mag', 'magFlat', 'chargeRate', 'windUpSpeed', 'ammoEfficiency', 'infiniteAmmo', 'frLock', 'baseNonCrit', 'punchThrough',
   'weakPoint', 'headshotMult', 'combo', 'initialCombo', 'comboDuration', 'comboDurationPct', 'heavyEfficiency', 'heavyDamage', 'slamDamage', 'finisherDamage',
-  'vulnAdd', 'armorStrip', 'armorStripFlat', 'corrosionMaxStacks',
+  'vulnAdd', 'armorStrip', 'armorStripFlat', 'corrosionMaxStacks', 'punctureMaxStacks',
   'accuracy', 'projSpeed', 'blastRadius', 'recoil', 'beamRange', 'beamRangePct'
 ];
 /* Stats that are not summed into a pool, and the prefixes of stats that carry a type (used by the data check in selfTest). */
@@ -309,8 +318,10 @@ function aggregate(effects, model) {
     perStatus: 0, co: 0, cpAura: 0, ignored: [], convert: [], forcedX: [], sdMult: [], vulnFin: [], ccSetV: null, ccSetLabel: '', minStacks: {}
   };
   for (const s of SUM_STATS) B[s] = 0;
-  const col = (model.enemy && model.enemy.column) || 'Tenno';
+  const col = canonFaction((model.enemy && model.enemy.column) || 'Tenno');
   const group = BANE_GROUP[col] || null;
+  /* faction:<X> matches the enemy's column or its Bane group; one effect counts once even when it names both */
+  const facSeen = new Set();
   const heavy = !!(model.attack && model.attack.kind === 'heavy');
   const bow = !!(model.weapon && model.weapon.isBow);
   const note = (pool, label, v) => { (B.contrib[pool] || (B.contrib[pool] = [])).push({ label: label || 'effect', v }); };
@@ -338,7 +349,10 @@ function aggregate(effects, model) {
     else if (s === 'coPerStatus') { if (e.co) B.co += v; else B.perStatus += v; note('per status type', lab, v); }
     else if (s === 'chargeTime') { B.chargeRate += v; note('chargeRate', lab, v); }
     else if (s === 'faction' || s === 'faction:*') { B.faction += v; note('faction', lab, v); }
-    else if (s.startsWith('faction:')) { if (s.slice(8) === group) { B.faction += v; note('faction', lab, v); } }
+    else if (s.startsWith('faction:')) {
+      const x = canonFaction(s.slice(8));
+      if ((x === col || x === group) && !(lab && facSeen.has(lab))) { if (lab) facSeen.add(lab); B.faction += v; note('faction', lab, v); }
+    }
     else if (s.startsWith('physical:')) { const t = s.slice(9); if (t in B.phys) { B.phys[t] += v; note('physical ' + t, lab, v); if (e.fromMod) B.physMod.push({ type: t, v, label: lab }); } }
     else if (s.startsWith('elementAdd:')) { B.elemAdd.push({ type: s.slice(11), v, label: lab, noDot: !!e.noDot }); }
     else if (s.startsWith('element:')) { B.elem.push({ type: s.slice(8), v, label: lab, fromMod: !!e.fromMod }); }
@@ -367,7 +381,7 @@ const TRACE_POOLS = [
   ['Reload speed', 'reload', true], ['Magazine', 'mag', true], ['Flat magazine', 'magFlat', false], ['Ammo efficiency', 'ammoEfficiency', true], ['Infinite ammo', 'infiniteAmmo', false], ['Fire rate lock', 'frLock', false], ['Damage on non-critical hits', 'baseNonCrit', true], ['Combo duration (percent)', 'comboDurationPct', true],
   ['Weak point multiplier', 'weakPoint', false], ['Headshot damage', 'headshotMult', true], ['Initial combo', 'initialCombo', false], ['Combo multiplier', 'combo', false],
   ['Heavy attack damage', 'heavyDamage', true], ['Slam damage', 'slamDamage', true], ['Finisher damage', 'finisherDamage', true],
-  ['Additive vulnerability', 'vulnAdd', true], ['Armor strip', 'armorStrip', true], ['Flat armor strip', 'armorStripFlat', false], ['Extra Corrosive stacks', 'corrosionMaxStacks', false],
+  ['Additive vulnerability', 'vulnAdd', true], ['Armor strip', 'armorStrip', true], ['Flat armor strip', 'armorStripFlat', false], ['Extra Corrosive stacks', 'corrosionMaxStacks', false], ['Extra Puncture stacks', 'punctureMaxStacks', false],
   ['Accuracy', 'accuracy', true], ['Projectile speed', 'projSpeed', true], ['Blast radius', 'blastRadius', true], ['Weapon recoil', 'recoil', true], ['Beam range (flat m)', 'beamRange', false], ['Beam range', 'beamRangePct', true]
 ];
 
@@ -556,7 +570,7 @@ function calculate(model, opts) {
   T('Selected buffs by pool: ' + (poolLines.length ? poolLines.join('; ') : 'none') + '.');
 
   /* enemy */
-  const col = EN.column || 'Tenno';
+  const col = canonFaction(EN.column || 'Tenno');
   const sc = scaleEnemy(EN, EN);
   const stRaw = EN.stacks || {};
   const st = Object.assign({}, stRaw);
@@ -565,8 +579,12 @@ function calculate(model, opts) {
   if (OV) for (const k of Object.keys(OV.stacks)) st[k] = OV.stacks[k];
   /* Overguard (wiki Overguard, rev 2026-12-02): enemies with Overguard still receive status effects but ignore crowd control and take at most 4 Cold stacks (Cold's critical bonus follows the capped stacks). */
   const ogUp = !!EN.overguardIntact && sc.overguard > 0;
-  const coldCap = ogUp ? 4 : STATUS_MAX.Cold;
-  if (ogUp && (Number(st.cold) || 0) > coldCap) st.cold = coldCap;
+  /* Cold stack limit without Overguard: 10 by default (wiki: the 10th stack freezes, +1.0), or 9 as in the U45 data (Cold MaxStacks=9, so +0.5 at most;
+     FORMULAS F38). The lab saw 8 stacks at most, so neither is measured; Overguard holds Cold at 4 (MaxStacksWithOverguard=4, measured U45). */
+  const coldCapSetting = Number((model.engage || {}).coldCap) === 9 ? 9 : STATUS_MAX.Cold;
+  const coldCap = ogUp ? 4 : coldCapSetting;
+  if ((Number(st.cold) || 0) > coldCap) st.cold = coldCap;
+  const ogIntact = ogUp;
   /* stack-dependent bonuses are linear between whole stack counts, so a fractional expected stack count works (the same for whole counts) */
   const viral = lerpStacks(viralBonus, st.viral), magnetic = lerpStacks(viralBonus, st.magnetic);
   /* Corrosive Projection (wiki): 18% per copy, at most 4 copies (72%); the aura entry's copies and the Enemy view's field count together toward that limit. */
@@ -642,7 +660,7 @@ function calculate(model, opts) {
   /* Bind / Marrow / Rend (Update 45): wiki "can only be acquired by using both an Impact damage mod and a Tau damage mod; it does not combine with a weapon's base damage types".
      Only effects of equipped MODS take part (fromMod: slots, rivens, augments); buff, arcane, ability, innate and progenitor elements and the weapon's own base types never form them.
      In slot order the first mod Tau entry pairs with the first positive mod physical entry; further mods of that same physical type and further Tau mods add into the combination, like a repeated element.
-     Other physical mods keep their normal effect, negative physical values (riven negatives) never combine. Like elemental mods the combination takes the full modded base: S x (consumed physical + consumed Tau bonuses): the amount formula is not documented (provisional).
+     Other physical mods keep their normal effect, negative physical values (riven negatives) never combine. Amount (measured, Update 45 client): all of that physical type, the weapon's own scaled by its physical mods, plus S x the Tau mod bonuses.
      No combination (the IPS mod and the Tau mod keep their normal effects) when the attack has no base Impact, Puncture or Slash damage (wiki and patch notes: Haalvu, Grimoire), for beam attacks (Bind page: beams are excluded from combining into Bind altogether)
      and for area (AoE) attacks (Bind page: Bind procs are applied with direct damage only, area damage causes Tau damage instead). */
   const physUse = Object.assign({}, B.phys);   // physical bonuses that still scale the weapon's own physical types
@@ -659,15 +677,16 @@ function calculate(model, opts) {
   if (modTau.length && modIPS.length && !secBlock) {
     const pt = modIPS[0].type, used = modIPS.filter((p) => p.type === pt);
     const physSum = sum(used.map((p) => p.v)), tauSum = sum(modTau.map((e) => e.v));
-    physUse[pt] -= physSum;
-    sec = { type: SECONDARY_PHYS[pt], phys: pt, physSum, tauSum, amount: S * (physSum + tauSum), physLabels: used.map((p) => p.label || 'mod'), tauLabels: modTau.map((e) => e.label || 'mod') };
+    sec = { type: SECONDARY_PHYS[pt], phys: pt, physSum, tauSum, physAmt: 0, tauAmt: S * tauSum, amount: S * tauSum, physLabels: used.map((p) => p.label || 'mod'), tauLabels: modTau.map((e) => e.label || 'mod') };
   }
   for (const t of PHYS) {
     if (!(Bt[t] > 0)) continue;
     const physFac = Math.max(0, 1 + physUse[t]);
     if (physFac <= 0) { removedPhys.push(t + ' is removed by ' + n(physUse[t] * 100) + '% (below -100%)'); continue; }
+    if (sec && t === sec.phys) { sec.physAmt = Bt[t] * gFlat * Ffac * physFac; continue; }
     raw.push({ type: t, value: Bt[t] * gFlat * Ffac * physFac, base: Bt[t] * gFlat, mods: physUse[t] });
   }
+  if (sec) sec.amount = sec.physAmt + sec.tauAmt;
   if (removedPhys.length) T(removedPhys.join('; ') + '.');
   const modEntries = B.elem.filter((e) => !(sec && e.fromMod && e.type === 'Tau' && e.v > 0)).map((e) => ({ type: e.type, amount: S * e.v }));
   const innateEntries = [];
@@ -683,7 +702,7 @@ function calculate(model, opts) {
   T(`Elements combine in slot order (mods first, then buff and arcane elements, innate and progenitor last)${combos.length ? ': ' + combos.join('; ') : ' (no combinations formed)'}. Elemental bonuses use the full modded base: each point of bonus adds S = ${n(S)}.${B.elemAdd.length ? ' Added elements (' + B.elemAdd.map((e) => e.type).join(', ') + ') are separate types and never combine.' : ''}`);
 
   if (secBlock) T(`No Bind, Marrow or Rend: ${secBlock} (Update 45 wiki Damage/Bind_Damage and patch notes), so the equipped physical and Tau mods keep their normal effects.`);
-  if (sec) T(`${sec.type} formed (Update 45 wiki pages Damage/Bind_Damage, Damage/Marrow_Damage, Damage/Rend_Damage and Module:DamageTypes/data; the amount formula is not documented yet, so the amount is provisional): ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} (${sec.physLabels.join(', ')}) ${n(sec.physSum * 100)}% + Tau mod${sec.tauLabels.length === 1 ? '' : 's'} (${sec.tauLabels.join(', ')}) ${n(sec.tauSum * 100)}% = ${sec.type} S x ${n((sec.physSum + sec.tauSum) * 100)}% = <code>${n(sec.amount, 3)}</code>. The consumed ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} no longer scale${sec.physLabels.length === 1 ? 's' : ''} the weapon's own ${sec.phys}, the consumed Tau does not appear as Tau, and ${sec.type} does not combine with the weapon's base damage types. Only equipped mods form it (not buffs, arcanes, abilities, innate or progenitor elements). No faction modifiers are listed for it: x1 against every column.`);
+  if (sec) T(`${sec.type} formed (Update 45; amount measured on the Update 45 client, FORMULAS F11${sec.type === 'Marrow' ? ', Marrow itself not measured and assumed to follow Bind and Rend' : ''}): all of the weapon's ${sec.phys} after its ${sec.phys} mod${sec.physLabels.length === 1 ? '' : 's'} (${sec.physLabels.join(', ')}, ${n(sec.physSum * 100)}%) = ${n(sec.physAmt, 3)} + Tau mod${sec.tauLabels.length === 1 ? '' : 's'} (${sec.tauLabels.join(', ')}) S x ${n(sec.tauSum * 100)}% = ${n(sec.tauAmt, 3)}, so ${sec.type} = <code>${n(sec.amount, 3)}</code>. No ${sec.phys} and no Tau from mods remain as their own types. Only equipped mods form it (not buffs, arcanes, abilities, innate or progenitor elements). No faction modifiers are listed for it: x1 against every column.`);
 
   /* 4 quantization */
   const quant = C.quantize !== false;
@@ -744,14 +763,15 @@ function calculate(model, opts) {
   let bodyMul = 1;
   if (!head) for (const x of B.ccBody) bodyMul *= x.x;
   /* Puncture's flat crit chance and Cold's crit damage do not apply to area damage (wiki Status Effect) */
-  const ccAbs = B.ccAbs + (head ? B.ccAbsHeadshot : 0) + (isAoE ? 0 : lerpStacks(punctureCCBonus, st.puncture));
+  const ccAbs = B.ccAbs + (head ? B.ccAbsHeadshot : 0) + (isAoE ? 0 : lerpStacks((k) => punctureCCBonus(k, B.punctureMaxStacks), st.puncture));
   const CCmods = Math.max(0, ccBaseTotal * (1 + ccRel) * bodyMul + ccAbs);
   const CC = B.ccSetV != null ? B.ccSetV : CCmods;
   let derivedSC = 0;
   for (const d of B.derived) if (d.stat === 'baseSC' && d.from === 'critChance') derivedSC += Math.min(d.cap != null ? d.cap : Infinity, d.ratio * CC);
   const SC = Math.max(0, (baseSC0 + derivedSC) * scMulti + scAbs) * tauSC;
   const cdBaseSet = B.set.baseCD;
-  const cdBase = cdBaseSet != null ? cdBaseSet : quantCD((A.cd || 1) + B.baseCD);
+  const cdBaseRaw = cdBaseSet != null ? cdBaseSet : (A.cd || 1) + B.baseCD;
+  const cdBase = cdBaseSet != null ? cdBaseSet : quantCD(cdBaseRaw);
   let cdMulP = 1;
   for (const x of B.cdMult) cdMulP *= x.x;
   let punctureShare = 0;
@@ -767,7 +787,7 @@ function calculate(model, opts) {
   const critNote = isAoE && ((Number(st.cold) || 0) > 0 || (Number(st.puncture) || 0) > 0) ? ' Puncture and Cold crit bonuses do not apply to area damage, so they are 0 here.' : (cdAbs >= 1 ? ' The +1.0 of 10 Cold stacks is the frozen state (it lasts only 3 seconds in the game); it is counted in full.' : '');
   const CD = cdBase * (1 + B.cd) * cdMulP + B.cdAbs + cdAbs + cdSpecial;   // cdSpecial (Melee Doughty) is returned in the result
   const CCe = CC + B.critTierUp * Math.min(1, CC);
-  T(`Crit chance = (weapon ${n((A.cc || 0) * 100)}% + base bonuses ${n((B.baseCC + derivedCC) * 100)}%) x (1 + ${n(B.cc * 100)}%${B.ccCombo ? ' + ' + n(B.ccCombo * 100) + '% x (combo ' + n(comboMult) + ' - 1)' : ''}${head && B.ccWeakPoint ? ' + ' + n(B.ccWeakPoint * 100) + '% weak point' : ''}${slide && B.slideCC ? ' + ' + n(B.slideCC * 100) + '% slide' : ''})${bodyMul !== 1 ? ' x ' + n(bodyMul) + ' (body hit)' : ''} + flat ${n(ccAbs * 100)}% = <code>${n(CCmods * 100, 2)}%</code>${B.ccSetV != null ? ', but ' + B.ccSetLabel + ' sets the critical chance to <code>' + n(CC * 100, 2) + '%</code> and ignores all of that (Tier-up chance still applies on top)' : ''}. Crit damage = (${n(cdBase)} x (1 + ${n(B.cd * 100)}%)${cdMulP !== 1 ? ' x ' + n(cdMulP) : ''}) + ${n(B.cdAbs + cdSpecial)} (flat) + ${n(cdAbs)} (Cold stacks) = <code>x${n(CD, 3)}</code>${cdBaseSet != null ? ' (critical multiplier set to ' + n(cdBaseSet) + 'x)' : ''}.${B.critTierUp ? ' Tier-up chance ' + n(B.critTierUp * 100) + '%: average crit tiers = CC + p x min(1, CC) = ' + n(CCe, 4) + '.' : ''}${critNote}`);
+  T(`Crit chance = (weapon ${n((A.cc || 0) * 100)}% + base bonuses ${n((B.baseCC + derivedCC) * 100)}%) x (1 + ${n(B.cc * 100)}%${B.ccCombo ? ' + ' + n(B.ccCombo * 100) + '% x (combo ' + n(comboMult) + ' - 1)' : ''}${head && B.ccWeakPoint ? ' + ' + n(B.ccWeakPoint * 100) + '% weak point' : ''}${slide && B.slideCC ? ' + ' + n(B.slideCC * 100) + '% slide' : ''})${bodyMul !== 1 ? ' x ' + n(bodyMul) + ' (body hit)' : ''} + flat ${n(ccAbs * 100)}% = <code>${n(CCmods * 100, 2)}%</code>${B.ccSetV != null ? ', but ' + B.ccSetLabel + ' sets the critical chance to <code>' + n(CC * 100, 2) + '%</code> and ignores all of that (Tier-up chance still applies on top)' : ''}. Crit damage = (${n(cdBaseRaw)}${Math.abs(cdBase - cdBaseRaw) > 1e-9 ? ' stored as ' + n(cdBase, 6) : ''} x (1 + ${n(B.cd * 100)}%)${cdMulP !== 1 ? ' x ' + n(cdMulP) : ''}) + ${n(B.cdAbs + cdSpecial)} (flat) + ${n(cdAbs)} (Cold stacks) = <code>x${n(CD, 3)}</code>${cdBaseSet != null ? ' (critical multiplier set to ' + n(cdBaseSet) + 'x)' : ''}.${B.critTierUp ? ' Tier-up chance ' + n(B.critTierUp * 100) + '%: average crit tiers = CC + p x min(1, CC) = ' + n(CCe, 4) + '.' : ''}${critNote}`);
 
   /* 9 headshot */
   const headBase = EN.head != null ? EN.head : defaultHeadMult(EN.faction);
@@ -877,9 +897,11 @@ function calculate(model, opts) {
   /* combo for heavy */
   const heavyCombo = heavy ? comboMult : 1;
   if (heavy) T(`Heavy attack: x combo multiplier ${n(comboMult)} (${C.comboHits || 0} hits + ${n(B.initialCombo)} initial). Normal attacks are not multiplied by combo.`);
+  const sniperX = W.class === 'Sniper Rifle' && Number(EG.sniperCombo) > 0 ? Number(EG.sniperCombo) : 1;
+  if (sniperX !== 1) T(`Sniper combo: x${n(sniperX)} on the whole hit and on the procs it applies (a string of hits starts at x1.5 and reaches x2 after about 5 hits in a row; it drops back after about 6 s without a hit).`);
 
   /* per-type enemy handling, per projectile before crit/head/sep */
-  const hasShield = sc.shield > 0, hasOG = sc.overguard > 0;
+  const hasShield = sc.shield > 0;
   for (const r of raw) {
     r.afterF = r.q * F;
     r.mod = r.type === 'True' ? 1 : typeModifier(col, r.type);
@@ -932,7 +954,7 @@ function calculate(model, opts) {
   const shPerProj = sum(allRows.map((r) => r.shield));
   const ogPerProj = sum(allRows.map((r) => r.og));
   const toxHp = sum(allRows.filter((r) => r.type === 'Toxin').map((r) => r.health));
-  const hitFactor = sepEff * hitAvg * heavyCombo * kindMult;
+  const hitFactor = sepEff * hitAvg * heavyCombo * kindMult * sniperX;
   const projectiles = ms;
   const perShotHp = hpPerProj * hitFactor * shotFactor * hitScale;
   const perShotSh = shPerProj * hitFactor * shotFactor * hitScale;
@@ -946,8 +968,8 @@ function calculate(model, opts) {
   const ogK = ST ? sum(allRows.map((r) => r.og * stF(r.type))) : ogPerProj;
   const perShotHpC = ST ? hpK * hitFactor * shotFactor * hitScale * stAvg : perShotHp;
   for (const r of allRows) r.share = hpPerProj > 0 ? r.health / hpPerProj : 0;
-  T(`Enemy: level ${sc.level} (${EN.steelPath ? 'Steel Path +100, x2.5 health and shields, ' : ''}${EN.eximus ? 'Eximus, ' : ''}column ${col}). Health ${n(sc.health, 0)}, shield ${n(sc.shield, 0)}, armor ${n(sc.armor, 0)}${sc.overguard ? ', Overguard ' + n(sc.overguard, 0) : ''}. Net armor = (${n(sc.armor, 0)} - ${n(flatStrip)}) x (1 - ${n(stripAb * 100)}% strip) x (1 - ${n(corr * 100)}% corrosive) x (1 - ${n(heatStrip * 100)}% heat) = ${n(netArmor, 1)}; damage reduction ${n(DR * 100, 2)}% (DM = ${n(DM, 4)}). Viral x${n(1 + viral, 3)} on health, Magnetic x${n(1 + magnetic, 3)} on shields and Overguard. Vulnerability = product of multiplicative sources x (1 + additive sources ${n(B.vulnAdd * 100)}%) = x${n(vulnAll, 4)} on every type${finisher && B.vulnFin.length ? ' (includes Finisher vulnerability x' + n(finVuln, 4) + ')' : ''}${Object.keys(B.vulnBy).length ? ', times (1 + type-specific) for ' + Object.keys(B.vulnBy).map((t) => t + ' +' + n(B.vulnBy[t] * 100) + '%').join(', ') : ''}${Object.keys(B.vulnAddBy).length ? '; type-specific additive vulnerability joins the additive group for its own type only: ' + Object.keys(B.vulnAddBy).map((t) => t + ' 1 + ' + n(B.vulnAdd * 100) + '% + ' + n(B.vulnAddBy[t] * 100) + '% = x' + n(1 + B.vulnAdd + B.vulnAddBy[t], 4)).join(', ') : ''}.`);
-  T(`Per projectile to health = ${n(hpPerProj, 4)}; x separate ${n(sepEff, 3)} x crit/head ${n(hitAvg, 3)}${heavy ? ' x combo ' + n(heavyCombo) : ''}${kindMult !== 1 ? ' x attack kind ' + n(kindMult, 3) : ''} x shots ${n(shotFactor, 3)}${hitScale !== 1 ? ' x hit share ' + n(hitScale, 4) + ' (expected hits / projectiles)' : ''} = <code>${n(perShotHp, 3)}</code> per shot.`);
+  T(`Enemy: level ${sc.level} (${EN.steelPath ? 'Steel Path +100 levels, x2.5 health and shields (provisional: measured before Update 45, not retested), ' : ''}${EN.eximus ? 'Eximus, ' : ''}column ${col}; ${sc.healthGroup} health curve, ${sc.shieldGroup} shield curve${EN.statsFrom ? '; base stats from ' + ({ lab: 'the U45 lab', census: 'the U45 lab census (game values at base level)', underframe: 'the game export (Underframe presets)', wiki: 'the wiki', custom: 'your input' }[EN.statsFrom] || EN.statsFrom) : ''}${EN.resist ? '; game health keyword ' + EN.resist + ', informational: Update 45 damage uses the faction column' : ''}${!EN.eximus && EN.innateOverguard > 0 ? '; innate Overguard base ' + n(EN.innateOverguard, 0) + ' on the Overguard curve (assumed)' : ''}). Health ${n(sc.health, 0)}, shield ${n(sc.shield, 0)}, armor ${n(sc.armor, 0)}${sc.overguard ? ', Overguard ' + n(sc.overguard, 0) : ''}. Net armor = (${n(sc.armor, 0)} - ${n(flatStrip)}) x (1 - ${n(stripAb * 100)}% strip) x (1 - ${n(corr * 100)}% corrosive) x (1 - ${n(heatStrip * 100)}% heat) = ${n(netArmor, 1)}; damage reduction ${n(DR * 100, 2)}% (DM = ${n(DM, 4)}). Viral x${n(1 + viral, 3)} on health, Magnetic x${n(1 + magnetic, 3)} on shields and Overguard. Vulnerability = product of multiplicative sources x (1 + additive sources ${n(B.vulnAdd * 100)}%) = x${n(vulnAll, 4)} on every type${finisher && B.vulnFin.length ? ' (includes Finisher vulnerability x' + n(finVuln, 4) + ')' : ''}${Object.keys(B.vulnBy).length ? ', times (1 + type-specific) for ' + Object.keys(B.vulnBy).map((t) => t + ' +' + n(B.vulnBy[t] * 100) + '%').join(', ') : ''}${Object.keys(B.vulnAddBy).length ? '; type-specific additive vulnerability joins the additive group for its own type only: ' + Object.keys(B.vulnAddBy).map((t) => t + ' 1 + ' + n(B.vulnAdd * 100) + '% + ' + n(B.vulnAddBy[t] * 100) + '% = x' + n(1 + B.vulnAdd + B.vulnAddBy[t], 4)).join(', ') : ''}.`);
+  T(`Per projectile to health = ${n(hpPerProj, 4)}; x separate ${n(sepEff, 3)} x crit/head ${n(hitAvg, 3)}${heavy ? ' x combo ' + n(heavyCombo) : ''}${kindMult !== 1 ? ' x attack kind ' + n(kindMult, 3) : ''}${sniperX !== 1 ? ' x sniper combo ' + n(sniperX) : ''} x shots ${n(shotFactor, 3)}${hitScale !== 1 ? ' x hit share ' + n(hitScale, 4) + ' (expected hits / projectiles)' : ''} = <code>${n(perShotHp, 3)}</code> per shot.`);
 
   /* 10 fire rate */
   /* frLock (Cannonade mods: "Fire Rate cannot be modified"): every fire-rate bonus is ignored; melee attack speed is a separate pool. */
@@ -1032,23 +1054,27 @@ function calculate(model, opts) {
   for (const t of Object.keys(forced)) if (!immune.has(t)) types.add(t);
   if (slashCrit > 0 && !immune.has('Slash')) types.add('Slash');
   const rateShot = eff * uptime;
+  const capOf = (t) => (!STATUS_MAX[t] ? 0 : t === 'Cold' ? coldCap : STATUS_MAX[t] + (t === 'Corrosive' ? B.corrosionMaxStacks : t === 'Puncture' ? B.punctureMaxStacks : 0));
   for (const t of TYPE_ORDER) {
     if (!types.has(t)) continue;
     const w = wTot > 0 && qByType[t] ? qByType[t] / wTot : 0;
     let perShot = procPerShotBase * w + (forced[t] || 0) + (t === 'Slash' ? slashCrit : 0);
     const perSec = perShot * rateShot;
     const dur = (STATUS_DURATION[t] || 6) * (1 + B.statusDuration);
-    const maxS = STATUS_MAX[t] ? (t === 'Cold' ? coldCap : STATUS_MAX[t]) + (t === 'Corrosive' ? B.corrosionMaxStacks : 0) : 0;
+    const maxS = capOf(t);
     const stacks = maxS ? Math.min(maxS, perSec * dur) : perSec * dur;
     status.push({ type: t, weight: w, perShot, perSec, duration: dur, max: maxS || null, stacks });
   }
-  T(`Status chance per projectile = (weapon ${n((A.sc || 0) * 100)}% + base bonuses ${n((B.baseSC + derivedSC) * 100)}%) x (1 + ${n(B.sc * 100)}%${B.scCombo ? ' + ' + n(B.scCombo * 100) + '% x (combo ' + n(comboMult) + ' - 1)' : ''}) + flat ${n(scAbs * 100)}% (flat bonuses, target status vulnerability)${tauSC !== 1 ? ', then x ' + n(tauSC, 3) + ' for ' + n(clamp(st.tau || 0, 0, 10)) + ' Tau stack' + (clamp(st.tau || 0, 0, 10) === 1 ? '' : 's') + ' (+10% of the status chance per stack, multiplicative, wiki Damage/Tau_Damage; forced procs are not multiplied)' : ''} = <code>${n(SC * 100, 2)}%</code>; above 100% the whole part always procs. Procs per shot = expected hits x SC + forced${slashCrit ? ' + slash on crit ' + n(slashCrit, 3) : ''} = ${n(procPerShotBase + sum(Object.values(forced)) + slashCrit, 3)}. Type weights = quantized damage share${immune.size ? ' excluding immune ' + Array.from(immune).join(', ') : ''}; enemy weaknesses do not change weights.${ogUp ? ' Overguard is up: statuses still apply (wiki Overguard), crowd control is ignored and Cold stacks are capped at ' + coldCap + '.' : ''}${B.forced.Random ? ' Forced random statuses (' + n(B.forced.Random) + ' per hit) are not modelled.' : ''}`);
+  T(`Status chance per projectile = (weapon ${n((A.sc || 0) * 100)}% + base bonuses ${n((B.baseSC + derivedSC) * 100)}%) x (1 + ${n(B.sc * 100)}%${B.scCombo ? ' + ' + n(B.scCombo * 100) + '% x (combo ' + n(comboMult) + ' - 1)' : ''}) + flat ${n(scAbs * 100)}% (flat bonuses, target status vulnerability)${tauSC !== 1 ? ', then x ' + n(tauSC, 3) + ' for ' + n(clamp(st.tau || 0, 0, 10)) + ' Tau stack' + (clamp(st.tau || 0, 0, 10) === 1 ? '' : 's') + ' (+10% of the status chance per stack, multiplicative, wiki Damage/Tau_Damage; forced procs are not multiplied)' : ''} = <code>${n(SC * 100, 2)}%</code>; above 100% the whole part always procs. Procs per shot = expected hits x SC + forced${slashCrit ? ' + slash on crit ' + n(slashCrit, 3) : ''} = ${n(procPerShotBase + sum(Object.values(forced)) + slashCrit, 3)}. Type weights = quantized damage share${immune.size ? ' excluding immune ' + Array.from(immune).join(', ') : ''}; enemy weaknesses do not change weights.${(A.ms || 1) > 1 ? ' The status chance in the weapon data is per pellet: a shotgun\'s chance for the whole shot split over its ' + n(A.ms || 1) + ' pellets (measured, FINDINGS E35), and every pellet that lands rolls it.' + (B.co > 0 || B.perStatus > 0 ? ' Not modelled: later pellets of a shot gaining Condition Overload from the procs of earlier pellets of the same shot (FINDINGS E35); every pellet uses the status count from before the shot.' : '') : ''}${ogUp ? ' Overguard is up: statuses still apply (wiki Overguard), crowd control is ignored and Cold stacks are capped at ' + coldCap + '.' : ''}${B.forced.Random ? ' Forced random statuses (' + n(B.forced.Random) + ' per hit) are not modelled.' : ''}`);
 
   /* 12 DoT */
   /* On a head hit the seed also carries the head multiplier (wiki Slash, Gas, Toxin: "Additional Multipliers include modded critical multiplier on Critical Hit and multipliers on Enemy Body Parts").
      ASSUMED: the regular crit average (bodyAvg) is used, not the 2x headshot-crit bonus: the wiki does not say whether that bonus enters the seed. */
   const dotHead = head ? headMult : 1;
-  const seedBase = S * bodyAvg * sepEff * fS * stAvg * dotHead;
+  const seedBase = S * bodyAvg * sepEff * fS * stAvg * dotHead * sniperX;
+  /* Hunter Munitions bleeds come only from crits and snapshot the crit hit: seed x (average multiplier of a crit) / (average multiplier of any hit) */
+  const critTiers = tiers.filter((x) => x.tier >= 1), critP = sum(critTiers.map((x) => x.prob));
+  const critGiven = critP > 0 ? sum(critTiers.map((x) => x.prob * x.body)) / critP : CD;
   const dotInfo = {};
   const plusNotes = [];
   const tickMult = 1 + B.statusDuration;
@@ -1059,7 +1085,8 @@ function calculate(model, opts) {
     const elemBonus = B.elem.filter((e) => e.type === t).reduce((a, e) => a + e.v, 0) + B.elemAdd.filter((e) => e.type === t && !e.noDot).reduce((a, e) => a + e.v, 0);
     let ticks = 6 * tickMult;
     if (t === 'Blast') ticks = 1;
-    const mod = typeModifier(col, t);
+    /* Blast detonations take no faction: neither the column's type modifier nor faction damage (lab U45, F43: 300 from an Impact 1000 hit of 1813 on a Grineer) */
+    const mod = t === 'Blast' ? 1 : typeModifier(col, t);
     const armorMul = t === 'Slash' ? 1 : DM;
     const perType = 1 + (B.statusDamageBy[t] || 0);
     /* The "+1" of the tick: Slash and Toxin stacks tick on their own, each with its own +1 (share 1). Heat, Electricity and Gas add every live stack into one consolidated tick that starts at 1,
@@ -1073,13 +1100,14 @@ function calculate(model, opts) {
     }
     const tickFor = (seed) => {
       let tk;
-      if (t === 'Blast') tk = 0.3 * seed * (1 + fac) * (1 + fac) * (1 + B.statusDamage) * perType;   // Damage/Blast Damage: 0.3 x Modded Base x (1 + faction) x (1 + faction) x (1 + status damage)
+      if (t === 'Blast') tk = 0.3 * seed * (1 + B.statusDamage) * perType;   // lab U45 (F43): 0.3 x the modded base per proc, armour-reduced, no faction; status damage is assumed to count
       else tk = dotTick({ type: t, seedBase: seed, faction: fac, elemBonus, statusDamage: B.statusDamage, plusOne }) * perType;
       for (const x of B.sdMult) tk *= x.x;
       return tk;
     };
-    /* parts: natural and plain forced procs use the full hit; forced procs of an extra hit use the extra hit (seed x scale) */
-    const xs = B.forcedX.filter((x) => x.type === t);
+    /* parts: natural and plain forced procs use the full hit; forced procs of an extra hit use the extra hit (seed x scale); Hunter Munitions procs use the crit hit */
+    const xs = B.forcedX.filter((x) => x.type === t).map((x) => ({ v: x.v, scale: x.scale }));
+    if (t === 'Slash' && slashCrit > 0 && bodyAvg > 0) xs.push({ v: slashCrit, scale: critGiven / bodyAvg });
     const xShots = Math.min(sum(xs.map((x) => x.v)), s.perShot > 0 ? s.perShot : 0);
     let tick = tickFor(seedBase), hpTick = tick * mod * armorMul * (1 + viral) * vulnOf(t);
     if (xs.length && s.perShot > 0 && xShots > 0) {
@@ -1089,14 +1117,16 @@ function calculate(model, opts) {
       hpTick = acc / s.perShot;
       tick = hpTick / (mod * armorMul * (1 + viral) * vulnOf(t) || 1);
     }
-    /* Blast: the expiry hit (0.3 x H) times the expected share of procs that end in a 10-stack detonation (3 x H per proc), see blastDetonation */
-    let per = hpTick * ticks;
-    if (t === 'Blast') {
-      const bd = blastDetonation(s.perSec, s.duration);
-      per *= bd.factor;
-      s.blastDet = bd; s.detPerSec = bd.detPerSec; s.blastH = hpTick / 0.3;
-    }
+    /* Blast: one detonation per proc, 0.3 x the seed (the modded base, not the hit's elements or faction bonus on other types) after armor, at the end
+       of the proc (FINDINGS E38, E40; U45 lab: Impact 1000 + Cryo + Hellfire hit a Grineer for 1813 and each Blast proc detonated for 300). The game data's 10-stack and death
+       explosion (DeathRadialPercentBaseDamage 3) is radial with RadialDamageIgnoreSelf=1, so it never hits the target that holds the stacks. */
+    const per = hpTick * ticks;
+    if (t === 'Blast') s.blastH = hpTick;
     s.tick = hpTick; s.ticks = ticks; s.dotPerProc = per; s.dotDps = per * s.perSec;
+    /* the same tick on shields (no armor, Magnetic) and on Overguard (no faction row, armor or Viral), as a factor of the health tick */
+    const hpMulT = mod * armorMul * (1 + viral) * vulnOf(t);
+    s.shK = hpMulT > 0 ? mod * (1 + magnetic) * vulnOf(t) / hpMulT : 0;
+    s.ogK = hpMulT > 0 ? (1 + magnetic) * vulnOf(t) / hpMulT : 0;
     /* Capped instances (Gas): at most cap procs tick at once, so the steady rate is cap / (procs alive) of the uncapped one. */
     const instCap = DOT_INSTANCE_CAP[t];
     const alive = s.perSec * s.duration;
@@ -1105,21 +1135,25 @@ function calculate(model, opts) {
   }
   const forcedRows = Object.keys(forced).map((t) => ({ name: t, count: forced[t], perSec: forced[t] * rateShot }));
   const dotDps = sum(status.map((s) => s.dotDps || 0));  for (const x of B.forcedX) T(`Forced ${x.type} procs from ${x.label}'s extra hit use the extra hit as their base: seed x ${n(x.scale, 4)}. Main and extra hit have their own independent procs.`);
-  T(`DoT seed = S x average crit multiplier x separate multipliers${head ? ' x head multiplier' : ''} = ${n(S, 3)} x ${n(bodyAvg, 4)} x ${n(sepEff, 3)}${head ? ' x ' + n(headMult, 4) : ''} = ${n(seedBase, 3)}. The wiki names the modded critical multiplier on a Critical Hit and the multipliers on Enemy Body Parts as seed multipliers (Slash, Gas, Toxin pages), so a head hit puts the head multiplier into the seed${head ? '' : ' (this is a body hit, so it does not here)'}. Assumed: the seed takes the regular crit average, not the extra 2x of a headshot crit (the wiki does not say whether that bonus enters the seed), and the heavy-attack, slam and finisher multipliers do not count. Tick = (seed x (1 + faction) + 1) x C x M x (1 + faction), with the "+1" once per tick: Slash and Toxin stacks tick on their own (+1 each); Heat, Electricity and Gas add all live stacks into one tick whose start value 1 counts once (wiki Damage Over Time), so each proc carries 1 / n of it, n = live stacks = procs per second x duration (Gas: at most 10 instances), at least 1${plusNotes.length ? ' [here: ' + plusNotes.join(', ') + ']' : ''}; Blast has no +1, C = 0.35 Slash, 0.5 otherwise; M = (1 + that element's bonus from mods and added elements (Heat, Electricity, Toxin and Gas only)) x (1 + status damage ${n(B.statusDamage * 100)}%) x (1 + status damage for that type)${B.sdMult.length ? ', then x' + n(B.sdMult.reduce((a, x) => a * x.x, 1), 4) + ' from the status damage multipliers' : ''}. Slash ignores armor; other DoT is reduced by armor; Viral amplifies health damage; vulnerability applies to ticks.${status.filter((s) => s.dotCapped).map((s) => ' ' + s.type + ' keeps at most ' + s.dotCapped + ' instances ticking (a new one replaces the oldest), so its DoT DPS is held to ' + n(s.dotDps, 2) + ' instead of ' + n(s.dotPerProc * s.perSec, 2) + '.').join('')}${status.filter((s) => s.blastDet).map((s) => ' Blast: a stack that expires alone deals 0.3 x its hit; 10 live stacks (or the target dying) detonate as one blast of 3 x the sum of their damage (wiki Damage Calculation). Here ' + n(s.perSec, 3) + ' procs/s x ' + n(s.duration, 2) + ' s: chance a new stack reaches 10 = ' + n(s.blastDet.p * 100, 1) + '% (assumed Poisson procs), ' + n(s.blastDet.detPerSec, 4) + ' detonations/s, so a proc is worth x' + n(s.blastDet.factor, 3) + ' of the expiry hit. The two wiki pages disagree on whether the main target takes the blast (Status Effect says only nearby enemies, Damage Calculation says it is centred on the enemy): it is applied to the target here. A detonation on the killing blow does not change the kill time, so it is not counted.').join('')} Total DoT DPS on health = <code>${n(dotDps, 2)}</code>.`);
+  T(`DoT seed = S x average crit multiplier x separate multipliers${head ? ' x head multiplier' : ''}${sniperX !== 1 ? ' x sniper combo' : ''} = ${n(S, 3)} x ${n(bodyAvg, 4)} x ${n(sepEff, 3)}${head ? ' x ' + n(headMult, 4) : ''}${sniperX !== 1 ? ' x ' + n(sniperX) : ''} = ${n(seedBase, 3)}. The wiki names the modded critical multiplier on a Critical Hit and the multipliers on Enemy Body Parts as seed multipliers (Slash, Gas, Toxin pages), so a head hit puts the head multiplier into the seed${head ? '' : ' (this is a body hit, so it does not here)'}. Assumed: the seed takes the regular crit average, not the extra 2x of a headshot crit (the wiki does not say whether that bonus enters the seed), and the heavy-attack, slam and finisher multipliers do not count.${slashCrit > 0 ? ' Hunter Munitions procs come only from crits, so their seed uses the average crit multiplier x' + n(critGiven, 4) + ' instead of x' + n(bodyAvg, 4) + '.' : ''} Tick = (seed x (1 + faction) x (1 + status damage ${n(B.statusDamage * 100)}%) + 1) x C x M x (1 + faction) (status damage does not multiply the +1: lab U45, 10,005 not 10,010), with the "+1" once per tick: Slash and Toxin stacks tick on their own (+1 each); Heat, Electricity and Gas add all live stacks into one tick whose start value 1 counts once (wiki Damage Over Time), so each proc carries 1 / n of it, n = live stacks = procs per second x duration (Gas: at most 10 instances), at least 1${plusNotes.length ? ' [here: ' + plusNotes.join(', ') + ']' : ''}; Blast has no +1 and no tick count. C = 0.35 Slash, 0.5 otherwise; M = 1 + that element's bonus from mods and added elements (Heat, Electricity, Toxin and Gas only); the whole tick is then x (1 + status damage for that type)${B.sdMult.length ? ', then x' + n(B.sdMult.reduce((a, x) => a * x.x, 1), 4) + ' from the status damage multipliers' : ''}. Slash ignores armor; other DoT is reduced by armor; Viral amplifies health damage; vulnerability applies to ticks. In the time to kill, ticks hit Overguard first (no faction row, armor or Viral), then shields (Toxin skips them), then health, and every Heat proc refreshes all Heat stacks.${status.filter((s) => s.dotCapped).map((s) => ' ' + s.type + ' keeps at most ' + s.dotCapped + ' instances ticking (a new one replaces the oldest), so its DoT DPS is held to ' + n(s.dotDps, 2) + ' instead of ' + n(s.dotPerProc * s.perSec, 2) + '.').join('')}${status.filter((s) => s.blastH > 0).map((s) => ' Blast: every proc detonates on its own ' + n(s.duration, 2) + ' s after its hit for 0.3 x the seed (the modded base with the crit average, no faction and no elemental damage; lab U45: 300 after an Impact 1000 hit of 1813), reduced by armor like the hit (900 armour: 144), with no extra shield multiplier and with the sniper combo of the hit (measured, FINDINGS E38, E40; FORMULAS F43): ' + n(s.tick, 3) + ' on health per proc. Stacks are not merged into a bigger blast: the game data\'s 10-stack and death explosion is radial and skips the target that holds the stacks (RadialDamageIgnoreSelf), so it is not counted. Assumed: the 1.5 s delay grows with status duration like other procs, and procs beyond 10 live stacks still detonate.').join('')} Total DoT DPS on health = <code>${n(dotDps, 2)}</code>.`);
 
   /* 13 kill: shot by shot. Shots leave at chargeT, then every 1 / eff; an empty magazine makes the next shot wait reloadGap instead.
      Each shot carries the expected per-shot damage; Overguard, then shield, then health (Toxin skips shields); the part of a shot that is not needed for one pool carries to the next.
-     DoT ramps up: every shot that reaches health adds, for each DoT status type, dotPerProc x procs per shot (scaled by that shot's expected hits against hitsExp) spread evenly over the status duration from the shot time
-     (a continuous stand-in for the ticks). The rate is constant between events (shots and expiries), so the kill can fall between two shots and is solved on the right segment.
+     DoT ramps up: every shot that lands adds, for each DoT status type, dotPerProc x procs per shot (scaled by that shot's expected hits against hitsExp) spread evenly over the status duration from the shot time
+     (a continuous stand-in for the ticks). Ticks go to Overguard, then shields (Toxin skips them), then health; a Heat proc refreshes the timer of every Heat stack. The rate is constant between events (shots and expiries), so the kill can fall between two shots and is solved on the right segment.
      Over a long fight the rate reaches the steady-state dotDps; a short fight only sees the procs stacked so far. */
   let ttk = 0, shotsToKill = 0, valid = true, reloadsDone = 0, killT = 0;
+  const magBreaks = [];
+  const magBreakOn = (model.engage || {}).unverifiedMagneticBreak === true;
+  /* what the breakdown draws: the pools after sampled shots (thinned to at most 240 points) and the moments a pool ran out */
+  const timeline = { points: [], marks: [], stride: 1 };
   const HPn = sc.health, SHn = sc.shield, OGn = sc.overguard;
   const MAX_SHOTS = 1e6, MAX_TIME = 1e5;
   const vOf = (h) => { const k = ms > 0 && inRange ? h / ms : 0; return { hits: ms > 0 && inRange ? h : 0, hp: hpK * hitFactor * shotFactor * k * stAvg, sh: shK * hitFactor * shotFactor * k * stAvg, og: ogK * hitFactor * shotFactor * k * stAvg, tox: toxHp * hitFactor * shotFactor * k * stAvg }; };
   const vSel = vOf(hitsExp);
   const vFirst = kohmFirst ? vOf(kohmFirst.hits) : vSel;
   /* the DoT statuses of this stack state: damage of one proc (spread over its duration) and procs per shot */
-  const dotTypesOf = () => status.filter((s) => s.dotPerProc > 0 && s.perShot > 0 && s.duration > 0).map((s) => ({ type: s.type, perInst: s.dotPerProc / s.duration, n: s.perShot, len: s.duration, cap: DOT_INSTANCE_CAP[s.type] || 0, blast: s.type === 'Blast', h: s.blastH || 0 }));
+  const dotTypesOf = () => status.filter((s) => s.dotPerProc > 0 && s.perShot > 0 && s.duration > 0).map((s) => ({ type: s.type, perInst: s.dotPerProc / s.duration, shK: s.type === 'Toxin' ? 0 : s.shK || 0, ogK: s.ogK || 0, n: s.perShot, len: s.duration, cap: DOT_INSTANCE_CAP[s.type] || 0, blast: s.type === 'Blast', h: s.blastH || 0 }));
   /* lite: what one shot does against this stack state (the kill simulation asks this again for every new state) */
   if (lite) return { lite: { vSel, vFirst, dotTypes: dotTypesOf(), CC, CD, netArmor, heatStrip } };
   const baseState = { vSel, vFirst, dotTypes: dotTypesOf(), CC, CD, netArmor, heatStrip };
@@ -1127,7 +1161,7 @@ function calculate(model, opts) {
   let rampInfo = null;
   if (!(eff > 0)) valid = false;
   else if (!(vSel.hp > 0 || vSel.tox > 0 || dotDps > 0)) valid = false;
-  else if (OGn > 0 && !(vSel.og > 0)) valid = false;
+  else if (OGn > 0 && !(vSel.og > 0) && !(dotDps > 0)) valid = false;
   else if (SHn > 0 && !(vSel.sh > 0) && !(vSel.tox > 0) && !(dotDps > 0)) valid = false;
   if (valid && OGn + SHn + HPn > 0 && dotDps <= 0) {
     /* quick exit for hopeless fights: the averaged estimate already needs more shots than the limit */
@@ -1136,7 +1170,17 @@ function calculate(model, opts) {
   }
   if (valid && OGn + SHn + HPn > 0) {
     let og = OGn, sh = SHn, hp = HPn, t = chargeT, tPrev = 0, inMag = 0, done = false;
-    /* DoT pulses still running: {rate (damage per second), end}; one pulse per DoT status type for every shot that reached health */
+    let ogGone = !(OGn > 0), shGone = !(SHn > 0);
+    const poolsAt = (now, by) => {
+      if (!ogGone && og <= 0) { ogGone = true; timeline.marks.push({ kind: 'overguard', t: now, by, shot: shotsToKill }); }
+      if (!shGone && sh <= 0) { shGone = true; timeline.marks.push({ kind: 'shield', t: now, by, shot: shotsToKill }); }
+    };
+    const record = (now) => {
+      if ((shotsToKill - 1) % timeline.stride) return;
+      timeline.points.push({ t: now, shot: shotsToKill, og: Math.max(0, og), sh: Math.max(0, sh), hp: Math.max(0, hp) });
+      if (timeline.points.length > 240) { timeline.points = timeline.points.filter((p) => ((p.shot - 1) / timeline.stride) % 2 === 0); timeline.stride *= 2; }
+    };
+    /* DoT pulses still running: {n procs, rH / rS / rO damage per second on health / shields / Overguard, end}; one pulse per DoT status type for every shot that landed (one shared pulse for Heat) */
     let pulses = [];
     /* The enemy's stack state builds up shot by shot in Auto mode (rampOn): baseline stacks (enemyMinStacks) from the start plus the weapon's own procs that are alive.
        Every shot asks rampEval(t) for the numbers of that state (memoized on a rounded state, one lite calculate() per new state). Manual mode and builds without own procs keep one fixed state. */
@@ -1144,7 +1188,7 @@ function calculate(model, opts) {
     let rampEval = null, rampSteadyEv = null;
     if (rampOn) {
       const trk = status.filter((s) => s.perShot > 0 && s.duration > 0).map((s) => ({ type: s.type, per: s.perShot, dur: s.duration, cap: s.max || Infinity, key: MIN_STACK_KEY[s.type] || null, base: B.minStacks[s.type] || 0, q: [], h: 0, sum: 0, steady: s.stacks }));
-      const only = Object.keys(B.minStacks).filter((t) => !trk.some((k) => k.type === t) && B.minStacks[t] > 0).map((t) => ({ type: t, key: MIN_STACK_KEY[t] || null, base: B.minStacks[t], cap: STATUS_MAX[t] ? (t === 'Cold' ? coldCap : STATUS_MAX[t]) + (t === 'Corrosive' ? B.corrosionMaxStacks : 0) : Infinity }));
+      const only = Object.keys(B.minStacks).filter((t) => !trk.some((k) => k.type === t) && B.minStacks[t] > 0).map((t) => ({ type: t, key: MIN_STACK_KEY[t] || null, base: B.minStacks[t], cap: capOf(t) || Infinity }));
       const allTrk = trk.concat(only);
       const heatTrk = trk.find((k) => k.type === 'Heat') || null;
       const baseHeat = B.minStacks.Heat || 0;
@@ -1224,51 +1268,78 @@ function calculate(model, opts) {
         for (const p of pulses) {
           if (!(over > 1e-12)) break;
           if (p.type !== d.type) continue;
-          const cut = Math.min(p.n, over);
-          p.n -= cut; p.rate = p.n * d.perInst; over -= cut;
+          const cut = Math.min(p.n, over), k = (p.n - cut) / p.n;
+          p.n -= cut; p.rH *= k; p.rS *= k; p.rO *= k; over -= cut;
         }
         pulses = pulses.filter((p) => p.n > 1e-12);
         n = Math.min(n, d.cap);
       }
-      pulses.push({ type: d.type, n, rate: n * d.perInst, end: now + d.len });
+      const rH = n * d.perInst, rS = rH * d.shK, rO = rH * d.ogK;
+      /* Heat stacks share one timer: a new proc joins the Heat still burning and refreshes all of it */
+      const live = d.type === 'Heat' ? pulses.find((p) => p.type === 'Heat' && p.end > now) : null;
+      if (live) { live.n += n; live.rH += rH; live.rS += rS; live.rO += rO; live.end = now + d.len; return; }
+      pulses.push({ type: d.type, n, rH, rS, rO, skipSh: d.type === 'Toxin', end: now + d.len });
     };
-    /* Blast stacks alive: {n procs, h damage of the hit that applied them, end}. A stack that expires alone deals 0.3 x h; when 10 are alive they detonate at once for 3 x the sum of their h (the oldest 10 are used up). */
+    /* an instant amount (Blast) on Overguard, then shields, then health; o / s / h = the whole amount as it would land on each pool */
+    const hitPools = (o, s, h) => {
+      let frac = 1;
+      if (og > 0) { if (!(o > 0)) return; const need = og / o; if (need >= frac) { og -= o * frac; return; } frac -= need; og = 0; }
+      if (sh > 0) { if (!(s > 0)) return; const need = sh / s; if (need >= frac) { sh -= s * frac; return; } frac -= need; sh = 0; }
+      hp -= h * frac;
+    };
+    /* Blast procs waiting to detonate: {n procs, h / hSh / hOg = one detonation on health / shields / Overguard, end}. Each proc detonates alone at its end;
+       the duration is the same for every proc of a fight, so the list stays in end order. */
     let blasts = [];
-    const addBlast = (d, cnt, now) => {
-      if (!(cnt > 0)) return false;
-      blasts.push({ n: cnt, h: d.h, end: now + d.len });
-      let live = 0, hit = false;
-      for (const b of blasts) live += b.n;
-      while (live >= 10 - 1e-9) {
-        let need = 10, dmg = 0;
-        for (const b of blasts) { const take = Math.min(b.n, need); b.n -= take; need -= take; dmg += take * b.h; if (need <= 1e-12) break; }
-        blasts = blasts.filter((b) => b.n > 1e-12);
-        hp -= 3 * dmg; live -= 10; hit = true;
-      }
-      return hit;
+    const addTimed = (ev) => { let i = blasts.length; while (i > 0 && blasts[i - 1].end > ev.end) i--; blasts.splice(i, 0, ev); };
+    const addBlast = (d, cnt, now) => { if (cnt > 0) addTimed({ n: cnt, h: d.h, hSh: d.h * d.shK, hOg: d.h * d.ogK, end: now + d.len }); };
+    /* Magnetic break (U45 lab, FORMULAS F41): when a hit that carries a Magnetic proc empties the shields or the Overguard, the enemy takes 8 Electricity
+       instances of max / 150 (3 at the break, then 1 per second for 5 s). The expected value scales them by the chance that the breaking shot carried a proc.
+       Assumed: the instances are ordinary Electricity damage (faction row, armour, Viral and vulnerability apply); the lab only saw them on an unarmoured Grineer.
+       Off unless engage.unverifiedMagneticBreak is true: max / 150 fits the low-stack reads (FINDINGS2) but not the 9-stack ones ((max / 15 + 1) x 0.5, FINDINGS3),
+       so it does not fit every measured case and stays out of the default result until the lab settles the form. */
+    const magPer = (status.find((x) => x.type === 'Magnetic') || {}).perShot || 0;
+    const eMod = typeModifier(col, 'Electricity'), eV = vulnOf('Electricity');
+    const magBreak = (pool, max, now, scale) => {
+      const p = Math.min(1, magPer * scale), x = max / 150;
+      if (!(p > 0) || !(x > 0)) return;
+      const one = { h: x * eMod * DM * (1 + viral) * eV, hSh: x * eMod * (1 + magnetic) * eV, hOg: x * (1 + magnetic) * eV };
+      hitPools(3 * p * one.hOg, 3 * p * one.hSh, 3 * p * one.h);
+      for (let i = 1; i <= 5; i++) addTimed({ n: p, h: one.h, hSh: one.hSh, hOg: one.hOg, end: now + i });
+      magBreaks.push({ pool, max, perInst: x, health: one.h, p, t: now });
     };
-    /* runs the DoT on health from `from` to `to` (constant between expiries); returns the kill time when health runs out on the way, else -1 */
+    /* runs the DoT from `from` to `to` (constant between expiries and between pools running out); returns the kill time when health runs out on the way, else -1 */
     const runDot0 = (from, to) => {
       let cur = from;
       while (cur < to && pulses.length) {
-        let rate = 0, nextEnd = Infinity;
-        for (const p of pulses) { rate += p.rate; if (p.end < nextEnd) nextEnd = p.end; }
-        const segEnd = Math.min(to, nextEnd);
-        const lost = rate * (segEnd - cur);
-        if (lost >= hp) return cur + hp / rate;
-        hp -= lost; cur = segEnd;
+        let rO = 0, rS = 0, rH = 0, nextEnd = Infinity;
+        for (const p of pulses) {
+          if (p.end < nextEnd) nextEnd = p.end;
+          if (og > 0) rO += p.rO;
+          else if (sh > 0 && !p.skipSh) rS += p.rS;
+          else rH += p.rH;
+        }
+        let segEnd = Math.min(to, nextEnd), empties = 0;
+        if (rO > 0 && cur + og / rO < segEnd) { segEnd = cur + og / rO; empties = 1; }
+        if (rS > 0 && cur + sh / rS < segEnd) { segEnd = cur + sh / rS; empties = 2; }
+        const dt = segEnd - cur;
+        if (rH > 0 && rH * dt >= hp) return cur + hp / rH;
+        if (empties === 1) og = 0; else og -= rO * dt;
+        if (empties === 2) sh = 0; else sh -= rS * dt;
+        hp -= rH * dt; cur = segEnd;
+        if (empties) poolsAt(cur, 'dot');
         pulses = pulses.filter((p) => p.end > cur);
       }
       return -1;
     };
-    /* the DoT pulses and the Blast expiries (an instant 0.3 x h each, in the order they happen) from `from` to `to`; returns the kill time, else -1 */
+    /* the DoT pulses and the Blast detonations (instant, in the order they happen) from `from` to `to`; returns the kill time, else -1 */
     const runDot = (from, to) => {
       let cur = from;
       while (blasts.length && blasts[0].end <= to) {
         const b = blasts.shift();
         if (cur < b.end) { const kt = runDot0(cur, b.end); if (kt >= 0) return kt; cur = b.end; }
-        hp -= 0.3 * b.n * b.h;
-        if (hp <= 1e-9) return b.end;
+        hitPools(b.n * b.hOg, b.n * b.hSh, b.n * b.h);
+        poolsAt(b.end, 'timed');
+        if (og <= 0 && hp <= 1e-9) return b.end;
       }
       return runDot0(cur, to);
     };
@@ -1281,7 +1352,6 @@ function calculate(model, opts) {
         if (kt >= 0) { killT = kt; done = true; break; }
       }
       tPrev = t; shotsToKill++;
-      let reached = false;
       let cur = baseState;
       if (rampEval) {
         cur = rampEval(t, rampOut);
@@ -1294,6 +1364,7 @@ function calculate(model, opts) {
       const dotTypes = cur.dotTypes;
       const v = pat === 'kohm' && shotsToKill <= 4 ? cur.vFirst : cur.vSel;
       let frac = 1;
+      const og0 = og, sh0 = sh, scale = hitsExp > 0 ? v.hits / hitsExp : 1;
       if (og > 0) {
         const need = og / v.og;
         if (need > frac) { og -= v.og * frac; frac = 0; } else { frac -= need; og = 0; }
@@ -1301,29 +1372,42 @@ function calculate(model, opts) {
       if (frac > 0 && sh > 0) {
         if (v.sh > 0) {
           const need = sh / v.sh;
-          if (need > frac) { sh -= v.sh * frac; hp -= v.tox * frac; if (v.tox > 0) reached = true; frac = 0; } else { hp -= v.tox * need; if (v.tox > 0) reached = true; frac -= need; sh = 0; }
-        } else { hp -= v.tox * frac; if (v.tox > 0) reached = true; frac = 0; }
+          if (need > frac) { sh -= v.sh * frac; hp -= v.tox * frac; frac = 0; } else { hp -= v.tox * need; frac -= need; sh = 0; }
+        } else { hp -= v.tox * frac; frac = 0; }
       }
-      if (frac > 0 && og <= 0 && sh <= 0) { hp -= v.hp * frac; if (v.hp > 0) reached = true; }
+      if (frac > 0 && og <= 0 && sh <= 0) hp -= v.hp * frac;
+      poolsAt(t, 'shot');
+      if (magBreakOn && og0 > 0 && og <= 0) magBreak('Overguard', OGn, t, scale);
+      if (magBreakOn && sh0 > 0 && sh <= 0) magBreak('shields', SHn, t, scale);
+      record(t);
       if (og <= 0 && hp <= 1e-9) { killT = t; done = true; break; }
-      const scale = hitsExp > 0 ? v.hits / hitsExp : 1;
       if (rampEval) rampEval.add(t, scale);
-      if (reached && dotTypes.length) {
-        let boom = false;
-        for (const d of dotTypes) { if (d.blast) { if (addBlast(d, d.n * scale, t)) boom = true; } else addPulse(d, d.n * scale, t); }
-        if (boom && og <= 0 && hp <= 1e-9) { killT = t; done = true; break; }
-      }
+      if (v.hits > 0 && dotTypes.length) for (const d of dotTypes) { if (d.blast) addBlast(d, d.n * scale, t); else addPulse(d, d.n * scale, t); }
       inMag++;
-      if (reloading && inMag >= magShots) { t += reloadGap; inMag = 0; reloadsDone++; } else t += interval;
+      if (reloading && inMag >= magShots) { if (!reloadsDone) timeline.marks.push({ kind: 'reload', t, shot: shotsToKill, gap: reloadGap }); t += reloadGap; inMag = 0; reloadsDone++; } else t += interval;
     }
     if (!done) valid = false;
+    else {
+      const last = timeline.points[timeline.points.length - 1];
+      if (!last || last.t < killT - 1e-9 || last.shot !== shotsToKill) timeline.points.push({ t: killT, shot: shotsToKill, og: 0, sh: Math.max(0, sh), hp: 0 });
+      else { last.hp = 0; last.og = 0; }
+      timeline.marks.push({ kind: 'kill', t: killT, shot: shotsToKill, by: killT > tPrev + 1e-9 ? 'dot' : 'shot' });
+    }
     if (rampSteadyEv) {
       const sx = rampSteadyEv();
       rampInfo = { on: true, samples: rampSamples, steady: { t: null, stacks: Object.assign({}, sx.raw.stk), uniq: sx.raw.uq, heatStrip: sx.raw.hs, netArmor: sx.ev.netArmor, hp: sx.ev.vSel.hp, cc: sx.ev.CC } };
     }
   } else if (valid) { killT = 0; shotsToKill = 0; }
   ttk = killT + travel;
-  T(`Kill (shot by shot): ${OGn > 0 ? 'Overguard ' + n(OGn, 0) + ' -> ' : ''}${SHn > 0 ? 'shield ' + n(SHn, 0) + ' -> ' : ''}health ${n(HPn, 0)}; the first shot leaves at ${n(chargeT, 3)} s, then every ${n(interval, 3)} s${reloading ? ', and after every ' + magShots + ' shots the next waits ' + n(reloadGap, 3) + ' s for the reload' : ''}. At the steady-state debuffs (the numbers shown as damage per shot, DPS, crit tiers and damage by type) each shot deals ${n(vSel.og, 3)} to Overguard, ${n(vSel.sh, 3)} to shields, ${n(vSel.hp, 3)} to health (${n(vSel.tox, 3)} Toxin skips shields); the kill simulation builds the debuffs up shot by shot instead (see the next line). DoT ramps up: each shot that reaches health adds its procs' damage spread over the status duration, so the rate reaches the steady ${n(dotDps, 2)} DPS only after about one duration of firing. ${valid ? 'Shots fired ' + shotsToKill + ', reloads ' + reloadsDone + ', kill time ' + n(killT, 3) + ' s, travel time ' + n(travel, 3) + ' s' : 'No kill within ' + MAX_SHOTS + ' shots or ' + MAX_TIME + ' s'}. Time to kill = <code>${valid ? n(ttk, 2) + 's' : 'n/a'}</code>, shots to kill = <code>${valid ? shotsToKill : 'n/a'}</code>.${heavy ? ' Time to kill is "if combo were kept" (heavy attacks spend combo).' : ''}`);
+  T(`Kill (shot by shot): ${OGn > 0 ? 'Overguard ' + n(OGn, 0) + ' -> ' : ''}${SHn > 0 ? 'shield ' + n(SHn, 0) + ' -> ' : ''}health ${n(HPn, 0)}; the first shot leaves at ${n(chargeT, 3)} s, then every ${n(interval, 3)} s${reloading ? ', and after every ' + magShots + ' shots the next waits ' + n(reloadGap, 3) + ' s for the reload' : ''}. At the steady-state debuffs (the numbers shown as damage per shot, DPS, crit tiers and damage by type) each shot deals ${n(vSel.og, 3)} to Overguard, ${n(vSel.sh, 3)} to shields, ${n(vSel.hp, 3)} to health (${n(vSel.tox, 3)} Toxin skips shields); the kill simulation builds the debuffs up shot by shot instead (see the next line). DoT ramps up: each shot that lands adds its procs' damage spread over the status duration (ticks hit Overguard and shields too; Toxin skips shields; a Heat proc refreshes every Heat stack), so the rate reaches the steady ${n(dotDps, 2)} DPS on health only after about one duration of firing. ${valid ? 'Shots fired ' + shotsToKill + ', reloads ' + reloadsDone + ', kill time ' + n(killT, 3) + ' s, travel time ' + n(travel, 3) + ' s' : 'No kill within ' + MAX_SHOTS + ' shots or ' + MAX_TIME + ' s'}. Time to kill = <code>${valid ? n(ttk, 2) + 's' : 'n/a'}</code>, shots to kill = <code>${valid ? shotsToKill : 'n/a'}</code>.${heavy ? ' Time to kill is "if combo were kept" (heavy attacks spend combo).' : ''}`);
+
+  if (!magBreakOn) {
+    if ((SHn > 0 || OGn > 0) && valid) T(`Magnetic break: not applied (unverified). The lab measured Electricity on health after a Magnetic proc breaks shields or Overguard, but the form does not fit every measured case: max / 150 per instance at low stacks (FINDINGS2), ticks of (max / 15 + 1) x 0.5 at 9 stacks (FINDINGS3), FORMULAS F41. The Magnetic shield and Overguard multiplier (x2 + 0.25 per stack, measured) still applies.`);
+  } else if (magBreaks.length) {
+    T(`Magnetic break (unverified, turned on by engage.unverifiedMagneticBreak; U45 lab, FORMULAS F41): ${magBreaks.map((b) => 'the ' + b.pool + ' (max ' + n(b.max, 0) + ') break at ' + n(b.t, 3) + ' s; the breaking shot carries a Magnetic proc with chance ' + n(b.p * 100, 1) + '%, so 8 Electricity instances of max / 150 = ' + n(b.perInst, 2) + ' (3 at the break, then 1 per second for 5 s) each deal ' + n(b.health, 2) + ' to health x that chance').join('; ')}. Measured on an unarmoured Grineer: 134 per instance at 20,000 max, 1334 at 200,000, scaling with max, not current; assumed: armour, faction row, Viral and vulnerability apply as to any Electricity damage. Shields or Overguard emptied by DoT or Blast give nothing (no Magnetic proc on that hit).`);
+  } else if ((SHn > 0 || OGn > 0) && valid) {
+    T(`Magnetic break (unverified, turned on): none in this fight (${(status.find((x) => x.type === 'Magnetic') || {}).perShot > 0 ? 'the shields and Overguard were emptied by damage over time, not by a shot' : 'the weapon applies no Magnetic procs'}). A shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150 (U45 lab, F41).`);
+  }
 
   if (rampInfo) {
     const sd = (x) => {
@@ -1362,7 +1446,7 @@ function calculate(model, opts) {
     heavy, forcedRows, raw, rows: allRows, status, tiers, B, S, Q, Btot, BaseMult, F, fac, sepMult, kindMult, shotFactor, sepEff, coShare, CC, CCe, CD, HS, headMult, hitAvg, bodyAvg, headAvg, head,
     ms, projectiles, perShotHp, perShotSh, perShotOg, hpPerProj, burstDPS, sustDPS, effFR: eff, mode, uptime, mag, reloadTime, shotsPerMag,
     SC, scAbs, tauSC, ccAbs, cdAbs, dotDps, ttk: valid ? ttk : null, shotsToKill: valid ? shotsToKill : null,
-    enemy: sc, netArmor, DR, DM, viral, magnetic, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
+    enemy: sc, netArmor, DR, DM, viral, magnetic, magBreaks, magBreakOn, timeline, vulnAll, arsenal, comboMult, trace, quant, immune: Array.from(immune),
     perProjectileHealthAvg: hpPerProj * hitFactor, dotInfo, slots, secondary: sec, physUse,
     engage: { stats: engStats, dist, tgtR, spState, pattern: pat, falloff: FOd, fS, rangeM, inRange, travel, theta: hcSel.theta, thetaP: hcSel.thetaP, c: hcSel.c, p: hcSel.p, q: hcSel.q, rho, rhoBase, rhoDefault, pellets, recoilOn, hitsExp, hitScale, kohmFirst: kohmFirst ? kohmFirst.hits : null },
     stance, perShotHpC,

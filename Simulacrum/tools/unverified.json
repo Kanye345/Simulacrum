@@ -1,0 +1,1225 @@
+{
+ "rule": "A value that clashes with the wiki or another source goes into enemies.json only once OpenWF testing matches it. Each entry holds a field at its wiki value; delete the entry and re-run tools/merge_enemies.cjs to apply the candidate once it is verified.",
+ "entries": [
+  {
+   "name": "002-ER",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Amalgam Alkonost",
+   "faction": "Corpus Amalgam",
+   "field": "health",
+   "keeps": "650",
+   "candidate": "500",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCarrusAgent, the wiki unit is /Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusOverrideAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusOverrideAgent"
+  },
+  {
+   "name": "Amalgam Alkonost",
+   "faction": "Corpus Amalgam",
+   "field": "shield",
+   "keeps": "300",
+   "candidate": "100",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCarrusAgent, the wiki unit is /Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusOverrideAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusOverrideAgent"
+  },
+  {
+   "name": "Archon Amar",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "murmur",
+   "source": "heuristic",
+   "reason": "inferred from Archon Amar (measured on the default curve); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Archon Boreal",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "murmur",
+   "source": "heuristic",
+   "reason": "inferred from Archon Amar (measured on the default curve); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Archon Boreal (damageable phase)",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "murmur",
+   "source": "heuristic",
+   "reason": "inferred from Archon Amar (measured on the default curve); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Archon Nira",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "murmur",
+   "source": "heuristic",
+   "reason": "inferred from Archon Amar (measured on the default curve); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Archon Nira (damageable phase)",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "murmur",
+   "source": "heuristic",
+   "reason": "inferred from Archon Amar (measured on the default curve); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Armis Ulta",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Auditor",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Azoth",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Corpus Cestra Target",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "75",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 75"
+  },
+  {
+   "name": "Corpus Sniper Target",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "75",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 75"
+  },
+  {
+   "name": "Corpus Supra Target",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "75",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 75"
+  },
+  {
+   "name": "Corpus Trencher Target",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "75",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 75"
+  },
+  {
+   "name": "Deimos Rogue Bonewidow",
+   "faction": "The Murmur",
+   "field": "health",
+   "keeps": "1880",
+   "candidate": "3800",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an OpenWF census read of this unit that matches 3800"
+  },
+  {
+   "name": "Deimos Saxum",
+   "faction": "Infested Deimos",
+   "field": "health",
+   "keeps": "750",
+   "candidate": "350",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/Infested/InfestedMicroplanet/Splitter/SplitterAgent, the wiki unit is /Lotus/Types/Enemies/Infested/AiWeek/GreyStrain/Femur/InfestedFemurAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/Infested/AiWeek/GreyStrain/Femur/InfestedFemurAgent"
+  },
+  {
+   "name": "Deimos Saxum",
+   "faction": "Infested Deimos",
+   "field": "armor",
+   "keeps": "70",
+   "candidate": "125",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 125"
+  },
+  {
+   "name": "Demolisher Bonewidow",
+   "faction": "The Murmur",
+   "field": "health",
+   "keeps": "1880",
+   "candidate": "4500",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an OpenWF census read of this unit that matches 4500"
+  },
+  {
+   "name": "Demolisher Bonewidow",
+   "faction": "The Murmur",
+   "field": "shield",
+   "keeps": "none",
+   "candidate": "1000",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an OpenWF census read of this unit that matches 1000"
+  },
+  {
+   "name": "Demolisher Juggernaut",
+   "faction": "Infested",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Derim Zahn",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Dru Pesfor",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Executioner Dhurnam",
+   "faction": "Grineer",
+   "field": "health",
+   "keeps": "600",
+   "candidate": "400",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionHeavyAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHeavyAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHeavyAgent"
+  },
+  {
+   "name": "Executioner Dhurnam",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "300",
+   "candidate": "225",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionHeavyAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHeavyAgent (another variant)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 225"
+  },
+  {
+   "name": "Executioner Dok Thul",
+   "faction": "Grineer",
+   "field": "health",
+   "keeps": "600",
+   "candidate": "125",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionHealerAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHealerAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHealerAgent"
+  },
+  {
+   "name": "Executioner Dok Thul",
+   "faction": "Grineer",
+   "field": "shield",
+   "keeps": "600",
+   "candidate": "500",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionHealerAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHealerAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionHealerAgent"
+  },
+  {
+   "name": "Executioner Dok Thul",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "300",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Executioner Garesh",
+   "faction": "Grineer",
+   "field": "health",
+   "keeps": "350",
+   "candidate": "175",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionChargerAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionChargerAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionChargerAgent"
+  },
+  {
+   "name": "Executioner Garesh",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "150",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Executioner Gorth",
+   "faction": "Grineer",
+   "field": "health",
+   "keeps": "500",
+   "candidate": "250",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionTankAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionTankAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionTankAgent"
+  },
+  {
+   "name": "Executioner Gorth",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "325",
+   "candidate": "250",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionTankAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionTankAgent (another variant)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 250"
+  },
+  {
+   "name": "Executioner Nok",
+   "faction": "Grineer",
+   "field": "health",
+   "keeps": "250",
+   "candidate": "125",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionGruntAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionGruntAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionGruntAgent"
+  },
+  {
+   "name": "Executioner Nok",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "150",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Executioner Reth",
+   "faction": "Grineer",
+   "field": "health",
+   "keeps": "250",
+   "candidate": "125",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionEngineerAgent, the wiki unit is /Lotus/Types/Enemies/GrineerChampions/GrineerChampionEngineerAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/GrineerChampions/GrineerChampionEngineerAgent"
+  },
+  {
+   "name": "Executioner Reth",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "75",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Ghoul Devourer",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "250",
+   "candidate": "200",
+   "source": "census-floor",
+   "reason": "armour read at the 200 floor: a bound (200 or less), not a value",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Gyre Hyena",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "25",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 25"
+  },
+  {
+   "name": "Jad Teran",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Jen Dro",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Juno Oxium Osprey",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "40",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Lockjaw & Sol",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Lt Lech Kril",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "250",
+   "candidate": "200",
+   "source": "census-floor",
+   "reason": "armour read at the 200 floor: a bound (200 or less), not a value",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "M-W.A.M.",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Mite Raknoid",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Nako Xol",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Narmer Buzzard Dropship",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Buzzard Dropship",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Coildrive",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Coildrive",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Condor Dropship",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Condor Dropship",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Corpus Tech",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Corpus Tech",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Crewman Warden",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Crewman Warden",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Dera MOA",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Dera MOA",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Detron Crewman",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Detron Crewman",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Detron Ranger",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Detron Ranger",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Elite Crewman",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Elite Crewman",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Elite Ranger",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Elite Ranger",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Geminex MOA",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Geminex MOA",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Glaxion MOA",
+   "faction": "Narmer",
+   "field": "health",
+   "keeps": "60",
+   "candidate": "150",
+   "source": "census",
+   "reason": "census read KahlNarmerShipMoaGlaxionAgent (Kahl's Garrison; 150 / 210, the same as the Juno Glaxion MOA); the wiki unit is the Narmer bounty MOA and has no InternalName",
+   "need": "a census read of the unit the wiki describes"
+  },
+  {
+   "name": "Narmer Glaxion MOA",
+   "faction": "Narmer",
+   "field": "shield",
+   "keeps": "300",
+   "candidate": "210",
+   "source": "census",
+   "reason": "census read KahlNarmerShipMoaGlaxionAgent (Kahl's Garrison; 150 / 210, the same as the Juno Glaxion MOA); the wiki unit is the Narmer bounty MOA and has no InternalName",
+   "need": "a census read of the unit the wiki describes"
+  },
+  {
+   "name": "Narmer Glaxion MOA",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Glaxion MOA",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Jailer",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Jailer",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Leech Osprey",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Leech Osprey",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Machinist",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Machinist",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Mine Osprey",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Mine Osprey",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Nullifier Crewman",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Nullifier Crewman",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Nullifier Ranger",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Nullifier Ranger",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Observation Drone",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Observation Drone",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Oxium Osprey",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Oxium Osprey",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Power Carrier",
+   "faction": "Narmer",
+   "field": "armor",
+   "keeps": "none",
+   "candidate": "100",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 100"
+  },
+  {
+   "name": "Narmer Prod Crewman",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Prod Crewman",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Raknoid",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Raknoid",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Sapping Osprey",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Sapping Osprey",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Senta Turret",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Senta Turret",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Shockwave Moa",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Shockwave Moa",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Sniper Crewman",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Sniper Crewman",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Sniper Ranger",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Sniper Ranger",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Tech Ranger",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Tech Ranger",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Turret",
+   "faction": "Narmer",
+   "field": "healthGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Narmer Turret",
+   "faction": "Narmer",
+   "field": "shieldGroup",
+   "keeps": "grineer",
+   "candidate": "corpus",
+   "source": "heuristic",
+   "reason": "inferred from other Narmer units measured on the Corpus curves (Crewman, Disc MOA, Shield Osprey, Militant); this unit was not measured",
+   "need": "a curve sample of this unit (levels 1-500) in the OpenWF lab"
+  },
+  {
+   "name": "Oxium Osprey",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "40",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Pelna Cade",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Rana Del",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Raptor Rx",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Remech Osprey",
+   "faction": "Corpus",
+   "field": "shield",
+   "keeps": "200",
+   "candidate": "100",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an OpenWF census read of this unit that matches 100"
+  },
+  {
+   "name": "Remech Osprey",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Terra Anti MOA",
+   "faction": "Corpus",
+   "field": "shield",
+   "keeps": "200",
+   "candidate": "0",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/Corpus/Venus/VenusBipedBaseAgent, the wiki unit is /Lotus/Types/Enemies/Corpus/Venus/VenusLaserDiscBipedAgent (another variant)",
+   "need": "a census read of the wiki agent /Lotus/Types/Enemies/Corpus/Venus/VenusLaserDiscBipedAgent"
+  },
+  {
+   "name": "Terra Anti MOA",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "100",
+   "candidate": "0",
+   "source": "census",
+   "reason": "census read /Lotus/Types/Enemies/Corpus/Venus/VenusBipedBaseAgent, the wiki unit is /Lotus/Types/Enemies/Corpus/Venus/VenusLaserDiscBipedAgent (another variant)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Terra Plasmor Crewman",
+   "faction": "Corpus",
+   "field": "shield",
+   "keeps": "200",
+   "candidate": "100",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read",
+   "need": "an OpenWF census read of this unit that matches 100"
+  },
+  {
+   "name": "Thermic Raknoid",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Tia Mayn",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Tusk Reaver",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "500",
+   "candidate": "200",
+   "source": "census-floor",
+   "reason": "armour read at the 200 floor: a bound (200 or less), not a value",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Vapos Oxium Osprey",
+   "faction": "Corpus Amalgam",
+   "field": "armor",
+   "keeps": "40",
+   "candidate": "0",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 0"
+  },
+  {
+   "name": "Vay Hek Terra Frame",
+   "faction": "Grineer",
+   "field": "armor",
+   "keeps": "225",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  },
+  {
+   "name": "Ved Xol",
+   "faction": "Corpus",
+   "field": "armor",
+   "keeps": "50",
+   "candidate": "200",
+   "source": "underframe",
+   "reason": "Underframe (game export) only; no OpenWF read (census armour 200 is the floor)",
+   "need": "an armour reading above the 200 floor (read the unit at a level where its armour scales past 200, or measure its damage reduction) that matches 200"
+  }
+ ]
+}

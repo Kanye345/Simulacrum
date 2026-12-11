@@ -74,6 +74,9 @@
      standing: [type], below: [type], count (statuses that count as standing), ogUp (Overguard is up: statuses still land, Cold is held to coldCap), coldCap, immune: [type]
    }
 
+   insightPools, insightTimeline and insightLevels feed the Breakdown view's enemy, kill timeline and level
+   sections; their shapes are in the comments above each. insightLevels runs calculate() again, at other levels.
+
    Needs from the old app: fmtNum, clamp, sum, typeModifier, TYPE_ORDER, TYPE_MOD_TABLE, viralBonus,
    punctureCCBonus, coldCritBonus, corrosiveStrip, S, IDX, DATA, solve, curWeapon, curInfo, modFits,
    modConflict, slotAccepts, rankOf, defaultState. */
@@ -155,7 +158,7 @@
     modsDetail.push('Modded base: ' + num(base2, 2) + ' × ' + num(res.BaseMult, 4) + ' = ' + num(res.S, 2) + (Math.abs(modsFactor - res.BaseMult) > 1e-6 ? ' (the per-status bonus is added on top of the original damage)' : '') + '.');
 
     /* 3 elements and physical types */
-    const sec = res.secondary;   // Bind, Marrow or Rend formed from an equipped physical mod and Tau mod (Update 45, provisional)
+    const sec = res.secondary;   // Bind, Marrow or Rend formed from an equipped physical mod and Tau mod (Update 45, measured)
     const physNow = res.physUse || B.phys;   // physical bonuses left for the weapon's own types
     const modSum = (t) => sum(B.elem.filter((e) => e.type === t && !(sec && e.fromMod && t === 'Tau' && e.v > 0)).map((e) => e.v));
     const elemName = (t) => t + (modSum(t) ? ' ' + signedPct(modSum(t)) : ' (innate)');
@@ -164,9 +167,9 @@
       if (s.parts.length === 2) elemParts.push(s.type + ' from ' + s.parts.map(elemName).join(' and '));
       else elemParts.push(elemName(s.type));
     }
-    if (sec) elemParts.push(sec.type + ' from ' + sec.phys + ' ' + signedPct(sec.physSum) + ' and Tau ' + signedPct(sec.tauSum) + ' (amount formula provisional)');
+    if (sec) elemParts.push(sec.type + ' from all the ' + sec.phys + ' (mods ' + signedPct(sec.physSum) + ') and Tau ' + signedPct(sec.tauSum) + ', neutral to every faction');
     for (const e of B.elemAdd) elemParts.push((e.label ? e.label + ' ' : '') + e.type + ' ' + signedPct(e.v) + ' added');
-    for (const t of Object.keys(physNow)) if (physNow[t]) elemParts.push(t + ' ' + signedPct(physNow[t]));
+    for (const t of Object.keys(physNow)) if (physNow[t] && !(sec && t === sec.phys)) elemParts.push(t + ' ' + signedPct(physNow[t]));
     const elemDetail = [];
     const combos = res.slots.filter((s) => s.parts.length === 2).map((s) => s.parts.join(' + ') + ' = ' + s.type);
     if (combos.length) elemDetail.push('Elements combine in slot order: ' + list(combos) + '.');
@@ -223,7 +226,7 @@
       const abs = contrib(res, 'ccAbs').concat(res.head ? contrib(res, 'ccAbsHeadshot') : []);
       for (const c of abs) s += ' + ' + c.label + ' ' + pct(c.v);
       const stacksP = appliedStacks(model, res, 'Puncture');
-      const punct = res.isAoE ? 0 : punctureCCBonus(stacksP);
+      const punct = res.isAoE ? 0 : punctureCCBonus(stacksP, B.punctureMaxStacks);
       if (punct) s += ' + ' + pct(punct) + ' from ' + stacksP + ' Puncture stacks';
       critCheck.CC = Math.max(0, (A_cc + sum(baseItems.map((c) => c.v))) * (1 + sum(relItems.map((c) => c.v))) * body + sum(abs.map((c) => c.v)) + punct);
       return 'Chance: ' + s + ' = ' + pct(res.CC, 2) + '.';
@@ -400,10 +403,10 @@
         : list(dotTypes) + ' procs tick on health' + (dotTypes.includes('Slash') ? ', Slash ignores armor' : '');
     const dotDetail = [];
     for (const s of dots) {
-      dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once') + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
+      dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ' + (s.type === 'Blast' ? 'detonates once for ' + num(s.tick) + ' after ' + num(s.duration, 1) + ' s' : 'ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once')) + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
     }
     if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
-    dotDetail.push('It is counted on the health pool only, on top of the sustained DPS.');
+    dotDetail.push('The DPS here is on the health pool, on top of the sustained DPS. In the time to kill the ticks also hit Overguard and shields (Toxin skips shields), and every Heat proc refreshes all Heat stacks.');
 
     /* pools */
     const toxHp = sum(res.rows.filter((r) => r.type === 'Toxin').map((r) => r.health));
@@ -680,7 +683,7 @@
       else if (t === 'Magnetic') { inert = false; parts.push(res.magnetic > 0 ? 'Damage to shields and Overguard ' + times(1 + res.magnetic) : 'Raises the damage to shields and Overguard from the first full stack'); }
       else if (t === 'Corrosive') { inert = false; parts.push(corr > 0 ? 'Strips ' + pct(corr, 1) + ' of the armor' : 'Strips armor from the first full stack'); }
       else if (t === 'Cold') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : res.cdAbs > 0 ? 'Critical multiplier +' + num(res.cdAbs, 2) : 'Raises the critical multiplier from the first full stack'); if (res.ogUp) parts.push('held to ' + res.coldCap + ' stacks while Overguard lasts'); }
-      else if (t === 'Puncture') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : applied > 0 ? '+' + pct(punctureCCBonus(applied)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
+      else if (t === 'Puncture') { inert = false; parts.push(res.isAoE ? 'No critical bonus on area damage (wiki Status Effect)' : applied > 0 ? '+' + pct(punctureCCBonus(applied, B.punctureMaxStacks)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
       else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? 'Status chance x' + num(res.tauSC, 2) + ' (multiplicative, +10% per stack; forced procs unchanged)' : 'Multiplies the status chance by 10% per stack from the first full stack'); }
       else if (t === 'Bind') parts.push('Pull-in of nearby enemies on death: not modelled (Update 45, no numbers beyond 5 m)');
       else if (t === 'Marrow') parts.push('Damage redirection onto the afflicted enemy: not modelled (Update 45)');
@@ -711,7 +714,90 @@
     };
   }
 
+  /* ---------- The enemy pool by pool, the kill timeline and the time to kill by level (Breakdown) ---------- */
+  const curveName = (g) => (g ? g.charAt(0).toUpperCase() + g.slice(1) : '');
+  const SOURCE_TEXT = { lab: 'the Update 45 lab (measured)', census: 'the Update 45 lab census (read at base level)', underframe: 'the game export (Underframe presets)', wiki: 'the wiki', custom: 'your own input' };
+
+  /* insightPools(res, model) -> { level, rows: [{ key, label, base, curve, mult, sp, scaled, perShot, perSec, shots }], armor: { base, mult, scaled, sources, net, reduction, factor }, source, notes: [text] } */
+  function insightPools(res, model) {
+    const en = res.enemy, E = model.enemy;
+    const rate = res.effFR * res.uptime;
+    const row = (key, label, base, curve, mult, sp, scaled, perShot) => ({ key, label, base, curve, mult, sp, scaled, perShot, perSec: perShot * rate, shots: perShot > 0 ? scaled / perShot : null });
+    const rows = [];
+    if (en.overguard > 0) rows.push(row('overguard', 'Overguard', en.ogMult > 0 ? en.overguard / en.ogMult : null, 'Overguard', en.ogMult, 1, en.overguard, res.perShotOg));
+    if (en.shield > 0) rows.push(row('shield', 'Shield', en.baseShield, curveName(en.shieldGroup) + ' shield', en.shieldMult, en.spMult, en.shield, res.perShotSh));
+    rows.push(row('health', 'Health', en.baseHealth, curveName(en.healthGroup) + ' health', en.healthMult, en.spMult, en.health, res.perShotHp));
+    const info = insightEnemy(res, model);
+    const armor = en.armor > 0 ? { base: E.armor, mult: en.armorMult, scaled: en.armor, sources: info.armor.sources, net: res.netArmor, reduction: res.DR, factor: res.DM } : null;
+    const notes = [];
+    const src = E.statsFrom || 'wiki';
+    notes.push('Base stats from ' + (SOURCE_TEXT[src] || src) + '; base level ' + (E.baseLevel || 1) + ', level ' + E.level + (E.steelPath ? ' + 100 on the Steel Path' : '') + ' = ' + en.level + '.');
+    if (E.healthGroup || E.shieldGroup) notes.push('This unit scales on its own curves, not its faction’s (Update 45 lab): ' + curveName(en.healthGroup) + ' health, ' + curveName(en.shieldGroup) + ' shield.');
+    if (E.steelPath) notes.push('Steel Path: +100 levels and ×2.5 health and shields. Provisional: the Steel Path numbers were measured before Update 45 and not retested.');
+    if (armor) notes.push('Armor follows the armor curve and is held between 200 and 2,700 at any level; strips act on what that leaves.');
+    if (en.overguard > 0) {
+      notes.push('Overguard takes every hit first and ignores the faction column, armor and Viral; Magnetic raises the damage to it. While it lasts, Cold holds at 4 stacks. The part of a shot it does not need carries on to the next pool (Update 45 lab).');
+      if (!E.eximus && E.innateOverguard > 0) notes.push('Innate Overguard (no Eximus): base ' + num(E.innateOverguard) + ', assumed to scale on the Overguard curve.');
+    }
+    if (en.shield > 0) notes.push('Shields take the faction column but not armor or Viral; Magnetic raises the damage to them, Toxin goes past them to health. The part of a shot the shield does not need carries on to health.');
+    if (en.shield > 0 || en.overguard > 0) {
+      notes.push(!res.magBreakOn
+        ? 'Magnetic break: not applied. The lab saw Electricity on health when a Magnetic proc breaks shields or Overguard, but the measured amounts do not fit one formula yet (unverified, FORMULAS F41).'
+        : res.magBreaks.length
+        ? 'Magnetic break (unverified): ' + res.magBreaks.map((b) => 'the ' + b.pool + ' break at ' + num(b.t, 2) + ' s with a ' + pct(b.p, 1) + ' chance of a Magnetic proc on that shot, which adds 8 Electricity instances of ' + num(b.perInst, 1) + ' (' + num(b.health, 1) + ' each on health)').join('; ') + '. Measured on unarmored Grineer (FORMULAS F41); armor and faction are assumed to apply.'
+        : 'Magnetic break (unverified): a shot with a Magnetic proc that empties shields or Overguard adds 8 Electricity instances of max / 150; none in this fight.');
+    }
+    return { level: en.level, rows, armor, source: src, notes };
+  }
+
+  /* insightTimeline(res, model, count) -> null when there is no kill, else { total, rows: [{ t, shot, og, sh, hp }], marks: [text] }; count rows at most, evenly spread in time */
+  function insightTimeline(res, model, count) {
+    const tl = res.timeline;
+    if (!tl || !tl.points.length || res.ttk == null) return null;
+    const en = res.enemy, pts = tl.points, n = Math.max(2, count || 10);
+    const rows = [];
+    const end = pts[pts.length - 1].t, start = pts[0].t;
+    for (let i = 0; i < n; i++) {
+      const at = start + (end - start) * i / (n - 1);
+      let best = pts[0];
+      for (const p of pts) { if (p.t <= at + 1e-9) best = p; else break; }
+      if (!rows.length || rows[rows.length - 1] !== best) rows.push(best);
+    }
+    const melee = !!(model.weapon && model.weapon.isMelee);
+    const word = melee ? 'attack' : 'shot';
+    const BY = { shot: 'by ' + word, dot: 'by damage over time', timed: 'by a Blast detonation or a Magnetic break instance' };
+    const marks = [];
+    for (const m of tl.marks) {
+      if (m.kind === 'overguard' || m.kind === 'shield') marks.push((m.kind === 'overguard' ? 'Overguard' : 'Shield') + ' gone at ' + num(m.t, 2) + ' s, ' + BY[m.by] + (m.by === 'shot' ? ' ' + m.shot : ' after ' + word + ' ' + m.shot) + '.');
+      else if (m.kind === 'reload') marks.push('First reload after ' + word + ' ' + m.shot + ' at ' + num(m.t, 2) + ' s: the next ' + word + ' leaves ' + num(m.gap, 2) + ' s later.');
+      else if (m.kind === 'kill') marks.push('Killed at ' + num(m.t, 2) + ' s ' + (m.by === 'dot' ? 'by damage over time after ' + word + ' ' + m.shot : 'by ' + word + ' ' + m.shot) + (res.travel > 0 ? ', plus ' + num(res.travel, 2) + ' s of travel: ' + num(res.ttk, 2) + ' s' : '') + '.');
+    }
+    return { total: en.overguard + en.shield + en.health, max: { og: en.overguard, sh: en.shield, hp: en.health }, rows, marks };
+  }
+
+  /* insightLevels(model, levels) -> [{ level, steelPath, effective, og, sh, hp, armor, net, perShot, shots, ttk, selected }]: the same build against the same enemy at other levels,
+     with and without the Steel Path (one full calculate() each, remembered for the last build). */
+  let levelMemo = { key: null, rows: null };
+  function insightLevels(model, levels) {
+    const E = model.enemy;
+    const want = Array.from(new Set((levels || [1, 100]).concat([E.level]))).filter((x) => x > 0).sort((a, b) => a - b);
+    const key = JSON.stringify(model) + '|' + want.join(',');
+    if (levelMemo.key === key) return levelMemo.rows;
+    const rows = [];
+    for (const L of want) {
+      for (const sp of [false, true]) {
+        const m = Object.assign({}, model, { enemy: Object.assign({}, E, { level: L, steelPath: sp }) });
+        const r = calculate(m);
+        rows.push({ level: L, steelPath: sp, effective: r.enemy.level, og: r.enemy.overguard, sh: r.enemy.shield, hp: r.enemy.health, armor: r.enemy.armor, net: r.netArmor, perShot: r.perShotHp, shots: r.shotsToKill, ttk: r.ttk, selected: L === E.level && sp === !!E.steelPath });
+      }
+    }
+    levelMemo = { key, rows };
+    return rows;
+  }
   window.appliedStacks = appliedStacks;
+  window.insightPools = insightPools;
+  window.insightTimeline = insightTimeline;
+  window.insightLevels = insightLevels;
   window.insightShot = insightShot;
   window.insightKill = insightKill;
   window.insightMods = insightMods;

@@ -4,7 +4,8 @@
 # Writes site/data/mods.json (audited effects, weapon-specific augments restricted to weapons),
 #        site/data/buffs.json (arcanes + the ability files + other, deduplicated against mods; the ability files are
 #        abilities-v3-1..10, -helminth, -vehicles once abilities-v3-1.json exists, else abilities-v2-A..D),
-#        site/data/incarnon.json (Incarnon evolutions).
+#        site/data/incarnon.json (Incarnon evolutions),
+#        site/data/weapons.json and enemies.json when research/u45-extra.json exists (records the wiki does not have yet).
 # The research files are plain JSON: they are parsed, never executed.
 use strict; use warnings;
 use FindBin qw($Bin);
@@ -29,6 +30,21 @@ sub clone { return decode_json($json->encode($_[0])) }
 my $mods    = load("$DATA/mods.json");
 my $weapons = load("$DATA/weapons.json");
 my $audit   = load("$RES/mods-audit.json");
+
+# ------------------------------------------------------------------ weapons and enemies the wiki does not have yet
+# research/u45-extra.json holds records in the site/data format, read from the game's own data. A record is added
+# only while the wiki data has no record of that name, so the wiki takes over once it catches up.
+my $enemies;
+if (-e "$RES/u45-extra.json") {
+  my $extra = load("$RES/u45-extra.json");
+  $enemies = load("$DATA/enemies.json");
+  my %wn = map { $_->{name} => 1 } @$weapons;
+  my %en = map { $_->{name} => 1 } @$enemies;
+  my @w = grep { !$wn{ $_->{name} } } @{ $extra->{weapons} || [] };
+  my @e = grep { !$en{ $_->{name} } } @{ $extra->{enemies} || [] };
+  push @$weapons, @w; push @$enemies, @e;
+  print "u45-extra: ", scalar(@w), " weapons, ", scalar(@e), " enemies added\n";
+}
 
 # ------------------------------------------------------------------ mods
 my %byname = map { $_->{name} => $_ } @$mods;
@@ -83,7 +99,7 @@ if (@drop) {
 %byname = map { $_->{name} => $_ } @$mods;
 
 my %APPLY_TYPE = (rifle => 'Rifle', shotgun => 'Shotgun', pistol => 'Pistol', melee => 'Melee', thrown => 'Thrown Melee',
-                  archgun => 'Archgun', archmelee => 'Archmelee', sniper => 'Sniper', bow => 'Bow', primary => 'Primary');
+                  archgun => 'Archgun', archmelee => 'Archmelee', sniper => 'Sniper', bow => 'Bow', primary => 'Primary', claws => 'Claws');
 my @skipped;
 for my $a (@$audit) {
   my $eff = clone($a->{effects} || []);
@@ -107,6 +123,7 @@ for my $a (@$audit) {
     $m->{notModelled} = $nm if $nm;
     $m->{rarity} = $a->{rarity} if !defined $m->{rarity} && defined $a->{rarity};
     $m->{desc} = $a->{mod}{desc} if $a->{mod} && defined $a->{mod}{desc};          # card text of a mod whose Lua description is out of date (Primed Heavy Trauma)
+    $m->{desc} = $a->{desc} if defined $a->{desc} && !($a->{mod} && defined $a->{mod}{desc});   # in-game text given at the top level
     $n_replaced++;
   } else {
     my $g = $a->{group} // '';
@@ -115,8 +132,8 @@ for my $a (@$audit) {
     my ($first) = grep { $APPLY_TYPE{$_} } @$ap;
     my $card = $a->{mod} || {};                                                          # optional "mod": the card fields of a mod the Lua module lacks (type, maxRank, drain, polarity, modSet, desc)
     if (!$first && !$card->{type}) { push @skipped, $a->{name}; next }
-    my $o = { name => $a->{name}, type => ($card->{type} // $APPLY_TYPE{$first}), desc => ($card->{desc} // $a->{description}), effects => $eff, source => 'research' };
-    $o->{$_} = $card->{$_} for grep { defined $card->{$_} } qw(maxRank drain polarity modSet);
+    my $o = { name => $a->{name}, type => ($card->{type} // $APPLY_TYPE{$first}), desc => ($card->{desc} // $a->{desc} // $a->{description}), effects => $eff, source => 'research' };
+    $o->{$_} = $card->{$_} // $a->{$_} for grep { defined($card->{$_} // $a->{$_}) } qw(maxRank drain polarity modSet);
     if ($g =~ /^(.+?) \((?:Shotgun|Pistol|Rifle|Bow|Sniper Rifle)\)$/) {                 # augment named by weapon, not flagged in the Lua
       my @w = weapons_for($1);
       if (!@w) { push @skipped, $a->{name}; next }
@@ -286,3 +303,10 @@ dump_json("$DATA/incarnon.json", \@inc);
 # the v2 files list live ids in replaces too (their own file's older entries), so the check is for the v3 set
 for my $old (sort keys %former) { die "old id $old (formerIds of $former{$old}) is also a live id" if $seenid{$old} && $abil_set eq 'v3' }
 print "incarnon: ", scalar(@inc), " entries\n";
+
+if ($enemies) {
+  @$weapons = sort { $a->{slot} cmp $b->{slot} or lc $a->{name} cmp lc $b->{name} } @$weapons;
+  @$enemies = sort { lc $a->{name} cmp lc $b->{name} } @$enemies;
+  dump_json("$DATA/weapons.json", $weapons);
+  dump_json("$DATA/enemies.json", $enemies);
+}

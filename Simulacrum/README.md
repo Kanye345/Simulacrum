@@ -30,13 +30,41 @@ Then open http://localhost:8765 in your browser. Pass `-Port N` to use another p
 
 ### 2. Windows desktop app
 
-Run:
+Users install it with the setup from the [Releases page](https://github.com/Kanye345/Simulacrum/releases/latest): `Simulacrum-setup-x.y.z.exe` installs for the current user (no admin) to `%LOCALAPPDATA%\Programs\Simulacrum`, adds Desktop and Start Menu shortcuts and an entry in Installed apps, and the app keeps itself up to date (below).
+
+To build it, run:
 
 ```
 desktop\build.ps1
 ```
 
-The app is a window of its own without a title bar: the page's app bar carries the window buttons and moves the window. It needs the Microsoft Edge WebView2 Runtime (part of Windows 11 and of Microsoft Edge); its three SDK files lie in `desktop\webview2\` (NuGet package Microsoft.Web.WebView2 1.0.4370.26, Microsoft's licence beside them) and are copied next to the .exe. Building needs the .NET Framework `csc.exe` (the build script looks for `C:\WINDOWS\Microsoft.NET\Framework64\v4.0.30319\csc.exe`). It creates `dist\Simulacrum\` with an icon, a small launcher .exe, the single-file page and the install scripts. Then run `install.ps1` from that dist folder. It installs for the current user (no admin needed) and adds Desktop and Start Menu shortcuts. `uninstall.ps1` removes it.
+`desktop\build.ps1 -Installer` also writes the setup, `dist\Simulacrum-setup-<version>.exe`, from `desktop\installer.nsi`. That needs NSIS: the script finds `makensis.exe` on PATH, in `C:\Program Files (x86)\NSIS` or `C:\Program Files\NSIS`, or in Tauri's cache (`%LOCALAPPDATA%\tauri\NSIS`). The setup is not committed (`.gitignore`); it is published on GitHub Releases.
+
+The app is a window of its own without a title bar: the page's app bar carries the window buttons and moves the window. It needs the Microsoft Edge WebView2 Runtime (part of Windows 11 and of Microsoft Edge); its three SDK files lie in `desktop\webview2\` (NuGet package Microsoft.Web.WebView2 1.0.4370.26, Microsoft's licence beside them) and are copied next to the .exe. Building needs the .NET Framework `csc.exe` (the build script looks for `C:\WINDOWS\Microsoft.NET\Framework64\v4.0.30319\csc.exe`). It creates `dist\Simulacrum\` with an icon, a small launcher .exe, the single-file page and the install scripts. Then run `install.ps1` from that dist folder. It installs for the current user (no admin needed) and adds Desktop and Start Menu shortcuts. `uninstall.ps1` removes it. This script route remains as an alternative to the setup.
+
+#### Version
+
+`desktop\version.txt` (X.Y.Z) is the one version number. The build writes it into the exe's file properties (assembly attributes), the manifest and the code (`AppVersion.Text`), and the window's title, shown in the taskbar, reads "Simulacrum X.Y.Z". `build.ps1 -Version X.Y.Z` builds another version without changing the file (for testing the update path).
+
+#### Setup switches
+
+`/S` installs silently. `/S /RELAUNCH` (what the in-app update uses) also starts the app when done. `/D=<folder>`, the last switch, installs somewhere else. The setup replaces only the app's own files (the same list as `install.ps1`), so anything else in the folder stays; it closes a running copy first (it asks; in silent mode it waits ten seconds for the app to close itself and then closes it).
+
+#### User data
+
+The WebView2 profile, which holds the saved builds and settings (the page's local storage), is in `%LOCALAPPDATA%\Simulacrum\webview`, outside the install folder, so installing or updating never touches it. The updater keeps `update.json` (last check, skipped version) and `update.log` there too. The uninstaller asks before deleting that folder.
+
+#### Updates
+
+After the window shows, the app asks `https://api.github.com/repos/Kanye345/Simulacrum/releases/latest` once per start and at most every six hours. It ignores drafts and prereleases, reads the `vX.Y.Z` tag and looks for the asset `Simulacrum-setup-X.Y.Z.exe`. The checksum is the asset's `digest` (`sha256:...`) or, failing that, a `Simulacrum-setup-X.Y.Z.exe.sha256` asset; without either it offers nothing. If the version is newer, a dialog shows the release notes with Install now, Later and Skip this version. Install now downloads the setup to `%TEMP%\Simulacrum-update`, checks its SHA-256, starts it with `/S /RELAUNCH` and closes the app; the setup reopens it. Being offline, rate limits and HTTP errors are silent and go to `update.log`. The environment variable `SIMULACRUM_UPDATE_URL` replaces the address (and lifts the six-hour pause), for testing against a local copy of the answer.
+
+#### Cutting a release
+
+1. Bump `desktop\version.txt`.
+2. Write `desktop\release-notes\v<version>.md` (the release text on GitHub and in the update dialog).
+3. Commit, and have that commit on `main` on GitHub.
+4. Run `powershell -NoProfile -ExecutionPolicy Bypass -File desktop\release.ps1`. It refuses a version whose tag exists locally or on GitHub, builds the app and the setup, writes `Simulacrum-setup-<version>.exe.sha256`, refreshes the ready-to-run copy at the repository root and runs `gh release create v<version>` with both files. `-DryRun` does everything but the upload and prints the command.
+5. Commit the refreshed build (`Simulacrum.exe`, `app\`, `dist\Simulacrum`).
 
 ### 3. Single-file page
 
@@ -84,7 +112,10 @@ The pictures of weapons, mods, enemies and buffs and the two interface fonts are
 | `tools/convert_stances.pl` | Writes `site/data/stances.json` (melee stance combos: hits, damage multipliers, combo length) from the wiki module in `research/wiki_raw/`; notes in `research/stances-notes.md` |
 | `tools/art/items.cjs`, `buffs.cjs`, `incarnon.cjs` | Write the three picture files; `sheet.cjs` and `fehlend.cjs` make contact sheets and lists of missing pictures to check them |
 | `desktop/build.ps1` | Builds the desktop app and the single-file page; `make-icon.ps1` draws the icon, `Launcher.cs` is the window (WebView2, no title bar; started with `--check <file>` it loads the page without showing a window and writes what the page reports), `app.manifest` keeps it sharp on scaled displays |
-| `desktop/install.ps1`, `uninstall.ps1` | Install and remove the desktop app for the current user |
+| `desktop/install.ps1`, `uninstall.ps1` | Install and remove the desktop app for the current user without the setup |
+| `desktop/installer.nsi` | The NSIS setup (`build.ps1 -Installer`) |
+| `desktop/version.txt` | The app's version, X.Y.Z |
+| `desktop/release.ps1`, `release-notes/` | Publishing a release on GitHub, and the notes of each version |
 | `research/` | Buff research behind the data (below) |
 | `redesign/` | The redesign: design brief, build contract, mockups, the app before the redesign, check pictures |
 
