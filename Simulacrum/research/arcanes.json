@@ -4184,5 +4184,366 @@
       "target" : "self",
       "variants" : null,
       "wiki" : "https://wiki.warframe.com/w/Zid-An_Uskos"
+   },
+   {
+      "appliesTo" : [
+         "primary"
+      ],
+      "condition" : "While invisible, after damaging Overguard (24s)",
+      "conditional" : true,
+      "description" : "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds.",
+      "duration" : 24,
+      "effects" : [
+         {
+            "stat" : "cc",
+            "value" : 3
+         }
+      ],
+      "group" : "Primary",
+      "helminth" : false,
+      "id" : "arcane-primary-primary-darkshot",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Primary Darkshot",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Assumed additive with critical chance mods (Point Strike).",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primary_Darkshot"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : "While you have Overguard",
+      "conditional" : true,
+      "description" : "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard.",
+      "duration" : null,
+      "effects" : [
+         {
+            "stat" : "flatBase",
+            "value" : 36
+         }
+      ],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-dauntless",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Dauntless",
+      "notModelled" : [
+         "Modelled as +36 flat base damage per hit (200% of the 18 Overguard consumed); the Overguard drain is not modelled."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Dauntless"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : "After weak point and body hits with 3 pellets (4s)",
+      "conditional" : true,
+      "description" : "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s. Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s",
+      "duration" : null,
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 2
+         },
+         {
+            "stat" : "weakPoint",
+            "value" : 2
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "arcane-shotgun-shotgun-chipflip",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Shotgun Chipflip",
+      "notModelled" : [
+         "Both halves are switched on together; the status chance half only applies to body (non weak point) hits in game."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shotgun_Chipflip"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Energy and Health Pickup (20s)",
+      "conditional" : true,
+      "description" : "On Energy Pickup: +24% Weapon Cold Damage. Stacks up to 10x. for 20s On Health Pickup: +24% Weapon Heat Damage. Stacks up to 10x. for 20s",
+      "duration" : 20,
+      "effects" : [
+         {
+            "stat" : "element:Cold",
+            "value" : 0.24
+         },
+         {
+            "stat" : "element:Heat",
+            "value" : 0.24
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-thermodynamic",
+      "maxRank" : 5,
+      "maxStacks" : 10,
+      "name" : "Arcane Thermodynamic",
+      "notModelled" : [
+         "Cold stacks come from Energy pickups and Heat stacks from Health pickups; one stack count is used for both."
+      ],
+      "scaling" : "stacks",
+      "source" : "arcane",
+      "stackLabel" : "pickups",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Thermodynamic"
+   },
+   {
+      "appliesTo" : [
+         "companion"
+      ],
+      "condition" : "On Ability Blast Damage (5s)",
+      "conditional" : true,
+      "description" : "On Ability Blast Damage: Companion Weapon damage increased by 300% for 5s.",
+      "duration" : 5,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 3
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-rapport",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Rapport",
+      "notModelled" : [],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "stacking" : "Assumed additive with base damage mods.",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Rapport"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : "On Ability Cold Status (7s)",
+      "conditional" : true,
+      "description" : "On Ability Cold Status: +60% Ability Damage on targets affected by Cold Status for 7s.",
+      "duration" : 7,
+      "effects" : [
+         {
+            "stat" : "abilityDamage",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-glacier",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Glacier",
+      "notModelled" : [
+         "Ability damage only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Glacier"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "arcane-melee-melee-scourge",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Melee Scourge",
+      "notModelled" : [
+         "Random status effects are not modelled."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Melee_Scourge"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "While Exalted Weapon is equipped: Set Damage Reduction to 70%. Ignores other sources of Damage Reduction.",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-barricade",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Barricade",
+      "notModelled" : [
+         "Damage reduction only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Barricade"
+   },
+   {
+      "appliesTo" : [
+         "secondary"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Shield Break: For 3s, Weak Point kills restore +48% of max Shields.",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Secondary",
+      "helminth" : false,
+      "id" : "arcane-secondary-secondary-targe",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Secondary Targe",
+      "notModelled" : [
+         "Shield restore only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Secondary_Targe"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Ability Slash Damage: Gain +12% Health Regeneration/s for 6s.",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-excision",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Excision",
+      "notModelled" : [
+         "Health regeneration only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Excision"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Void Sling: Each enemy passed through deals Damage equal to 6% of max Health per stack of Impact Status on the victim to other enemies within 15m.",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Operator",
+      "helminth" : false,
+      "id" : "arcane-operator-magus-phase",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Magus Phase",
+      "notModelled" : [
+         "Operator Void Sling damage is not modelled."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Magus_Phase"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "When Health is Above 1000: Convert Health into Energy at a rate of 6/s.",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-transposition",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Transposition",
+      "notModelled" : [
+         "Energy only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Transposition"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "On Energy Pickup: increases max Energy by 12, max 600.",
+      "duration" : null,
+      "effects" : [],
+      "group" : "Warframe",
+      "helminth" : false,
+      "id" : "arcane-warframe-arcane-investment",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Arcane Investment",
+      "notModelled" : [
+         "Energy only."
+      ],
+      "scaling" : "none",
+      "source" : "arcane",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Arcane_Investment"
    }
 ]

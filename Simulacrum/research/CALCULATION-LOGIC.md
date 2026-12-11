@@ -19,7 +19,7 @@ The engine computes the **average** shot (crits, multishot and status are expect
 
 **Preparation A: collecting pools.** Every ticked mod, riven row, buff and custom row is turned into a list of effects (Part 2). `aggregate` (engine.js 217-267) sorts them into pools by stat name (Part 3 lists them). Mods go first, in slot order; buffs follow. Order only matters for elements (step 3).
 
-**Preparation B: the enemy.** `scaleEnemy` (engine.js 176-192) scales health, shields, armor and Overguard to the chosen level. Armor is clamped to 200..2700. Steel Path adds +100 levels and x2.5 health and shields, but not armor. Eximus use their own formulas. The curves are the wiki's Enemy Level Scaling formulas (checked, they match).
+**Preparation B: the enemy.** `scaleEnemy` (engine.js 176-192) scales health, shields, armor and Overguard to the chosen level. Armor is clamped to 200..2700. Steel Path adds +100 levels and x2.5 health and shields, but not armor. Eximus use their own formulas. The curves are the wiki's Enemy Level Scaling formulas (checked, they match). Anarchs use the Murmur health curve (measured, FINDINGS E15), as do Sentients, Tau Sentients and Dazannah (the default curve).
 
 ### Step 1. Base damage
 
@@ -71,7 +71,7 @@ Code: `quantize` (47), `calculate` "4 quantization" (540-544).
 
 Formula: `F = 1 + faction%`, applied to every type, **after** quantization.
 
-- One additive pool: Bane/Cleanse/Expel/Smite mods (only if the enemy's faction group matches: Kuva Grineer counts as Grineer, Corpus Amalgam as Corpus, Infested Deimos as Infested; Narmer, Corrupted and Techrot do not count), riven faction rows, **Rhino's Roar (+50% x your strength)**, blessings. Unconditional sources (`faction`) work on every enemy.
+- One additive pool: Bane/Cleanse/Expel/Smite mods (only if the enemy's faction group matches: Kuva Grineer counts as Grineer, Corpus Amalgam as Corpus, Infested Deimos as Infested; Narmer, Corrupted and Techrot do not count; `faction:<X>` also matches the enemy's own damage-type column, so Kinbound's `faction:Tau Sentient` works against Tau Sentients, and one effect that names two factions counts once), riven faction rows, **Rhino's Roar (+50% x your strength)**, blessings. Unconditional sources (`faction`) work on every enemy.
 - F is applied a second time to damage-over-time (step 17). That is the wiki's "double dip".
 
 Code: engine.js `calculate` (546-548), `aggregate` (252-253), `BANE_GROUP` (39).
@@ -97,15 +97,15 @@ Code: `comboMultiplier` (79), `calculate` (427-430, 557-563, 687-689).
 
 Status chance is calculated first because some effects are derived from it.
 
-- Status chance per projectile: `SC = (weapon SC + baseSC) x (1 + sc + scCombo x (combo - 1)) + flat`, where flat = `scAbs` + 10% per Tau stack + status-vulnerability on the target. It is not capped; above 100% the whole part always procs.
-- Critical chance: `CC = (weapon CC + baseCC + derived) x (1 + cc + ccCombo x (combo - 1) + headshot-only ccWeakPoint + slide-only slideCC) x (body-hit multiplier) + ccAbs + (headshot-only ccAbsHeadshot) + Puncture stacks x 5%`.
+- Status chance per projectile: `SC = ((weapon SC + baseSC) x (1 + sc + scCombo x (combo - 1)) + flat) x (1 + 10% x Tau stacks)`, where flat = `scAbs` + status-vulnerability on the target. Tau stacks (max 10) multiply the rolled chance (measured, FORMULAS F29); forced procs are not rolled and are not affected. It is not capped; above 100% the whole part always procs.
+- Critical chance: `CC = (weapon CC + baseCC + derived) x (1 + cc + ccCombo x (combo - 1) + headshot-only ccWeakPoint + slide-only slideCC) x (body-hit multiplier) + ccAbs + (headshot-only ccAbsHeadshot) + Puncture stacks x 5%` (5 stacks, plus `punctureMaxStacks` extra stacks).
   - Relative: Point Strike, Critical Delay, True Steel, Primary Acuity (weak point only), Blood Rush. All add together.
   - Flat after mods: Arcane Avenger, Covenant, Cat's Eye, Puncture "Weakened".
   - `ccSet` (Crystallize crystal hit) overrides everything.
   - Some effects derive one chance from the other (crit chance from status chance or the reverse), with a cap.
-- Critical damage: `CD = (weapon CD + baseCD) x (1 + cd) x (product of cdMult) + cdAbs + Cold bonus + Doughty bonus`.
+- Critical damage: `CD = Q(weapon CD + baseCD) x (1 + cd) x (product of cdMult) + cdAbs + Cold bonus + Doughty bonus`, with `Q(x) = floor(x x 4095 / 32 + 0.5) x 32 / 4095`: the game stores the base multiplier in steps of 32/4095, so 2.0 is 2.000488 and 1.5 is 1.500366 (measured, FORMULAS F2, FINDINGS E5/E17). A multiplier set by an effect (`set baseCD`) is stored the same way.
   - `cd`: Vital Sense, Organ Shatter; `cdMult`: Electric Shield "+100%", Absorb, Tornado (multiplies the whole modded value); `cdAbs`: Arcane Crepuscular +3.0x, Tenacious Bond.
-  - Cold stacks add +0.1 for the first stack, +0.05 per further stack, +1.0 at 10 stacks.
+  - Cold stacks add +0.1 for the first stack, +0.05 per further stack, +1.0 at 10 stacks. While Overguard is intact Cold holds at most 4 stacks (+0.25).
 - Tiers: with `CC = 2.5`, the hit is a tier-2 crit 50% of the time and tier-3 crit 50% of the time. A hit of tier t multiplies damage by `1 + t x (CD - 1)`. The average is `1 + CCe x (CD - 1)` where `CCe = CC + tierUpChance x min(1, CC)` (Vigilante set: each piece 5% to raise a crit by one tier).
 - Switches: Hit location (body or head), Aiming, Heavy/Slide attack.
 
@@ -115,10 +115,10 @@ Code: `critTable` (82-100), `calculate` (565-600).
 
 Formulas:
 
-- Head multiplier: `HS = max(1, enemy head multiplier (3 by default) + weapon extra + weakPoint bonus + "Extra weak point" field)`; then `x (1 + headshotMult)`.
+- Head multiplier: `HS = max(1, enemy head multiplier (3 by default) + weapon extra + 1.5 x (weakPoint bonus + "Extra weak point" field))`; then `x (1 + headshotMult)`. The head value is already 1.5 x the hit proxy's damage attenuation (3 = 1.5 x 2), and weak point damage adds to the attenuation, so it counts x1.5: Primary Acuity 3.5 on a head of 3 gives 1.5 x (2 + 3.5) = 8.25 (measured, FINDINGS E11/E31). The weapon's own extra headshot value (-2 on Arca Plasmor, Fulmin, Nataruk...) stays x1.
 - Body hit: `hit factor = 1 + CCe x (CD - 1)`.
 - Head hit with "Head crits" on: `HS x (1 + t x (2 x CD - 1))` per tier (the wiki's headshot critical formula); off: `HS x (1 + t x (CD - 1))`.
-- `weakPoint` is Target Acquired, Primary/Pistol Acuity, Meticulous Aim: it adds to the 3x. `headshotMult` (Prowl) multiplies.
+- `weakPoint` is Target Acquired, Primary/Pistol Acuity, Meticulous Aim: it adds 1.5 x its value to the 3x. `headshotMult` (Prowl) multiplies.
 - Switches: Hit location, Head crits (Corpus humanoids and some body parts do not get head crits).
 
 Code: engine.js (602-611), `critTable` (87).
@@ -153,8 +153,8 @@ Code: engine.js (705-738).
 
 For each damage type of each projectile (engine.js 691-704, 738-748):
 
-1. Faction column modifier (Damage Overview Table, as of the wiki's version 36): vulnerable x1.5, resistant x0.5. True ignores it.
-2. **Armor** (health only): `DR = 0.9 x sqrt(net / 2700)` for net up to 2700, `net / (net + 300)` above. `DM = 1 - DR`. Each type keeps a minimum of 1.
+1. Faction column modifier (Damage Overview Table, as of the wiki's version 36): vulnerable x1.5, resistant x0.5. True ignores it. Two U45 columns are added (FORMULAS F46): Tau Sentient (Cold and Electricity x1.5, Toxin x0.5) and Dazannah (Impact and Tau x1.5, Radiation x0.5).
+2. **Armor** (health only): `DR = 0.9 x sqrt(min(net, 2700) / 2700)`: the reduction stops at 90% from 2700 armor up (measured, FINDINGS E39). `DM = 1 - DR`. Each type keeps a minimum of 1.
    - `net = (armor - flat strip) x (1 - total strip) x (1 - Corrosive) x (1 - Heat)`.
    - total strip: ability/mod `armorStrip` added together, the Enemy view "Armor removed" field, and Corrosive Projection aura 18% per copy (max 4 copies). Clamped 0..100%.
    - Corrosive: 26% for the first stack, +6% each, 80% at 10 stacks (extra maximum stacks from Hydroid or Archon Emerald lift the cap to 100%). Heat: 50% when any Heat stack is present.
@@ -162,13 +162,15 @@ For each damage type of each projectile (engine.js 691-704, 738-748):
 3. **Viral** multiplies health damage by `1 + (1 + 0.25 x (stacks - 1))`: x2 at one stack, x4.25 at ten. **Magnetic** does the same to shields and Overguard.
 4. **Vulnerability** `V = (product of multiplicative vulnerabilities) x (1 + sum of additive ones) x (finisher-only vulnerability if Finisher is on)`, times `(1 + type-specific vulnerability)` for that type. It applies to health, shields and Overguard.
 5. **Shields**: no armor; Toxin skips shields (goes to health).
-6. **Overguard**: no armor and no faction modifier; Void does x1.5 to it; Overguard intact blocks all status.
+6. **Overguard**: no armor and no faction modifier, Viral does not amplify it; Void does x1.5 to it. Status procs still apply while it is up (measured, FINDINGS E34); only Cold is held to 4 stacks while "Overguard intact" is on.
 
 Sources of enemy-side numbers: Molecular Prime (x2), Sonar (x5 at 100% strength), Petrify, Magus Accelerant, Theorem Contagion, Corrosive Projection, Viral and Corrosive procs from the weapon.
 
 ### Step 14. Per shot
 
-Formula: `per shot to health = (sum over types of the step 13 result) x sepMult x critHeadFactor x heavyComboMultiplier x kindMult x shotFactor x (hits that land / ms)`.
+Formula: `per shot to health = (sum over types of the step 13 result) x sepMult x critHeadFactor x heavyComboMultiplier x kindMult x sniperCombo x shotFactor x (hits that land / ms)`.
+
+Sniper combo (Sniper Rifle class only): a separate multiplier on the whole hit and on the procs it applies, chosen in the Enemy view's Engagement group: x1, x1.5 (default: the start of a string of hits) or x2 (after about 5 hits in a row; it falls back after about 6 s without a hit). Measured in FINDINGS E38.
 
 The same is computed against Overguard and shields. The per-projectile value is the number shown as "per shot".
 
@@ -188,7 +190,7 @@ Formulas:
 
 - Procs per shot = `hits that land x SC + forced procs (+ slash on crit)`.
 - Type shares = each type's quantized damage divided by the total (enemy immunities removed; enemy weaknesses do not change shares). `Added elements` take part.
-- Stacks on the enemy at steady state = `procs per second x duration`, capped by the stack limits (Impact 5, Puncture 5, Cold 10, Corrosive 10, Viral 10, Magnetic 10, Radiation 10, Gas 10, Blast 10, Tau 10). Duration = base (Slash 6 s, Puncture 10 s, Corrosive 8 s...) x (1 + status duration).
+- Stacks on the enemy at steady state = `procs per second x duration`, capped by the stack limits (Impact 5, Puncture 5 plus `punctureMaxStacks`, Cold 10 (4 while Overguard is intact), Corrosive 10, Viral 10, Magnetic 10, Radiation 10, Gas 10, Blast 10, Tau 10). Duration = base (Slash 6 s, Impact 6 s, Puncture 10 s, Corrosive 8 s...) x (1 + status duration). Impact lasts 6 s (FORMULAS F44), not 1 s.
 - In **Auto** mode these steady-state stacks are fed back into step 13 and step 8 (two passes), and the number of statuses on the enemy feeds step 2. In **Manual** you type them.
 - Forced procs (Resupply, Secondary Encumber, Arcsphere) ignore status chance. `enemyMinStacks` (Roar with Piercing Roar: 5 Puncture) raises the stacks to at least that.
 
@@ -196,7 +198,9 @@ Code: engine.js (795-822); state.js `solve`, `applyEstimate` (664-698).
 
 ### Step 17. Damage over time
 
-Formula per proc: `tick = (seed x (1 + faction) + 1) x C x M x (1 + faction)`, with `seed = S x average crit multiplier of the body hit x sepMult x falloff`.
+Formula per proc: `tick = seed x (1 + faction) x C x M x (1 + faction)`, with `seed = S x average crit multiplier of the body hit x sepMult x falloff x sniperCombo`. There is no "+1": the in-game ticks match without it (FORMULAS F31; the +1 seen on displayed numbers is display rounding).
+
+- Hunter Munitions bleeds come only from crits, so their seed uses the average multiplier of a crit hit (`E[1 + t x (CD - 1) | t >= 1]`) instead of the average of all hits: 0.35 x the full crit hit (measured, FINDINGS E36).
 
 - `C = 0.35` for Slash, `0.5` for Heat, Electricity, Toxin, Gas. Blast is not a tick: `0.3 x seed x (1 + faction)` once, after 1.5 s.
 - `M = (1 + that element's bonus from mods and added elements) x (1 + status damage) x (1 + status damage of that type)` for Heat, Electricity, Toxin, Gas only; other types use status damage only. `statusDamageMult` buffs multiply on top.
@@ -211,7 +215,9 @@ The kill is simulated shot by shot (engine.js 868-955):
 
 - Shot 1 leaves after the charge time, then every `1 / rate` seconds; after an empty magazine the next shot waits for the reload.
 - Each shot carries its expected damage: first Overguard, then shields (Toxin skips them), then health. Damage that is not needed for one pool carries over to the next.
-- DoT builds up: every shot that reaches health adds the procs of that shot, each spread evenly over its duration. The DoT rate therefore climbs toward the steady value over about one status duration, and a short fight only sees the part built so far.
+- DoT builds up: every shot that lands adds the procs of that shot, each spread evenly over its duration. The DoT rate therefore climbs toward the steady value over about one status duration, and a short fight only sees the part built so far.
+- DoT ticks follow the same pools: Overguard first (no faction row, armor or Viral; Toxin does not bypass it), then shields (Slash, Heat, Electricity, Gas and Blast hit shields with the shield multipliers, Toxin skips them), then health (FINDINGS E14, E25, E34, E40).
+- Heat stacks share one timer: every Heat proc refreshes all Heat stacks still burning, so with steady fire the Heat damage keeps growing (FINDINGS E36). The steady-state Heat DoT DPS shown elsewhere does not include this growth; the time to kill does.
 - Output: time to kill, shots to kill, reloads, and the trace text shown in the formula view. The limit is 1,000,000 shots or 100,000 s.
 - In Auto mode the debuffs (armor strip from Corrosive and Heat, Viral, Magnetic, Puncture and Cold crit bonuses, unique status count) build up shot by shot: baseline stacks (enemyMinStacks) from the start plus the weapon's own procs alive at that time; Heat strips 0 / 15.9 / 29.3 / 40.5 / 50% over 2 s x (1 + status duration). Manual mode keeps the typed stacks from shot 1. Damage per shot and DPS stay steady-state. See Review items 1 and 2.
 
@@ -335,7 +341,7 @@ A mod or arcane with a stored rank scales every effect by `(rank + 1) / (max ran
 | Physical (`physical:<Type>`) | Adds per type; only on types the weapon has | Piercing Caliber, Fanged Fusillade, Maim |
 | Element mods (`element:<Type>`) | Adds per element, then combine by slot order; uses full modded base | Hellfire, Cryo Rounds, Stormbringer, Valence Formation |
 | Added element (`elementAdd:<Type>`) | Own damage type, never combines | Electric Shield, Smite Infusion, Nourish |
-| Faction (`faction`, `faction:<Group>`) | Adds, one pool; applies twice to DoT | Bane of Grineer, Primed Bane, Roar, rivens |
+| Faction (`faction`, `faction:<Group or column>`) | Adds, one pool; applies twice to DoT | Bane of Grineer, Primed Bane, Roar, rivens, Kinbound |
 | Separate multiplier (`mult`) | Multiplies, each source separately | Eclipse, Parasitic Link, Overdriver, Lasting Purity |
 | Heavy / slam / finisher (`heavyDamage`, `slamDamage`, `finisherDamage`) | Adds within the kind; multiplies the rest; only on that attack | Killing Blow, Finishing Touch, Covert Lethality |
 | Melee combo (`combo`, `initialCombo`) | Added to the combo counter / multiplier; heavy attacks only | Dexterity arcanes, Swift Momentum, Ready Steel |
@@ -349,10 +355,11 @@ A mod or arcane with a stored rank scales every effect by `(rank + 1) / (max ran
 | Flat crit damage (`cdAbs`) | Adds to the final value | Arcane Crepuscular, Tenacious Bond |
 | Tier-up (`critTierUp`) | Chance to upgrade a crit by one tier | Vigilante set |
 | Status chance (`sc`, `baseSC`, `scCombo`) | Adds, relative | Rifle Aptitude, Malignant Force |
-| Flat status chance (`scAbs`, `statusVuln`) | Adds after | Shroud of Dynar, Tau stacks |
+| Flat status chance (`scAbs`, `statusVuln`) | Adds after | Shroud of Dynar |
+| Tau stacks | Multiply the rolled status chance, 1 + 10% per stack | Tau procs |
 | Status duration / status damage | Adds; `statusDamage:<Type>` is its own factor; `statusDamageMult` multiplies | Elementalist mods, Final Verse |
 | Multishot (`ms`) | Adds, one pool | Split Chamber, Galvanized Chamber |
-| Headshot (`weakPoint`) | Adds to the 3x | Target Acquired, Primary Acuity |
+| Headshot (`weakPoint`) | Adds 1.5 x its value to the 3x | Target Acquired, Primary Acuity |
 | Headshot damage (`headshotMult`) | Multiplies the head multiplier | Prowl |
 | Fire rate, attack speed (`fr`, `attackSpeed`) | Adds, one pool for melee | Speed Trigger, Fury, Volt Speed |
 | Reload, magazine (`reload`, `mag`, `magFlat`) | Adds; flat magazine added after the percent | Fast Hands, Stinging Truth |
@@ -538,10 +545,10 @@ Engine: `range = base x (1 + percent) + flat` ("ASSUMED", engine.js 637). Wiki: 
 Impact: low (affects whether a beam reaches a far target). Decision: keep.
 
 **23. (c) Quantization details.**
-Engine: scale = S (the modded base). The wiki page has an open "Conflicting info" note on whether Serration changes the scale. The base critical multiplier is also quantized in the game (`4095/32` steps); the engine does not. Impact: under 1.5% on any type, under 0.1% on crit. Decision: keep, note in the trace.
+Engine: scale = S (the modded base). The wiki page has an open "Conflicting info" note on whether Serration changes the scale. The base critical multiplier is also quantized in the game (`4095/32` steps): FIXED (2026-12-10), the engine stores it the same way (step 8). Impact: under 1.5% on any type, under 0.1% on crit. Decision: keep, note in the trace.
 
 **24. (c) DoT detail.**
-Engine adds the "+1" to every proc; the wiki adds it once per consolidated tick (Heat, Electricity and Gas pool the active seeds; Slash and Toxin tick separately). Engine spreads each proc evenly over its duration instead of discrete one-second ticks.
+FIXED (2026-12-10): the "+1" is gone (the game's ticks match without it). Before: the engine added the "+1" to every proc; the wiki adds it once per consolidated tick (Heat, Electricity and Gas pool the active seeds; Slash and Toxin tick separately). Engine spreads each proc evenly over its duration instead of discrete one-second ticks.
 Impact: low (the +1 matters only for seeds under about 100; the spread shifts a few hundred milliseconds). Decision: keep.
 
 **25. (c) Duration and range have no input; mod rank is linear.**
@@ -558,4 +565,4 @@ Impact: low. Decision: link "on headshot / weak point" conditions to Hit locatio
 
 ## What was verified as matching the wiki (so it is not on the list)
 
-Quantization formula; elemental bonuses on the full modded base; element combining order and "second mod of the same element only adds"; faction after quantization and applied twice to DoT; extra hit faction twice; DoT tick formula and the +1 accumulator; Roar's `1 + 0.5 x (1 + strength)` example; crit tier formula and the headshot crit formula; crit chance relative/flat split; Blood Rush formula; armor formulas and the 200..2700 clamp, minimum damage of 1; Steel Path x2.5 health/shields with no armor; enemy scaling curves and smoothstep bounds; Viral x4.25, Magnetic and Corrosive values; burst, charge, sustained-DPS and Vectis reload formulas; combo tiers 1x to 12x at 20 hits per step; status weights by damage share and immunity removal; Overguard blocks status; vulnerability does not double-dip on DoT and applies to shields and Overguard.
+Quantization formula; elemental bonuses on the full modded base; element combining order and "second mod of the same element only adds"; faction after quantization and applied twice to DoT; extra hit faction twice; DoT tick formula (without the +1, see step 17); Roar's `1 + 0.5 x (1 + strength)` example; crit tier formula and the headshot crit formula; crit chance relative/flat split; Blood Rush formula; armor formula and the 200..2700 clamp (90% reduction at most), minimum damage of 1; Steel Path x2.5 health/shields with no armor; enemy scaling curves and smoothstep bounds; Viral x4.25, Magnetic and Corrosive values; burst, charge, sustained-DPS and Vectis reload formulas; combo tiers 1x to 12x at 20 hits per step; status weights by damage share and immunity removal; vulnerability does not double-dip on DoT and applies to shields and Overguard.

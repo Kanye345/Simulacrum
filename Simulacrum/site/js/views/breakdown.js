@@ -108,7 +108,7 @@
   }
 
   /* The cap of a status type's stacks, or null where there is none. */
-  const stackCap = (type, r) => (STATUS_MAX[type] ? STATUS_MAX[type] + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : 0) : null);
+  const stackCap = (type, r) => (STATUS_MAX[type] ? STATUS_MAX[type] + (type === 'Corrosive' ? r.B.corrosionMaxStacks || 0 : type === 'Puncture' ? r.B.punctureMaxStacks || 0 : 0) : null);
 
   function statusSection(r, m) {
     const manual = S.enemy.dmode === 'manual';

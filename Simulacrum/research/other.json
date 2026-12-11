@@ -7437,5 +7437,33 @@
          "Min" : 0.25
       },
       "wiki" : "https://wiki.warframe.com/w/Valence_Fusion"
+   },
+   {
+      "appliesTo" : [
+         "all"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "description" : "Squad receives +12% Status Chance",
+      "effects" : [
+         {
+            "stat" : "sc",
+            "value" : 0.12
+         }
+      ],
+      "group" : "Aura",
+      "helminth" : false,
+      "id" : "aura-aura-elemental-focus",
+      "maxStacks" : 4,
+      "name" : "Elemental Focus",
+      "notModelled" : [
+         "Assumed additive with status chance mods, like the other weapon auras. Auras of the same type stack additively per squad member (wiki Aura page)."
+      ],
+      "scaling" : "none",
+      "source" : "aura",
+      "stackLabel" : "squad members with this aura",
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Elemental_Focus"
    }
 ]

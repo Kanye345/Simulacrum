@@ -16,12 +16,12 @@ const STAT_LABEL = {
   weakPoint: 'Headshot multiplier', headshotMult: 'Headshot damage', combo: 'Combo multiplier', initialCombo: 'Initial combo', comboDuration: 'Combo duration',
   heavyEfficiency: 'Heavy attack efficiency', heavyDamage: 'Heavy attack damage', slamDamage: 'Slam damage', finisherDamage: 'Finisher damage',
   coPerStatus: 'Damage per status type', vuln: 'Damage vulnerability (multiplicative)', vulnAdd: 'Damage vulnerability (additive)',
-  armorStrip: 'Armor removed', armorStripFlat: 'Armor removed (flat)', corrosionMaxStacks: 'Extra Corrosive stacks', strength: 'Ability strength', strengthMult: 'Ability strength (multiplier)', strengthSelf: 'Ability strength (this ability only)',
+  armorStrip: 'Armor removed', armorStripFlat: 'Armor removed (flat)', corrosionMaxStacks: 'Extra Corrosive stacks', punctureMaxStacks: 'Extra Puncture stacks', strength: 'Ability strength', strengthMult: 'Ability strength (multiplier)', strengthSelf: 'Ability strength (this ability only)',
   abilityDamage: 'Ability damage', info: 'Info', ccSet: 'Critical chance set to (ignores all other modifiers)', statusDamageMult: 'Status damage multiplier (every DoT tick)',
   accuracy: 'Accuracy (less spread)', projSpeed: 'Projectile speed', blastRadius: 'Blast radius',
   recoil: 'Weapon recoil (less reticle drift)', beamRange: 'Beam range (flat metres)', beamRangePct: 'Beam range'
 };
-const NON_PCT = new Set(['flatBase', 'magFlat', 'initialCombo', 'punchThrough', 'comboDuration', 'baseCD', 'cdAbs', 'cdMult', 'ccBodyshotMult', 'combo', 'armorStripFlat', 'corrosionMaxStacks', 'weakPoint', 'beamRange']);
+const NON_PCT = new Set(['flatBase', 'magFlat', 'initialCombo', 'punchThrough', 'comboDuration', 'baseCD', 'cdAbs', 'cdMult', 'ccBodyshotMult', 'combo', 'armorStripFlat', 'corrosionMaxStacks', 'punctureMaxStacks', 'weakPoint', 'beamRange']);
 function statLabel(s) {
   if (s.startsWith('physical:')) return s.slice(9) + ' damage';
   if (s.startsWith('elementAdd:')) return s.slice(11) + ' damage (added, never combines)';

@@ -1,0 +1,570 @@
+{
+  "enemies": [
+    {
+      "armor": 25,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 175,
+      "name": "Drowner Soldato",
+      "shield": 200,
+      "source": "u45-dump",
+      "type": "Ranged"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 10,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 325,
+      "name": "Drowner Summulyst",
+      "shield": 200,
+      "source": "u45-dump",
+      "type": "Summoner"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 375,
+      "name": "Drowner Alkonost",
+      "shield": 175,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 1,
+      "health": 4250,
+      "name": "Drowner Aerolyst",
+      "source": "u45-dump",
+      "type": "Ranged"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 325,
+      "name": "Drowner Aerolyst Variant A",
+      "source": "u45-dump"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 325,
+      "name": "Drowner Aerolyst Variant B",
+      "source": "u45-dump"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 325,
+      "name": "Drowner Aerolyst Variant C",
+      "source": "u45-dump"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 325,
+      "name": "Drowner Stevidact",
+      "source": "u45-dump"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 300,
+      "name": "Drowner Vomvalyst",
+      "shield": 75,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 1.5,
+      "health": 325,
+      "name": "Drowner Raknolyst",
+      "shield": 175,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 100,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 375,
+      "name": "Drowner Clotholyst",
+      "shield": 225,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 20,
+      "baseLevel": 10,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 200,
+      "name": "Drowner Brachiolyst",
+      "shield": 125,
+      "source": "u45-dump",
+      "type": "Melee"
+    },
+    {
+      "armor": 1000,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 10000,
+      "name": "Drowner Esoptrolyst",
+      "shield": 1750,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 25,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 125,
+      "name": "Vulchie",
+      "shield": 50,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 500,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 1,
+      "health": 15000,
+      "name": "Dowager",
+      "noSim": 1,
+      "source": "u45-dump",
+      "type": "Dropship"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 1,
+      "health": 600,
+      "name": "Dowager Turret",
+      "source": "u45-dump",
+      "type": "Turret"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "factionDamageOverride": "Tenno",
+      "file": "tausentient",
+      "head": 1,
+      "health": 1000,
+      "name": "Bloom Drone",
+      "source": "u45-dump"
+    },
+    {
+      "armor": 150,
+      "baseLevel": 1,
+      "faction": "Tau Sentient",
+      "file": "tausentient",
+      "head": 3,
+      "health": 140000,
+      "name": "Raspos",
+      "noSim": 1,
+      "shield": 2500,
+      "source": "u45-dump",
+      "type": "Boss"
+    },
+    {
+      "armor": 125,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 175,
+      "name": "Dazannah Swordsman",
+      "source": "u45-dump",
+      "type": "Melee"
+    },
+    {
+      "armor": 35,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 100,
+      "name": "Dazannah Archer",
+      "source": "u45-dump",
+      "type": "Ranged"
+    },
+    {
+      "armor": 150,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 325,
+      "name": "Dazannah Heavy Archgunner",
+      "source": "u45-dump",
+      "type": "Heavy"
+    },
+    {
+      "armor": 150,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 325,
+      "name": "Dazannah Hammer Leaper",
+      "source": "u45-dump",
+      "type": "Heavy"
+    },
+    {
+      "armor": 50,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 100,
+      "name": "Dazannah Ninja",
+      "source": "u45-dump",
+      "type": "Ranged"
+    },
+    {
+      "armor": 20,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 75,
+      "name": "Dazannah Medic",
+      "source": "u45-dump",
+      "type": "Ranged"
+    },
+    {
+      "armor": 35,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 3,
+      "health": 200,
+      "name": "Dazannah Mounted Archer",
+      "source": "u45-dump",
+      "type": "Ranged"
+    },
+    {
+      "armor": 35,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 1.5,
+      "health": 5000,
+      "name": "Dazannah Horse",
+      "shield": 200,
+      "source": "u45-dump"
+    },
+    {
+      "armor": 100,
+      "baseLevel": 1,
+      "faction": "Dazannah",
+      "file": "dazannah",
+      "head": 1,
+      "health": 12500,
+      "name": "Ancient Thumper",
+      "noSim": 1,
+      "source": "u45-dump",
+      "type": "Boss"
+    }
+  ],
+  "weapons": [
+    {
+      "accuracy": 100,
+      "ammoCost": 1,
+      "attacks": [
+        {
+          "ammoCost": 1,
+          "critChance": 0.27,
+          "critMultiplier": 2.3,
+          "damage": {
+            "Impact": 102.4,
+            "Puncture": 25.6
+          },
+          "falloff": {
+            "endRange": 30,
+            "reduction": 0.8333,
+            "startRange": 20
+          },
+          "fireRate": 1.333,
+          "index": 1,
+          "multishot": 6,
+          "name": "Normal Attack",
+          "shotSpeed": 150,
+          "shotType": "Projectile",
+          "statusChance": 0.11,
+          "trigger": "Semi-Auto"
+        },
+        {
+          "ammoCost": 0,
+          "critChance": 0.24,
+          "critMultiplier": 2,
+          "damage": {
+            "Impact": 192,
+            "Puncture": 48
+          },
+          "falloff": {
+            "endRange": 50,
+            "reduction": 0.7917,
+            "startRange": 30
+          },
+          "fireRate": 1.333,
+          "index": 2,
+          "multishot": 6,
+          "name": "Alt Fire (Homing Missiles)",
+          "shotSpeed": 125,
+          "shotType": "Projectile",
+          "statusChance": 0.31
+        }
+      ],
+      "class": "Shotgun",
+      "disposition": 1.2,
+      "family": "Vondar",
+      "isLich": 0,
+      "magazine": 12,
+      "name": "Vondar",
+      "reload": 2.5,
+      "slot": "primary",
+      "source": "u45-dump",
+      "tags": [
+        "SEMI_AUTO",
+        "PROJECTILE"
+      ],
+      "trigger": "Semi-Auto"
+    },
+    {
+      "attacks": [
+        {
+          "critChance": 0.18,
+          "critMultiplier": 2.7,
+          "damage": {
+            "Puncture": 53.75,
+            "Slash": 161.25
+          },
+          "fireRate": 1.167,
+          "index": 1,
+          "name": "Normal Attack",
+          "statusChance": 0.24
+        },
+        {
+          "critChance": 0.18,
+          "critMultiplier": 2.7,
+          "damage": {
+            "Impact": 430
+          },
+          "falloff": {
+            "endRange": 8,
+            "reduction": 0.5,
+            "startRange": 0
+          },
+          "fireRate": 1.167,
+          "forcedProcs": [
+            "Impact"
+          ],
+          "index": 2,
+          "name": "Slam Attack",
+          "range": 8,
+          "shotType": "AoE",
+          "statusChance": 0.24
+        },
+        {
+          "critChance": 0.18,
+          "critMultiplier": 2.7,
+          "damage": {
+            "Blast": 645
+          },
+          "falloff": {
+            "endRange": 9,
+            "reduction": 0.3,
+            "startRange": 0
+          },
+          "fireRate": 1.167,
+          "forcedProcs": [
+            "Lifted"
+          ],
+          "index": 3,
+          "name": "Heavy Slam Attack",
+          "range": 9,
+          "shotType": "AoE",
+          "statusChance": 0.24
+        }
+      ],
+      "class": "Tonfa",
+      "comboDur": 5,
+      "disposition": 1.2,
+      "family": "Dabormu",
+      "heavyAttack": 860,
+      "isLich": 0,
+      "name": "Dabormu",
+      "slideAttack": 430,
+      "slot": "melee",
+      "source": "u45-dump",
+      "tags": [
+        "TONFA_STANCE"
+      ],
+      "windUp": 0.7
+    },
+    {
+      "attacks": [
+        {
+          "critChance": 0.27,
+          "critMultiplier": 2.5,
+          "damage": {
+            "Impact": 157.5,
+            "Slash": 67.5
+          },
+          "fireRate": 1.117,
+          "index": 1,
+          "name": "Normal Attack",
+          "statusChance": 0.26
+        },
+        {
+          "critChance": 0.27,
+          "critMultiplier": 2.5,
+          "damage": {
+            "Impact": 450
+          },
+          "falloff": {
+            "endRange": 8,
+            "reduction": 0.5,
+            "startRange": 0
+          },
+          "fireRate": 1.117,
+          "forcedProcs": [
+            "Impact"
+          ],
+          "index": 2,
+          "name": "Slam Attack",
+          "range": 8,
+          "shotType": "AoE",
+          "statusChance": 0.26
+        },
+        {
+          "critChance": 0.27,
+          "critMultiplier": 2.5,
+          "damage": {
+            "Blast": 675
+          },
+          "falloff": {
+            "endRange": 9,
+            "reduction": 0.3,
+            "startRange": 0
+          },
+          "fireRate": 1.117,
+          "forcedProcs": [
+            "Lifted"
+          ],
+          "index": 3,
+          "name": "Heavy Slam Attack",
+          "range": 9,
+          "shotType": "AoE",
+          "statusChance": 0.26
+        }
+      ],
+      "class": "Fist",
+      "comboDur": 5,
+      "disposition": 1.2,
+      "family": "Rain & Shine",
+      "heavyAttack": 1125,
+      "isLich": 0,
+      "name": "Rain & Shine",
+      "slideAttack": 675,
+      "slot": "melee",
+      "source": "u45-dump",
+      "tags": [
+        "FIST_STANCE"
+      ],
+      "windUp": 0.6
+    },
+    {
+      "accuracy": 16,
+      "attacks": [
+        {
+          "critChance": 0.4,
+          "critMultiplier": 3.5,
+          "damage": {
+            "Impact": 400,
+            "Puncture": 75,
+            "Slash": 75
+          },
+          "fireRate": 1.833,
+          "index": 1,
+          "multishot": 1,
+          "name": "Normal Attack",
+          "range": 3,
+          "shotSpeed": 5000,
+          "shotType": "AoE",
+          "statusChance": 0.35,
+          "trigger": "Semi-Auto"
+        },
+        {
+          "burstCount": 3,
+          "burstDelay": 0.1,
+          "critChance": 0.2,
+          "critMultiplier": 1.8,
+          "damage": {
+            "Impact": 25,
+            "Puncture": 25,
+            "Slash": 25
+          },
+          "fireRate": 4.167,
+          "index": 2,
+          "multishot": 1,
+          "name": "Alt Fire (Wave Burst)",
+          "range": 4,
+          "shotSpeed": 60,
+          "shotType": "AoE",
+          "statusChance": 0.4,
+          "trigger": "Burst"
+        }
+      ],
+      "class": "Exalted Weapon",
+      "disposition": 1.2,
+      "family": "Corecracker",
+      "isLich": 0,
+      "magazine": 8,
+      "name": "Corecracker",
+      "reload": 2,
+      "slot": "secondary",
+      "source": "u45-dump",
+      "tags": [
+        "POWER_WEAPON",
+        "AOE"
+      ],
+      "trigger": "Semi-Auto"
+    }
+  ]
+}

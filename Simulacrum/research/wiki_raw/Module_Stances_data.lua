@@ -598,7 +598,7 @@ local StanceData = {
 			Attacks = { 
 				{ 
 					Dmg = { 1200 },
-					Hits = { 1 }
+					Hits = { 2 }
 				}
 			},
 			Image = "BayonetComboFinisherGround.gif",
@@ -6004,8 +6004,12 @@ local StanceData = {
 		Finisher = {
 			Attacks = { 
 				{ 
-					Dmg = { 250 },
+					Dmg = { 1000 },
 					Hits = { 5 }
+				},				
+				{ 
+					Dmg = { 400 },
+					Hits = { 1 }
 				}
 			},
 			Duration = 1.3,

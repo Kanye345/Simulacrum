@@ -13,10 +13,10 @@ Also visit [[Effects Scaling With Enemy Stats]] for a list of abilities and othe
 Most fundamental enemy stats are obtained by multiplying a base value by a level-dependent multiplier. Each endpoint curve has the following general structure:
 
 :<math>
-f_i(x)=1+C_iq^{E_i}
+f_i(x)=1+g_i(x), \qquad g_i(x)=\operatorname{f32}\left(\operatorname{f32}(C_i)\times\operatorname{f32}\left(q^{E_i}\right)\right)
 </math>
 
-Here, <math>C_i</math> and <math>E_i</math> are the coefficient and exponent of endpoint curve <math>i</math>. For most stats,
+Here, <math>C_i</math> and <math>E_i</math> are the coefficient and exponent of endpoint curve <math>i</math>, and <math>g_i(x)</math> is its growth term without the leading <math>1</math>. For most stats,
 
 :<math>
 q=\text{Current Level}-\text{Base Level}.
@@ -24,7 +24,7 @@ q=\text{Current Level}-\text{Base Level}.
 
 Overguard ignores the enemy's individual base level and instead uses <math>q=\text{Current Level}-1</math>. Affinity is a separate case and uses the current level directly.
 
-For a stat that uses a single curve, that curve is the stat multiplier. For a stat that uses two endpoint curves, the multiplier is obtained using the interpolation procedure described below.
+For a stat that uses a single curve, the multiplier is <math>\operatorname{f32}\left(g_1(x)+1\right)</math>. For a stat that uses two endpoint curves, the growth terms <math>g_1(x)</math> and <math>g_2(x)</math> are interpolated first and the leading <math>1</math> is added once at the end, using the procedure described below.
 
 The current stat value is then:
 
@@ -68,39 +68,33 @@ t=
 \right)
 </math>
 
-The smoothstep weight is evaluated as:
-
-:<math>
-s=
-\operatorname{f32}
-\left(
-\operatorname{f32}(t\times t)
-\times
-\operatorname{f32}
-\left(
-3-\operatorname{f32}(2\times t)
-\right)
-\right)
-</math>
-
-The final multiplier is evaluated in the following exact order:
+Using the growth terms <math>g_1(x)</math> and <math>g_2(x)</math> of the lower and upper endpoint curves (<math>f_i(x)=1+g_i(x)</math>), the final multiplier is evaluated in the following exact order:
 
 :<math>
 \text{Multiplier}
 =
 \operatorname{f32}
 \left(
-f_1(x)
-+
 \operatorname{f32}
 \left(
-\operatorname{f32}\left(f_2(x)-f_1(x)\right)
-\times s
+\operatorname{f32}
+\left(
+\operatorname{f32}
+\left(
+\operatorname{f32}\left(g_2(x)-g_1(x)\right)
+\times
+\operatorname{f32}\left(3-\operatorname{f32}(2\times t)\right)
 \right)
+\times
+\operatorname{f32}(t\times t)
+\right)
++g_1(x)
+\right)
++1
 \right)
 </math>
 
-Both endpoint curves are evaluated at every level, including when <math>s=0</math> or <math>s=1</math>. For exact binary32 results, the expression must not be rearranged as <math>f_1(x)(1-s)+f_2(x)s</math>, and <math>f_1</math> or <math>f_2</math> must not be substituted directly at either endpoint.
+Both growth terms are evaluated at every level, including when <math>t=0</math> or <math>t=1</math>, and the leading <math>1</math> is added once after interpolation rather than inside each endpoint curve. For exact binary32 results, the expression must not be rearranged as <math>f_1(x)(1-s)+f_2(x)s</math>, pre-grouped using <math>s=t^2(3-2t)</math>, or substituted directly at either endpoint.
 
 
 === Health ===
@@ -275,16 +269,22 @@ For armor, the ranges of level differences at which scaling transitions is betwe
 =
 \operatorname{f32}
 \left(
-f_1(\text{Current Level})
-+
 \operatorname{f32}
 \left(
 \operatorname{f32}
 \left(
-f_2(\text{Current Level})-f_1(\text{Current Level})
+\operatorname{f32}
+\left(
+\operatorname{f32}\left(g_2(\text{Current Level})-g_1(\text{Current Level})\right)
+\times
+\operatorname{f32}\left(3-\operatorname{f32}(2\times t)\right)
 \right)
-\times s
+\times
+\operatorname{f32}(t\times t)
 \right)
++g_1(\text{Current Level})
+\right)
++1
 \right)
 </math>
 
@@ -307,16 +307,22 @@ Stat scaling between 45-50 inclusive is interpolated from the two functions usin
 =
 \operatorname{f32}
 \left(
-f_1(\text{Current Level})
-+
 \operatorname{f32}
 \left(
 \operatorname{f32}
 \left(
-f_2(\text{Current Level})-f_1(\text{Current Level})
+\operatorname{f32}
+\left(
+\operatorname{f32}\left(g_2(\text{Current Level})-g_1(\text{Current Level})\right)
+\times
+\operatorname{f32}\left(3-\operatorname{f32}(2\times t)\right)
 \right)
-\times s
+\times
+\operatorname{f32}(t\times t)
 \right)
++g_1(\text{Current Level})
+\right)
++1
 \right)
 </math>
 ::''Where the Overguard Multiplier is the value that multiplies an enemy's base overguard to its current overguard.''
@@ -341,16 +347,22 @@ Stat scaling between 1-25 inclusive is interpolated from the two functions using
 =
 \operatorname{f32}
 \left(
-f_1(\text{Current Level})
-+
 \operatorname{f32}
 \left(
 \operatorname{f32}
 \left(
-f_2(\text{Current Level})-f_1(\text{Current Level})
+\operatorname{f32}
+\left(
+\operatorname{f32}\left(g_2(\text{Current Level})-g_1(\text{Current Level})\right)
+\times
+\operatorname{f32}\left(3-\operatorname{f32}(2\times t)\right)
 \right)
-\times s
+\times
+\operatorname{f32}(t\times t)
 \right)
++g_1(\text{Current Level})
+\right)
++1
 \right)
 </math>
 ::''Where the Damage Multiplier is the value that multiplies an enemy's base damage to its current damage.''

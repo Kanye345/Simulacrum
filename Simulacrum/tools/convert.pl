@@ -244,7 +244,8 @@ sub parse_body {
     elsif ($ph eq 'reload speed') { $stat = 'reload' }
     elsif ($ph eq 'magazine capacity') { $stat = 'mag' }
     elsif ($ph eq 'status duration') { $stat = 'statusDuration' }
-    elsif ($ph eq 'weak point damage' || $ph eq 'headshot multiplier') { $stat = 'weakPoint' }
+    elsif ($ph eq 'weak point damage') { $stat = 'weakPoint' }
+    elsif ($ph eq 'headshot multiplier') { $stat = 'headshotMult' }
     elsif ($ph eq 'weak point critical chance') { $stat = 'cc'; $extra{condOverride} = 'on Weak Point Hits' unless defined $cond; }
     elsif ($ph eq 'heavy attack efficiency') { $stat = 'heavyEfficiency' }
     elsif ($ph eq 'combo duration') { $stat = 'comboDuration'; $extra{unit} = $unit eq 's' ? 's' : '%'; }

@@ -5,7 +5,7 @@
 {
   /* The stack fields of the manual mode: label, path, limit as in the old inputs. */
   /* Every status type, in the order of the game's damage types; the limit is the engine's cap (STATUS_MAX), 99 where it has none. */
-  const STACK_FIELDS = STACK_TYPES.map(([type, key]) => [type + ' stacks', 'enemy.stacks.' + key, type === 'Corrosive' ? 30 : STATUS_MAX[type] || 99]);
+  const STACK_FIELDS = STACK_TYPES.map(([type, key]) => [type + ' stacks', 'enemy.stacks.' + key, type === 'Corrosive' ? 30 : type === 'Puncture' ? 10 : STATUS_MAX[type] || 99]);
 
   const fixed = (x, digits) => (x == null || !isFinite(x) ? '–' : Number(x).toLocaleString('en-US', { maximumFractionDigits: digits }));
   const plural = (n, one, many) => (n === 1 ? one : many);
@@ -52,7 +52,7 @@
   function standingNote(info) {
     if (!info.statuses.length) return 'Your weapon puts no status on the enemy.';
     const parts = ['Average stacks while you keep firing.'];
-    if (info.blocked) parts.push('Overguard is intact, so none of them applies.');
+    if (info.ogCold) parts.push('Overguard is intact: the statuses still apply, but Cold holds at most 4 stacks.');
     parts.push(info.count
       ? `${info.count} status ${plural(info.count, 'type counts', 'types count')} as standing: ${info.standing.join(', ')}.`
       : 'No status type counts as standing.');
@@ -100,8 +100,9 @@
         </div>
         <div class="form__row">
           ${selectField('Pellet distribution (assumed)', [['centre', 'Centre-weighted (random angle)'], ['even', 'Even across the cone']], g.pellets, { action: 'field', key: 'eng.pellets', attrs: { 'data-path': 'eng.pellets' } })}
+          ${curWeapon().class === 'Sniper Rifle' ? selectField('Sniper combo', [['1', '×1 (no combo)'], ['1.5', '×1.5 (start of a string of hits)'], ['2', '×2 (after about 5 hits in a row)']], g.sniper, { action: 'field', key: 'eng.sniper', attrs: { 'data-path': 'eng.sniper' } }) : ''}
         </div>
-        <p class="note">${esc('Distance sets damage falloff, the range cut-off, travel time of projectiles and how many pellets land. Blast distance is used by explosions (area attacks). Spread uses the weapon\'s own deviation angles. Reloads are added to the time to kill when counted. Recoil drift is how far the reticle drifts off the target during sustained fire before recoil mods; the wiki names a recoil tier per weapon but gives no numbers, so the degrees are assumed (leave the field empty to use the weapon\'s value, or type your own). Drift lowers how many shots land. Pellet distribution is an assumption: the wiki only says extra pellets take random trajectories within the spread cone; centre-weighted bunches them toward the reticle, even spreads them over the whole cone; melee, area attacks, beams and Arca Plasmor ignore it.')}</p>
+        <p class="note">${esc('Distance sets damage falloff, the range cut-off, travel time of projectiles and how many pellets land. Blast distance is used by explosions (area attacks). Spread uses the weapon\'s own deviation angles. Reloads are added to the time to kill when counted. Recoil drift is how far the reticle drifts off the target during sustained fire before recoil mods; the wiki names a recoil tier per weapon but gives no numbers, so the degrees are assumed (leave the field empty to use the weapon\'s value, or type your own). Drift lowers how many shots land. Pellet distribution is an assumption: the wiki only says extra pellets take random trajectories within the spread cone; centre-weighted bunches them toward the reticle, even spreads them over the whole cone; melee, area attacks, beams and Arca Plasmor ignore it.' + (curWeapon().class === 'Sniper Rifle' ? ' Sniper combo multiplies the whole hit and the procs it applies; it drops back after about 6 s without a hit.' : ''))}</p>
       </div>`;
   }
 
@@ -144,7 +145,7 @@
           </div>
           <div class="form__row">
             ${field('Extra weak point bonus', 'enemy.weak', '', { step: 0.1 })}
-            ${toggle('Overguard intact (blocks status)', e.ogIntact, { action: 'field', key: 'enemy.ogIntact', attrs: { 'data-path': 'enemy.ogIntact' } })}
+            ${toggle('Overguard intact (Cold max 4 stacks)', e.ogIntact, { action: 'field', key: 'enemy.ogIntact', attrs: { 'data-path': 'enemy.ogIntact' } })}
             ${toggle('Headshots can crit', e.headCrits, { action: 'field', key: 'enemy.headCrits', attrs: { 'data-path': 'enemy.headCrits' } })}
           </div>
         </div>

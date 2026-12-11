@@ -44,13 +44,13 @@ function selfTest() {
   add('Quantization: Slash 40 of 100 base', 40.625, q.raw.find((r) => r.type === 'Slash').q);
   const ch = calculate(testModel({ attack: { damage: { Impact: 30, Puncture: 30, Slash: 40 } }, enemy: { column: 'Infested', faction: 'Infested' } }));
   add('Charger (Infested, Slash +50%) total per shot', 123.4375, ch.perShotHp);
-  add('DoT: Heat seed 40, +60% Heat', 32.8, dotTick({ type: 'Heat', seedBase: 40, faction: 0, elemBonus: 0.6 }), 0.005);
-  add('DoT: Toxin seed 40, +225% Toxin, Primed Bane 55%', 158.68, dotTick({ type: 'Toxin', seedBase: 40, faction: 0.55, elemBonus: 2.25 }), 0.005);
-  add('DoT: Slash seed 40, Primed Bane 55%', 34.18, dotTick({ type: 'Slash', seedBase: 40, faction: 0.55 }), 0.005);
+  add('DoT: Heat seed 40, +60% Heat: 40 x 0.5 x 1.6 (no +1)', 32, dotTick({ type: 'Heat', seedBase: 40, faction: 0, elemBonus: 0.6 }), 0.005);
+  add('DoT: Toxin seed 40, +225% Toxin, Primed Bane 55%: 40 x 1.55 x 0.5 x 3.25 x 1.55', 156.1625, dotTick({ type: 'Toxin', seedBase: 40, faction: 0.55, elemBonus: 2.25 }), 0.005);
+  add('DoT: Slash seed 40, Primed Bane 55%: 40 x 1.55 x 0.35 x 1.55', 33.635, dotTick({ type: 'Slash', seedBase: 40, faction: 0.55 }), 0.005);
   const br = calculate(testModel({ attack: { cc: 0.12, cd: 2 }, effects: [{ stat: 'cc', value: 1.5, k: 1 }, { stat: 'cc', value: 1.35, k: 1 }] }));
   add('Braton crit chance 12% x (1 + 150% + 135%)', 0.462, br.CC);
   const lk = calculate(testModel({ attack: { cc: 2, cd: 2 }, effects: [{ stat: 'cd', value: 1.2, k: 1 }], cond: { hit: 'head' } }));
-  add('Lanka orange headshot crit, CD 2.0 + 120% = 4.4: 3 x (1 + 2 x (2 x 4.4 - 1))', 49.8, lk.tiers.find((t) => t.tier === 2).head, 1e-9);
+  add('Lanka orange headshot crit, CD Q(2.0) x (1 + 120%) = 4.4011: 3 x (1 + 2 x (2 x 4.4011 - 1))', 3 * (1 + 2 * (2 * (8192 / 4095) * 2.2 - 1)), lk.tiers.find((t) => t.tier === 2).head, 1e-9);
   const eclipse = testEntry({ name: 'Eclipse', scaling: 'strength', effects: [{ stat: 'mult', value: 2.0 }] });
   const roar = testEntry({ name: 'Roar', scaling: 'strength', effects: [{ stat: 'faction', value: 0.5 }] });
   const vex = testEntry({ name: 'Vex Armor', scaling: 'strength', effects: [{ stat: 'base', value: 2.75 }] });
@@ -84,7 +84,7 @@ function selfTest() {
   const av = calculate(testModel({ attack: { cc: 0.12, cd: 2 }, effects: [{ stat: 'cc', value: 1.5, k: 1 }, { stat: 'ccAbs', value: 0.45, k: 1 }] }));
   add('Arcane Avenger is flat: 12% x (1 + 150%) + 45% = 75%', 0.75, av.CC);
   const cr = calculate(testModel({ attack: { cc: 1, cd: 2 }, effects: [{ stat: 'cd', value: 1.2, k: 1 }, { stat: 'cdAbs', value: 3, k: 1 }] }));
-  add('Arcane Crepuscular is flat crit damage: 2.0 x (1 + 1.2) + 3 = 7.4', 7.4, cr.CD);
+  add('Arcane Crepuscular is flat crit damage: Q(2.0) x (1 + 1.2) + 3 = 7.4011', 8192 / 4095 * 2.2 + 3, cr.CD);
   const vu = calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'vuln', value: 1, k: 1 }, { stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vulnAdd', value: 0.25, k: 1 }] }));
   add('Vulnerability: Molecular Prime x2 with Petrify and Jade Judgement additive: x2 x 1.75', 350, vu.perShotHp, 1e-6);
   const reverie = testEntry({
@@ -103,7 +103,7 @@ function selfTest() {
   add('Corrosion with corrosionMaxStacks 3: 13 stacks = 98% strip', 0.98, corrosiveStrip(13, 3));
   add('Corrosion without extra stacks stays at 80%', 0.8, corrosiveStrip(13, 0));
   const vg = calculate(testModel({ attack: { cc: 0.5, cd: 2 }, effects: [{ stat: 'critTierUp', value: 0.25, k: 1 }] }));
-  add('Vigilante critTierUp 0.25 at CC 0.5, CD 2: average 1 + (0.5 + 0.125) x 1', 1.625, vg.bodyAvg, 1e-9);
+  add('Vigilante critTierUp 0.25 at CC 0.5, CD 2: average 1 + (0.5 + 0.125) x (Q(2.0) - 1)', 1 + 0.625 * (8192 / 4095 - 1), vg.bodyAvg, 1e-9);
   add('Vigilante tier table probabilities add to 1', 1, vg.tiers.reduce((a, t) => a + t.prob, 0), 1e-9);
   const mg = calculate(testModel({ attack: { ms: 1.2 }, effects: [{ stat: 'multishotShotMult', value: 0.6, k: 1 }] }));
   add('multishotShotMult 0.6 with MS 1.2: factor 1 + 0.2 x 1.6 = 1.32', 132, mg.perShotHp, 1e-6);
@@ -157,7 +157,7 @@ function selfTest() {
   const solveState = (mut) => { const keep = S; S = exampleFixture(); try { if (mut) mut(S); return solve().res; } finally { S = keep; } };
   const hasType = (r, t) => r.raw.some((x) => x.type === t);
   const ex = solveState();
-  add('Example build at max rank reproduces 1,165 per shot', 1165, Math.round(ex.perShotHp));
+  add('Example build at max rank: 1,166 per shot (1,165 before the critical multiplier was stored as Q(2.0) = 2.000488)', 1166, Math.round(ex.perShotHp));
   add('Example build combines Infected Clip and Cryo Rounds into Viral', true, hasType(ex, 'Viral'));
   const sw = solveState(() => { const a = S.slots.findIndex((x) => x.mod === 'Infected Clip'), b = S.slots.findIndex((x) => x.mod === 'Cryo Rounds'); swapSlots(a, b); });
   add('Swapping the Infected Clip and Cryo Rounds slots keeps Viral', true, hasType(sw, 'Viral'));
@@ -413,8 +413,8 @@ function selfTest() {
   add('statusDamageMult 0.5: DoT ticks x1.5', 1.5, tickOf('Slash', slashF.concat([{ stat: 'statusDamageMult', value: 0.5, k: 1 }])) / tickOf('Slash', slashF), 1e-9);
   add('Several statusDamageMult multiply: x1.5 and x2 give x3', 3, tickOf('Slash', slashF.concat([{ stat: 'statusDamageMult', value: 0.5, k: 1 }, { stat: 'statusDamageMult', value: 1, k: 1 }])) / tickOf('Slash', slashF), 1e-9);
   const cdm = (eff) => calculate(testModel({ attack: { cc: 1, cd: 2 }, effects: eff })).CD;
-  add('cdMult 2 doubles the critical multiplier', 4, cdm([{ stat: 'cdMult', value: 2, k: 1 }]), 1e-9);
-  add('Several cdMult multiply: 2 x 1.5', 6, cdm([{ stat: 'cdMult', value: 2, k: 1 }, { stat: 'cdMult', value: 1.5, k: 1 }]), 1e-9);
+  add('cdMult 2 doubles the critical multiplier: 2 x Q(2.0)', 2 * 8192 / 4095, cdm([{ stat: 'cdMult', value: 2, k: 1 }]), 1e-9);
+  add('Several cdMult multiply: 2 x 1.5 x Q(2.0)', 3 * 8192 / 4095, cdm([{ stat: 'cdMult', value: 2, k: 1 }, { stat: 'cdMult', value: 1.5, k: 1 }]), 1e-9);
   const cv = calculate(testModel({ attack: { damage: { Impact: 30, Puncture: 30, Slash: 40 } }, effects: [{ stat: 'convert:Cold', value: 1, k: 1 }] }));
   add('convert:Cold 1 on an all-physical attack: all damage is Cold', 'Cold', cv.raw.map((r) => r.type).join(','));
   add('convert:Cold 1 keeps the total damage (100)', 100, cv.perShotHp, 1e-6);
@@ -427,7 +427,7 @@ function selfTest() {
     add('Condition Overload +80% with 1 status and Parasitic Link x1.5: (100 x 1.5) + (100 x 0.8) = 230 (not 270)', 230, calculate(testModel(co({ effects: [{ stat: 'mult', value: 0.5, k: 1 }] }))).perShotHp, 1e-6);
     add('Condition Overload in separate mode stays a separate multiplier: 100 x 1.8 x 1.5 = 270', 270, calculate(testModel(co({ cond: { coMode: 'separate' }, effects: [{ stat: 'mult', value: 0.5, k: 1 }] }))).perShotHp, 1e-6);
     add('Condition Overload without separate multipliers is unchanged: 100 + 80 = 180', 180, calculate(testModel(co())).perShotHp, 1e-6);
-    add('Crit still multiplies the per-status part: CC 100%, CD 2, CO +80%: 180 x 2', 360, calculate(testModel(Object.assign(co(), { attack: { damage: { Impact: 100 }, cc: 1, cd: 2 } }))).perShotHp, 1e-6);
+    add('Crit still multiplies the per-status part: CC 100%, CD 2, CO +80%: 180 x Q(2.0)', 180 * 8192 / 4095, calculate(testModel(Object.assign(co(), { attack: { damage: { Impact: 100 }, cc: 1, cd: 2 } }))).perShotHp, 1e-6);
     const hv = (extra) => calculate(testModel({ attack: { damage: { Heat: 100 } }, effects: extra })).perShotHp;
     add('Petrify +50% with Magus Accelerant +65% on Heat: additive, x2.15', 215, hv([{ stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vulnAdd:Heat', value: 0.65, k: 1 }]), 1e-6);
     add('Magus Accelerant (vulnAdd:Heat) leaves other types at the additive group only', 150, calculate(testModel({ attack: { damage: { Impact: 100 } }, effects: [{ stat: 'vulnAdd', value: 0.5, k: 1 }, { stat: 'vulnAdd:Heat', value: 0.65, k: 1 }] })).perShotHp, 1e-6);
@@ -452,8 +452,8 @@ function selfTest() {
     const aoeS = (stacks, eff) => calculate(testModel({ attack: aoeA, enemy: { stacks }, effects: eff || [] }));
     add('AoE attack with 5 Puncture stacks: no flat crit chance (0.5 stays 0.5)', 0.5, aoeS({ puncture: 5 }).CC, 1e-9);
     add('A direct hit with 5 Puncture stacks gets +25% (control)', 0.75, calculate(testModel({ attack: Object.assign({}, aoeA, { shotType: 'Hit-scan' }), enemy: { stacks: { puncture: 5 } } })).CC, 1e-9);
-    add('AoE attack with 10 Cold stacks: no Cold crit damage bonus (CD 2 stays 2)', 2, aoeS({ cold: 10 }).CD, 1e-9);
-    add('A direct hit with 10 Cold stacks: +1.0 (frozen), trace says so', true, (() => { const r = calculate(testModel({ attack: Object.assign({}, aoeA, { shotType: 'Hit-scan' }), enemy: { stacks: { cold: 10 } } })); return r.CD === 3 && r.trace.some((t) => /frozen state/.test(t)); })());
+    add('AoE attack with 10 Cold stacks: no Cold crit damage bonus (CD stays Q(2.0))', 8192 / 4095, aoeS({ cold: 10 }).CD, 1e-9);
+    add('A direct hit with 10 Cold stacks: +1.0 (frozen), trace says so', true, (() => { const r = calculate(testModel({ attack: Object.assign({}, aoeA, { shotType: 'Hit-scan' }), enemy: { stacks: { cold: 10 } } })); return Math.abs(r.CD - (8192 / 4095 + 1)) < 1e-12 && r.trace.some((t) => /frozen state/.test(t)); })());
     const coAoe = (shotType) => calculate(testModel({ attack: { shotType, damage: { Impact: 100 } }, cond: { uniqueStatuses: 3 }, effects: [{ stat: 'coPerStatus', value: 0.8, co: true, k: 1 }, { stat: 'coPerStatus', value: 0.2, k: 1 }] })).perShotHp;
     add('AoE attack with Condition Overload and a Galvanized-style bonus: no per-status bonus', 100, coAoe('AoE'), 1e-9);
     add('The same bonuses on a direct hit apply (control): 100 + 100 x 3 x 1.0', 400, coAoe('Hit-scan'), 1e-9);
@@ -805,8 +805,13 @@ function selfTest() {
     const dotBase = dotRun(1e9), dotDd = dotBase.dotDps;
     const dotShort = dotRun(dotDd * 2);
     add('DoT ramp-up: a DoT-driven kill within one status duration is slower than the old steady-state rule (2 s)', true, dotShort.ttk > 2.5 && dotShort.ttk < 6);
-    const dotLongH = (dotBase.sustDPS + dotDd) * 2000, dotLong = dotRun(dotLongH);
-    add('DoT ramp-up: a long fight approaches steady state (within 1% of health / (direct + DoT DPS))', true, Math.abs(dotLong.ttk / (dotLongH / (dotBase.sustDPS + dotDd)) - 1) < 0.01);
+    /* Toxin here: Heat stacks refresh each other, so a long Heat fight keeps growing instead of settling */
+    const toxRun = (h) => tw({ weapon: { name: 'Test', slot: 'primary', magazine: 0, reload: 0 }, attack: { damage: { Toxin: 1 }, sc: 1, fr: 10, ms: 1, trigger: 'Auto' }, enemy: dotEnemy(h), effects: [{ stat: 'statusDamage', value: 1000, k: 1 }] });
+    const toxBase = toxRun(1e9), toxDd = toxBase.dotDps;
+    const dotLongH = (toxBase.sustDPS + toxDd) * 2000, dotLong = toxRun(dotLongH);
+    add('DoT ramp-up: a long fight approaches steady state (within 1% of health / (direct + DoT DPS))', true, Math.abs(dotLong.ttk / (dotLongH / (toxBase.sustDPS + toxDd)) - 1) < 0.01);
+    const heatLongH = (dotBase.sustDPS + dotDd) * 2000;
+    add('Heat: every proc refreshes all Heat stacks, so a long fight kills far sooner than the steady-state rate says', true, dotRun(heatLongH).ttk < 0.5 * heatLongH / (dotBase.sustDPS + dotDd));
     /* status caps (wiki): Impact and Puncture 5, Gas damage instances 10 */
     add('Status caps: Impact 5, Puncture 5, Gas 10, Viral 10; Slash, Heat, Toxin and Electricity uncapped', '5|5|10|10|0|0|0|0', [STATUS_MAX.Impact, STATUS_MAX.Puncture, STATUS_MAX.Gas, STATUS_MAX.Viral, STATUS_MAX.Slash || 0, STATUS_MAX.Heat || 0, STATUS_MAX.Toxin || 0, STATUS_MAX.Electricity || 0].join('|'));
     const gasRun = (fr, h) => tw({ weapon: { name: 'Test', slot: 'primary', magazine: 0, reload: 0 }, attack: { damage: { Gas: 1 }, sc: 1, fr, ms: 1, trigger: 'Auto' }, enemy: dotEnemy(h || 1e12), effects: [{ stat: 'statusDamage', value: 1000, k: 1 }] });
@@ -1036,6 +1041,81 @@ function selfTest() {
       const badUnique = DATA.stances.filter((s) => s.uniqueToWeapon && !DATA.weapons.some((w) => w.name === s.name && w.class === s.weaponType)).map((s) => s.name);
       add('Stances data: every weapon-unique entry names a weapon of the same class', '', badUnique.join(', '));
     }
+  }
+
+  /* ---- engine fixes from the in-game measurements (FORMULAS.md, FINDINGS.md) ---- */
+  {
+    const Q2 = 8192 / 4095;
+    const calc = (o, opt) => calculate(testModel(o), opt);
+    add('Critical multiplier 2.0 is stored as Q(2.0) = 2.000488 (steps of 32/4095)', Q2, calc({ attack: { cc: 1, cd: 2 } }).CD, 1e-12);
+    add('Critical multiplier 1.5 is stored as 1.500366', 6144 / 4095, calc({ attack: { cc: 1, cd: 1.5 } }).CD, 1e-12);
+    add('Golden build gold1: Q(2.0) x (1 + 20%) = 2.4006, then Cold adds after it', Q2 * 1.2 + 0.1, calc({ attack: { cc: 1, cd: 2 }, enemy: { stacks: { cold: 1 } }, effects: [{ stat: 'cd', value: 0.2, k: 1 }] }).CD, 1e-12);
+    add('Primary Acuity weak point damage 3.5 on head value 3 (attenuation 2): 1.5 x (2 + 3.5) = 8.25', 8.25, calc({ cond: { hit: 'head' }, effects: [{ stat: 'weakPoint', value: 3.5, k: 1 }] }).HS, 1e-12);
+    add('The Extra weak point bonus field counts x1.5 too: 3 + 1.5 x 1', 4.5, calc({ cond: { hit: 'head', weakExtra: 1 } }).HS, 1e-12);
+    add('5 Tau stacks multiply the status chance: 30% x 1.5 = 45%', 0.45, calc({ attack: { sc: 0.3 }, enemy: { stacks: { tau: 5 } } }).SC, 1e-12);
+    add('Tau stacks do not add status chance where there is none (0% stays 0%)', 0, calc({ attack: { sc: 0 }, enemy: { stacks: { tau: 10 } } }).SC, 1e-12);
+    add('Tau stacks leave forced procs alone: 1 forced Slash per hit', 1, calc({ attack: { damage: { Slash: 100 }, sc: 0, forced: ['Slash'] }, enemy: { stacks: { tau: 10 } } }).status.find((s) => s.type === 'Slash').perShot, 1e-12);
+    add('DoT tick has no +1: Slash seed 1000 = 350', 350, dotTick({ type: 'Slash', seedBase: 1000, faction: 0 }), 1e-12);
+    add('Golden build gold1 bleed: 0.35 x 1150 x 2.4006 x 1.05 x 1.05 = 1065.5 (measured 1066)', 0.35 * 1150 * Q2 * 1.2 * 1.05 * 1.05, dotTick({ type: 'Slash', seedBase: 1150 * Q2 * 1.2, faction: 0.05 }), 1e-9);
+    add('Armor above 2700 stays at 90% damage reduction (3000 and 100000 armor)', '0.9|0.9', [armorReduction(3000), armorReduction(100000)].join('|'));
+    add('Anarchs use the Murmur health curve', 'murmur', healthGroup('Anarchs'));
+    add('Anarch at level 100 has the health of a Murmur unit with the same base', scaleEnemy({ faction: 'The Murmur', baseLevel: 1, health: 175 }, { level: 100 }).health, scaleEnemy({ faction: 'Anarchs', baseLevel: 1, health: 175 }, { level: 100 }).health, 1e-9);
+    add('Impact status lasts 6 s', 6, STATUS_DURATION.Impact);
+    add('Extra Puncture stacks +1: 6 stacks give +30% critical chance', 0.3, calc({ enemy: { stacks: { puncture: 6 } }, effects: [{ stat: 'punctureMaxStacks', value: 1, k: 1 }] }).CC, 1e-12);
+    add('Without extra stacks 6 Puncture stacks stay at +25%', 0.25, calc({ enemy: { stacks: { puncture: 6 } } }).CC, 1e-12);
+    add('Puncture stack cap with one extra stack: 6', 6, calc({ attack: { damage: { Puncture: 100 }, sc: 1, fr: 10 }, effects: [{ stat: 'punctureMaxStacks', value: 1, k: 1 }] }).status.find((s) => s.type === 'Puncture').max);
+    add('punctureMaxStacks is a known stat with a label', true, knownStat('punctureMaxStacks') && statLabel('punctureMaxStacks') !== 'punctureMaxStacks');
+    add('Tau Sentient: Cold x1.5, Electricity x1.5, Toxin x0.5', '1.5|1.5|0.5', ['Cold', 'Electricity', 'Toxin'].map((t) => typeModifier('Tau Sentient', t)).join('|'));
+    add('Dazannah: Impact x1.5, Tau x1.5, Radiation x0.5', '1.5|1.5|0.5', ['Impact', 'Tau', 'Radiation'].map((t) => typeModifier('Dazannah', t)).join('|'));
+    add('Tau Sentient Cold hit: 100 x 1.5', 150, calc({ attack: { damage: { Cold: 100 } }, enemy: { column: 'Tau Sentient', faction: 'Tau Sentient' } }).perShotHp, 1e-9);
+    add('Damage-type columns include Tau Sentient and Dazannah', true, COLUMNS.includes('Tau Sentient') && COLUMNS.includes('Dazannah'));
+    const kin = [{ stat: 'faction:Sentient', value: 0.33, k: 1, label: 'Kinbound' }, { stat: 'faction:Tau Sentient', value: 0.33, k: 1, label: 'Kinbound' }];
+    add('Kinbound against a Sentient: +33%', 133, calc({ enemy: { column: 'Sentient', faction: 'Sentient' }, effects: kin }).perShotHp, 1e-9);
+    add('Kinbound against a Tau Sentient: +33%, counted once', 133, calc({ enemy: { column: 'Tau Sentient', faction: 'Tau Sentient' }, effects: kin }).perShotHp, 1e-9);
+    add('Kinbound against a Grineer: nothing', 100, calc({ enemy: { column: 'Grineer', faction: 'Grineer' }, attack: { damage: { Puncture: 100 } }, effects: kin }).perShotHp, 1e-9);
+    add('Bane of Grineer still applies to Kuva Grineer (Bane group): 100 Puncture x 1.3', 130, calc({ enemy: { column: 'Kuva Grineer', faction: 'Kuva Grineer' }, attack: { damage: { Puncture: 100 } }, effects: [{ stat: 'faction:Grineer', value: 0.3, k: 1, label: 'Bane of Grineer' }] }).perShotHp, 1e-9);
+    const hm = calc({ attack: { damage: { Impact: 1000 }, cc: 0.5, cd: 2 }, effects: [{ stat: 'slashOnCrit', value: 0.5, k: 1 }] });
+    add('Hunter Munitions bleed is 35% of the crit hit: 0.35 x 1000 x Q(2.0), not of the average hit', 0.35 * 1000 * Q2, hm.status.find((s) => s.type === 'Slash').tick, 1e-9);
+    const ogEn = (o) => Object.assign({ eximus: true, overguard: 1000, overguardIntact: true, health: 10 }, o);
+    add('Overguard intact: status procs still apply (1 Slash proc per shot)', 1, calc({ attack: { damage: { Slash: 100 }, sc: 1 }, enemy: ogEn() }).status.find((s) => s.type === 'Slash').perShot, 1e-12);
+    add('Overguard intact: Cold holds at most 4 stacks', 4, calc({ attack: { damage: { Cold: 100 }, sc: 1, fr: 10 }, enemy: ogEn() }).status.find((s) => s.type === 'Cold').max);
+    add('Overguard intact: 10 Cold stacks typed count as 4 (+0.25 critical damage)', 0.25, calc({ enemy: ogEn({ stacks: { cold: 10 } }) }).cdAbs, 1e-12);
+    const ogKill = (sc) => calc({ attack: { damage: { Slash: 100 }, sc, fr: 1 }, enemy: ogEn() }).ttk;
+    add('Slash bleeds hit Overguard: the kill is faster with status chance 100% than with 0%', true, ogKill(1) < ogKill(0));
+    const shKill = (shield, health) => calc({ attack: { damage: { Electricity: 1 }, sc: 1, fr: 1 }, enemy: { shield, health, column: 'Tenno', faction: 'Anarchs' }, effects: [{ stat: 'statusDamage', value: 100, k: 1 }] }).ttk;
+    add('Electricity ticks hit shields: 1000 shield + 100 health dies as fast as 1100 health', shKill(0, 1100), shKill(1000, 100), 1e-6);
+    const snW = { name: 'Lanka', slot: 'primary', class: 'Sniper Rifle', isMelee: false, isBow: false, magazine: 0, reload: 0 };
+    add('Sniper combo x1.5 multiplies the hit: 100 x 1.5', 150, calc({ weapon: snW, engage: { sniperCombo: 1.5 } }).perShotHp, 1e-9);
+    add('Sniper combo does nothing on a weapon that is not a Sniper Rifle', 100, calc({ engage: { sniperCombo: 2 } }).perShotHp, 1e-9);
+    const snTick = (x) => calc({ weapon: snW, attack: { damage: { Slash: 100 }, forced: ['Slash'] }, engage: { sniperCombo: x } }).status.find((s) => s.type === 'Slash').tick;
+    add('Sniper combo carries into the procs: bleed x2 at combo x2', 2, snTick(2) / snTick(1), 1e-9);
+    add('Settings: sniper combo default x1.5, in FIELDS', '1.5|true', [defaultState().eng.sniper, !!FIELDS['eng.sniper']].join('|'));
+  }
+
+  /* ---- Update 45 weapons and enemies from research/u45-extra.json ---- */
+  if (IDX.weapon.size && DATA.enemies.length) {
+    const u45 = ['primary|Vondar', 'melee|Dabormu', 'melee|Rain & Shine', 'secondary|Corecracker'];
+    add('U45 data: Vondar, Dabormu, Rain & Shine and Corecracker are in the weapon list', '', u45.filter((k) => !IDX.weapon.get(k)).join(', '));
+    const soldato = DATA.enemies.find((e) => e.name === 'Drowner Soldato' && e.faction === 'Tau Sentient');
+    add('U45 data: Drowner Soldato is a Tau Sentient', true, !!soldato);
+    if (soldato) {
+      const bad = [];
+      for (const k of u45) {
+        const w = IDX.weapon.get(k);
+        if (!w) continue;
+        for (const a of attackModels(w)) {
+          const r = calculate(testModel({ weapon: { name: w.name, slot: w.slot, class: w.class, isMelee: w.slot === 'melee', isBow: false, magazine: w.magazine || 0, reload: w.reload || 0 }, attack: a, enemy: enemyFromData(soldato) }));
+          if (!(Number.isFinite(r.perShotHp) && r.perShotHp > 0)) bad.push(w.name + ' / ' + a.name);
+        }
+      }
+      add('U45 data: every attack of the four new weapons does damage to a Drowner Soldato', '', bad.join(', '));
+    }
+    const vo = IDX.weapon.get('primary|Vondar'), voA = vo ? attackModels(vo)[0] : null;
+    add('U45 data: Vondar normal attack is 128 per pellet (102.4 Impact, 25.6 Puncture), 6 pellets', '128|6', voA ? [Object.values(voA.damage).reduce((s, v) => s + v, 0), voA.ms].join('|') : '');
+    const newEn = DATA.enemies.filter((e) => e.faction === 'Tau Sentient' || e.faction === 'Dazannah');
+    add('U45 data: 27 Tau Sentient and Dazannah enemies', 27, newEn.length);
+    add('U45 data: each uses its own damage column (the Bloom Drone takes neutral damage)', '', newEn.filter((e) => enemyFromData(e).column !== (e.name === 'Bloom Drone' ? 'Tenno' : e.faction)).map((e) => e.name).join(', '));
+    add('U45 data: every one has a head value (1 where the unit has no head)', '', newEn.filter((e) => e.head == null).map((e) => e.name).join(', '));
   }
 
   return out;

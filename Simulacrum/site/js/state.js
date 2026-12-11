@@ -133,8 +133,9 @@ function defaultState() {
     buffs: { strength: 100, cd: false }, sel: {}, tab: 'abilities', step: 'weapon', ui: {},
     custom: [0, 1, 2, 3].map(() => ({ bucket: 'base', val: 0 })),
     cond: { hits: 0, aim: false, quant: true, co: 'additive', uniq: 0, uniqUser: false, finisher: false },
-    /* Engagement: distance to the target and from the blast centre (m), target radius (m), spread state ('max' sustained fire, 'avg', 'min' aimed first shot), count reloads, recoil drift on/off and its typed value in degrees (null = the weapon class default) */
-    eng: { dist: 0, blast: 0, size: 0.5, spread: 'max', reloads: true, recoil: true, drift: null, pellets: 'centre' },
+    /* Engagement: distance to the target and from the blast centre (m), target radius (m), spread state ('max' sustained fire, 'avg', 'min' aimed first shot), count reloads, recoil drift on/off and its typed value in degrees (null = the weapon class default),
+       sniper combo multiplier of Sniper Rifle hits ('1', '1.5' the start of a string of hits, '2' after about 5 hits in a row) */
+    eng: { dist: 0, blast: 0, size: 0.5, spread: 'max', reloads: true, recoil: true, drift: null, pellets: 'centre', sniper: '1.5' },
     enemy: Object.assign(enemyFromData(en), {
       level: 100, sp: false, exi: false, ogIntact: false, dmode: 'auto', stacks: emptyStacks(),
       stripPct: 0, stripFlat: 0, cp: 0, hit: 'body', weak: 0, headCrits: true
@@ -579,7 +580,8 @@ const FIELD_AFTER = {
   'eng.size': (v) => { S.eng.size = Math.max(0.05, v); },
   'eng.spread': (v) => { if (v !== 'avg' && v !== 'min') S.eng.spread = 'max'; },
   'eng.drift': (v) => { if (v != null) S.eng.drift = Math.max(0, v); },
-  'eng.pellets': (v) => { S.eng.pellets = v === 'even' ? 'even' : 'centre'; }
+  'eng.pellets': (v) => { S.eng.pellets = v === 'even' ? 'even' : 'centre'; },
+  'eng.sniper': (v) => { if (v !== '1' && v !== '2') S.eng.sniper = '1.5'; }
 };
 /* The fields of the old page as paths of S, with the kind of value they take. */
 const FIELDS = {
@@ -592,7 +594,7 @@ const FIELDS = {
   'enemy.stacks.mag': 'num', 'enemy.stacks.radiation': 'num', 'enemy.stacks.viral': 'num', 'enemy.stacks.void': 'num', 'enemy.stacks.tau': 'num',
   'enemy.stripPct': 'num', 'enemy.stripFlat': 'num', 'enemy.cp': 'num',
   'enemy.hit': 'str', 'enemy.weak': 'num', 'enemy.headCrits': 'bool', 'enemy.dmode': 'str',
-  'eng.dist': 'num', 'eng.blast': 'num', 'eng.size': 'num', 'eng.spread': 'str', 'eng.reloads': 'bool', 'eng.recoil': 'bool', 'eng.drift': 'numopt', 'eng.pellets': 'str'
+  'eng.dist': 'num', 'eng.blast': 'num', 'eng.size': 'num', 'eng.spread': 'str', 'eng.reloads': 'bool', 'eng.recoil': 'bool', 'eng.drift': 'numopt', 'eng.pellets': 'str', 'eng.sniper': 'str'
 };
 /* Sets one field of FIELDS from what an input gave: '' is 0 for numbers, as before; 'numopt' is a number or empty (null). */
 function setField(path, value) {
@@ -665,7 +667,7 @@ function buildModel() {
     stance: stanceModelFor(w, curStance(), DATA.stances),
     progenitor: w.isLich ? { element: S.prog.el, pct: Number(S.prog.pct) || 0 } : null,
     effects, strength: str,
-    engage: { dist: Number(S.eng.dist) || 0, blastDist: Number(S.eng.blast) || 0, size: Number(S.eng.size) || 0.5, spread: S.eng.spread, reloads: !!S.eng.reloads, recoil: !!S.eng.recoil, drift: S.eng.drift, pellets: S.eng.pellets },
+    engage: { dist: Number(S.eng.dist) || 0, blastDist: Number(S.eng.blast) || 0, size: Number(S.eng.size) || 0.5, spread: S.eng.spread, reloads: !!S.eng.reloads, recoil: !!S.eng.recoil, drift: S.eng.drift, pellets: S.eng.pellets, sniperCombo: Number(S.eng.sniper) || 1 },
     cond: { comboHits: Number(S.cond.hits) || 0, quantize: !!S.cond.quant, coMode: S.cond.co, uniqueStatuses: Number(S.cond.uniq) || 0, hit: e.hit, headCrits: !!e.headCrits, weakExtra: Number(e.weak) || 0, finisher: !!S.cond.finisher },
     enemy: {
       faction: e.faction, baseLevel: Number(e.baseLevel) || 1, health: Number(e.health) || 0, shield: Number(e.shield) || 0, armor: Number(e.armor) || 0,
@@ -684,7 +686,7 @@ function applyEstimate(res) {
   const g = (t) => (res.status.find((s) => s.type === t) || { stacks: 0 }).stacks;
   const st = S.enemy.stacks;
   for (const [type, key] of STACK_TYPES) {
-    const cap = (STATUS_MAX[type] || 99) + (type === 'Corrosive' ? (res.B.corrosionMaxStacks || 0) : 0);
+    const cap = (STATUS_MAX[type] || 99) + (type === 'Corrosive' ? (res.B.corrosionMaxStacks || 0) : type === 'Puncture' ? (res.B.punctureMaxStacks || 0) : 0);
     st[key] = clamp(Math.round(g(type)), 0, cap);
   }
   S.cond.uniq = clamp(res.status.filter((s) => s.stacks >= 0.5).length, 0, 20);

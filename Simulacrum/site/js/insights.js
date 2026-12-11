@@ -71,7 +71,7 @@
      resist: [{ type, mult, hit }]   resisted types (mult 0.5)
      statuses: [{ type, share, chance (status chance per hit x share), procsPerSecond, duration, cap, stacks, standing, inert, applied, tick, dotDps, effect }]
        standing: from half a stack on (the rule of applyEstimate); inert: the status has no effect on the damage at all
-     standing: [type], below: [type], count (statuses that count as standing), blocked (Overguard intact), immune: [type]
+     standing: [type], below: [type], count (statuses that count as standing), ogCold (Overguard intact: Cold holds at most 4 stacks), immune: [type]
    }
 
    Needs from the old app: fmtNum, clamp, sum, typeModifier, TYPE_ORDER, TYPE_MOD_TABLE, viralBonus,
@@ -209,7 +209,7 @@
       for (const x of (res.head ? [] : B.ccBody)) s += ' × ' + x.label + ' ' + times(x.x);
       const abs = contrib(res, 'ccAbs').concat(res.head ? contrib(res, 'ccAbsHeadshot') : []);
       for (const c of abs) s += ' + ' + c.label + ' ' + pct(c.v);
-      const punct = A.shotType === 'AoE' ? 0 : punctureCCBonus(appliedStacks(model, res, 'Puncture'));
+      const punct = A.shotType === 'AoE' ? 0 : punctureCCBonus(appliedStacks(model, res, 'Puncture'), B.punctureMaxStacks);
       if (punct) s += ' + ' + pct(punct) + ' from ' + appliedStacks(model, res, 'Puncture') + ' Puncture stacks';
       return 'Chance: ' + s + ' = ' + pct(res.CC, 2) + '.';
     })();
@@ -351,18 +351,15 @@
     const dots = res.status.filter((s) => s.dotDps > 0 || s.tick != null);
     const dotTypes = dots.map((s) => s.type);
     const onlySlash = dotTypes.every((t) => t === 'Slash');
-    const blocked = !!model.enemy.overguardIntact && en.overguard > 0;
-    const dotParts = blocked ? 'No status applies while Overguard is intact'
-      : !dots.length ? 'No bleed or other damage over time'
+    const dotParts = !dots.length ? 'No bleed or other damage over time'
       : onlySlash ? 'Slash procs tick on health, armor ignored'
         : list(dotTypes) + ' procs tick on health' + (dotTypes.includes('Slash') ? ', Slash ignores armor' : '');
     const dotDetail = [];
-    for (const s of blocked ? [] : dots) {
+    for (const s of dots) {
       dotDetail.push(s.type + ': ' + num(s.perSec, 3) + ' procs per second, each ticks ' + num(s.tick) + (s.ticks > 1 ? ' for ' + num(s.duration, 1) + ' s' : ' once') + (s.type === 'Slash' ? ' and ignores armor' : '') + '. About ' + num(s.stacks, 1) + ' stack' + (Math.abs(s.stacks - 1) < 0.05 ? '' : 's') + ' stand at sustained fire: ' + num(s.dotDps) + ' DPS.');
     }
-    if (blocked) dotDetail.push('Overguard is intact, so no proc lands and nothing ticks.');
-    else if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
-    dotDetail.push('It is counted on the health pool only, on top of the sustained DPS.');
+    if (!dots.length) dotDetail.push('This weapon applies no Slash, Heat, Toxin, Electricity, Gas or Blast procs, so nothing ticks.');
+    dotDetail.push('The DPS here is on the health pool, on top of the sustained DPS. In the time to kill the ticks also hit Overguard and shields (Toxin skips shields), and every Heat proc refreshes all Heat stacks.');
 
     /* pools */
     const toxHp = sum(res.rows.filter((r) => r.type === 'Toxin').map((r) => r.health));
@@ -638,8 +635,8 @@
       else if (t === 'Magnetic') { inert = false; parts.push(res.magnetic > 0 ? 'Damage to shields and Overguard ' + times(1 + res.magnetic) : 'Raises the damage to shields and Overguard from the first full stack'); }
       else if (t === 'Corrosive') { inert = false; parts.push(corr > 0 ? 'Strips ' + pct(corr, 1) + ' of the armor' : 'Strips armor from the first full stack'); }
       else if (t === 'Cold') { inert = false; parts.push(res.cdAbs > 0 ? 'Critical multiplier +' + num(res.cdAbs, 2) : 'Raises the critical multiplier from the first full stack'); }
-      else if (t === 'Puncture') { inert = false; parts.push(applied > 0 ? '+' + pct(punctureCCBonus(applied)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
-      else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? '+' + pct(0.10 * clamp(applied, 0, 10)) + ' status chance' : 'Raises the status chance from the first full stack'); }
+      else if (t === 'Puncture') { inert = false; parts.push(applied > 0 ? '+' + pct(punctureCCBonus(applied, B.punctureMaxStacks)) + ' critical chance' : 'Raises the critical chance from the first full stack'); }
+      else if (t === 'Tau') { inert = false; parts.push(applied > 0 ? 'Status chance ' + times(1 + 0.10 * clamp(applied, 0, 10)) : 'Raises the status chance from the first full stack'); }
       if (tick != null) {
         inert = false;
         if (t === 'Slash') parts.unshift('Bleeds for ' + num(tick) + ' per tick, armor ignored');
@@ -661,7 +658,7 @@
       standing: statuses.filter((s) => s.standing).map((s) => s.type),
       below: statuses.filter((s) => !s.standing).map((s) => s.type),
       count: statuses.filter((s) => s.standing).length,
-      blocked: !!E.overguardIntact && en.overguard > 0,
+      ogCold: !!E.overguardIntact && en.overguard > 0,
       immune: res.immune.slice()
     };
   }

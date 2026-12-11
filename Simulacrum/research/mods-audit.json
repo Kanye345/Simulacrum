@@ -3319,7 +3319,7 @@
       "description" : "+75% to Headshot Multiplier +3% Life Steal on Nikanas 60% chance to pickup used arrows.",
       "effects" : [
          {
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 0.75
          }
       ],
@@ -3329,7 +3329,8 @@
       "maxStacks" : null,
       "name" : "Amalgam Daikyu Target Acquired",
       "notModelled" : [
-         "Also +3% life steal on Nikanas, 60% chance to pick up arrows. Additive with Target Acquired-style headshot bonuses."
+         "Also +3% life steal on Nikanas and a 60% chance to pick up used arrows (not modelled).",
+         "Multiplies the whole head hit, like Target Acquired (same upgrade type WEAPON_HEADSHOT_MULTIPLIER; measured in game)."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -4568,7 +4569,7 @@
       "description" : "+105% Headshot Damage -45% Bodyshot Damage",
       "effects" : [
          {
-            "stat" : "weakPoint",
+            "stat" : "headshotMult",
             "value" : 1.05
          }
       ],
@@ -4578,7 +4579,8 @@
       "maxStacks" : null,
       "name" : "Meticulous Aim",
       "notModelled" : [
-         "Also -45% bodyshot damage (not modelled; applies to non-headshot hits). Wiki: additive with Vulkar's scope headshot bonus (70% + 105% = 175%) and then multiplicative with overall damage."
+         "Also -45% bodyshot damage (not modelled).",
+         "Multiplies the whole head hit, like Target Acquired (same upgrade type WEAPON_HEADSHOT_MULTIPLIER; measured in game)."
       ],
       "rarity" : "Rare",
       "scaling" : "none",
@@ -5506,7 +5508,8 @@
       ],
       "condition" : null,
       "conditional" : false,
-      "description" : "+90% Melee Damage +30% Slash",
+      "desc" : "+90% Melee Damage\r\n+60% <DT_SLASH_COLOR>Slash",
+      "description" : "+90% Melee Damage +60% Slash",
       "effects" : [
          {
             "stat" : "base",
@@ -5514,7 +5517,7 @@
          },
          {
             "stat" : "physical:Slash",
-            "value" : 0.3
+            "value" : 0.6
          }
       ],
       "group" : "Dual Daggers (set mod)",
@@ -5927,5 +5930,1730 @@
       "target" : "self",
       "variants" : null,
       "wiki" : "https://wiki.warframe.com/w/Mending_Shot"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+60% Fire Rate\r\n+90% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+60% Fire Rate +90% Puncture",
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 0.6
+         },
+         {
+            "stat" : "physical:Puncture",
+            "value" : 0.9
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-accelerated-blast",
+      "maxStacks" : null,
+      "name" : "Accelerated Blast",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Accelerated_Blast"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_SLASH_COLOR>Slash",
+      "description" : "+150% Slash",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-astral-slash",
+      "maxStacks" : null,
+      "name" : "Astral Slash",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Astral_Slash"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_PUNCTURE_COLOR>Puncture\r\nIncrease max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1",
+      "description" : "+180% Puncture Increase max stacks of Puncture Status by +1",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.8
+         },
+         {
+            "stat" : "punctureMaxStacks",
+            "value" : 1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-auger-strike",
+      "maxStacks" : null,
+      "name" : "Auger Strike",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Auger_Strike"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_PUNCTURE_COLOR>Puncture\r\nIncrease max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1",
+      "description" : "+180% Puncture Increase max stacks of Puncture Status by +1",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.8
+         },
+         {
+            "stat" : "punctureMaxStacks",
+            "value" : 1
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-bore",
+      "maxStacks" : null,
+      "name" : "Bore",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Bore"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_PUNCTURE_COLOR>Puncture\r\nIncrease max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1",
+      "description" : "+180% Puncture Increase max stacks of Puncture Status by +1",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.8
+         },
+         {
+            "stat" : "punctureMaxStacks",
+            "value" : 1
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-breach-loader",
+      "maxStacks" : null,
+      "name" : "Breach Loader",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Breach_Loader"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration",
+      "description" : "+180% Slash +45% Status Duration",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.8
+         },
+         {
+            "stat" : "statusDuration",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-buzz-kill",
+      "maxStacks" : null,
+      "name" : "Buzz Kill",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Buzz_Kill"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_SLASH_COLOR>Slash\r\n+60% Status Chance",
+      "description" : "+120% Slash +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.2
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-carnis-mandible",
+      "maxStacks" : null,
+      "name" : "Carnis Mandible",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Carnis_Mandible"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_SLASH_COLOR>Slash\r\n+60% Status Chance",
+      "description" : "+120% Slash +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.2
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-carnis-stinger",
+      "maxStacks" : null,
+      "name" : "Carnis Stinger",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Carnis_Stinger"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Melee Damage",
+      "description" : "+180% Impact +60% Melee Damage",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.8
+         },
+         {
+            "stat" : "base",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-collision-force",
+      "maxStacks" : null,
+      "name" : "Collision Force",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Collision_Force"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_IMPACT_COLOR>Impact",
+      "description" : "+150% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-comet-blast",
+      "maxStacks" : null,
+      "name" : "Comet Blast",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Comet_Blast"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_IMPACT_COLOR>Impact",
+      "description" : "+150% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-concussion-rounds",
+      "maxStacks" : null,
+      "name" : "Concussion Rounds",
+      "notModelled" : [],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Concussion_Rounds"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Damage",
+      "description" : "+180% Impact +60% Damage",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.8
+         },
+         {
+            "stat" : "base",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-crash-course",
+      "maxStacks" : null,
+      "name" : "Crash Course",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Crash_Course"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_IMPACT_COLOR>Impact",
+      "description" : "+150% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-disruptor",
+      "maxStacks" : null,
+      "name" : "Disruptor",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Disruptor"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration",
+      "description" : "+180% Slash +45% Status Duration",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.8
+         },
+         {
+            "stat" : "statusDuration",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-fanged-fusillade",
+      "maxStacks" : null,
+      "name" : "Fanged Fusillade",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Fanged_Fusillade"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+150% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-flechette",
+      "maxStacks" : null,
+      "name" : "Flechette",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Flechette"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Damage",
+      "description" : "+180% Impact +60% Damage",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.8
+         },
+         {
+            "stat" : "base",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-full-contact",
+      "maxStacks" : null,
+      "name" : "Full Contact",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Full_Contact"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_IMPACT_COLOR>Impact",
+      "description" : "+150% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-heavy-trauma",
+      "maxStacks" : null,
+      "name" : "Heavy Trauma",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Heavy_Trauma"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_SLASH_COLOR>Slash",
+      "description" : "+150% Slash",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-jagged-edge",
+      "maxStacks" : null,
+      "name" : "Jagged Edge",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Jagged_Edge"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_PUNCTURE_COLOR>Puncture\r\n+60% Status Chance",
+      "description" : "+120% Puncture +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.2
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-jugulus-barbs",
+      "maxStacks" : null,
+      "name" : "Jugulus Barbs",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Jugulus_Barbs"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_PUNCTURE_COLOR>Puncture\r\n+60% Status Chance",
+      "description" : "+120% Puncture +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.2
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-jugulus-spines",
+      "maxStacks" : null,
+      "name" : "Jugulus Spines",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Jugulus_Spines"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration",
+      "description" : "+180% Slash +45% Status Duration",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.8
+         },
+         {
+            "stat" : "statusDuration",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-maim",
+      "maxStacks" : null,
+      "name" : "Maim",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Maim"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_IMPACT_COLOR>Impact",
+      "description" : "+150% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-meteor-crash",
+      "maxStacks" : null,
+      "name" : "Meteor Crash",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Meteor_Crash"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+150% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-nebula-bore",
+      "maxStacks" : null,
+      "name" : "Nebula Bore",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Nebula_Bore"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+150% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-no-return",
+      "maxStacks" : null,
+      "name" : "No Return",
+      "notModelled" : [],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/No_Return"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_PUNCTURE_COLOR>Puncture\r\nIncrease max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1",
+      "description" : "+180% Puncture Increase max stacks of Puncture Status by +1",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.8
+         },
+         {
+            "stat" : "punctureMaxStacks",
+            "value" : 1
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-piercing-caliber",
+      "maxStacks" : null,
+      "name" : "Piercing Caliber",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Piercing_Caliber"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+150% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-piercing-hit",
+      "maxStacks" : null,
+      "name" : "Piercing Hit",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Piercing_Hit"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+275% <DT_IMPACT_COLOR>Impact",
+      "description" : "+275% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 2.75
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-primed-heavy-trauma",
+      "maxStacks" : null,
+      "name" : "Primed Heavy Trauma",
+      "notModelled" : [],
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Primed_Heavy_Trauma"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Damage",
+      "description" : "+180% Impact +60% Damage",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.8
+         },
+         {
+            "stat" : "base",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-pummel",
+      "maxStacks" : null,
+      "name" : "Pummel",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Pummel"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+150% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-quasar-drill",
+      "maxStacks" : null,
+      "name" : "Quasar Drill",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Quasar_Drill"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_SLASH_COLOR>Slash",
+      "description" : "+150% Slash",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-razor-shot",
+      "maxStacks" : null,
+      "name" : "Razor Shot",
+      "notModelled" : [],
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Razor_Shot"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+90% <DT_SLASH_COLOR>Slash\r\n+110% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+90% Slash +110% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 0.9
+         },
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.1
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-rending-strike",
+      "maxStacks" : null,
+      "name" : "Rending Strike",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Rending_Strike"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_IMPACT_COLOR>Impact",
+      "description" : "+150% Impact",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-rupture",
+      "maxStacks" : null,
+      "name" : "Rupture",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Rupture"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_SLASH_COLOR>Slash",
+      "description" : "+150% Slash",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-sawtooth-clip",
+      "maxStacks" : null,
+      "name" : "Sawtooth Clip",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sawtooth_Clip"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_IMPACT_COLOR>Impact\r\n+60% Status Chance",
+      "description" : "+120% Impact +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.2
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-saxum-spittle",
+      "maxStacks" : null,
+      "name" : "Saxum Spittle",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Saxum_Spittle"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_IMPACT_COLOR>Impact\r\n+60% Status Chance",
+      "description" : "+120% Impact +60% Status Chance",
+      "effects" : [
+         {
+            "stat" : "physical:Impact",
+            "value" : 1.2
+         },
+         {
+            "stat" : "sc",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-saxum-thorax",
+      "maxStacks" : null,
+      "name" : "Saxum Thorax",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Saxum_Thorax"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_SLASH_COLOR>Slash",
+      "description" : "+150% Slash",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-shredder",
+      "maxStacks" : null,
+      "name" : "Shredder",
+      "notModelled" : [],
+      "rarity" : "Common",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Shredder"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_PUNCTURE_COLOR>Puncture",
+      "description" : "+150% Puncture",
+      "effects" : [
+         {
+            "stat" : "physical:Puncture",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-sundering-strike",
+      "maxStacks" : null,
+      "name" : "Sundering Strike",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sundering_Strike"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration",
+      "description" : "+180% Slash +45% Status Duration",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.8
+         },
+         {
+            "stat" : "statusDuration",
+            "value" : 0.45
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-sweeping-serration",
+      "maxStacks" : null,
+      "name" : "Sweeping Serration",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sweeping_Serration"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+150% <DT_SLASH_COLOR>Slash",
+      "description" : "+150% Slash",
+      "effects" : [
+         {
+            "stat" : "physical:Slash",
+            "value" : 1.5
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-zodiac-shred",
+      "maxStacks" : null,
+      "name" : "Zodiac Shred",
+      "notModelled" : [],
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Zodiac_Shred"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "Weak Point hits apply Void Status effect with a duration of 2 sec.",
+      "description" : "Weak Point hits apply Void Status effect with a duration of 2 sec.",
+      "drain" : 6,
+      "effects" : [],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-point-attraction",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Point Attraction",
+      "notModelled" : [
+         "A forced 2 s Void status on weak point hits is not modelled."
+      ],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Point_Attraction"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "description" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "drain" : 6,
+      "effects" : [
+         {
+            "condition" : "Enemy open to a Mercy Kill",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-death-sender",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Death Sender",
+      "notModelled" : [
+         "Only on enemies open to a Mercy Kill: switch the effect on when the target is."
+      ],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Death_Sender"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "description" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "drain" : 6,
+      "effects" : [
+         {
+            "condition" : "Enemy open to a Mercy Kill",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-exploitation",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Exploitation",
+      "notModelled" : [
+         "Only on enemies open to a Mercy Kill: switch the effect on when the target is."
+      ],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Exploitation"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "description" : "+300% Weakpoint Damage to enemies open to Mercy Kills",
+      "drain" : 6,
+      "effects" : [
+         {
+            "condition" : "Enemy open to a Mercy Kill",
+            "conditional" : true,
+            "stat" : "weakPoint",
+            "value" : 3
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-final-mercy",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Final Mercy",
+      "notModelled" : [
+         "Only on enemies open to a Mercy Kill: switch the effect on when the target is."
+      ],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Final_Mercy"
+   },
+   {
+      "appliesTo" : [
+         "shotgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% Weak Point Damage\r\n+60% <DT_POISON_COLOR>Toxin",
+      "description" : "+180% Weak Point Damage +60% Toxin",
+      "drain" : 6,
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.8
+         },
+         {
+            "stat" : "element:Toxin",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Shotgun",
+      "helminth" : false,
+      "id" : "mod-shotgun-overkill",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Overkill",
+      "notModelled" : [],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Overkill"
+   },
+   {
+      "appliesTo" : [
+         "rifle"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% Weak Point Damage\r\n+60% <DT_ELECTRICITY_COLOR>Electricity",
+      "description" : "+180% Weak Point Damage +60% Electricity",
+      "drain" : 6,
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.8
+         },
+         {
+            "stat" : "element:Electricity",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Rifle",
+      "helminth" : false,
+      "id" : "mod-rifle-focus-fire",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Focus Fire",
+      "notModelled" : [],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Focus_Fire"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+180% Weak Point Damage\r\n+60% <DT_FREEZE_COLOR>Cold",
+      "description" : "+180% Weak Point Damage +60% Cold",
+      "drain" : 6,
+      "effects" : [
+         {
+            "stat" : "weakPoint",
+            "value" : 1.8
+         },
+         {
+            "stat" : "element:Cold",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-crack-shot",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Crack Shot",
+      "notModelled" : [],
+      "polarity" : "Naramon",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Crack_Shot"
+   },
+   {
+      "appliesTo" : [
+         "claws"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+10% Attack Speed",
+      "description" : "+60% Corrosive +10% Attack Speed",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         },
+         {
+            "stat" : "fr",
+            "value" : 0.1
+         }
+      ],
+      "group" : "Claws",
+      "helminth" : false,
+      "id" : "mod-claws-caustic-furor",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Caustic Furor",
+      "notModelled" : [],
+      "polarity" : "Madurai",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Caustic_Furor"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+40% Critical Chance",
+      "description" : "+60% Corrosive +40% Critical Chance",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         },
+         {
+            "stat" : "cc",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Pistol",
+      "helminth" : false,
+      "id" : "mod-pistol-caustic-scope",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Caustic Scope",
+      "notModelled" : [],
+      "polarity" : "Madurai",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Caustic_Scope"
+   },
+   {
+      "appliesTo" : [
+         "melee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+1 Range",
+      "description" : "+60% Corrosive +1 Range",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Melee",
+      "helminth" : false,
+      "id" : "mod-melee-caustic-reach",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Caustic Reach",
+      "notModelled" : [
+         "+1 Range is not modelled."
+      ],
+      "polarity" : "Madurai",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Caustic_Reach"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+40% Ammo Maximum",
+      "description" : "+60% Corrosive +40% Ammo Maximum",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-caustic-ammo-chain",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Caustic Ammo Chain",
+      "notModelled" : [
+         "+40% Ammo Maximum is not modelled."
+      ],
+      "polarity" : "Madurai",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Caustic_Ammo_Chain"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+60% <DT_CORROSIVE_COLOR>Corrosive\r\n+40% Melee Damage",
+      "description" : "+60% Corrosive +40% Melee Damage",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Corrosive",
+            "value" : 0.6
+         },
+         {
+            "stat" : "base",
+            "value" : 0.4
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-caustic-edge",
+      "maxRank" : 3,
+      "maxStacks" : null,
+      "name" : "Caustic Edge",
+      "notModelled" : [],
+      "polarity" : "Madurai",
+      "rarity" : "Rare",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Caustic_Edge"
+   },
+   {
+      "appliesTo" : [
+         "archgun"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_SENTIENT_COLOR>Tau Damage",
+      "description" : "+120% Tau Damage",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Tau",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Archgun",
+      "helminth" : false,
+      "id" : "mod-archgun-sensate-barrel",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Sensate Barrel",
+      "notModelled" : [],
+      "polarity" : "Naramon",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sensate_Barrel"
+   },
+   {
+      "appliesTo" : [
+         "archmelee"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+120% <DT_SENTIENT_COLOR>Tau Damage",
+      "description" : "+120% Tau Damage",
+      "drain" : 4,
+      "effects" : [
+         {
+            "stat" : "element:Tau",
+            "value" : 1.2
+         }
+      ],
+      "group" : "Archmelee",
+      "helminth" : false,
+      "id" : "mod-archmelee-sensate-edge",
+      "maxRank" : 5,
+      "maxStacks" : null,
+      "name" : "Sensate Edge",
+      "notModelled" : [],
+      "polarity" : "Naramon",
+      "rarity" : "Uncommon",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Sensate_Edge"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+220% Damage\r\nx1.33 Damage to Sentients",
+      "description" : "+220% Damage x1.33 Damage to Sentients",
+      "drain" : 6,
+      "effects" : [
+         {
+            "stat" : "base",
+            "value" : 2.2
+         },
+         {
+            "stat" : "faction:Sentient",
+            "value" : 0.33
+         },
+         {
+            "stat" : "faction:Tau Sentient",
+            "value" : 0.33
+         }
+      ],
+      "group" : "Kinbound",
+      "helminth" : false,
+      "id" : "mod-kinbound-kinbound-hornet-strike",
+      "maxRank" : 10,
+      "maxStacks" : null,
+      "name" : "Kinbound Hornet Strike",
+      "notModelled" : [
+         "The Kinbound set bonus (\"Enhance mods in this set\") has no published value and is not modelled. x1.33 is faction damage against both Sentients and Tau Sentients (U45 data: GAMEPLAY_FACTION_DAMAGE)."
+      ],
+      "polarity" : "Umbra",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Kinbound_Hornet_Strike"
+   },
+   {
+      "appliesTo" : [
+         "pistol"
+      ],
+      "condition" : null,
+      "conditional" : false,
+      "desc" : "+132% Fire Rate\r\nx1.33 Damage to Sentients",
+      "description" : "+132% Fire Rate x1.33 Damage to Sentients",
+      "drain" : 6,
+      "effects" : [
+         {
+            "stat" : "fr",
+            "value" : 1.32
+         },
+         {
+            "stat" : "faction:Sentient",
+            "value" : 0.33
+         },
+         {
+            "stat" : "faction:Tau Sentient",
+            "value" : 0.33
+         }
+      ],
+      "group" : "Kinbound",
+      "helminth" : false,
+      "id" : "mod-kinbound-kinbound-gunslinger",
+      "maxRank" : 10,
+      "maxStacks" : null,
+      "name" : "Kinbound Gunslinger",
+      "notModelled" : [
+         "The Kinbound set bonus (\"Enhance mods in this set\") has no published value and is not modelled. x1.33 is faction damage against both Sentients and Tau Sentients (U45 data: GAMEPLAY_FACTION_DAMAGE)."
+      ],
+      "polarity" : "Umbra",
+      "rarity" : "Legendary",
+      "scaling" : "none",
+      "source" : "mod",
+      "stackLabel" : null,
+      "target" : "self",
+      "variants" : null,
+      "wiki" : "https://wiki.warframe.com/w/Kinbound_Gunslinger"
    }
 ]
