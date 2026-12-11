@@ -1606,6 +1606,89 @@ function selfTest() {
     add('E35 pellets: 5 pellets, status 1.0 for the shot (0.2 per pellet in the data): 1.0 Slash proc per shot, not 5 (measured 0.99 when all 5 land)', 1, pel(5, 1 / 5).status.find((s) => s.type === 'Slash').perShot, 1e-12);
     add('E35 pellets: 7 pellets, status 0.5 for the shot (0.5 / 7 per pellet): 0.5 procs per shot (measured 0.54 when all 7 land)', 0.5, pel(7, 0.5 / 7).status.find((s) => s.type === 'Slash').perShot, 1e-12);
     add('E35 pellets: the status trace says the chance is per pellet and that Condition Overload per pellet is not modelled', true, (() => { const tr = calc({ weapon: pelW, attack: { damage: { Slash: 1000 }, ms: 5, sc: 0.2 }, effects: [{ stat: 'coPerStatus', value: 1, co: true, k: 1 }] }).trace.join('\n'); return /per pellet/.test(tr) && /E35/.test(tr) && /Not modelled: later pellets/.test(tr); })());
+    /* ---- U45 lab, pass 2 (u45lab/vectors2.json, FINDINGS2, XREF-sim); each test names its vector ids ---- */
+    /* Level curves follow the unit, not the faction it fights for: f = [faction, health group, shield group] (empty = the faction's own curves) */
+    const lvl = [
+      {id:'u45-level-tausentient-*-maxHp',f:['Tau Sentient'],stat:'maxHp',base:175,bl:1,pts:[[1,175],[10,388],[30,2383],[50,6478],[80,16861],[100,18864],[150,23103],[200,26672],[300,32654],[500,42133],[1000,59543]]},
+      {id:'u45-level-tausentient-*-maxSh',f:['Tau Sentient'],stat:'maxSh',base:200,bl:1,pts:[[1,200],[10,387],[30,1650],[50,3830],[80,8677],[100,10243],[150,13847],[200,17155],[300,23209],[500,33985],[1000,57062]]},
+      {id:'u45-level-tausentient-*-armor',f:['Tau Sentient'],stat:'armor',base:25,bl:1,pts:[[1,200],[10,200],[30,200],[50,200],[80,289],[100,338],[150,451],[200,554],[300,744],[500,1080],[1000,1801]]},
+      {id:'u45-level-dazannah-*-maxHp',f:['Dazannah'],stat:'maxHp',base:100,bl:1,pts:[[1,100],[10,251],[30,1867],[50,5415],[80,21316],[100,25088],[150,33164],[200,40413],[300,53380],[500,75771],[1000,121839]]},
+      {id:'u45-level-dazannah-*-armor',f:['Dazannah'],stat:'armor',base:35,bl:1,pts:[[1,200],[10,200],[30,200],[50,200],[80,405],[100,474],[150,632],[200,776],[300,1041],[500,1513],[1000,2522]]},
+      {id:'u45-level-narmer-*-maxHp',f:['Narmer','corpus','corpus'],stat:'maxHp',base:90,bl:1,pts:[[1,90],[10,232],[30,1791],[50,5261],[80,13468],[100,15208],[150,19019],[200,22285],[300,27855],[500,36889],[1000,53997]]},
+      {id:'u45-level-narmer-*-maxSh',f:['Narmer','corpus','corpus'],stat:'maxSh',base:120,bl:1,pts:[[1,120],[10,235],[30,1020],[50,2384],[80,6725],[100,8007],[150,10881],[200,13527],[300,18389],[500,27083],[1000,45816]]},
+      {id:'u45-level-narmerlancer-*-maxHp',f:['Narmer'],stat:'maxHp',base:100,bl:1,pts:[[1,100],[10,258],[30,1990],[50,5845],[80,24791],[100,29449],[150,39493],[200,48618],[300,65145],[500,94151],[1000,155130]]},
+      {id:'u45-level-narmerlancer-*-armor',f:['Narmer'],stat:'armor',base:100,bl:1,pts:[[1,200],[10,200],[30,281],[50,553],[80,1159],[100,1355],[150,1805],[200,2219],[300,2700],[500,2700],[1000,2700]]},
+      {id:'u45-level-narmerbombard-*-maxHp',f:['Narmer'],stat:'maxHp',base:300,bl:4,pts:[[1,300],[10,501],[30,4797],[50,15375],[80,62848],[100,86416],[150,116762],[200,144271],[300,194023],[500,281230],[1000,464385]]},
+      {id:'u45-level-narmerbombard-*-armor',f:['Narmer'],stat:'armor',base:500,bl:4,pts:[[1,500],[10,557],[30,1248],[50,2531],[80,2700],[100,2700],[150,2700],[200,2700],[300,2700],[500,2700],[1000,2700]]},
+      {id:'u45-level-narmermoa-*-maxHp',f:['Narmer','corpus','corpus'],stat:'maxHp',base:60,bl:1,pts:[[1,60],[10,155],[30,1194],[50,3507],[80,8978],[100,10138],[150,12680],[200,14857],[300,18570],[500,24593],[1000,35998]]},
+      {id:'u45-level-narmermoa-*-maxSh',f:['Narmer','corpus','corpus'],stat:'maxSh',base:200,bl:1,pts:[[1,200],[10,391],[30,1699],[50,3974],[80,11208],[100,13344],[150,18134],[200,22545],[300,30649],[500,45138],[1000,76361]]},
+      {id:'u45-level-narmerosprey-*-maxHp',f:['Narmer','corpus','corpus'],stat:'maxHp',base:35,bl:1,pts:[[1,35],[10,90],[30,696],[50,2046],[80,5237],[100,5914],[150,7396],[200,8666],[300,10833],[500,14346],[1000,20999]]},
+      {id:'u45-level-narmerosprey-*-maxSh',f:['Narmer','corpus','corpus'],stat:'maxSh',base:25,bl:1,pts:[[1,25],[10,49],[30,212],[50,497],[80,1401],[100,1668],[150,2267],[200,2818],[300,3831],[500,5642],[1000,9545]]},
+      {id:'u45-level-archonamar-*-maxHp',f:['Narmer','murmur'],stat:'maxHp',base:18000,bl:1,pts:[[1,18000],[10,39870],[30,245070],[50,666270],[80,1734279],[100,1940292],[150,2376277],[200,2743387],[300,3358699],[500,4333707],[1000,6124395]]},
+      {id:'u45-level-archonamar-*-armor',f:['Narmer','murmur'],stat:'armor',base:350,bl:1,pts:[[1,350],[10,431],[30,984],[50,1938],[80,2700],[100,2700],[150,2700],[200,2700],[300,2700],[500,2700],[1000,2700]]},
+      {id:'u45-eximus-grineer-*-health',f:['Grineer'],stat:'health',ex:[100,0,100],pts:[[50,65758],[1,250],[10,645],[15,1258],[20,2449],[25,4266],[30,9326],[35,17171],[40,28826],[45,44783],[60,103406],[100,441728],[150,592400],[200,729271],[300,977172],[500,1412259],[1000,2326954],[9999,12213000]]},
+      {id:'u45-eximus-grineer-*-overguard',f:['Grineer'],stat:'overguard',ex:[100,0,100],pts:[[50,103623],[1,12],[10,130],[15,703],[20,2358],[25,5984],[30,12743],[35,24066],[40,41654],[45,67478],[60,122451],[100,195098],[150,281865],[200,365709],[300,527556],[500,836460],[1000,1562124],[9999,12582924]]},
+      {id:'u45-eximus-corpus-*-health',f:['Corpus'],stat:'health',ex:[90,120,0],pts:[[1,247],[10,638],[15,1246],[20,2425],[25,4223],[30,9233],[35,16999],[40,28537],[50,65101],[60,102372],[80,199993],[100,250924],[150,313818],[200,367699],[300,459611],[500,608670],[1000,890947],[9999,3158595]]},
+      {id:'u45-eximus-corpus-*-shield',f:['Corpus'],stat:'shield',ex:[90,120,0],pts:[[1,132],[10,258],[15,407],[20,616],[25,956],[30,1912],[35,3275],[40,5178],[50,10730],[60,15647],[80,36313],[100,48040],[150,65283],[200,81163],[300,110336],[500,162498],[1000,274898],[9999,1579410]]},
+      {id:'u45-eximus-corpus-*-overguard',f:['Corpus'],stat:'overguard',ex:[90,120,0],pts:[[1,12],[10,130],[15,703],[20,2358],[25,5984],[30,12743],[35,24066],[40,41654],[50,103623],[60,122451],[80,159240],[100,195098],[150,281865],[200,365709],[300,527556],[500,836460],[1000,1562124],[9999,12582924]]},
+      {id:'u45-eximus-leaper-*-health',f:['Infested'],stat:'health',ex:[100,0,0],pts:[[50,147113],[1,375],[10,1264],[15,2644],[20,5300],[25,9364],[30,20632],[35,38167],[40,64264],[45,100044],[60,231764],[80,752027],[100,992763],[150,1331777],[200,1639734],[300,2197511],[500,3176459],[1000,5234519],[9999,27477000]]},
+      {id:'u45-eximus-leaper-*-overguard',f:['Infested'],stat:'overguard',ex:[100,0,0],pts:[[50,103623],[1,12],[10,130],[15,703],[20,2358],[25,5984],[30,12743],[35,24066],[40,41654],[45,67478],[60,122451],[80,159240],[100,195098],[150,281865],[200,365709],[300,527556],[500,836460],[1000,1562124],[9999,12582924]]},
+      {id:'u45-eximus-infancient-*-health',f:['Infested'],stat:'health',ex:[400,0,0],pts:[[50,191247],[1,487],[10,1644],[20,6891],[30,26822],[40,83544],[60,301294],[100,1290592],[300,2856765],[1000,6804875],[9999,35720100]]},
+      {id:'u45-eximus-infancient-*-overguard',f:['Infested'],stat:'overguard',ex:[400,0,0],pts:[[50,103623],[1,12],[10,130],[20,2358],[30,12743],[40,41654],[60,122451],[100,195098],[300,527556],[1000,1562124],[9999,12582924]]}
+    ];
+    for (const g of lvl) {
+      const bad = [];
+      for (const [L, want] of g.pts) {
+        const en = g.ex ? { faction: g.f[0], baseLevel: 1, health: g.ex[0], shield: g.ex[1], armor: g.ex[2] } : { faction: g.f[0], baseLevel: g.bl, health: g.stat === 'maxHp' ? g.base : 0, shield: g.stat === 'maxSh' ? g.base : 0, armor: g.stat === 'armor' ? g.base : 0, healthGroup: g.f[1] || null, shieldGroup: g.f[2] || null };
+        const r = scaleEnemy(en, { level: L, eximus: !!g.ex });
+        const got = { maxHp: r.health, maxSh: r.shield, armor: r.armor, health: r.health, shield: r.shield, overguard: r.overguard }[g.stat];
+        if (!(Math.abs(got - want) <= Math.max(1.5, want * 5e-4))) bad.push('L' + L + ' ' + fmtNum(got, 0) + ' vs ' + want);
+      }
+      add(g.id.replace('-*-', ' ') + ': ' + g.pts.length + ' lab levels within 0.05% (' + g.id + ')', '', bad.join(', '));
+    }
+    add('u45-level-narmer-L100-maxHp: a Narmer Crewman (90 hp) on the Corpus curve has 15,208 health at level 100 (the Grineer curve gave 29,449)', 15208, scaleEnemy({ faction: 'Narmer', baseLevel: 1, health: 90, healthGroup: 'corpus' }, { level: 100 }).health, 1.5);
+    add('Without a unit curve group a Narmer unit keeps the Grineer curves', 'grineer|grineer', (() => { const r = scaleEnemy({ faction: 'Narmer', baseLevel: 1, health: 100 }, { level: 10 }); return r.healthGroup + '|' + r.shieldGroup; })());
+    add('An unknown curve group falls back to the faction curves', 'grineer', scaleEnemy({ faction: 'Grineer', baseLevel: 1, health: 100, healthGroup: 'nope' }, { level: 10 }).healthGroup);
+    const grn = (o) => Object.assign({ column: 'Grineer', faction: 'Grineer', health: 1e9, shield: 0, armor: 0 }, o || {});
+    const magFx = [{ stat: 'element:Magnetic', value: 9, k: 1 }];   // the lab's +900% Magnetic on a 1000 base, so quantization keeps whole parts
+    const ogG = (o) => grn(Object.assign({ eximus: true, overguard: 1e6, overguardIntact: true }, o || {}));
+    /* Overguard: no armour, no faction row, Void x1.5, Toxin does not bypass, Viral does not amplify, Magnetic x(2 + 0.25 per further stack) */
+    add('u45-og-impact-armor: Impact 1000 on a Grineer\'s Overguard at armour 900 is 1000 (no armour, no faction row)', 1000, calc({ attack: { damage: { Impact: 1000 } }, enemy: ogG({ armor: 900 }) }).perShotOg, 1e-9);
+    add('u45-og-slash: Slash 1000 on Overguard is 1000', 1000, calc({ attack: { damage: { Slash: 1000 } }, enemy: ogG() }).perShotOg, 1e-9);
+    add('u45-og-void: Impact 1000 + Void 1000 on Overguard is 2500 (Void x1.5)', 2500, calc({ attack: { damage: { Impact: 1000, Void: 1000 } }, enemy: ogG() }).perShotOg, 1e-9);
+    add('u45-og-toxin: Impact 1000 + Toxin 1000 on Overguard is 2000 (Toxin does not bypass it)', 2000, calc({ attack: { damage: { Impact: 1000, Toxin: 1000 } }, enemy: ogG() }).perShotOg, 1e-9);
+    add('u45-og-viral: Impact 1000 + Viral 9000 with 10 Viral stacks on Overguard is 10000 (no amplification)', 10000, calc({ attack: { damage: { Impact: 1000, Viral: 9000 } }, enemy: ogG({ stacks: { viral: 10 } }) }).perShotOg, 1e-9);
+    add('u45-magnetic-og-1stack: Impact 1000 + Magnetic 9000, 1 stack: 20000 on Overguard', 20000, calc({ attack: { damage: { Impact: 1000 } }, effects: magFx, enemy: ogG({ stacks: { magnetic: 1 } }) }).perShotOg, 1e-9);
+    add('u45-magnetic-og-6stack: 6 stacks: 32500 on Overguard', 32500, calc({ attack: { damage: { Impact: 1000 } }, effects: magFx, enemy: ogG({ stacks: { magnetic: 6 } }) }).perShotOg, 1e-9);
+    add('u45-magnetic-shield-1stack: 1 stack on Grineer shields: (1500 + 9000) x 2 = 21000', 21000, calc({ attack: { damage: { Impact: 1000 } }, effects: magFx, enemy: grn({ shield: 1e9, stacks: { magnetic: 1 } }) }).perShotSh, 1e-9);
+    add('u45-magnetic-shield-7stack: 7 stacks: 10500 x 3.5 = 36750', 36750, calc({ attack: { damage: { Impact: 1000 } }, effects: magFx, enemy: grn({ shield: 1e9, stacks: { magnetic: 7 } }) }).perShotSh, 1e-9);
+    add('u45-shield-grineer-impact: Impact 1000 on Grineer shields at armour 900 is 1500 (faction row, no armour)', 1500, calc({ attack: { damage: { Impact: 1000 } }, enemy: grn({ shield: 1e9, armor: 900 }) }).perShotSh, 1e-9);
+    add('u45-shield-corpus-impact: Impact 1000 on Corpus shields is 1000', 1000, calc({ attack: { damage: { Impact: 1000 } }, enemy: { column: 'Corpus', faction: 'Corpus', shield: 1e9 } }).perShotSh, 1e-9);
+    add('u45-shield-toxin-bypass: Impact 1000 + Toxin 1000 on Grineer shields: 1500 on shields', 1500, calc({ attack: { damage: { Impact: 1000, Toxin: 1000 } }, enemy: grn({ shield: 1e9 }) }).perShotSh, 1e-9);
+    /* Overflow: the unspent fraction of the hit is re-evaluated against health (5750 = (1 - 9500 / 21000) x 10500); no shield gate on a Lancer */
+    const ovf = (health, sc) => calc({ attack: { damage: { Impact: 1000 }, sc: sc || 0, fr: 1 }, effects: magFx, enemy: grn({ shield: 9500, health, stacks: { magnetic: 1 } }) }).shotsToKill;
+    add('u45-shield-overflow: 9500 shields left, a 21000 shield hit puts 5750 on health: 5749.5 health dies to one shot, 5750.5 needs two', '1|2', ovf(5749.5) + '|' + ovf(5750.5));
+    add('u45-shield-no-gate-lancer: 100 shields + 1400 health die to one Impact 1000 hit on a Grineer (1500 - 100 overflow, no gate)', 1, calc({ attack: { damage: { Impact: 1000 }, fr: 1 }, enemy: grn({ shield: 100, health: 1399 }) }).shotsToKill);
+    add('Overguard overflow: 10000 Overguard left, a 20000 Overguard hit puts half the hit (5250 of 10500) on health', '1|2', [5249, 5251].map((h) => calc({ attack: { damage: { Impact: 1000 }, fr: 1 }, effects: magFx, enemy: grn({ eximus: true, overguard: 10000 / overguardMult(1), overguardIntact: true, health: h / 1.1, stacks: { magnetic: 1 } }) }).shotsToKill).join('|'));
+    /* Magnetic break: 8 Electricity instances of max / 150 (3 at the break, 1 per second for 5 s), only from a hit with a Magnetic proc */
+    const brk = (max, sc, extra) => calc(Object.assign({ attack: { damage: { Magnetic: max }, sc, fr: 1 }, enemy: grn({ shield: max, health: 1e9 }) }, extra || {}));
+    add('u45-magnetic-break-tick-20k: break at 20,000 max shields: each instance max / 150 = 133.3 (measured 134)', 134, (brk(20000, 1).magBreaks[0] || {}).health, 1);
+    add('u45-magnetic-break-tick-200k: break at 200,000 max shields: 1333.3 per instance (measured 1334), from max, not current', 1334, (brk(200000, 1).magBreaks[0] || {}).perInst, 1);
+    add('u45-magnetic-break-no-proc: status chance 0: no break damage', 0, brk(200000, 0).magBreaks.length);
+    const brkK = (sc, health, fr) => calc({ attack: { damage: { Magnetic: 15000 }, sc, fr: fr || 1 }, enemy: grn({ shield: 15000, health }) });
+    add('Magnetic break in the kill: 15000 shields broken by a Magnetic proc, the 3 instances (3 x 100) kill 250 health in the same shot', '1|2', brkK(1, 250).shotsToKill + '|' + brkK(0, 250).shotsToKill);
+    add('Magnetic break in the kill: the later instances land 1 s apart (450 health dies 2 s after the break, before the next shot at 10 s)', 2, brkK(1, 450, 0.1).ttk, 1e-6);
+    add('Magnetic break: the breakdown names it', true, brkK(1, 250).trace.some((x) => /Magnetic break \(U45 lab/.test(x)));
+    add('Magnetic break on Overguard: from max Overguard, 8 instances on what is next', 'Overguard', (calc({ attack: { damage: { Magnetic: 1000 }, sc: 1, fr: 1 }, enemy: ogG({ overguard: 1000 / overguardMult(1), health: 1e5 }) }).magBreaks[0] || {}).pool);
+    /* Cold: +0.10, then +0.05 per stack; Overguard holds 4; the stack limit is a setting (10 wiki, 9 game data) */
+    const coldHit = (stacks, en) => calc({ attack: { damage: { Slash: 1000, Cold: 9000 }, cc: 1, cd: 2 }, cond: { quantize: false }, enemy: Object.assign(grn({ column: 'Tenno', faction: 'Anarchs', stacks: { cold: stacks } }), en || {}) }).perShotHp;
+    add('u45-cold-crit-1stack: Slash 1000 + Cold 9000, CC 1, CD 2, 1 Cold stack: 21000 (measured 21005)', 21005, coldHit(1), 6);
+    add('u45-cold-crit-8stack: 8 Cold stacks: CD 2.45, 24500 (measured 24505)', 24505, coldHit(8), 6);
+    add('u45-cold-og-cap4: with Overguard up the crit bonus stops at 4 stacks: 22500 (measured 22505)', 22505, calc({ attack: { damage: { Slash: 1000, Cold: 9000 }, cc: 1, cd: 2 }, cond: { quantize: false }, enemy: ogG({ column: 'Tenno', faction: 'Anarchs', stacks: { cold: 10 } }) }).perShotOg, 6);
+    add('Cold stack limit setting: 10 by default (+1.0 frozen at 10), 9 from the game data (+0.5 at most)', '10|1|9|0.5|9', (() => { const a = calc({ enemy: { stacks: { cold: 10 } } }), b = calc({ enemy: { stacks: { cold: 10 } }, engage: { coldCap: 9 } }); return [a.coldCap, a.cdAbs, b.coldCap, b.cdAbs, calc({ attack: { damage: { Cold: 100 }, sc: 1, fr: 10 }, engage: { coldCap: 9 } }).status.find((x) => x.type === 'Cold').max].join('|'); })());
+    add('Settings: Cold stack limit default 10, in FIELDS', '10|true', [defaultState().eng.coldCap, !!FIELDS['eng.coldCap']].join('|'));
+    add('u45-bleed-with-cold: bleed seed takes the Cold crit bonus: 0.35 x (1000 x 2.35 + 1) = 822.85 (measured 823)', 823, calc({ attack: { damage: { Slash: 1000 }, cc: 1, cd: 2, forced: ['Slash'] }, cond: { quantize: false }, enemy: { stacks: { cold: 6 } } }).status.find((x) => x.type === 'Slash').tick, 0.5);
+    add('Steel Path is labelled provisional in the breakdown', true, calc({ enemy: { steelPath: true } }).trace.some((x) => /Steel Path \+100 levels, x2\.5 health and shields \(provisional/.test(x)));
   }
 
   /* ---- Update 45 weapons and enemies from research/u45-extra.json ---- */

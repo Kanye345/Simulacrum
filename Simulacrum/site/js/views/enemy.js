@@ -147,6 +147,7 @@
             ${field('Extra weak point bonus', 'enemy.weak', '', { step: 0.1 })}
             ${toggle('Overguard up (crowd control ignored, Cold max 4)', e.ogIntact, { action: 'field', key: 'enemy.ogIntact', attrs: { 'data-path': 'enemy.ogIntact' } })}
             ${toggle('Headshots can crit', e.headCrits, { action: 'field', key: 'enemy.headCrits', attrs: { 'data-path': 'enemy.headCrits' } })}
+            ${selectField('Cold stack limit (untested)', [['10', '10 (wiki: the 10th stack freezes, +1.0)'], ['9', '9 (U45 game data, +0.5 at most)']], S.eng.coldCap === '9' ? '9' : '10', { action: 'field', key: 'eng.coldCap', attrs: { 'data-path': 'eng.coldCap' } })}
           </div>
         </div>
       </div>`;
