@@ -118,7 +118,7 @@ function getSt(entry) {
 function validColumn(c) { c = canonFaction(c); return COLUMNS.includes(c) ? c : null; }
 function enemyFromData(e) {
   return {
-    key: e.name + '|' + e.faction, name: e.name, faction: e.faction, baseLevel: e.baseLevel || 1, health: e.health || 0, shield: e.shield || 0,
+    key: e.name + '|' + e.faction, name: e.name, faction: e.faction, baseLevel: e.baseLevel || 1, armorBaseLevel: e.armorBaseLevel || null, health: e.health || 0, shield: e.shield || 0,
     armor: e.armor || 0, head: e.head != null ? e.head : defaultHeadMult(e.faction), headCrits: defaultHeadCrits(e.faction), eximusHealth: e.eximusHealth != null ? e.eximusHealth : null,
     eximusShield: e.eximusShield != null ? e.eximusShield : null, overguard: e.overguard != null ? e.overguard : null,
     procResists: e.procResists || [], column: validColumn(e.factionDamageOverride) || validColumn(e.faction) || 'Tenno', custom: false,
@@ -136,7 +136,7 @@ function defaultState() {
     cond: { hits: 0, aim: false, quant: true, co: 'additive', uniq: 0, uniqUser: false, finisher: false },
     /* Engagement: distance to the target and from the blast centre (m), target radius (m), spread state ('max' sustained fire, 'avg', 'min' aimed first shot), count reloads, recoil drift on/off and its typed value in degrees (null = the weapon class default),
        sniper combo multiplier of Sniper Rifle hits ('1', '1.5' the start of a string of hits, '2' after about 5 hits in a row) */
-    eng: { dist: 0, blast: 0, size: 0.5, spread: 'max', reloads: true, recoil: true, drift: null, pellets: 'centre', sniper: '1.5', coldCap: '10' },
+    eng: { dist: 0, blast: 0, size: 0.5, spread: 'max', reloads: true, recoil: true, drift: null, pellets: 'centre', sniper: '1.5' },
     enemy: Object.assign(enemyFromData(en), {
       level: 100, sp: false, exi: false, ogIntact: false, dmode: 'auto', stacks: emptyStacks(),
       stripPct: 0, stripFlat: 0, cp: 0, hit: 'body', weak: 0
@@ -582,8 +582,7 @@ const FIELD_AFTER = {
   'eng.spread': (v) => { if (v !== 'avg' && v !== 'min') S.eng.spread = 'max'; },
   'eng.drift': (v) => { if (v != null) S.eng.drift = Math.max(0, v); },
   'eng.pellets': (v) => { S.eng.pellets = v === 'even' ? 'even' : 'centre'; },
-  'eng.sniper': (v) => { if (v !== '1' && v !== '2') S.eng.sniper = '1.5'; },
-  'eng.coldCap': (v) => { if (v !== '9') S.eng.coldCap = '10'; }
+  'eng.sniper': (v) => { if (v !== '1' && v !== '2') S.eng.sniper = '1.5'; }
 };
 /* The fields of the old page as paths of S, with the kind of value they take. */
 const FIELDS = {
@@ -596,7 +595,7 @@ const FIELDS = {
   'enemy.stacks.mag': 'num', 'enemy.stacks.radiation': 'num', 'enemy.stacks.viral': 'num', 'enemy.stacks.void': 'num', 'enemy.stacks.tau': 'num',
   'enemy.stripPct': 'num', 'enemy.stripFlat': 'num', 'enemy.cp': 'num',
   'enemy.hit': 'str', 'enemy.weak': 'num', 'enemy.headCrits': 'bool', 'enemy.dmode': 'str',
-  'eng.dist': 'num', 'eng.blast': 'num', 'eng.size': 'num', 'eng.spread': 'str', 'eng.reloads': 'bool', 'eng.recoil': 'bool', 'eng.drift': 'numopt', 'eng.pellets': 'str', 'eng.sniper': 'str', 'eng.coldCap': 'str'
+  'eng.dist': 'num', 'eng.blast': 'num', 'eng.size': 'num', 'eng.spread': 'str', 'eng.reloads': 'bool', 'eng.recoil': 'bool', 'eng.drift': 'numopt', 'eng.pellets': 'str', 'eng.sniper': 'str'
 };
 /* Sets one field of FIELDS from what an input gave: '' is 0 for numbers, as before; 'numopt' is a number or empty (null). */
 function setField(path, value) {
@@ -706,10 +705,10 @@ function buildModel() {
     stance: stanceModelFor(w, curStance(), DATA.stances),
     progenitor: w.isLich ? { element: S.prog.el, pct: Number(S.prog.pct) || 0 } : null,
     effects, strength: str,
-    engage: { dist: Number(S.eng.dist) || 0, blastDist: Number(S.eng.blast) || 0, size: Number(S.eng.size) || 0.5, spread: S.eng.spread, reloads: !!S.eng.reloads, recoil: !!S.eng.recoil, drift: S.eng.drift, pellets: S.eng.pellets, sniperCombo: Number(S.eng.sniper) || 1, coldCap: S.eng.coldCap === '9' ? 9 : 10 },
+    engage: { dist: Number(S.eng.dist) || 0, blastDist: Number(S.eng.blast) || 0, size: Number(S.eng.size) || 0.5, spread: S.eng.spread, reloads: !!S.eng.reloads, recoil: !!S.eng.recoil, drift: S.eng.drift, pellets: S.eng.pellets, sniperCombo: Number(S.eng.sniper) || 1 },
     cond: { comboHits: Number(S.cond.hits) || 0, quantize: !!S.cond.quant, coMode: S.cond.co, uniqueStatuses: Number(S.cond.uniq) || 0, hit: e.hit, headCrits: !!e.headCrits, weakExtra: Number(e.weak) || 0, finisher: !!S.cond.finisher },
     enemy: {
-      faction: e.faction, baseLevel: Number(e.baseLevel) || 1, health: Number(e.health) || 0, shield: Number(e.shield) || 0, armor: Number(e.armor) || 0,
+      faction: e.faction, baseLevel: Number(e.baseLevel) || 1, armorBaseLevel: e.custom ? null : Number(e.armorBaseLevel) || null, health: Number(e.health) || 0, shield: Number(e.shield) || 0, armor: Number(e.armor) || 0,
       eximusHealth: e.eximusHealth, eximusShield: e.eximusShield, overguard: e.overguard, healthGroup: e.custom ? null : e.healthGroup || null, shieldGroup: e.custom ? null : e.shieldGroup || null, innateOverguard: e.custom ? 0 : Number(e.innateOverguard) || 0, resist: e.custom ? '' : e.resist || '', statsFrom: e.custom ? 'custom' : e.statsFrom || 'wiki', head: e.head != null && e.head !== '' && isFinite(Number(e.head)) ? Number(e.head) : defaultHeadMult(e.faction), column: e.column,
       level: Math.max(1, Number(e.level) || 1), steelPath: !!e.sp, eximus: !!e.exi, overguardIntact: !!e.ogIntact, procResists: e.procResists || [],
       stacks: modelStacks(e.stacks),
